@@ -1,7 +1,6 @@
 # FitFind UI/UX Repository — Project Audit Report
 
 **Audit Date:** 2026-12-02  
-**Audited Root:** `C:\Hosam\Grad Project\UI_UX\stitch_migrated_copy_of_fitfind_fashion_marketplace (1)`  
 **Git Status at Audit:** Not a Git repository (no `.git` directory, no branches, no remotes).
 
 ---
