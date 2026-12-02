@@ -1,0 +1,834 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>FitFind × Northline Studio</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface": "#fef9f1", "on-secondary": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed": "#daeaa4", "outline-variant": "#d0c3cc", "secondary-fixed": "#9ef3d5", "on-secondary-fixed": "#002118", "tertiary": "#141b00", "on-tertiary-container": "#8c9b5d", "inverse-primary": "#e6b7e8", "outline": "#7e747d", "inverse-surface": "#32302b", "on-tertiary": "#ffffff", "error": "#ba1a1a", "background": "#fef9f1", "on-tertiary-fixed-variant": "#3f4c17", "on-surface": "#1d1c17", "surface-container-low": "#f8f3eb", "on-secondary-fixed-variant": "#00513f", "surface-variant": "#e7e2da", "tertiary-fixed-dim": "#becd8b", "on-background": "#1d1c17", "surface-container-high": "#ece8e0", "primary-fixed-dim": "#e6b7e8", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#171e00", "on-primary-fixed": "#2e0d34", "secondary-fixed-dim": "#82d7ba", "on-surface-variant": "#4d444c", "inverse-on-surface": "#f5f0e8", "surface-container-highest": "#e7e2da", "primary-container": "#422047", "surface-dim": "#ded9d2", "secondary-container": "#9bf0d3", "surface-bright": "#fef9f1", "secondary": "#006b54", "error-container": "#ffdad6", "on-primary-fixed-variant": "#5e3962", "on-error-container": "#93000a", "on-secondary-container": "#0a7058", "on-primary-container": "#b286b4", "primary": "#2b0a31", "primary-fixed": "#ffd5ff", "surface-container": "#f2ede5", "surface-tint": "#78517b", "tertiary-container": "#263100", "on-error": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2rem", "margin": "1.5rem", "gutter": "1rem" }, "fontFamily": { "title-md": ["Manrope"], "headline-sm": ["Manrope"], "headline-md": ["Manrope"], "display-lg": ["Manrope"], "body-sm": ["Manrope"], "label-md": ["Manrope"], "headline-lg-mobile": ["Manrope"], "display-lg-mobile": ["Manrope"], "body-lg": ["Manrope"], "body-md": ["Manrope"], "label-sm": ["Manrope"], "headline-lg": ["Manrope"], "label-lg": ["Manrope"] }, "fontSize": { "title-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-baseline gap-space-xs" data-path="marketplace" href="#"><span class="font-headline-md text-headline-md text-primary tracking-tight font-bold">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Studio</span></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="marketplace" href="#">Marketplace</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="atelier-collections" href="#">Collections</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="independent-ateliers" href="#">Ateliers</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="editorial-lookbook" href="#">Lookbook</a></nav></div><div class="flex items-center gap-space-md flex-1 max-w-md justify-end"><div class="relative w-full max-w-xs hidden sm:block"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span><input class="w-full bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline pl-10 pr-4 py-2 rounded-lg border-0 shadow-[0_1px_4px_rgba(41,33,43,0.06)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search ateliers, garments, fits..." type="search"></div><div class="flex items-center gap-space-sm"><a aria-label="Shopping Cart" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors flex items-center justify-center" data-path="bag" href="#"><span class="material-symbols-outlined text-[24px]">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] leading-none flex items-center justify-center font-bold">2</span></a><a aria-label="Account" class="p-1" data-path="user-profile" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Prototype Control Bar -->
+<aside aria-label="Review page states" class="w-full bg-surface-container-high/60 backdrop-blur-sm py-2 px-margin border-0">
+<div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">tune</span>
+<span class="font-bold tracking-wider uppercase text-primary">Prototype Simulator:</span>
+<span>Review State Control</span>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm shadow-sm transition-all" id="sim-btn-all" onclick="setSimState(&#39;all&#39;)">
+          Default (128 Reviews)
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all" id="sim-btn-5star" onclick="setSimState(&#39;5star&#39;)">
+          Filter: 5 Stars (98)
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all" id="sim-btn-fitting" onclick="setSimState(&#39;fitting&#39;)">
+          Filter: In-Store Fitting (74)
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all" id="sim-btn-empty" onclick="setSimState(&#39;empty&#39;)">
+          Simulate Empty State (0)
+        </button>
+</div>
+</div>
+</aside>
+<!-- Main Container -->
+<div class="max-w-[1440px] w-full mx-auto px-margin py-space-lg flex flex-col gap-space-xl">
+<!-- Breadcrumb & Atelier Context Bar -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Return to Storefront (Northline Studio)</span>
+</a>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>FitFind Verified Partner</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>SCR-08 Dedicated Reviews</span>
+</div>
+</div>
+<!-- Atelier Identity Banner -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-primary flex flex-col items-center justify-center text-on-primary shadow-sm flex-shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight">N</span>
+<span class="font-label-sm text-[9px] tracking-widest text-outline-variant uppercase -mt-1">2018</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Northline Studio</h1>
+<span class="inline-flex items-center gap-1 bg-secondary-container/40 text-on-secondary-container px-2 py-0.5 rounded text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                Verified Atelier
+              </span>
+<span class="text-outline text-label-sm">• Tanta &amp; Cairo, Egypt</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Artisanal Egyptian cotton tailoring, bespoke fittings, and regional courier dispatch.
+            </p>
+</div>
+</div>
+<div class="relative group self-stretch md:self-auto flex items-center">
+<button class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-lg text-label-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">rate_review</span>
+<span>Write a Store Review</span>
+</button>
+<!-- Discrete Tooltip -->
+<div class="absolute bottom-full right-0 mb-2 hidden group-hover:flex w-72 p-space-sm bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm rounded-lg shadow-xl z-20 pointer-events-none">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed shrink-0 mt-0.5">lock</span>
+<span>Available exclusively to clients with completed boutique reservations or direct courier fulfillment.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Clarification Notice (Store vs Product Reviews) -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md shadow-sm">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">store</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Store Experience vs. Product Garment Reviews</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Store Reviews reflect verified client experiences with Northline Studio&#39;s ateliers — staff hospitality, 2-hour hold preparation, fitting suite reservations, bespoke tailoring consultations, and regional courier delivery. For specific garment silhouette, Egyptian cotton fabric weights, and verified sizing feedback, explore the respective individual Product Detail Pages.
+        </p>
+</div>
+</div>
+<!-- MAIN REVIEWS CONTENT CONTAINER (Toggleable for Empty State) -->
+<div class="flex flex-col gap-space-xl" id="reviews-populated-state">
+<!-- Section 3: Rating Overview & Analytics (2-Column Bento Grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Overall Scorecard (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Store Reputation Index</span>
+<div class="flex items-baseline gap-space-sm mt-space-xs">
+<span class="font-display-lg text-display-lg font-bold text-primary">4.7</span>
+<span class="font-headline-sm text-headline-sm text-outline">/ 5.0</span>
+</div>
+<!-- Star Rating Visualization -->
+<div class="flex items-center gap-1.5 mt-2 text-primary">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<div class="relative inline-block w-[26px] h-[26px]">
+<span class="material-symbols-outlined text-[26px] text-surface-container-highest absolute inset-0" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<div class="overflow-hidden absolute inset-0 w-[70%]">
+<span class="material-symbols-outlined text-[26px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-sm">
+              Derived from <strong class="text-on-surface font-semibold">128 verified boutique visits</strong> and regional bespoke dispatches.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-md bg-surface-container-low rounded-lg p-space-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">thumb_up</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-primary font-bold">96% Recommendation Rate</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Shoppers actively endorse reserving holds or visiting Northline in-person.</p>
+</div>
+</div>
+</div>
+<!-- Rating Distribution Bars (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Rating Distribution</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Click bar to filter reviews</span>
+</div>
+<div class="space-y-space-sm flex-1 flex flex-col justify-center">
+<!-- 5 Star -->
+<button class="w-full group flex items-center gap-space-sm text-left hover:bg-surface-container-low p-1.5 rounded transition-colors" onclick="filterByStars(5)">
+<span class="font-label-sm text-label-sm text-on-surface w-14 shrink-0 font-medium flex items-center gap-1">
+                5 Stars <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 76.5%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-16 text-right font-medium">98 (76%)</span>
+</button>
+<!-- 4 Star -->
+<button class="w-full group flex items-center gap-space-sm text-left hover:bg-surface-container-low p-1.5 rounded transition-colors" onclick="filterByStars(4)">
+<span class="font-label-sm text-label-sm text-on-surface w-14 shrink-0 font-medium flex items-center gap-1">
+                4 Stars <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary/80 rounded-full transition-all duration-500" style="width: 16.4%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-16 text-right font-medium">21 (16%)</span>
+</button>
+<!-- 3 Star -->
+<button class="w-full group flex items-center gap-space-sm text-left hover:bg-surface-container-low p-1.5 rounded transition-colors" onclick="filterByStars(3)">
+<span class="font-label-sm text-label-sm text-on-surface w-14 shrink-0 font-medium flex items-center gap-1">
+                3 Stars <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary/60 rounded-full transition-all duration-500" style="width: 4.7%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-16 text-right font-medium">6 (5%)</span>
+</button>
+<!-- 2 Star -->
+<button class="w-full group flex items-center gap-space-sm text-left hover:bg-surface-container-low p-1.5 rounded transition-colors" onclick="filterByStars(2)">
+<span class="font-label-sm text-label-sm text-on-surface w-14 shrink-0 font-medium flex items-center gap-1">
+                2 Stars <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary/40 rounded-full transition-all duration-500" style="width: 1.6%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-16 text-right font-medium">2 (2%)</span>
+</button>
+<!-- 1 Star -->
+<button class="w-full group flex items-center gap-space-sm text-left hover:bg-surface-container-low p-1.5 rounded transition-colors" onclick="filterByStars(1)">
+<span class="font-label-sm text-label-sm text-on-surface w-14 shrink-0 font-medium flex items-center gap-1">
+                1 Star <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary/20 rounded-full transition-all duration-500" style="width: 0.8%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-16 text-right font-medium">1 (1%)</span>
+</button>
+</div>
+<div class="pt-space-sm flex items-center justify-between text-label-sm text-outline">
+<span>Verified purchaser &amp; boutique visitor validation</span>
+<span class="text-secondary font-semibold">100% Authentic Audited</span>
+</div>
+</div>
+</section>
+<!-- Section 4: Store Experience Dimensions (Aspect Highlights) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold">Atelier Experience Dimensions</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Audited by FitFind Concierge</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Dimension 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_4px_rgba(41,33,43,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">checkroom</span>
+<span class="font-label-lg text-label-lg font-bold text-primary flex items-center gap-1">
+                  4.9 <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Fitting Suite &amp; In-Store Holds</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                Pre-steamed items waiting on bespoke hangers, spacious private fitting suites, no obligation to buy.
+              </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-2 py-1 rounded text-label-sm text-on-surface-variant font-medium">
+              Average hold prep: 14 mins
+            </div>
+</div>
+<!-- Dimension 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_4px_rgba(41,33,43,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">straighten</span>
+<span class="font-label-lg text-label-lg font-bold text-primary flex items-center gap-1">
+                  4.8 <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Staff Concierge &amp; Tailoring</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                In-house master tailor on-site for immediate sleeve pinning, cuff hems, and fabric care guidance.
+              </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-2 py-1 rounded text-label-sm text-on-surface-variant font-medium">
+              Master tailor present at all locations
+            </div>
+</div>
+<!-- Dimension 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_4px_rgba(41,33,43,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">chat_bubble_outline</span>
+<span class="font-label-lg text-label-lg font-bold text-primary flex items-center gap-1">
+                  4.6 <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Atelier Communication</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                Direct WhatsApp / SMS updates confirming garment availability, branch transfers, and reservation alerts.
+              </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-2 py-1 rounded text-label-sm text-on-surface-variant font-medium">
+              Direct atelier messaging channel
+            </div>
+</div>
+<!-- Dimension 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_4px_rgba(41,33,43,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">local_shipping</span>
+<span class="font-label-lg text-label-lg font-bold text-primary flex items-center gap-1">
+                  4.7 <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Regional Fulfillment</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                Direct dispatch from Tanta workshop to Cairo and Alexandria in reusable linen garment zip bags.
+              </p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low px-2 py-1 rounded text-label-sm text-on-surface-variant font-medium">
+              24-hour door courier service
+            </div>
+</div>
+</div>
+</section>
+<!-- Section 5: Filter & Control Toolbar -->
+<section class="flex flex-col gap-space-md bg-surface-container-lowest p-space-md rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]">
+<!-- Search and Sort Row -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative w-full md:max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span>
+<input class="w-full bg-surface-container-low font-body-sm text-body-sm text-on-surface placeholder:text-outline pl-10 pr-4 py-2.5 rounded-lg border-0 focus:outline-none focus:ring-1 focus:ring-primary" id="review-search" oninput="handleSearch(this.value)" placeholder="Search reviews for keywords (e.g. Tanta, tailoring, hold, courier)..." type="search">
+</div>
+<!-- Sort Selector -->
+<div class="flex items-center gap-space-sm w-full md:w-auto justify-end">
+<label class="font-label-md text-label-md text-on-surface-variant shrink-0" for="review-sort">Sort By:</label>
+<div class="relative">
+<select class="bg-surface-container-low font-label-md text-label-md text-primary pl-3 pr-8 py-2 rounded-lg border-0 appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="review-sort" onchange="handleSort(this.value)">
+<option value="recent">Most Recent First</option>
+<option value="highest">Highest Rating (5★)</option>
+<option value="lowest">Lowest Rating</option>
+<option value="responded">With Atelier Response</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Filter Pills Bar (Stars and Tags) -->
+<div class="flex flex-col gap-space-sm pt-space-xs border-0">
+<!-- Star Filter Tabs -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline mr-2 font-semibold">Stars:</span>
+<button class="star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-primary text-on-primary font-bold" data-star="all" onclick="filterByStars(&#39;all&#39;)">
+              All (128)
+            </button>
+<button class="star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-star="5" onclick="filterByStars(5)">
+              5 Stars (98)
+            </button>
+<button class="star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-star="4" onclick="filterByStars(4)">
+              4 Stars (21)
+            </button>
+<button class="star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-star="3" onclick="filterByStars(3)">
+              3 Stars (6)
+            </button>
+<button class="star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-star="2" onclick="filterByStars(2)">
+              2 Stars (2)
+            </button>
+<button class="star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-star="1" onclick="filterByStars(1)">
+              1 Star (1)
+            </button>
+</div>
+<!-- Experience Type Tags -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline mr-2 font-semibold">Touchpoint:</span>
+<button class="tag-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-primary text-on-primary font-bold" data-tag="all" onclick="filterByTag(&#39;all&#39;)">
+              All Experiences
+            </button>
+<button class="tag-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-tag="fitting" onclick="filterByTag(&#39;fitting&#39;)">
+              In-Store Fitting (74)
+            </button>
+<button class="tag-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-tag="service" onclick="filterByTag(&#39;service&#39;)">
+              Boutique Service (42)
+            </button>
+<button class="tag-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-tag="delivery" onclick="filterByTag(&#39;delivery&#39;)">
+              Direct Delivery (31)
+            </button>
+<button class="tag-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface" data-tag="communication" onclick="filterByTag(&#39;communication&#39;)">
+              Atelier Communication (19)
+            </button>
+</div>
+</div>
+</section>
+<!-- Section 6: Customer Reviews Feed -->
+<section class="flex flex-col gap-space-lg" id="reviews-feed">
+<!-- REVIEW 1: 5 Stars / In-Store Fitting -->
+<article class="review-card bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col gap-space-md" data-has-response="true" data-stars="5" data-tag="fitting">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-bold font-title-md shrink-0">
+                KH
+              </div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="font-title-md text-title-md text-on-surface font-bold">Karim H.</h4>
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    Verified In-Store Visitor
+                  </span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Tanta Flagship Visit</span>
+<span>•</span>
+<span>3 days ago</span>
+</div>
+</div>
+</div>
+<!-- Stars & Tag -->
+<div class="flex items-center sm:flex-col sm:items-end gap-2 sm:gap-1">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+<span class="inline-block bg-surface-container px-2.5 py-0.5 rounded text-label-sm font-semibold text-primary">
+                In-Store Fitting
+              </span>
+</div>
+</div>
+<!-- Body -->
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+            Visited the Tanta atelier for a reserved linen shirt hold. The staff had both medium and large waiting in the private fitting suite with bespoke hangers. The resident master tailor even pinned the cuff length for a complimentary adjustment on the spot. World-class boutique service.
+          </p>
+<!-- Verified Experience Attributes -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> Hold ready on arrival
+            </span>
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> On-site cuff pinning
+            </span>
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> Card payment at counter
+            </span>
+</div>
+<!-- Official Atelier Response -->
+<div class="bg-surface-container-low rounded-lg p-space-md ml-0 sm:ml-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-bold text-[11px]">N</div>
+<span class="font-label-md text-label-md text-primary font-bold">Northline Studio Atelier</span>
+<span class="bg-secondary-container/50 text-on-secondary-container px-1.5 py-0.2 rounded text-[10px] font-bold uppercase">Official</span>
+</div>
+<span class="text-outline font-label-sm text-label-sm">2 days ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              &#34;Thank you, Karim. We take pride in ensuring every in-store hold feels like a personal fitting appointment. We look forward to welcoming you back for the Autumn Trunk Show in Tanta.&#34;
+            </p>
+</div>
+</article>
+<!-- REVIEW 2: 5 Stars / Direct Delivery -->
+<article class="review-card bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col gap-space-md" data-has-response="false" data-stars="5" data-tag="delivery">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-bold font-title-md shrink-0">
+                TM
+              </div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="font-title-md text-title-md text-on-surface font-bold">Tarek M.</h4>
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    Verified Courier Delivery
+                  </span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Zamalek, Cairo Client</span>
+<span>•</span>
+<span>1 week ago</span>
+</div>
+</div>
+</div>
+<!-- Stars & Tag -->
+<div class="flex items-center sm:flex-col sm:items-end gap-2 sm:gap-1">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+<span class="inline-block bg-surface-container px-2.5 py-0.5 rounded text-label-sm font-semibold text-primary">
+                Direct Delivery
+              </span>
+</div>
+</div>
+<!-- Body -->
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+            Placed a direct atelier delivery request for two shirts to Cairo. The boutique messaged me directly on WhatsApp to confirm fabric weights and dispatched same-day via regional courier in bespoke recycled canvas garment bags. Truly seamless communication.
+          </p>
+<!-- Verified Experience Attributes -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> Under 24-hr Cairo transit
+            </span>
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> Canvas dust-bag packaging
+            </span>
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> WhatsApp confirmation
+            </span>
+</div>
+</article>
+<!-- REVIEW 3: 4 Stars / Boutique Service -->
+<article class="review-card bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col gap-space-md" data-has-response="true" data-stars="4" data-tag="service">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-bold font-title-md shrink-0">
+                YA
+              </div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="font-title-md text-title-md text-on-surface font-bold">Youssef A.</h4>
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    Verified Boutique Visitor
+                  </span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Alexandria Sporting Concierge</span>
+<span>•</span>
+<span>2 weeks ago</span>
+</div>
+</div>
+</div>
+<!-- Stars & Tag -->
+<div class="flex items-center sm:flex-col sm:items-end gap-2 sm:gap-1">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-surface-container-highest" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+<span class="inline-block bg-surface-container px-2.5 py-0.5 rounded text-label-sm font-semibold text-primary">
+                Boutique Service
+              </span>
+</div>
+</div>
+<!-- Body -->
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+            Great atmosphere in the Alexandria branch and the staff know their textiles inside out. The store was quite busy on Friday afternoon so fitting suite wait was about 10 minutes, but the espresso and curation made up for it.
+          </p>
+<!-- Official Atelier Response -->
+<div class="bg-surface-container-low rounded-lg p-space-md ml-0 sm:ml-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-bold text-[11px]">N</div>
+<span class="font-label-md text-label-md text-primary font-bold">Northline Studio Atelier</span>
+<span class="bg-secondary-container/50 text-on-secondary-container px-1.5 py-0.2 rounded text-[10px] font-bold uppercase">Official</span>
+</div>
+<span class="text-outline font-label-sm text-label-sm">11 days ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              &#34;Thank you Youssef! We appreciate your patience during weekend peak hours and are expanding fitting suite allocations for Friday appointments to ensure zero wait time.&#34;
+            </p>
+</div>
+</article>
+<!-- REVIEW 4: 5 Stars / In-Store Fitting -->
+<article class="review-card bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col gap-space-md" data-has-response="false" data-stars="5" data-tag="fitting">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-bold font-title-md shrink-0">
+                AS
+              </div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="font-title-md text-title-md text-on-surface font-bold">Ahmed S.</h4>
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    Verified In-Store Hold
+                  </span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Cairo Nasr City Atelier</span>
+<span>•</span>
+<span>3 weeks ago</span>
+</div>
+</div>
+</div>
+<!-- Stars & Tag -->
+<div class="flex items-center sm:flex-col sm:items-end gap-2 sm:gap-1">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+<span class="inline-block bg-surface-container px-2.5 py-0.5 rounded text-label-sm font-semibold text-primary">
+                In-Store Fitting
+              </span>
+</div>
+</div>
+<!-- Body -->
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+            Reserved through FitFind with zero upfront charge. Arrived at Nasr City, tried the pieces on, and paid at the counter. No pressure, polite styling guidance, and genuine artisanal menswear.
+          </p>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> Zero-fee FitFind reservation
+            </span>
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> Private salon try-on
+            </span>
+</div>
+</article>
+<!-- REVIEW 5: 3 Stars / Atelier Communication -->
+<article class="review-card bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col gap-space-md" data-has-response="false" data-stars="3" data-tag="communication">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-bold font-title-md shrink-0">
+                ME
+              </div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="font-title-md text-title-md text-on-surface font-bold">Mostafa E.</h4>
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    Verified In-Store Hold
+                  </span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>Tanta Downtown</span>
+<span>•</span>
+<span>1 month ago</span>
+</div>
+</div>
+</div>
+<!-- Stars & Tag -->
+<div class="flex items-center sm:flex-col sm:items-end gap-2 sm:gap-1">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-surface-container-highest" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-surface-container-highest" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+<span class="inline-block bg-surface-container px-2.5 py-0.5 rounded text-label-sm font-semibold text-primary">
+                Atelier Communication
+              </span>
+</div>
+</div>
+<!-- Body -->
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+            Garments were fantastic, but the SMS notification for hold approval arrived 45 minutes after submitting instead of the usual 15. Once confirmed, the staff in Tanta were courteous and attentive.
+          </p>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-outline">schedule</span> 45 min hold confirmation
+            </span>
+<span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-secondary">done</span> Courteous branch reception
+            </span>
+</div>
+</article>
+</section>
+<!-- Pagination / Load More Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-md" id="reviews-pagination">
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="showing-indicator">
+          Showing 5 of 128 verified customer experiences
+        </span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container font-label-md text-label-md text-primary transition-colors shadow-sm disabled:opacity-50" disabled>
+            Previous
+          </button>
+<div class="flex items-center gap-1 px-2">
+<span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md font-bold">1</span>
+<span class="w-8 h-8 rounded-lg text-on-surface-variant flex items-center justify-center font-label-md text-label-md hover:bg-surface-container cursor-pointer transition-colors">2</span>
+<span class="w-8 h-8 rounded-lg text-on-surface-variant flex items-center justify-center font-label-md text-label-md hover:bg-surface-container cursor-pointer transition-colors">3</span>
+<span class="text-outline px-1">...</span>
+<span class="w-8 h-8 rounded-lg text-on-surface-variant flex items-center justify-center font-label-md text-label-md hover:bg-surface-container cursor-pointer transition-colors">26</span>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container font-label-md text-label-md text-primary transition-colors shadow-sm">
+            Next
+          </button>
+</div>
+</div>
+</div>
+<!-- Section H: Empty State Component (Hidden by default, shown when simulator = empty) -->
+<div class="hidden flex-col items-center justify-center py-16 px-space-md bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] text-center my-space-md" id="reviews-empty-state">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[32px]">rate_review</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">No Store Reviews Yet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-xs leading-relaxed">
+        Customer feedback will appear here as shoppers complete boutique reservations, fitting appointments, and direct orders with Northline Studio.
+      </p>
+<div class="flex items-center gap-space-sm mt-space-lg">
+<a class="px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg transition-colors hover:bg-primary-container shadow-sm" href="#">
+          Browse Northline Collection
+        </a>
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-lg text-label-lg transition-colors" onclick="setSimState(&#39;all&#39;)">
+          Reset Simulator
+        </button>
+</div>
+</div>
+<!-- Atelier FAQ & Client Experience Guidelines -->
+<section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)] flex flex-col gap-space-md mb-space-xl">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Atelier Policy</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">How FitFind In-Store Holds &amp; Reviews Work</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+<span class="font-title-md text-title-md text-primary font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-secondary">verified_user</span>
+            Verified Feedback Only
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+            Store reviews are restricted exclusively to clients who have had a registered in-person fitting suite appointment or completed direct order dispatch.
+          </p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+<span class="font-title-md text-title-md text-primary font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-secondary">event_available</span>
+            2-Hour Hold Guarantee
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+            Reserving via FitFind triggers automatic inventory isolation at the chosen branch. Garments are steamed and held in your designated fitting suite.
+          </p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+<span class="font-title-md text-title-md text-primary font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-secondary">forum</span>
+            Direct Atelier Dialogue
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+            Northline Studio&#39;s resident master tailors and concierge actively monitor reviews to refine in-person service and appointment speed.
+          </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive JavaScript Handling Filtering & Prototype Simulation -->
+<script>
+    let currentFilterStars = 'all';
+    let currentFilterTag = 'all';
+    let currentSearchQuery = '';
+
+    function filterByStars(star) {
+      currentFilterStars = star.toString();
+      updateStarButtonsUI(currentFilterStars);
+      applyCombinedFilters();
+    }
+
+    function filterByTag(tag) {
+      currentFilterTag = tag;
+      updateTagButtonsUI(currentFilterTag);
+      applyCombinedFilters();
+    }
+
+    function handleSearch(val) {
+      currentSearchQuery = val.toLowerCase().trim();
+      applyCombinedFilters();
+    }
+
+    function handleSort(val) {
+      const feed = document.getElementById('reviews-feed');
+      const cards = Array.from(feed.getElementsByClassName('review-card'));
+      
+      cards.sort((a, b) => {
+        if (val === 'highest') {
+          return parseInt(b.dataset.stars) - parseInt(a.dataset.stars);
+        } else if (val === 'lowest') {
+          return parseInt(a.dataset.stars) - parseInt(b.dataset.stars);
+        } else if (val === 'responded') {
+          const aResp = a.dataset.hasResponse === 'true' ? 1 : 0;
+          const bResp = b.dataset.hasResponse === 'true' ? 1 : 0;
+          return bResp - aResp;
+        }
+        return 0; // default recent
+      });
+
+      cards.forEach(card => feed.appendChild(card));
+    }
+
+    function applyCombinedFilters() {
+      const cards = document.querySelectorAll('.review-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardStars = card.dataset.stars;
+        const cardTag = card.dataset.tag;
+        const cardText = card.innerText.toLowerCase();
+
+        const matchStars = (currentFilterStars === 'all' || cardStars === currentFilterStars);
+        const matchTag = (currentFilterTag === 'all' || cardTag === currentFilterTag);
+        const matchSearch = (!currentSearchQuery || cardText.includes(currentSearchQuery));
+
+        if (matchStars && matchTag && matchSearch) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+          visibleCount++;
+        } else {
+          card.classList.remove('flex');
+          card.classList.add('hidden');
+        }
+      });
+
+      const indicator = document.getElementById('showing-indicator');
+      if (indicator) {
+        indicator.textContent = `Showing ${visibleCount} matching customer experience${visibleCount === 1 ? '' : 's'}`;
+      }
+    }
+
+    function updateStarButtonsUI(activeVal) {
+      document.querySelectorAll('.star-filter-btn').forEach(btn => {
+        if (btn.dataset.star === activeVal) {
+          btn.className = 'star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-primary text-on-primary font-bold';
+        } else {
+          btn.className = 'star-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface';
+        }
+      });
+    }
+
+    function updateTagButtonsUI(activeVal) {
+      document.querySelectorAll('.tag-filter-btn').forEach(btn => {
+        if (btn.dataset.tag === activeVal) {
+          btn.className = 'tag-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-primary text-on-primary font-bold';
+        } else {
+          btn.className = 'tag-filter-btn px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-low hover:bg-surface-container text-on-surface';
+        }
+      });
+    }
+
+    function setSimState(state) {
+      const populated = document.getElementById('reviews-populated-state');
+      const empty = document.getElementById('reviews-empty-state');
+      
+      const btnAll = document.getElementById('sim-btn-all');
+      const btn5 = document.getElementById('sim-btn-5star');
+      const btnFitting = document.getElementById('sim-btn-fitting');
+      const btnEmpty = document.getElementById('sim-btn-empty');
+
+      const allBtns = [btnAll, btn5, btnFitting, btnEmpty];
+      allBtns.forEach(b => {
+        if (b) b.className = 'px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all';
+      });
+
+      if (state === 'empty') {
+        populated.classList.add('hidden');
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+        if (btnEmpty) btnEmpty.className = 'px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm shadow-sm transition-all';
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+        populated.classList.remove('hidden');
+
+        if (state === 'all') {
+          filterByStars('all');
+          filterByTag('all');
+          if (btnAll) btnAll.className = 'px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm shadow-sm transition-all';
+        } else if (state === '5star') {
+          filterByStars(5);
+          filterByTag('all');
+          if (btn5) btn5.className = 'px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm shadow-sm transition-all';
+        } else if (state === 'fitting') {
+          filterByStars('all');
+          filterByTag('fitting');
+          if (btnFitting) btnFitting.className = 'px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm shadow-sm transition-all';
+        }
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(41,33,43,0.02)]"><div class="max-w-[1440px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div class="space-y-space-sm"><div class="flex items-baseline gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Menswear</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">The independent menswear atelier collective. Precision tailored proportions, verified fit data, and artisanal garments curated across boutique craft houses.</p></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Curation</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="atelier-collections" href="#">Northline Studio Core</a></li><li><a class="hover:text-on-surface transition-colors" data-path="independent-ateliers" href="#">Artisan Directory</a></li><li><a class="hover:text-on-surface transition-colors" data-path="editorial-lookbook" href="#">Autumn / Winter Lookbook</a></li><li><a class="hover:text-on-surface transition-colors" data-path="verified-fit-guide" href="#">Verified Fit Standard</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Client Concierge</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="order-status" href="#">Atelier Dispatch &amp; Tracking</a></li><li><a class="hover:text-on-surface transition-colors" data-path="custom-tailoring" href="#">Made-to-Measure Guidance</a></li><li><a class="hover:text-on-surface transition-colors" data-path="store-comparison" href="#">Multi-Store Checkout FAQ</a></li><li><a class="hover:text-on-surface transition-colors" data-path="returns-exchanges" href="#">Seamless Returns</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Atelier Dispatch</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Private releases, fabric archives, and regional trunk shows delivered bi-weekly.</p><div class="flex gap-space-xs pt-space-xs"><input class="bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline px-space-sm py-2 rounded-lg flex-1 border-0 shadow-[0_1px_4px_rgba(41,33,43,0.04)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Enter your email" type="email"><button class="bg-primary text-on-primary font-label-md text-label-md px-space-md py-2 rounded-lg hover:bg-primary-container transition-colors">Join</button></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md border-t border-surface-container-high"><span class="font-label-sm text-label-sm text-on-surface-variant">© 2025 FitFind Commerce Network. Handcrafted in partnership with Northline Studio.</span><div class="flex items-center gap-space-lg font-label-sm text-label-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Framework</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-sale" href="#">Terms of Sale</a><a class="hover:text-on-surface transition-colors" data-path="accessibility" href="#">Accessibility</a></div></div></div></footer>
+</body></html>

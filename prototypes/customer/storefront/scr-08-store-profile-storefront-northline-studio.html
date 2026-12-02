@@ -1,0 +1,896 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>FitFind × Northline Studio</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface": "#fef9f1", "on-secondary": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed": "#daeaa4", "outline-variant": "#d0c3cc", "secondary-fixed": "#9ef3d5", "on-secondary-fixed": "#002118", "tertiary": "#141b00", "on-tertiary-container": "#8c9b5d", "inverse-primary": "#e6b7e8", "outline": "#7e747d", "inverse-surface": "#32302b", "on-tertiary": "#ffffff", "error": "#ba1a1a", "background": "#fef9f1", "on-tertiary-fixed-variant": "#3f4c17", "on-surface": "#1d1c17", "surface-container-low": "#f8f3eb", "on-secondary-fixed-variant": "#00513f", "surface-variant": "#e7e2da", "tertiary-fixed-dim": "#becd8b", "on-background": "#1d1c17", "surface-container-high": "#ece8e0", "primary-fixed-dim": "#e6b7e8", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#171e00", "on-primary-fixed": "#2e0d34", "secondary-fixed-dim": "#82d7ba", "on-surface-variant": "#4d444c", "inverse-on-surface": "#f5f0e8", "surface-container-highest": "#e7e2da", "primary-container": "#422047", "surface-dim": "#ded9d2", "secondary-container": "#9bf0d3", "surface-bright": "#fef9f1", "secondary": "#006b54", "error-container": "#ffdad6", "on-primary-fixed-variant": "#5e3962", "on-error-container": "#93000a", "on-secondary-container": "#0a7058", "on-primary-container": "#b286b4", "primary": "#2b0a31", "primary-fixed": "#ffd5ff", "surface-container": "#f2ede5", "surface-tint": "#78517b", "tertiary-container": "#263100", "on-error": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2rem", "margin": "1.5rem", "gutter": "1rem" }, "fontFamily": { "title-md": ["Manrope"], "headline-sm": ["Manrope"], "headline-md": ["Manrope"], "display-lg": ["Manrope"], "body-sm": ["Manrope"], "label-md": ["Manrope"], "headline-lg-mobile": ["Manrope"], "display-lg-mobile": ["Manrope"], "body-lg": ["Manrope"], "body-md": ["Manrope"], "label-sm": ["Manrope"], "headline-lg": ["Manrope"], "label-lg": ["Manrope"] }, "fontSize": { "title-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-baseline gap-space-xs" data-path="marketplace" href="#"><span class="font-headline-md text-headline-md text-primary tracking-tight font-bold">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Studio</span></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="marketplace" href="#">Marketplace</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="atelier-collections" href="#">Collections</a><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-primary-container text-on-primary font-label-lg rounded-lg" data-path="independent-ateliers" href="#">Ateliers</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="editorial-lookbook" href="#">Lookbook</a></nav></div><div class="flex items-center gap-space-md flex-1 max-w-md justify-end"><div class="relative w-full max-w-xs hidden sm:block"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span><input class="w-full bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline pl-10 pr-4 py-2 rounded-lg border-0 shadow-[0_1px_4px_rgba(41,33,43,0.06)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search ateliers, garments, fits..." type="search"></div><div class="flex items-center gap-space-sm"><a aria-label="Shopping Cart" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors flex items-center justify-center" data-path="bag" href="#"><span class="material-symbols-outlined text-[24px]">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] leading-none flex items-center justify-center font-bold">2</span></a><a aria-label="Account" class="p-1" data-path="user-profile" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="max-w-[1440px] mx-auto px-margin py-space-lg"><div class="flex flex-col w-full">
+<!-- Interactive View State Controller -->
+<div class="w-full bg-surface-container-high py-space-xs px-space-md rounded-lg mb-space-md flex flex-wrap items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">tune</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Storefront State Simulator:</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-colors" id="sim-btn-catalog" onclick="switchTab(&#39;catalog&#39;)">Catalog (Default)</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="sim-btn-branches" onclick="switchTab(&#39;branches&#39;)">Branches View</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="sim-btn-collections" onclick="switchTab(&#39;collections&#39;)">Collections &amp; Offers</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1" onclick="openBranchDrawer(1)">
+<span class="material-symbols-outlined text-[14px]">store</span> Test Branch Modal
+      </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="sim-btn-empty" onclick="toggleEmptyState()">Toggle Empty Filter</button>
+</div>
+</div>
+<!-- SECTION A: STORE IDENTITY BANNER -->
+<section class="w-full relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm mb-space-lg border border-surface-container-high">
+<!-- ZONE A: Editorial Cover Image -->
+<div class="relative w-full h-72 sm:h-96 bg-surface-container-highest overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out hover:scale-[1.01]" data-alt="Wide authentic panoramic photography of a traditional luxury menswear tailoring atelier workshop in Cairo with exposed timber beams, arched stone windows, mahogany worktables with rolls of navy and houndstooth suiting wool, sewing shears, measuring tapes, and tailored men&#39;s blazer mannequins in warm ambient afternoon light." style="background-image: url(&#39;https://lh3.googleusercontent.com/aida-public/AB6AXuAVMMQfTa3QuEQl05FqXZaJGYsH0HPX1UJiAE1O6Xge_GR6PylB_bKlGOs6m0sGu8OVSu6oBqMJ5qwrqSTiNeg9iEFyUJxdu-iUlBnoLf8xhNu5y4aTShZ7nGxtXueM77vKT_bLT_xPwBU87a7W5Fbxl7a0ZboV5n75kCAHQ4XcG70sHxn11rsWgAG1TMMYNe-j6JNSQIwO_nhN9k7ZuOTuKV0_OsukD0GbY35uj6U&#39;);"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+</div>
+
+<!-- ZONE B & C: Store Identity & Store Actions (Balanced Two-Column Row) -->
+<div class="relative px-space-md sm:px-space-xl pt-0 pb-space-md -mt-16 sm:-mt-20 z-10">
+<div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-space-lg pb-space-lg border-b border-surface-container-high">
+  <!-- Left Column: Store Monogram, Headline, Rating, Verification & Description -->
+  <div class="flex flex-col sm:flex-row items-start sm:items-end gap-space-md max-w-3xl">
+    <!-- Store Monogram Emblem -->
+    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-primary-container text-on-primary flex flex-col items-center justify-center shadow-xl ring-4 ring-surface-container-lowest shrink-0">
+      <span class="font-headline-lg text-headline-lg font-bold leading-none tracking-tight">N</span>
+      <span class="font-label-sm text-[10px] uppercase tracking-widest text-primary-fixed-dim mt-1">Est. 2018</span>
+    </div>
+    <!-- Information Details -->
+    <div class="space-y-1.5"><div class="flex flex-wrap items-center gap-space-xs"><span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold"><span class="material-symbols-outlined text-[15px]">verified</span> FitFind Verified</span><span class="text-outline-variant">•</span><span class="font-label-sm text-label-sm text-outline font-medium">Tanta &amp; Cairo · Independent Menswear Atelier</span></div><div><h1 class="font-display-lg text-headline-lg sm:text-display-lg text-primary font-bold tracking-tight">Northline Studio</h1></div><div class="pt-1 pb-1"><a class="inline-flex items-center gap-2 group cursor-pointer transition-colors" data-path="store-reviews" href="#" title="View Northline Studio Atelier Reviews"><div class="flex items-center gap-1.5"><svg class="w-5 h-5 text-[#E5A93C] fill-current shrink-0" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><span class="font-title-md text-[20px] font-bold text-primary leading-none group-hover:text-primary-container transition-colors">4.8</span></div><span class="text-outline-variant">•</span><span class="font-body-sm text-[14px] text-outline group-hover:text-on-surface group-hover:underline transition-colors">Based on 128 reviews</span><span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary group-hover:translate-x-0.5 transition-all">chevron_right</span></a></div><p class="font-body-md text-body-md text-on-surface-variant max-w-2xl leading-relaxed pt-0.5">Contemporary menswear designed for everyday comfort and refined style. Hand-finished shirting, structured overshirts, and breathable natural textiles crafted across sovereign Egyptian workshops.</p></div>
+  </div>
+
+  <!-- Right Column: Store Actions with Clean Hierarchy -->
+  <div class="flex flex-wrap sm:flex-nowrap items-center gap-space-xs w-full lg:w-auto self-stretch sm:self-auto justify-start lg:justify-end shrink-0">
+    <button class="flex-1 sm:flex-none inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all shadow-sm" onclick="toggleContactModal(true)">
+      <span class="material-symbols-outlined text-[18px]">chat</span>
+      <span>Contact Atelier</span>
+    </button>
+    <button class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-space-md py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-sm" id="btn-follow-store" onclick="toggleFollowStore(this)">
+      <span class="material-symbols-outlined text-[18px] text-primary transition-transform" id="btn-follow-icon">add</span>
+      <span id="btn-follow-text">Follow Store</span>
+    </button>
+    <button class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" onclick="switchTab(&#39;branches&#39;)">
+      <span class="material-symbols-outlined text-[18px] text-outline">storefront</span>
+      <span>3 Boutiques</span>
+    </button>
+  </div>
+</div>
+
+<!-- ZONE D: Store Service Highlights (Refined lightweight horizontal bar) -->
+<div class="pt-space-md grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+  <div class="flex items-center gap-space-sm">
+    <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+      <span class="material-symbols-outlined text-[20px]">store</span>
+    </div>
+    <div class="space-y-0.5">
+      <span class="block font-label-md text-label-md text-on-surface font-semibold">3 Physical Flagships</span>
+      <span class="block font-body-sm text-body-sm text-outline">Tanta, Cairo &amp; Alex</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-space-sm">
+    <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+      <span class="material-symbols-outlined text-[20px]">timer</span>
+    </div>
+    <div class="space-y-0.5">
+      <span class="block font-label-md text-label-md text-on-surface font-semibold">2-Hour Fitting Holds</span>
+      <span class="block font-body-sm text-body-sm text-outline">Reserve before arrival</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-space-sm">
+    <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+      <span class="material-symbols-outlined text-[20px]">architecture</span>
+    </div>
+    <div class="space-y-0.5">
+      <span class="block font-label-md text-label-md text-on-surface font-semibold">In-House Master Tailor</span>
+      <span class="block font-body-sm text-body-sm text-outline">Complimentary cuffs/hem</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-space-sm">
+    <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary shrink-0">
+      <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+    </div>
+    <div class="space-y-0.5">
+      <span class="block font-label-md text-label-md text-on-surface font-semibold">Direct Courier Hub</span>
+      <span class="block font-body-sm text-body-sm text-outline">24h Express Nile Valley</span>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+<!-- SECTION B: STORE NAVIGATION TABS -->
+<div class="sticky top-20 z-40 bg-surface/95 backdrop-blur-md pb-space-sm mb-space-md">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-1">
+<nav aria-label="Store Tabs" class="flex items-center gap-space-xs">
+<button class="relative px-space-md py-2.5 font-label-lg text-label-lg font-semibold rounded-lg text-on-primary bg-primary transition-all" id="tab-btn-catalog" onclick="switchTab(&#39;catalog&#39;)">
+          Store Catalog <span class="ml-1.5 text-xs font-normal opacity-90">(18)</span>
+</button>
+<button class="relative px-space-md py-2.5 font-label-lg text-label-lg font-medium rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" id="tab-btn-branches" onclick="switchTab(&#39;branches&#39;)">
+          Physical Branches <span class="ml-1.5 text-xs font-normal opacity-75">(3)</span>
+</button>
+<button class="relative px-space-md py-2.5 font-label-lg text-label-lg font-medium rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" id="tab-btn-collections" onclick="switchTab(&#39;collections&#39;)">
+          Collections &amp; Offers
+        </button>
+</nav>
+<!-- Search quick status hint -->
+<span class="hidden md:inline-flex items-center gap-1 font-label-sm text-label-sm text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+        All inventories synchronized with Cairo &amp; Tanta stockrooms
+      </span>
+</div>
+</div>
+<!-- TAB 1: STORE CATALOG (PRIMARY VIEW) -->
+<div class="flex flex-col w-full space-y-space-md" id="view-catalog">
+<!-- Filter & Search Toolbar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col lg:flex-row items-center justify-between gap-space-md">
+<!-- Search Field -->
+<div class="relative w-full lg:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container font-body-sm text-body-sm text-on-surface placeholder:text-outline pl-9 pr-3 py-2 rounded-lg border-0 focus:outline-none focus:ring-1 focus:ring-primary" id="catalog-search" oninput="handleSearch(this.value)" placeholder="Search in Northline Studio..." type="search">
+</div>
+<!-- Category Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0 scrollbar-none">
+<button class="category-pill active px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm whitespace-nowrap transition-colors" onclick="filterCategory(this, &#39;all&#39;)">
+          All Garments (18)
+        </button>
+<button class="category-pill px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap transition-colors" onclick="filterCategory(this, &#39;linen&#39;)">
+          Linen Shirting (6)
+        </button>
+<button class="category-pill px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap transition-colors" onclick="filterCategory(this, &#39;overshirts&#39;)">
+          Overshirts &amp; Jackets (4)
+        </button>
+<button class="category-pill px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap transition-colors" onclick="filterCategory(this, &#39;trousers&#39;)">
+          Casual Trousers (5)
+        </button>
+<button class="category-pill px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap transition-colors" onclick="filterCategory(this, &#39;knitwear&#39;)">
+          Knitwear (3)
+        </button>
+</div>
+<!-- Sort & Availability Row -->
+<div class="flex items-center gap-space-sm w-full lg:w-auto justify-between lg:justify-end">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface">In-Stock Branches Only</span>
+</label>
+<div class="relative">
+<select class="bg-surface-container text-on-surface font-label-sm text-label-sm rounded-lg px-3 py-2 pr-8 border-0 appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Featured Curation</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>New Arrivals</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Product Grid: 4 Columns desktop -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md" id="product-grid">
+<!-- Product Card 1 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col" data-category="linen" data-name="classic relaxed linen shirt natural ecru">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Editorial studio portrait product shot of a relaxed luxury men&#39;s natural ecru linen button-up long-sleeve shirt hanging against a textured travertine stone atelier wall. Elegant fold and drape, product photography only, no people." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWzEktes_7KTJksc4LbUFhTbVkDydwRad1svlT3n_wyZ1iZxKWN256EeU629Qywc0s4FA3rYO3Wf66_vSygvkGtDC4x4_ZWedOS4y9H99KGiTLaba-36YCl3s_3rpl0SrFF7kWlQ_NBcySw0NP7FK2a1-44ctjbnmZojKukZfmMPG03PD1WGEE4uzp9jYk5rpdN9a22gdY7NOLSAhKstXgGju3oZq5TbljwF3gHBU">
+<div class="absolute top-3 left-3 flex flex-col gap-1">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold shadow-xs">
+              Boutique Best Seller
+            </span>
+</div>
+<button aria-label="Add to curated list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors" onclick="toggleWishlist(this)">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div class="space-y-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Normandy Flax Linen</span>
+<span>Ref. NL-104</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Classic Relaxed Linen Shirt</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Natural Ecru • Camp Collar</p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-surface-container-high space-y-space-sm">
+<div class="flex items-baseline justify-between">
+<span class="font-title-md text-headline-sm text-primary font-bold">EGP 950</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> In Stock (3 Stores)
+              </span>
+</div>
+<!-- Branch Availability Trigger -->
+<button class="w-full py-1.5 px-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="openBranchDrawer(1)">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+              Check Branch Availability
+            </button>
+<a class="w-full py-2 px-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md text-center block transition-colors" href="#" data-path="product-detail">
+              View Garment
+            </a>
+</div>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col" data-category="linen" data-name="relaxed fit oxford shirt washed olive">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Editorial studio flat-lay product photography of a crisp washed olive green men&#39;s Oxford cloth button-down shirt folded neatly on a light oak artisan cutting board in a tailor atelier, natural light, no people." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5-Zn_QJ9wtkElYHDBcFsVENFEJ4vNHTADfZXLU3_AUkA29mmR3zCYcixoni-ptzlaSdqsVl5PVQutIrkhGk-gcgPceQrAqptLZvfjApV5bfXCIgmAuVzCNPHiWWZLXY60xnYgW4lNpLTrtzGXaf-qvH_FeVoOhn0JtiSXN7BEZst6AoffpWZMnbl0wYNeTXmL5dhvevDv3Nl-6835OIIA-7c3yEwarDPwh7fZDxg">
+<div class="absolute top-3 left-3">
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold shadow-xs">
+              New In
+            </span>
+</div>
+<button aria-label="Add to curated list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors" onclick="toggleWishlist(this)">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div class="space-y-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Egyptian Giza Cotton</span>
+<span>Ref. NL-188</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Relaxed Fit Oxford Shirt</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Washed Olive • Button-Down</p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-surface-container-high space-y-space-sm">
+<div class="flex items-baseline justify-between">
+<span class="font-title-md text-headline-sm text-primary font-bold">EGP 1,100</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Cairo &amp; Tanta
+              </span>
+</div>
+<button class="w-full py-1.5 px-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="openBranchDrawer(2)">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+              Check Branch Availability
+            </button>
+<a class="w-full py-2 px-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md text-center block transition-colors" href="#" data-path="product-detail">
+              View Garment
+            </a>
+</div>
+</div>
+</article>
+<!-- Product Card 3 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col" data-category="overshirts" data-name="minimal structured overshirt dark navy twill">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Editorial studio menswear product shot of a dark navy twill heavy utility overshirt on a wooden hanger against a minimalist cream lime-wash boutique studio wall, crisp structured tailoring, no people." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIcvXnYbaVBu-alGyXGWD5OLgBHBkGYO7BFyVre6adIBHffAx-SuOBnmvroofveRIULddeCodt1lKVyzsxXshlec91N9tcuJG3fpZcW3OpTrwC3OQPCpNPnDnoM4uKJRdLc5wCdH2hW4HuMa0hdB0KjNFEe2G3Y4Kys3Ayy9NGUYjhM2qeoXf8UEn_SewQpNyOcr6fgFm9AujGXAppTHs--AdZHVm3jlstj_nhUtA">
+<div class="absolute top-3 left-3">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold shadow-xs">
+              Atelier Exclusive
+            </span>
+</div>
+<button aria-label="Add to curated list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors" onclick="toggleWishlist(this)">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div class="space-y-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Heavy 320gsm Twill</span>
+<span>Ref. NL-302</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Structured Overshirt</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dark Navy Twill • Dual Flap Pockets</p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-surface-container-high space-y-space-sm">
+<div class="flex items-baseline justify-between">
+<span class="font-title-md text-headline-sm text-primary font-bold">EGP 1,450</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Tanta Flagship Only
+              </span>
+</div>
+<button class="w-full py-1.5 px-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="openBranchDrawer(3)">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+              Check Branch Availability
+            </button>
+<a class="w-full py-2 px-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md text-center block transition-colors" href="#" data-path="product-detail">
+              View Garment
+            </a>
+</div>
+</div>
+</article>
+<!-- Product Card 4 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col" data-category="trousers" data-name="tailored pleated trousers camel taupe wool">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img alt="Tailored Pleated Trousers" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY">
+<div class="absolute top-3 left-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold shadow-xs">
+              Hand-Pleated
+            </span>
+</div>
+<button aria-label="Add to curated list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors" onclick="toggleWishlist(this)">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div class="space-y-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Virgin Wool Blend</span>
+<span>Ref. NL-440</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Tailored Pleated Trousers</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Camel Taupe • Double Reverse Pleat</p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-surface-container-high space-y-space-sm">
+<div class="flex items-baseline justify-between">
+<span class="font-title-md text-headline-sm text-primary font-bold">EGP 1,200</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 2 Stores Available
+              </span>
+</div>
+<button class="w-full py-1.5 px-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" onclick="openBranchDrawer(4)">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+              Check Branch Availability
+            </button>
+<a class="w-full py-2 px-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md text-center block transition-colors" href="#" data-path="product-detail">
+              View Garment
+            </a>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State View (Toggleable via simulator) -->
+<div class="hidden py-space-xl bg-surface-container-lowest rounded-xl text-center space-y-space-sm my-space-md" id="catalog-empty">
+<div class="w-14 h-14 mx-auto rounded-full bg-surface-container flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[28px]">search_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">No garments match your filters</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md mx-auto">
+        Northline Studio produces limited batches. Try adjusting your keyword or reset filters to view all 18 curated atelier pieces.
+      </p>
+<div class="pt-2">
+<button class="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:bg-primary-container transition-colors" onclick="resetFilters()">
+          Reset Filter Selections
+        </button>
+</div>
+</div>
+<!-- Catalog Footer Pagination & Batch Dispatch Notice -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl flex flex-col sm:flex-row items-center justify-between gap-space-sm shadow-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Showing <span class="font-semibold text-on-surface">1–4</span> of <span class="font-semibold text-on-surface">18</span> garments in Northline Studio
+      </p>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold">1</button>
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors">2</button>
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors">3</button>
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TAB 2: PHYSICAL BRANCHES (SWITCHABLE VIEW) -->
+<div class="hidden flex-col w-full space-y-space-lg" id="view-branches">
+<!-- Intro Banner -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Boutique Presence</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Physical Ateliers &amp; Fitting Rooms</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+          Visit any sovereign Northline branch for direct garment sizing, complimentary hemming by our resident tailors, or same-day local collection.
+        </p>
+</div>
+<div class="flex items-center gap-space-xs">
+<a class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" href="https://maps.google.com" rel="noopener" target="_blank">
+<span class="material-symbols-outlined text-[18px]">map</span> Open Map View
+        </a>
+</div>
+</div>
+<!-- 3 Branch Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Branch 1: Tanta Downtown Flagship -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+              Primary Flagship
+            </span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Open Now
+            </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Tanta Downtown Flagship</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Founding Workshop &amp; Archival Rack</p>
+</div>
+<div class="space-y-space-sm text-body-sm font-body-sm">
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">pin_drop</span>
+<span>14 El-Geish St., Sovereign Arcade, 2nd Floor, Tanta Downtown</span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">schedule</span>
+<span>Mon – Sat: 11:00 AM – 10:00 PM<br>Sun: 1:00 PM – 9:00 PM</span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">call</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">+20 40 338 9102</span>
+<span class="text-xs text-outline">Dedicated WhatsApp Concierge</span>
+</div>
+</div>
+</div>
+<!-- Services Available in Branch -->
+<div class="pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-2">Branch Amenities</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">In-Store Fitting</span>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Bespoke Hemming</span>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">2h Online Hold</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md border-t border-surface-container-high flex items-center gap-space-xs">
+<a class="flex-1 py-2 px-space-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md text-center hover:bg-primary-container transition-colors" href="#">
+            Get Directions
+          </a>
+<button class="py-2 px-space-sm bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-colors" onclick="switchTab(&#39;catalog&#39;)">
+            View Branch Stock
+          </button>
+</div>
+</div>
+<!-- Branch 2: Cairo Nasr City Boutique -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+              Metropolitan Store
+            </span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Open Now
+            </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Cairo Nasr City Boutique</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Full Ready-to-Wear Line &amp; Fitting Suite</p>
+</div>
+<div class="space-y-space-sm text-body-sm font-body-sm">
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">pin_drop</span>
+<span>28 Abbas El-Akkad Ave, Fashion District, Nasr City, Cairo</span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">schedule</span>
+<span>Daily: 11:00 AM – 11:00 PM</span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">call</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">+20 2 2401 8830</span>
+<span class="text-xs text-outline">Fitting Room Reservations</span>
+</div>
+</div>
+</div>
+<div class="pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-2">Branch Amenities</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Private Suites</span>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Stylist Consultation</span>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Courier Pickup</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md border-t border-surface-container-high flex items-center gap-space-xs">
+<a class="flex-1 py-2 px-space-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md text-center hover:bg-primary-container transition-colors" href="#">
+            Get Directions
+          </a>
+<button class="py-2 px-space-sm bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-colors" onclick="switchTab(&#39;catalog&#39;)">
+            View Branch Stock
+          </button>
+</div>
+</div>
+<!-- Branch 3: Alexandria Sporting Atelier -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+              Coastal Salon
+            </span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Open Now
+            </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Alexandria Sporting Atelier</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Linen Curation &amp; Coastal Tailoring</p>
+</div>
+<div class="space-y-space-sm text-body-sm font-body-sm">
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">pin_drop</span>
+<span>Delta St. Corner, Sporting Club Arcade, Ground Fl, Alexandria</span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">schedule</span>
+<span>Mon – Sat: 12:00 PM – 10:30 PM<br>Sun: Closed</span>
+</div>
+<div class="flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">call</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">+20 3 544 9012</span>
+<span class="text-xs text-outline">Mediterranean Express Desk</span>
+</div>
+</div>
+</div>
+<div class="pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-2">Branch Amenities</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Resort Shirting</span>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Same-Day Steam</span>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Courier Hub</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md border-t border-surface-container-high flex items-center gap-space-xs">
+<a class="flex-1 py-2 px-space-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md text-center hover:bg-primary-container transition-colors" href="#">
+            Get Directions
+          </a>
+<button class="py-2 px-space-sm bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-colors" onclick="switchTab(&#39;catalog&#39;)">
+            View Branch Stock
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 3: COLLECTIONS & OFFERS (SWITCHABLE VIEW) -->
+<div class="hidden flex-col w-full space-y-space-lg" id="view-collections">
+<!-- Atelier Philosophy Banner -->
+<div class="p-space-lg bg-primary-container text-on-primary rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed-dim font-bold">Atelier Standard</span>
+<h2 class="font-headline-md text-headline-md font-bold tracking-tight">Curation Over Volume</h2>
+<p class="font-body-md text-body-md text-surface-container-high max-w-xl">
+          Northline Studio does not conduct mass clearance sales. End-of-roll boutique fabrics are tailored into limited capsules, each guaranteed with free lifetime adjustments.
+        </p>
+</div>
+<div class="px-space-md py-space-sm bg-primary/40 backdrop-blur-sm rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[28px]">verified_user</span>
+<div>
+<span class="block font-label-md text-label-md font-semibold text-surface-bright">Bespoke Fit Warranty</span>
+<span class="block font-body-sm text-body-sm text-outline-variant">Complimentary tailoring in any branch</span>
+</div>
+</div>
+</div>
+<!-- Editorial Capsule Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Collection 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="relative h-64 bg-surface-container overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Editorial lookbook menswear photograph showing neatly arranged relaxed linen shirts in sand, ecru, and sage green tones hanging in a sun-drenched minimalist showroom with natural shadow patterns, high-end menswear aesthetic, no people." style="background-image: url(&#39;https://lh3.googleusercontent.com/aida-public/AB6AXuDj7kpaFOAZQbxB2WkzxBboKeJbnMf7dQ3dNch0Yo7Uty3-M70yg0Zi1S_0_buQtOkpdg0gJos6Mi0JqtRpJb7eB8U7Lg9R6PMVXG-oT9Wqhu6cV0Y5QpVv3ARO05-fuEanR8Qgp4l3gSwcCgVqLfd6rG8MA6eskjOLY0PXWIWVhMsyMzFz4gxyS3Fjsqm3B3MwSZPQw_SYRQaI520XPuYREkkB4LvlBSDeJngxGz0&#39;)">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Capsule 01</span>
+<h3 class="font-headline-md text-headline-md text-on-primary font-bold mt-1">The Summer Linen Series</h3>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Woven from certified Normandy flax with relaxed camp collars and mother-of-pearl buttons. Crafted for Mediterranean coastal warmth and breathable urban comfort.
+          </p>
+<div class="pt-space-sm border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline">6 Available Silhouettes</span>
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="filterCategoryBySlug(&#39;linen&#39;)">
+              Explore Linen Series <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Collection 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="relative h-64 bg-surface-container overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Editorial menswear shot of heavy twill and virgin wool structured overshirts in dark navy, camel, and slate gray displayed on wooden atelier mannequins with warm directional lighting, artisanal tailoring studio, no people." style="background-image: url(&#39;https://lh3.googleusercontent.com/aida-public/AB6AXuBWFhSDX-BwV-o5qLREKmqEPQrujIN4vdgJRFGxfA5tJyqNj3i-PZrTOOK5fKF_qfIjTvU46_kQ6Tm_lcMs69QYm7PtMjany4Xq0fOrbMZBKID0Tk5KFnFIXLWVJe2gYZPy-eH2495qa1k-KT1NFeX5WIynJ1KBH37AiUZPOL6ulfp8OlDOG5PmOzn7t-wRcyyYDc-jsEmhpfKTdSKiUps4RtjydayzNniZwpeyERI&#39;)">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="px-2 py-0.5 rounded bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm font-semibold">Capsule 02</span>
+<h3 class="font-headline-md text-headline-md text-on-primary font-bold mt-1">Structured Autumn Layers</h3>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Engineered utility overshirts and double-pleated wool trousers cut with razor-sharp drape. Designed for layering through transitional Egyptian autumns.
+          </p>
+<div class="pt-space-sm border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline">8 Available Silhouettes</span>
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="filterCategoryBySlug(&#39;overshirts&#39;)">
+              Explore Autumn Layers <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BRANCH AVAILABILITY MODAL / DRAWER -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/50 backdrop-blur-xs flex items-center justify-center p-space-md hidden transition-opacity" id="branch-drawer">
+<div class="bg-surface-container-lowest rounded-xl w-full max-w-lg overflow-hidden shadow-xl animate-in fade-in zoom-in-95 duration-200">
+<!-- Drawer Header -->
+<div class="p-space-md bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">store</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Physical Branch Availability</h3>
+</div>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-outline hover:text-on-surface transition-colors" onclick="closeBranchDrawer()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Garment Preview Strip -->
+<div class="px-space-md py-space-sm bg-surface-container-low border-b border-surface-container-high flex items-center justify-between">
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-bold block" id="drawer-item-title">Classic Relaxed Linen Shirt</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Natural Ecru • Sizes 48, 50, 52</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">Northline Studio</span>
+</div>
+<!-- Real-Time Stock Rows -->
+<div class="p-space-md space-y-space-sm divide-y divide-surface-container-high">
+<!-- Tanta Flagship -->
+<div class="pt-space-sm first:pt-0 flex items-center justify-between">
+<div class="space-y-0.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold block">Tanta Downtown Flagship</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">14 El-Geish St., Sovereign Arcade</span>
+<span class="font-label-sm text-label-sm text-outline">Fitting suite queue: ~0 mins</span>
+</div>
+<div class="text-right space-y-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 6 in stock
+            </span>
+<button class="block w-full text-right font-label-sm text-label-sm text-primary hover:underline font-semibold">
+              Reserve Fitting
+            </button>
+</div>
+</div>
+<!-- Cairo Nasr City -->
+<div class="pt-space-sm flex items-center justify-between">
+<div class="space-y-0.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold block">Cairo Nasr City Boutique</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">28 Abbas El-Akkad Ave</span>
+<span class="font-label-sm text-label-sm text-outline">Fitting suite queue: ~5 mins</span>
+</div>
+<div class="text-right space-y-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> 2 in stock
+            </span>
+<button class="block w-full text-right font-label-sm text-label-sm text-primary hover:underline font-semibold">
+              Hold for 2 Hours
+            </button>
+</div>
+</div>
+<!-- Alexandria Sporting -->
+<div class="pt-space-sm flex items-center justify-between">
+<div class="space-y-0.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold block">Alexandria Sporting Atelier</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sporting Club Arcade</span>
+<span class="font-label-sm text-label-sm text-outline">Express transfer available</span>
+</div>
+<div class="text-right space-y-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">
+              Low Stock (1 left)
+            </span>
+<button class="block w-full text-right font-label-sm text-label-sm text-primary hover:underline font-semibold">
+              Request Transfer
+            </button>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="p-space-md bg-surface-container-low border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+          Stock updated 4 minutes ago
+        </span>
+<button class="px-space-md py-1.5 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm font-semibold hover:bg-primary-container transition-colors" onclick="closeBranchDrawer()">
+          Done
+        </button>
+</div>
+</div>
+</div>
+<!-- CONTACT ATELIER POPUP MODAL -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/50 backdrop-blur-xs flex items-center justify-center p-space-md hidden transition-opacity" id="contact-modal">
+<div class="bg-surface-container-lowest rounded-xl w-full max-w-md overflow-hidden shadow-xl animate-in fade-in zoom-in-95 duration-200">
+<div class="p-space-md bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">support_agent</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Contact Northline Atelier</h3>
+</div>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high flex items-center justify-center text-outline hover:text-on-surface transition-colors" onclick="toggleContactModal(false)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-md space-y-space-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Connect directly with Northline Studio concierge for sizing advice, bespoke suit appointments, or urgent branch reservations.
+        </p>
+<div class="space-y-space-sm">
+<a class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center gap-space-sm transition-colors text-left" href="tel:+20403389102">
+<div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface font-semibold">Tanta Central Atelier Desk</span>
+<span class="block font-body-sm text-body-sm text-outline">+20 40 338 9102 (Mon–Sat 11am-10pm)</span>
+</div>
+</a>
+<a class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center gap-space-sm transition-colors text-left" href="#">
+<div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface font-semibold">WhatsApp Stylist Hotline</span>
+<span class="block font-body-sm text-body-sm text-outline">Real-time fitting recommendations</span>
+</div>
+</a>
+<a class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center gap-space-sm transition-colors text-left" href="mailto:concierge@northlinestudio.eg">
+<div class="w-9 h-9 rounded bg-surface-variant text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface font-semibold">Atelier Inquiries &amp; Press</span>
+<span class="block font-body-sm text-body-sm text-outline">concierge@northlinestudio.eg</span>
+</div>
+</a>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low border-t border-surface-container-high text-center">
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors" onclick="toggleContactModal(false)">
+          Close Contact Sheet
+        </button>
+</div>
+</div>
+</div>
+<!-- Vanilla State Logic -->
+<script>
+    function switchTab(target) {
+      const tabs = ['catalog', 'branches', 'collections'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const simBtn = document.getElementById(`sim-btn-${t}`);
+
+        if (t === target) {
+          view.classList.remove('hidden');
+          view.classList.add('flex');
+          if (btn) {
+            btn.className = 'relative px-space-md py-2.5 font-label-lg text-label-lg font-semibold rounded-lg text-on-primary bg-primary transition-all';
+          }
+          if (simBtn) {
+            simBtn.className = 'px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-colors';
+          }
+        } else {
+          view.classList.add('hidden');
+          view.classList.remove('flex');
+          if (btn) {
+            btn.className = 'relative px-space-md py-2.5 font-label-lg text-label-lg font-medium rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+          }
+          if (simBtn) {
+            simBtn.className = 'px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors';
+          }
+        }
+      });
+      window.scrollTo({ top: 380, behavior: 'smooth' });
+    }
+
+    function filterCategory(btnElement, category) {
+      document.querySelectorAll('.category-pill').forEach(pill => {
+        pill.classList.remove('bg-primary', 'text-on-primary');
+        pill.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      btnElement.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      btnElement.classList.add('bg-primary', 'text-on-primary');
+
+      const items = document.querySelectorAll('#product-grid > article');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.classList.remove('hidden');
+          item.classList.add('flex');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+          item.classList.remove('flex');
+        }
+      });
+
+      const empty = document.getElementById('catalog-empty');
+      if (visibleCount === 0) {
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+      }
+    }
+
+    function filterCategoryBySlug(slug) {
+      switchTab('catalog');
+      const targetPill = Array.from(document.querySelectorAll('.category-pill')).find(p => p.getAttribute('onclick')?.includes(slug));
+      if (targetPill) {
+        filterCategory(targetPill, slug);
+      }
+    }
+
+    function handleSearch(query) {
+      const q = query.toLowerCase().trim();
+      const items = document.querySelectorAll('#product-grid > article');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const text = (item.dataset.name || '').toLowerCase();
+        if (text.includes(q)) {
+          item.classList.remove('hidden');
+          item.classList.add('flex');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+          item.classList.remove('flex');
+        }
+      });
+
+      const empty = document.getElementById('catalog-empty');
+      if (visibleCount === 0) {
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+      }
+    }
+
+    function toggleEmptyState() {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('catalog-empty');
+      const isHidden = empty.classList.contains('hidden');
+
+      if (isHidden) {
+        grid.querySelectorAll('article').forEach(a => {
+          a.classList.add('hidden');
+          a.classList.remove('flex');
+        });
+        empty.classList.remove('hidden');
+      } else {
+        resetFilters();
+      }
+    }
+
+    function resetFilters() {
+      const search = document.getElementById('catalog-search');
+      if (search) search.value = '';
+      const allPill = document.querySelector('.category-pill');
+      if (allPill) filterCategory(allPill, 'all');
+      document.getElementById('catalog-empty').classList.add('hidden');
+    }
+
+    const garmentTitles = {
+      1: "Classic Relaxed Linen Shirt (Natural Ecru)",
+      2: "Relaxed Fit Oxford Shirt (Washed Olive)",
+      3: "Minimal Structured Overshirt (Dark Navy Twill)",
+      4: "Tailored Pleated Trousers (Camel Taupe Wool)"
+    };
+
+    function openBranchDrawer(garmentId) {
+      const titleSpan = document.getElementById('drawer-item-title');
+      if (titleSpan && garmentTitles[garmentId]) {
+        titleSpan.textContent = garmentTitles[garmentId];
+      }
+      document.getElementById('branch-drawer').classList.remove('hidden');
+    }
+
+    function closeBranchDrawer() {
+      document.getElementById('branch-drawer').classList.add('hidden');
+    }
+
+    function toggleContactModal(open) {
+      const modal = document.getElementById('contact-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function toggleWishlist(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon.textContent === 'bookmark_border') {
+        icon.textContent = 'bookmark';
+        icon.style.fontVariationSettings = "'FILL' 1";
+        btn.classList.add('text-primary');
+      } else {
+        icon.textContent = 'bookmark_border';
+        icon.style.fontVariationSettings = "'FILL' 0";
+        btn.classList.remove('text-primary');
+      }
+    }
+  </script>
+</div></div></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(41,33,43,0.02)]"><div class="max-w-[1440px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div class="space-y-space-sm"><div class="flex items-baseline gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Menswear</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">The independent menswear atelier collective. Precision tailored proportions, verified fit data, and artisanal garments curated across boutique craft houses.</p></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Curation</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="atelier-collections" href="#">Northline Studio Core</a></li><li><a class="hover:text-on-surface transition-colors" data-path="independent-ateliers" href="#">Artisan Directory</a></li><li><a class="hover:text-on-surface transition-colors" data-path="editorial-lookbook" href="#">Autumn / Winter Lookbook</a></li><li><a class="hover:text-on-surface transition-colors" data-path="verified-fit-guide" href="#">Verified Fit Standard</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Client Concierge</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="order-status" href="#">Atelier Dispatch &amp; Tracking</a></li><li><a class="hover:text-on-surface transition-colors" data-path="custom-tailoring" href="#">Made-to-Measure Guidance</a></li><li><a class="hover:text-on-surface transition-colors" data-path="store-comparison" href="#">Multi-Store Checkout FAQ</a></li><li><a class="hover:text-on-surface transition-colors" data-path="returns-exchanges" href="#">Seamless Returns</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Atelier Dispatch</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Private releases, fabric archives, and regional trunk shows delivered bi-weekly.</p><div class="flex gap-space-xs pt-space-xs"><input class="bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline px-space-sm py-2 rounded-lg flex-1 border-0 shadow-[0_1px_4px_rgba(41,33,43,0.04)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Enter your email" type="email"><button class="bg-primary text-on-primary font-label-md text-label-md px-space-md py-2 rounded-lg hover:bg-primary-container transition-colors">Join</button></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md border-t border-surface-container-high"><span class="font-label-sm text-label-sm text-on-surface-variant">© 2025 FitFind Commerce Network. Handcrafted in partnership with Northline Studio.</span><div class="flex items-center gap-space-lg font-label-sm text-label-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Framework</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-sale" href="#">Terms of Sale</a><a class="hover:text-on-surface transition-colors" data-path="accessibility" href="#">Accessibility</a></div></div></div></footer>
+
+
+
+</body></html>

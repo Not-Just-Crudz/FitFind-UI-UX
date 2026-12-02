@@ -1,0 +1,1958 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-17 — Storefront Builder</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            Cairo &amp; Tanta Branches (2)
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div id="header-storefront-pill" class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span id="header-storefront-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="header-storefront-label" class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT (CMP-35) -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: STOREFRONT BUILDER -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1440px] mx-auto space-y-5">
+
+        <!-- TOP BUILDER HEADER: BREADCRUMB, STATUS SEPARATION & SAVE/PUBLISH CONTROLS -->
+        <header class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-cream-border">
+          <div class="space-y-1.5">
+            <nav class="flex items-center gap-2 text-xs font-medium text-charcoal-muted" aria-label="Breadcrumb">
+              <span class="hover:text-charcoal transition-colors cursor-pointer">Workspace</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="hover:text-charcoal transition-colors cursor-pointer">Storefront</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="text-plum font-bold">Storefront Builder</span>
+            </nav>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl font-extrabold text-charcoal tracking-tight">Storefront Builder</h1>
+              <!-- Explicit separation of Account Status vs Storefront Publication Status -->
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark text-[11px] font-bold border border-mint-container">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+                Account: Active
+              </span>
+              <span id="pub-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold border border-amber-200">
+                <span id="pub-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                <span id="pub-status-text">Storefront: Unpublished Draft</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Save Draft, Preview Storefront & Publish Storefront Actions -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span id="draft-saved-toast" class="hidden text-xs font-bold text-mint-dark bg-mint-soft border border-mint-container px-3 py-1.5 rounded-lg">
+              Draft saved
+            </span>
+            <button type="button" onclick="saveDraft()" class="px-4 py-2 rounded-xl bg-white hover:bg-cream-light text-charcoal border border-cream-border text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">save</span>
+              <span>Save Draft</span>
+            </button>
+            <button type="button" onclick="focusPreview()" class="px-4 py-2 rounded-xl bg-white hover:bg-plum-tint text-plum border border-plum-border text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">visibility</span>
+              <span>Preview Storefront</span>
+            </button>
+            <button type="button" id="btn-publish-storefront" onclick="togglePublish()" class="px-5 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+              <span id="btn-publish-text">Publish Storefront</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- WORKSPACE SPLIT: EDITOR (5 COLS) + LIVE STOREFRONT PREVIEW (7 COLS) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT PANEL: SECTIONED STOREFRONT EDITOR -->
+          <section class="xl:col-span-5 bg-white rounded-2xl border border-cream-border shadow-sm overflow-hidden flex flex-col">
+
+            <!-- Editor Section Tabs (Brand Identity | Store Design & Theme | Products & Collections) -->
+            <div class="border-b border-cream-border bg-cream-light/50 px-3 pt-2.5">
+              <nav class="grid grid-cols-3 gap-1" aria-label="Storefront Builder Sections">
+                <button type="button" onclick="switchEditorTab(&#39;identity&#39;)" id="ed-tab-identity" class="py-2.5 px-2 rounded-t-xl text-xs font-bold text-plum bg-white border-t border-x border-cream-border flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">store</span>
+                  <span>Brand Identity</span>
+                </button>
+                <button type="button" onclick="switchEditorTab(&#39;theme&#39;)" id="ed-tab-theme" class="py-2.5 px-2 rounded-t-xl text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">palette</span>
+                  <span>Design &amp; Theme</span>
+                </button>
+                <button type="button" onclick="switchEditorTab(&#39;catalog&#39;)" id="ed-tab-catalog" class="py-2.5 px-2 rounded-t-xl text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">collections_bookmark</span>
+                  <span>Products &amp; Sets</span>
+                </button>
+              </nav>
+            </div>
+
+            <!-- ============ SECTION A: BRAND IDENTITY ============ -->
+            <div id="ed-panel-identity" class="p-5 space-y-5">
+              <div class="space-y-1">
+                <h2 class="text-sm font-extrabold text-charcoal">Business Identity</h2>
+                <p class="text-xs text-charcoal-muted">Configure how your boutique appears to shoppers across FitFind.</p>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <label for="input-store-name" class="block text-xs font-bold text-charcoal mb-1.5">Store Name</label>
+                  <input id="input-store-name" type="text" value="Atelier No. 08" oninput="updateIdentityPreview()" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-sm font-semibold text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                </div>
+
+                <div>
+                  <label for="input-store-desc" class="block text-xs font-bold text-charcoal mb-1.5">Store Description</label>
+                  <textarea id="input-store-desc" rows="3" oninput="updateIdentityPreview()" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-xs leading-relaxed text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">Contemporary menswear atelier in Cairo &amp; Tanta crafting relaxed linen shirting, tailored wool trousers, and architectural outerwear.</textarea>
+                </div>
+
+                <!-- Store Logo Uploader -->
+                <div id="logo-uploader-card" class="p-4 rounded-xl bg-white border border-cream-border space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-xs font-extrabold text-charcoal">Store Logo</h3>
+                      <p class="text-[11px] text-charcoal-muted mt-0.5">Upload the logo customers will recognize across your storefront.</p>
+                    </div>
+                    <span id="logo-state-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[10px] font-bold shrink-0">
+                      <span class="material-symbols-outlined text-[12px]">check_circle</span>
+                      <span>Uploaded</span>
+                    </span>
+                  </div>
+
+                  <!-- Hidden File Input -->
+                  <input id="logo-file-input" type="file" accept=".png,.jpg,.jpeg,.svg" class="hidden" onchange="handleLogoFileSelect(event)">
+
+                  <!-- Logo State Body (rendered via JS) -->
+                  <div id="logo-uploader-body"></div>
+
+                  <!-- Inline Feedback Banner -->
+                  <div id="logo-feedback-banner" class="hidden"></div>
+
+                  <!-- Compact State Switcher for QA / Review -->
+                  <div class="pt-2 border-t border-cream-border flex flex-wrap items-center gap-1">
+                    <span class="text-[10px] font-bold text-charcoal-muted mr-1">State:</span>
+                    <button type="button" onclick="setLogoState(&#39;empty&#39;)" data-logo-state="empty" class="logo-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Empty</button>
+                    <button type="button" onclick="setLogoState(&#39;dragging&#39;)" data-logo-state="dragging" class="logo-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Dragging</button>
+                    <button type="button" onclick="setLogoState(&#39;uploading&#39;)" data-logo-state="uploading" class="logo-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Uploading</button>
+                    <button type="button" onclick="setLogoState(&#39;uploaded&#39;)" data-logo-state="uploaded" class="logo-state-btn px-2 py-0.5 rounded text-[10px] font-bold bg-plum text-white cursor-pointer">Uploaded</button>
+                    <button type="button" onclick="setLogoState(&#39;error-format&#39;)" data-logo-state="error-format" class="logo-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Format Error</button>
+                    <button type="button" onclick="setLogoState(&#39;error-size&#39;)" data-logo-state="error-size" class="logo-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Size Error</button>
+                    <button type="button" onclick="setLogoState(&#39;error-upload&#39;)" data-logo-state="error-upload" class="logo-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Upload Failed</button>
+                  </div>
+                </div>
+
+                <!-- Store Cover Image Uploader -->
+                <div id="cover-uploader-card" class="p-4 rounded-xl bg-white border border-cream-border space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-xs font-extrabold text-charcoal">Store Cover Image</h3>
+                      <p class="text-[11px] text-charcoal-muted mt-0.5">Choose an image that represents your boutique.</p>
+                    </div>
+                    <span id="cover-state-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[10px] font-bold shrink-0">
+                      <span class="material-symbols-outlined text-[12px]">check_circle</span>
+                      <span>Uploaded</span>
+                    </span>
+                  </div>
+
+                  <!-- Hidden File Input -->
+                  <input id="cover-file-input" type="file" accept=".jpg,.jpeg,.png,.webp" class="hidden" onchange="handleCoverFileSelect(event)">
+
+                  <!-- Cover State Body (rendered via JS) -->
+                  <div id="cover-uploader-body"></div>
+
+                  <!-- Inline Feedback Banner -->
+                  <div id="cover-feedback-banner" class="hidden"></div>
+
+                  <!-- Compact State Switcher for QA / Review -->
+                  <div class="pt-2 border-t border-cream-border flex flex-wrap items-center gap-1">
+                    <span class="text-[10px] font-bold text-charcoal-muted mr-1">State:</span>
+                    <button type="button" onclick="setCoverState(&#39;empty&#39;)" data-cover-state="empty" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Empty</button>
+                    <button type="button" onclick="setCoverState(&#39;dragging&#39;)" data-cover-state="dragging" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Dragging</button>
+                    <button type="button" onclick="setCoverState(&#39;uploading&#39;)" data-cover-state="uploading" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Uploading</button>
+                    <button type="button" onclick="setCoverState(&#39;uploaded&#39;)" data-cover-state="uploaded" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-bold bg-plum text-white cursor-pointer">Uploaded</button>
+                    <button type="button" onclick="setCoverState(&#39;reposition&#39;)" data-cover-state="reposition" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Reposition</button>
+                    <button type="button" onclick="setCoverState(&#39;error-format&#39;)" data-cover-state="error-format" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Format Error</button>
+                    <button type="button" onclick="setCoverState(&#39;error-size&#39;)" data-cover-state="error-size" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Size Error</button>
+                    <button type="button" onclick="setCoverState(&#39;error-upload&#39;)" data-cover-state="error-upload" class="cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Upload Failed</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Public Contact Information -->
+              <div class="pt-4 border-t border-cream-border space-y-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-plum">Public Contact Information</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="input-contact-email" class="block text-xs font-bold text-charcoal mb-1">Public Email</label>
+                    <input id="input-contact-email" type="email" value="concierge@atelier08.example" oninput="updateIdentityPreview()" class="w-full rounded-xl border border-cream-border bg-white px-3 py-2 text-xs text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                  <div>
+                    <label for="input-contact-phone" class="block text-xs font-bold text-charcoal mb-1">Contact Phone</label>
+                    <input id="input-contact-phone" type="text" value="+20 102 555 0198" oninput="updateIdentityPreview()" class="w-full rounded-xl border border-cream-border bg-white px-3 py-2 text-xs text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none tabular-nums">
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="input-contact-web" class="block text-xs font-bold text-charcoal mb-1">Website <span class="text-charcoal-muted font-normal">(Optional)</span></label>
+                    <input id="input-contact-web" type="url" value="https://atelier08.example" oninput="updateIdentityPreview()" class="w-full rounded-xl border border-cream-border bg-white px-3 py-2 text-xs text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ SECTION B: STORE DESIGN & BRAND THEME ============ -->
+            <div id="ed-panel-theme" class="hidden p-5 space-y-5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-extrabold text-charcoal">Store Design &amp; Brand Theme</h2>
+                  <p class="text-xs text-charcoal-muted mt-0.5">Customize your public storefront palette with built-in contrast safeguards.</p>
+                </div>
+                <button type="button" onclick="resetThemeDefaults()" class="text-xs font-bold text-plum hover:underline shrink-0 cursor-pointer">
+                  Reset to Default
+                </button>
+              </div>
+
+              <!-- Preset Color Suggestions -->
+              <div class="space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted block">Preset Theme Suggestions</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="applyPreset(&#39;#422047&#39;,&#39;#006B54&#39;,&#39;#8BE0C3&#39;,&#39;#F7F2EA&#39;,&#39;#29212B&#39;)" class="p-2.5 rounded-xl border border-cream-border hover:border-plum text-left space-y-1.5 cursor-pointer bg-cream/40">
+                    <span class="text-xs font-bold text-charcoal block">Atelier Plum</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#422047"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#006B54"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#8BE0C3"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#F7F2EA"></span>
+                    </div>
+                  </button>
+                  <button type="button" onclick="applyPreset(&#39;#1E3A5F&#39;,&#39;#8C6239&#39;,&#39;#D9B88F&#39;,&#39;#FAF8F4&#39;,&#39;#1F242D&#39;)" class="p-2.5 rounded-xl border border-cream-border hover:border-plum text-left space-y-1.5 cursor-pointer bg-cream/40">
+                    <span class="text-xs font-bold text-charcoal block">Mediterranean Linen</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#1E3A5F"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#8C6239"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#D9B88F"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#FAF8F4"></span>
+                    </div>
+                  </button>
+                  <button type="button" onclick="applyPreset(&#39;#222222&#39;,&#39;#5C5552&#39;,&#39;#C8B6A6&#39;,&#39;#FFFFFF&#39;,&#39;#1A1A1A&#39;)" class="p-2.5 rounded-xl border border-cream-border hover:border-plum text-left space-y-1.5 cursor-pointer bg-cream/40">
+                    <span class="text-xs font-bold text-charcoal block">Savile Charcoal</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#222222"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#5C5552"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#C8B6A6"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#FFFFFF"></span>
+                    </div>
+                  </button>
+                  <button type="button" onclick="applyPreset(&#39;#2F4538&#39;,&#39;#7C5836&#39;,&#39;#B8D4C2&#39;,&#39;#F6F4EF&#39;,&#39;#222823&#39;)" class="p-2.5 rounded-xl border border-cream-border hover:border-plum text-left space-y-1.5 cursor-pointer bg-cream/40">
+                    <span class="text-xs font-bold text-charcoal block">Olive &amp; Sand</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#2F4538"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#7C5836"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#B8D4C2"></span>
+                      <span class="w-4 h-4 rounded-full border border-cream-border" style="background:#F6F4EF"></span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Brand Color Settings (5 configurable colors with Picker + HEX) -->
+              <div class="space-y-3 pt-2 border-t border-cream-border">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted block">Brand Color Settings</span>
+
+                <div class="grid grid-cols-1 gap-2.5">
+                  <div class="flex items-center justify-between p-2.5 rounded-xl border border-cream-border bg-white">
+                    <label for="color-primary-hex" class="text-xs font-bold text-charcoal">Primary Brand Color</label>
+                    <div class="flex items-center gap-2">
+                      <input type="color" id="color-primary-picker" value="#422047" oninput="syncColor(&#39;primary&#39;, this.value)" class="w-7 h-7 rounded cursor-pointer border border-cream-border p-0">
+                      <input type="text" id="color-primary-hex" value="#422047" oninput="syncColor(&#39;primary&#39;, this.value)" class="w-24 rounded-lg border border-cream-border px-2.5 py-1 text-xs font-mono font-bold text-charcoal uppercase">
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl border border-cream-border bg-white">
+                    <label for="color-secondary-hex" class="text-xs font-bold text-charcoal">Secondary Brand Color</label>
+                    <div class="flex items-center gap-2">
+                      <input type="color" id="color-secondary-picker" value="#006B54" oninput="syncColor(&#39;secondary&#39;, this.value)" class="w-7 h-7 rounded cursor-pointer border border-cream-border p-0">
+                      <input type="text" id="color-secondary-hex" value="#006B54" oninput="syncColor(&#39;secondary&#39;, this.value)" class="w-24 rounded-lg border border-cream-border px-2.5 py-1 text-xs font-mono font-bold text-charcoal uppercase">
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl border border-cream-border bg-white">
+                    <label for="color-accent-hex" class="text-xs font-bold text-charcoal">Accent Color</label>
+                    <div class="flex items-center gap-2">
+                      <input type="color" id="color-accent-picker" value="#8BE0C3" oninput="syncColor(&#39;accent&#39;, this.value)" class="w-7 h-7 rounded cursor-pointer border border-cream-border p-0">
+                      <input type="text" id="color-accent-hex" value="#8BE0C3" oninput="syncColor(&#39;accent&#39;, this.value)" class="w-24 rounded-lg border border-cream-border px-2.5 py-1 text-xs font-mono font-bold text-charcoal uppercase">
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl border border-cream-border bg-white">
+                    <label for="color-bg-hex" class="text-xs font-bold text-charcoal">Store Background Color</label>
+                    <div class="flex items-center gap-2">
+                      <input type="color" id="color-bg-picker" value="#F7F2EA" oninput="syncColor(&#39;bg&#39;, this.value)" class="w-7 h-7 rounded cursor-pointer border border-cream-border p-0">
+                      <input type="text" id="color-bg-hex" value="#F7F2EA" oninput="syncColor(&#39;bg&#39;, this.value)" class="w-24 rounded-lg border border-cream-border px-2.5 py-1 text-xs font-mono font-bold text-charcoal uppercase">
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-2.5 rounded-xl border border-cream-border bg-white">
+                    <label for="color-text-hex" class="text-xs font-bold text-charcoal">Main Text Color</label>
+                    <div class="flex items-center gap-2">
+                      <input type="color" id="color-text-picker" value="#29212B" oninput="syncColor(&#39;text&#39;, this.value)" class="w-7 h-7 rounded cursor-pointer border border-cream-border p-0">
+                      <input type="text" id="color-text-hex" value="#29212B" oninput="syncColor(&#39;text&#39;, this.value)" class="w-24 rounded-lg border border-cream-border px-2.5 py-1 text-xs font-mono font-bold text-charcoal uppercase">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Current Palette Preview & Contrast Safeguard -->
+              <div class="p-3.5 rounded-xl bg-cream/60 border border-cream-border space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-charcoal">Current Palette Preview</span>
+                  <span id="contrast-guard-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[10px] font-bold">
+                    <span class="material-symbols-outlined text-[12px]">verified</span>
+                    Contrast Safeguard: Readable
+                  </span>
+                </div>
+                <div class="grid grid-cols-5 gap-2 h-8">
+                  <div id="swatch-primary" class="rounded-lg border border-cream-border" style="background:#422047" title="Primary"></div>
+                  <div id="swatch-secondary" class="rounded-lg border border-cream-border" style="background:#006B54" title="Secondary"></div>
+                  <div id="swatch-accent" class="rounded-lg border border-cream-border" style="background:#8BE0C3" title="Accent"></div>
+                  <div id="swatch-bg" class="rounded-lg border border-cream-border" style="background:#F7F2EA" title="Background"></div>
+                  <div id="swatch-text" class="rounded-lg border border-cream-border" style="background:#29212B" title="Text"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ SECTION C: PRODUCTS & COLLECTIONS ============ -->
+            <div id="ed-panel-catalog" class="hidden p-5 space-y-5">
+              <!-- Product Display (from existing Catalog) -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">Featured Products</h2>
+                    <p class="text-[11px] text-charcoal-muted">Select &amp; order existing catalog pieces for your storefront.</p>
+                  </div>
+                  <a href="#" class="px-3 py-1.5 rounded-lg bg-cream hover:bg-cream-border/60 text-plum border border-cream-border text-[11px] font-bold flex items-center gap-1 shrink-0">
+                    <span>Manage Products</span>
+                    <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                  </a>
+                </div>
+
+                <div id="editor-product-list" class="space-y-2">
+                  <!-- Rendered via JS from catalogProducts -->
+                </div>
+              </div>
+
+              <!-- Collections Management -->
+              <div class="pt-4 border-t border-cream-border space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">Storefront Collections</h2>
+                    <p class="text-[11px] text-charcoal-muted">Organize existing catalog products for discovery.</p>
+                  </div>
+                  <button type="button" onclick="createCollection()" class="px-3 py-1.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-[11px] font-bold flex items-center gap-1 shrink-0 cursor-pointer">
+                    <span class="material-symbols-outlined text-[14px]">add</span>
+                    <span>Create Collection</span>
+                  </button>
+                </div>
+
+                <div id="editor-collection-list" class="space-y-2.5">
+                  <!-- Rendered via JS from collections -->
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- RIGHT PANEL: SECTION D — LIVE STOREFRONT PREVIEW -->
+          <section id="live-preview-container" class="xl:col-span-7 bg-white rounded-2xl border border-cream-border shadow-sm overflow-hidden flex flex-col">
+
+            <!-- Preview Toolbar: Desktop / Mobile Switcher -->
+            <div class="px-5 py-3 border-b border-cream-border bg-cream-light flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-mint-dark"></span>
+                <span class="text-xs font-extrabold text-charcoal">Live Storefront Preview</span>
+                <span class="text-[11px] text-charcoal-muted hidden sm:inline">• FitFind Unified Marketplace</span>
+              </div>
+
+              <!-- Preview Mode Toggle: Desktop | Mobile -->
+              <div class="inline-flex items-center p-1 rounded-xl bg-cream border border-cream-border" role="group" aria-label="Preview Viewport Mode">
+                <button type="button" onclick="setPreviewMode(&#39;desktop&#39;)" id="prev-btn-desktop" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-plum shadow-xs flex items-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]">desktop_windows</span>
+                  <span>Desktop</span>
+                </button>
+                <button type="button" onclick="setPreviewMode(&#39;mobile&#39;)" id="prev-btn-mobile" class="px-3 py-1 rounded-lg text-xs font-bold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]">smartphone</span>
+                  <span>Mobile</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview Canvas Wrapper -->
+            <div class="p-4 lg:p-5 bg-cream/60 flex justify-center overflow-x-auto">
+              <!-- Device Frame Wrapper (adapts between Desktop browser frame and 390x844 Mobile phone frame) -->
+              <div id="storefront-preview-frame" class="w-full rounded-xl border border-cream-border shadow-sm overflow-hidden transition-colors" style="background-color: #F7F2EA; color: #29212B;">
+
+                <!-- Mobile Device Status Bar (visible only in Mobile preview mode) -->
+                <div id="mobile-device-statusbar" class="hidden bg-charcoal text-white px-5 py-2 flex items-center justify-between text-[11px] font-bold">
+                  <span class="tabular-nums">11:42</span>
+                  <div class="w-16 h-3.5 rounded-full bg-black/60 mx-auto"></div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[13px]">signal_cellular_alt</span>
+                    <span class="material-symbols-outlined text-[13px]">wifi</span>
+                    <span class="material-symbols-outlined text-[13px]">battery_full</span>
+                  </div>
+                </div>
+
+                <!-- DESKTOP FitFind Marketplace + Storefront Header -->
+                <div id="prev-desktop-chrome">
+                  <div class="bg-white border-b border-cream-border px-4 py-2.5 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="font-extrabold text-plum tracking-tight">FitFind</span>
+                      <span class="text-[10px] text-charcoal-muted bg-cream px-2 py-0.5 rounded-full border border-cream-border">Marketplace</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-charcoal-muted">
+                      <span class="material-symbols-outlined text-[16px]">search</span>
+                      <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- MOBILE Dedicated Storefront Header (visible only in Mobile preview mode) -->
+                <div id="prev-mobile-header" class="hidden bg-white border-b border-cream-border px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div id="prev-mobile-logo-box" class="w-8 h-8 rounded-lg text-white font-extrabold text-xs flex items-center justify-center shrink-0" style="background-color: #422047;">
+                      08
+                    </div>
+                    <div class="min-w-0">
+                      <p id="prev-mobile-store-name" class="text-xs font-extrabold truncate" style="color: #29212B;">Atelier No. 08</p>
+                      <p class="text-[10px] text-charcoal-muted truncate">FitFind Boutique</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 text-charcoal">
+                    <button type="button" onclick="setStoreTab(&#39;all&#39;)" aria-label="Search pieces" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-cream cursor-pointer">
+                      <span class="material-symbols-outlined text-[18px]">search</span>
+                    </button>
+                    <button type="button" aria-label="Shopping bag" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-cream cursor-pointer">
+                      <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+                    </button>
+                    <button type="button" onclick="setStoreTab(&#39;branches&#39;)" aria-label="Boutique menu" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-cream cursor-pointer">
+                      <span class="material-symbols-outlined text-[18px]">menu</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Boutique Cover Image -->
+                <div id="prev-cover-wrap" class="relative h-36 sm:h-44 w-full overflow-hidden bg-cream-light border-b border-cream-border">
+                  <img id="prev-cover-img" src="https://lh3.googleusercontent.com/aida/ALJJyrC6wGtILe1886mRVxf7pB4Mf1i4Ws0id0Jqxb_0lasO3gSnDQVC4i2FKoeIcG-bgIpoJax6t33kL9ngPdBr2cOr33sXegu8jxTTqpDzbb_gqI-REQW4U45wNCJ8Kv009U5T4JT1wLHWxBwYJMlkFG0iwhjKjI4yDoPKEX-jeSZuCbpuLwX16XVL825JWX6m5AhF7A_P6yJiFp3FZdnW_jqZ3kHK7qA5DA9dWx0lBavqr-y55A" alt="Boutique storefront cover" class="w-full h-full object-cover transition-all" style="object-position: 50% 50%;">
+                  <div id="prev-cover-empty" class="hidden w-full h-full flex flex-col items-center justify-center gap-1.5 bg-plum-tint/60 text-charcoal-muted">
+                    <span class="material-symbols-outlined text-[24px] text-plum/60">panorama</span>
+                    <span class="text-[11px] font-bold text-plum/80">No cover image set</span>
+                  </div>
+                </div>
+
+                <!-- Boutique Header & Identity (Adapts cleanly between Desktop and Mobile) -->
+                <div id="prev-identity-block" class="px-5 pb-4 pt-4 bg-white border-b border-cream-border">
+                  <div id="prev-identity-row" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                      <div id="prev-logo-box" class="w-12 h-12 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-xs" style="background-color: #422047;">
+                        08
+                      </div>
+                      <div class="space-y-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <h3 id="prev-store-name" class="text-lg font-extrabold tracking-tight" style="color: #29212B;">Atelier No. 08</h3>
+                          <span id="prev-verified-tag" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background-color: #8BE0C3; color: #29212B;">Verified Boutique</span>
+                        </div>
+                        <p id="prev-store-desc" class="text-xs leading-relaxed opacity-85 max-w-xl" style="color: #29212B;">
+                          Contemporary menswear atelier in Cairo &amp; Tanta crafting relaxed linen shirting, tailored wool trousers, and architectural outerwear.
+                        </p>
+                        <div id="prev-contact-row" class="flex flex-wrap items-center gap-3 pt-1 text-[11px] opacity-80" style="color: #29212B;">
+                          <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">mail</span><span id="prev-email">concierge@atelier08.example</span></span>
+                          <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">call</span><span id="prev-phone">+20 102 555 0198</span></span>
+                          <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">language</span><span id="prev-web">https://atelier08.example</span></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button type="button" id="prev-follow-btn" class="px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0 shadow-xs cursor-pointer" style="background-color: #422047;">
+                      Follow Boutique
+                    </button>
+                  </div>
+
+                  <!-- Interactive Storefront Navigation Tabs -->
+                  <nav aria-label="Customer Storefront Navigation" id="prev-store-tabs" class="flex items-center gap-5 mt-4 pt-3 border-t border-cream-border text-xs font-bold overflow-x-auto">
+                    <button type="button" onclick="setStoreTab(&#39;featured&#39;)" id="store-tab-featured" class="pb-1.5 border-b-2 whitespace-nowrap cursor-pointer" style="color: #422047; border-color: #422047;">Featured</button>
+                    <button type="button" onclick="setStoreTab(&#39;collections&#39;)" id="store-tab-collections" class="pb-1.5 border-b-2 border-transparent opacity-70 hover:opacity-100 whitespace-nowrap cursor-pointer" style="color: #29212B;">Collections</button>
+                    <button type="button" onclick="setStoreTab(&#39;all&#39;)" id="store-tab-all" class="pb-1.5 border-b-2 border-transparent opacity-70 hover:opacity-100 whitespace-nowrap cursor-pointer" style="color: #29212B;">All Pieces</button>
+                    <button type="button" onclick="setStoreTab(&#39;branches&#39;)" id="store-tab-branches" class="pb-1.5 border-b-2 border-transparent opacity-70 hover:opacity-100 whitespace-nowrap cursor-pointer" style="color: #29212B;">Branches (2)</button>
+                  </nav>
+                </div>
+
+                <!-- Dynamic Storefront Body (Renders active tab: Featured / Collections / All Pieces / Branches / Detail views) -->
+                <div id="prev-dynamic-body" class="p-4 sm:p-5 space-y-5">
+                  <!-- Populated via JS -->
+                </div>
+
+                <!-- Mobile Device Bottom Home Indicator (visible only in Mobile preview mode) -->
+                <div id="mobile-device-homebar" class="hidden bg-white border-t border-cream-border py-2.5 flex justify-center">
+                  <div class="w-28 h-1 rounded-full bg-charcoal/25"></div>
+                </div>
+
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="5370f8e9f870ff26===../../assets/9d5e53105f3c4644feaa3eed1e424977eecec38dcbecbcb9240316022786411d.jpg|||e9da698736c6834e===../../assets/263156760c5f4fff35db1114f6a4c4d1b7431029f9edbe55dc0f1ed82483a06a.jpg|||af39424b558645c8===../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg|||ef3d0b178dea3cf5===../../assets/c96ad18439cdc1f25908403a32f9a76c1dda51fd7767d44effd338ff175e47e9.jpg|||dffc385312a552c7===../../assets/f7d53b51701968dfb6ee859740a229b1e3efe7e868f7183fba8db0b6ed37cd43.jpg|||c4abb1d218054465===../../assets/605b884074c987885aa307c22b7f662a885fc24d2effe06764063211db5e173a.jpg|||b53caee824597bf0===../../assets/e0f4845ff44f185286eb887543117d5ced2286abe792f3d25625095c612738d2.jpg|||af39424b558645c8===../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg|||b53caee824597bf0===../../assets/e0f4845ff44f185286eb887543117d5ced2286abe792f3d25625095c612738d2.jpg|||c4abb1d218054465===../../assets/605b884074c987885aa307c22b7f662a885fc24d2effe06764063211db5e173a.jpg|||dffc385312a552c7===../../assets/f7d53b51701968dfb6ee859740a229b1e3efe7e868f7183fba8db0b6ed37cd43.jpg|||ef3d0b178dea3cf5===../../assets/c96ad18439cdc1f25908403a32f9a76c1dda51fd7767d44effd338ff175e47e9.jpg">
+    const theme = {
+      primary: '#422047',
+      secondary: '#006B54',
+      accent: '#8BE0C3',
+      bg: '#F7F2EA',
+      text: '#29212B'
+    };
+
+    let isPublished = false;
+    let logoVisible = true;
+    let logoState = 'uploaded'; // 'empty' | 'dragging' | 'uploading' | 'uploaded' | 'error-format' | 'error-size' | 'error-upload'
+    let logoFileName = 'atelier08-monogram.svg';
+    let logoFileMeta = 'SVG • 18 KB • 512×512px';
+    let logoCustomUrl = null;
+    let logoSuccessMsg = false;
+
+    let coverVisible = true;
+    let coverState = 'uploaded'; // 'empty' | 'dragging' | 'uploading' | 'uploaded' | 'reposition' | 'error-format' | 'error-size' | 'error-upload'
+    let coverIndex = 0;
+    let coverPosX = 50;
+    let coverPosY = 50;
+    let coverSuccessMsg = false;
+
+    let previewMode = 'desktop'; // 'desktop' | 'mobile'
+    let activeStoreTab = 'featured'; // 'featured' | 'collections' | 'all' | 'branches'
+    let activeCollectionId = null;
+    let activeProductId = null;
+    let activeBranchId = null;
+    let allPiecesQuery = '';
+    let allPiecesCategory = 'All';
+    let allPiecesSort = 'featured';
+
+    const coverAssets = [
+      {
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrC6wGtILe1886mRVxf7pB4Mf1i4Ws0id0Jqxb_0lasO3gSnDQVC4i2FKoeIcG-bgIpoJax6t33kL9ngPdBr2cOr33sXegu8jxTTqpDzbb_gqI-REQW4U45wNCJ8Kv009U5T4JT1wLHWxBwYJMlkFG0iwhjKjI4yDoPKEX-jeSZuCbpuLwX16XVL825JWX6m5AhF7A_P6yJiFp3FZdnW_jqZ3kHK7qA5DA9dWx0lBavqr-y55A',
+        name: 'atelier-zamalek-interior.jpg',
+        meta: 'JPG • 1.4 MB • 1920×1080px (16:9)'
+      },
+      {
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrDuI_D6hjEKuE0JSRUkOxcalJsqcYIrspD75tMNnSzXhUyqisIyjpjdyAh_XX7LLeptZY4SDMERC924z1bAit0PrV-YQmKtS1GerDs4zCfD-0Qfh2fPqmpOwUBNM55xFq3TBXZD8cScBpgVq4fqSjwQVD8_B1b-G_uK5HCjIzz_goqysm5GS5U9iopqJFc6uk71DU-fRBY-Z11BHNbZqRdlclsyEFHXIXB2Mx8Hs8bYNG6r_x8',
+        name: 'atelier-tailoring-studio.jpg',
+        meta: 'JPG • 1.8 MB • 1920×1080px (16:9)'
+      }
+    ];
+
+    const catalogProducts = [
+      {
+        id: 'p1',
+        name: 'Relaxed Ecru Linen Shirt',
+        category: 'Shirting',
+        priceNum: 1850,
+        price: 'EGP 1,850',
+        branch: 'Cairo & Tanta',
+        stock: 'In Stock (2 branches)',
+        desc: 'Breathable 100% European flax linen shirt with relaxed drape and mother-of-pearl buttons.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCCTYwbuZlFB4DXIymRGH3ZX-owAurujMpD5n3VFQkPJQRfA7w8DkoraFVEKAzVG2wngC1EIcRyEulgjnDOBd5jCLMVDbkc-vg01jBppttjCNvZmCcSM_Cs5pxTUlM_1sVsM76jbN1QC7AQc1qIOup46cSlssaJA6A7Iz6-gJCX0YhcIoY6IH6yMLg8D_W1D8LumtDd6_XwEwpRRDFDXU02f16eqydUxLmXUWX7rmrRVfJtzFk',
+        featured: true
+      },
+      {
+        id: 'p2',
+        name: 'Pleated Camel Wool Trousers',
+        category: 'Trousers',
+        priceNum: 2400,
+        price: 'EGP 2,400',
+        branch: 'Cairo Flagship',
+        stock: 'In Stock (Cairo)',
+        desc: 'Double-pleated tailored trousers in warm camel virgin wool blend with clean ankle taper.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAZpVCkTerV6x-SocE1kO_jEsjCC8Lh4zLhP9TFUmEtFC1-UWQWSUMOk-LddkpYVuHCyLJ4RlUEAr18cZPGnlxBaekm55UKgjJ9bkAT2yenDDSg_xNFFfO6Zg9C8SK6LBAdyfJljjoUJ8AKDDdYDd0rnro01vlpFDLDucdCxG0CG2xgdjNULN0-pMEbC0OUOyvwP8S5TwHiSunzMMZhcP1DaF7QeQpw-0tfxlcdcLF3vVvBfQ',
+        featured: true
+      },
+      {
+        id: 'p3',
+        name: 'Structured Navy Twill Overshirt',
+        category: 'Outerwear',
+        priceNum: 2650,
+        price: 'EGP 2,650',
+        branch: 'Cairo & Tanta',
+        stock: 'In Stock (2 branches)',
+        desc: 'Architectural cotton twill overshirt with horn buttons, ideal for transitional layering.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCaq4s_kXdzBtHwe_CxidJLEdU8HPTjdjZQ9lowWRlht29Fg5R6mWLwMi4wmJZf_ac3Xuj67vrTaFH3c5Kl2gb2jU-BgaLfnldqck6Cl1wa1JdzB_0ZdIx7tSXbjRcUXTB1l3RH12_B0oaFRZsIiv3OBSnohTC4A-J5dx6LbhCvxTLasEeIyhC2qDltxZciyn4DSV7v4nIB3zOyJZTwwxqOzMTu1T5hsmjFCAIcDUXi3fOOzjw',
+        featured: true
+      },
+      {
+        id: 'p4',
+        name: 'Herringbone Tweed Overcoat',
+        category: 'Outerwear',
+        priceNum: 5900,
+        price: 'EGP 5,900',
+        branch: 'Cairo Flagship',
+        stock: 'Low Stock (Cairo)',
+        desc: 'Full-length tailored overcoat in textured charcoal herringbone wool with structured shoulders.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjCW9XtjcZFfot6Unp7eVGJAf-Jdu8x7Kgd-rrIlxFv6HI397h57iUvLQfgCOKIN-g2FhAD5Cd4w6jMqvEtzYiisRGGVT9Y-NX5qYiaIzV1d7d2g_IsC7hRz76HMIvo6HGeiWtPqM8WFa1TRgWfvFA-4N8JMeHx_Kv55HAy-OLMOpVByYc9u09ZKCnoZs0J2_14EZQLidX3mxgaNQQtfWSRisrI72uWip-l99VSxVAnxmNPEE',
+        featured: false
+      },
+      {
+        id: 'p5',
+        name: 'Washed Sage Oxford Shirt',
+        category: 'Shirting',
+        priceNum: 1650,
+        price: 'EGP 1,650',
+        branch: 'Cairo & Tanta',
+        stock: 'In Stock (2 branches)',
+        desc: 'Garment-washed sage olive oxford cotton shirt with classic button-down collar.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHpUnq17j60gEDhDOjkWreTwEwBwNP_GfiSl3UxY49zxo6EIjkDyzk_2fZ7m8YrzYcgb2k9T-HOmMdHpTs8cs8cWsM488JmGRUafQ2Schoq-ayVIWQg4CG8Dbja72MfnnLFjsRk0lqZsO2xGZ9xFZA2ImYEr1QvH_K30ArcSUEkZkUQaut1s2Ap6qF2YwBa7zoVE1Aa4QqEqpThvsH-hEaWawi9kAQIiYzlBIxQ1PEavXHAQ',
+        featured: false
+      }
+    ];
+
+    const collections = [
+      {
+        id: 'c1',
+        name: 'New Arrivals',
+        desc: 'Freshly tailored linen & lightweight wool silhouettes.',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCCTYwbuZlFB4DXIymRGH3ZX-owAurujMpD5n3VFQkPJQRfA7w8DkoraFVEKAzVG2wngC1EIcRyEulgjnDOBd5jCLMVDbkc-vg01jBppttjCNvZmCcSM_Cs5pxTUlM_1sVsM76jbN1QC7AQc1qIOup46cSlssaJA6A7Iz6-gJCX0YhcIoY6IH6yMLg8D_W1D8LumtDd6_XwEwpRRDFDXU02f16eqydUxLmXUWX7rmrRVfJtzFk',
+        productIds: ['p1', 'p2', 'p3'],
+        status: 'Published'
+      },
+      {
+        id: 'c2',
+        name: 'Summer Linen Edit',
+        desc: 'Breathable coastal shirting and relaxed tailoring.',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBHpUnq17j60gEDhDOjkWreTwEwBwNP_GfiSl3UxY49zxo6EIjkDyzk_2fZ7m8YrzYcgb2k9T-HOmMdHpTs8cs8cWsM488JmGRUafQ2Schoq-ayVIWQg4CG8Dbja72MfnnLFjsRk0lqZsO2xGZ9xFZA2ImYEr1QvH_K30ArcSUEkZkUQaut1s2Ap6qF2YwBa7zoVE1Aa4QqEqpThvsH-hEaWawi9kAQIiYzlBIxQ1PEavXHAQ',
+        productIds: ['p1', 'p5'],
+        status: 'Published'
+      },
+      {
+        id: 'c3',
+        name: 'Formal Essentials',
+        desc: 'Structured coats and evening tailoring.',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAjCW9XtjcZFfot6Unp7eVGJAf-Jdu8x7Kgd-rrIlxFv6HI397h57iUvLQfgCOKIN-g2FhAD5Cd4w6jMqvEtzYiisRGGVT9Y-NX5qYiaIzV1d7d2g_IsC7hRz76HMIvo6HGeiWtPqM8WFa1TRgWfvFA-4N8JMeHx_Kv55HAy-OLMOpVByYc9u09ZKCnoZs0J2_14EZQLidX3mxgaNQQtfWSRisrI72uWip-l99VSxVAnxmNPEE',
+        productIds: ['p2', 'p4'],
+        status: 'Published'
+      },
+      {
+        id: 'c4',
+        name: 'Casual Wear',
+        desc: 'Everyday layering overshirts and oxford classics.',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCaq4s_kXdzBtHwe_CxidJLEdU8HPTjdjZQ9lowWRlht29Fg5R6mWLwMi4wmJZf_ac3Xuj67vrTaFH3c5Kl2gb2jU-BgaLfnldqck6Cl1wa1JdzB_0ZdIx7tSXbjRcUXTB1l3RH12_B0oaFRZsIiv3OBSnohTC4A-J5dx6LbhCvxTLasEeIyhC2qDltxZciyn4DSV7v4nIB3zOyJZTwwxqOzMTu1T5hsmjFCAIcDUXi3fOOzjw',
+        productIds: ['p3', 'p5'],
+        status: 'Draft'
+      }
+    ];
+
+    const branches = [
+      {
+        id: 'b1',
+        name: 'Cairo Flagship — Zamalek',
+        address: '14 Hassan Sabry St, Zamalek, Cairo',
+        hours: 'Daily 11:00 AM – 10:30 PM',
+        phone: '+20 102 555 0198',
+        services: 'In-Store Try-On Holds • Tailoring Alterations • Same-Day Pickup',
+        notes: 'Full seasonal assortment available for try-on reservations. Branch-level stock is synced live.'
+      },
+      {
+        id: 'b2',
+        name: 'Tanta Atelier — El-Geish St',
+        address: '42 El-Geish St, Downtown Tanta, Gharbia',
+        hours: 'Sat–Thu 12:00 PM – 10:00 PM',
+        phone: '+20 102 555 0244',
+        services: 'In-Store Try-On Holds • Express Courier Dispatch',
+        notes: 'Curated shirting & outerwear selection available for local try-on holds.'
+      }
+    ];
+
+    function switchEditorTab(tab) {
+      ['identity', 'theme', 'catalog'].forEach((t) => {
+        const btn = document.getElementById('ed-tab-' + t);
+        const panel = document.getElementById('ed-panel-' + t);
+        if (t === tab) {
+          btn.className = 'py-2.5 px-2 rounded-t-xl text-xs font-bold text-plum bg-white border-t border-x border-cream-border flex items-center justify-center gap-1.5 cursor-pointer';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'py-2.5 px-2 rounded-t-xl text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center justify-center gap-1.5 cursor-pointer';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateIdentityPreview() {
+      const name = document.getElementById('input-store-name').value || 'Atelier No. 08';
+      document.getElementById('prev-store-name').textContent = name;
+      document.getElementById('prev-mobile-store-name').textContent = name;
+      document.getElementById('prev-store-desc').textContent = document.getElementById('input-store-desc').value || '';
+      document.getElementById('prev-email').textContent = document.getElementById('input-contact-email').value || '';
+      document.getElementById('prev-phone').textContent = document.getElementById('input-contact-phone').value || '';
+      document.getElementById('prev-web').textContent = document.getElementById('input-contact-web').value || '';
+    }
+
+    function syncLogoToPreview() {
+      const deskBox = document.getElementById('prev-logo-box');
+      const mobBox = document.getElementById('prev-mobile-logo-box');
+      if (!logoVisible) {
+        deskBox.innerHTML = '<span class="material-symbols-outlined text-[18px] opacity-60">store</span>';
+        mobBox.innerHTML = '<span class="material-symbols-outlined text-[16px] opacity-60">store</span>';
+        deskBox.classList.add('opacity-50');
+        mobBox.classList.add('opacity-50');
+      } else if (logoCustomUrl) {
+        deskBox.innerHTML = `<img src="${logoCustomUrl}" alt="Store logo" class="w-full h-full object-contain rounded-xl bg-white p-1" />`;
+        mobBox.innerHTML = `<img src="${logoCustomUrl}" alt="Store logo" class="w-full h-full object-contain rounded-lg bg-white p-0.5" />`;
+        deskBox.classList.remove('opacity-50');
+        mobBox.classList.remove('opacity-50');
+      } else {
+        deskBox.textContent = '08';
+        mobBox.textContent = '08';
+        deskBox.classList.remove('opacity-50');
+        mobBox.classList.remove('opacity-50');
+      }
+    }
+
+    function setLogoState(state) {
+      logoState = state;
+      logoSuccessMsg = (state === 'uploaded');
+      logoVisible = (state === 'uploaded');
+      renderLogoUploader();
+      syncLogoToPreview();
+    }
+
+    function triggerLogoUpload() {
+      document.getElementById('logo-file-input').click();
+    }
+
+    function handleLogoFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['png', 'jpg', 'jpeg', 'svg'].includes(ext)) {
+        logoState = 'error-format';
+        logoSuccessMsg = false;
+        renderLogoUploader();
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        logoState = 'error-size';
+        logoSuccessMsg = false;
+        renderLogoUploader();
+        return;
+      }
+      logoFileName = file.name;
+      logoFileMeta = `${ext.toUpperCase()} • ${Math.max(1, Math.round(file.size / 1024))} KB • Square 1:1`;
+      logoCustomUrl = URL.createObjectURL(file);
+      logoState = 'uploading';
+      renderLogoUploader();
+      setTimeout(() => {
+        logoState = 'uploaded';
+        logoVisible = true;
+        logoSuccessMsg = true;
+        renderLogoUploader();
+        syncLogoToPreview();
+      }, 650);
+    }
+
+    function removeLogo() {
+      logoCustomUrl = null;
+      logoVisible = false;
+      logoSuccessMsg = false;
+      logoState = 'empty';
+      renderLogoUploader();
+      syncLogoToPreview();
+    }
+
+    function renderLogoUploader() {
+      const body = document.getElementById('logo-uploader-body');
+      const pill = document.getElementById('logo-state-pill');
+      const banner = document.getElementById('logo-feedback-banner');
+
+      document.querySelectorAll('.logo-state-btn').forEach(btn => {
+        const active = btn.getAttribute('data-logo-state') === logoState;
+        btn.className = active
+          ? 'logo-state-btn px-2 py-0.5 rounded text-[10px] font-bold bg-plum text-white cursor-pointer'
+          : 'logo-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      });
+
+      if (logoState === 'uploaded') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[12px]">check_circle</span><span>Uploaded</span>';
+      } else if (logoState === 'uploading') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-plum-tint text-plum border border-plum-border text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[12px]">sync</span><span>Uploading</span>';
+      } else if (logoState.startsWith('error')) {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[12px]">error</span><span>Attention</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream text-charcoal-muted border border-cream-border text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span>Not Set</span>';
+      }
+
+      if (logoState === 'empty' || logoState === 'dragging') {
+        const isDrag = logoState === 'dragging';
+        body.innerHTML = `
+          <div ondragover="event.preventDefault(); if(logoState!=='dragging') setLogoState('dragging');"
+               ondragleave="setLogoState('empty');"
+               ondrop="event.preventDefault(); setLogoState('uploaded');"
+               class="rounded-xl border-2 border-dashed ${isDrag ? 'border-plum bg-plum-tint/70' : 'border-cream-muted bg-cream/35 hover:border-plum/60'} p-5 text-center space-y-2.5 transition-colors">
+            <div class="w-11 h-11 rounded-xl mx-auto flex items-center justify-center ${isDrag ? 'bg-plum text-white' : 'bg-white border border-cream-border text-plum'} shadow-xs">
+              <span class="material-symbols-outlined text-[22px]">${isDrag ? 'file_download' : 'add_photo_alternate'}</span>
+            </div>
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold text-charcoal">${isDrag ? 'Drop logo image here' : 'Drag and drop an image here'}</p>
+              <p class="text-[11px] text-charcoal-muted">Supported formats: PNG, JPG, SVG • Square 1:1 (min 256×256px, max 2MB)</p>
+            </div>
+            <button type="button" onclick="triggerLogoUpload()" class="px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px]">upload</span>
+              <span>Upload Logo</span>
+            </button>
+          </div>
+        `;
+      } else if (logoState === 'uploading') {
+        body.innerHTML = `
+          <div class="rounded-xl border border-plum-border bg-plum-tint/30 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white border border-cream-border flex items-center justify-center text-plum shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">image</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-charcoal truncate">${logoFileName}</p>
+                  <p class="text-[11px] text-charcoal-muted">Uploading logo asset… 68%</p>
+                </div>
+              </div>
+              <button type="button" onclick="setLogoState('empty')" class="text-[11px] font-bold text-charcoal-muted hover:text-charcoal cursor-pointer">Cancel</button>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-cream overflow-hidden">
+              <div class="h-full bg-plum rounded-full" style="width: 68%;"></div>
+            </div>
+          </div>
+        `;
+      } else if (logoState === 'uploaded') {
+        const previewInner = logoCustomUrl
+          ? `<img src="${logoCustomUrl}" alt="Uploaded store logo" class="w-full h-full object-contain" />`
+          : `<div class="w-full h-full rounded-lg bg-plum text-white font-extrabold text-sm flex items-center justify-center">08</div>`;
+        body.innerHTML = `
+          <div class="rounded-xl border border-cream-border bg-cream/40 p-3 space-y-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-14 h-14 rounded-xl bg-white border border-cream-border p-1.5 flex items-center justify-center shrink-0 shadow-xs">
+                ${previewInner}
+              </div>
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <p class="text-xs font-bold text-charcoal truncate">${logoFileName}</p>
+                <p class="text-[11px] text-charcoal-muted truncate">${logoFileMeta}</p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-mint-dark">
+                  <span class="material-symbols-outlined text-[12px]">verified</span>
+                  <span>Square 1:1 containment • Synced to preview</span>
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1 border-t border-cream-border/70">
+              <button type="button" onclick="triggerLogoUpload()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-plum-tint text-plum border border-plum-border text-[11px] font-bold cursor-pointer">Replace</button>
+              <button type="button" onclick="removeLogo()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 text-red-700 border border-cream-border text-[11px] font-bold cursor-pointer">Remove</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const errMap = {
+          'error-format': 'Unsupported file format (.webp). Please upload PNG, JPG, or SVG.',
+          'error-size': 'File too large (4.8 MB). Store logo must be 2 MB or smaller.',
+          'error-upload': 'Upload failed due to a network interruption. Please try again.'
+        };
+        body.innerHTML = `
+          <div class="rounded-xl border border-red-200 bg-red-50/60 p-4 space-y-2.5 text-center">
+            <div class="w-10 h-10 rounded-xl mx-auto bg-white border border-red-200 text-red-700 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">error_outline</span>
+            </div>
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold text-red-800">${errMap[logoState]}</p>
+              <p class="text-[11px] text-charcoal-muted">Supported formats: PNG, JPG, SVG • Max 2 MB</p>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" onclick="triggerLogoUpload()" class="px-3.5 py-1.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold cursor-pointer">${logoState === 'error-upload' ? 'Retry Upload' : 'Choose Another File'}</button>
+              <button type="button" onclick="setLogoState('empty')" class="px-3 py-1.5 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Dismiss</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (logoSuccessMsg && logoState === 'uploaded') {
+        banner.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-mint-soft border border-mint-container text-[11px] font-bold text-mint-dark';
+        banner.innerHTML = '<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">check_circle</span><span>Logo uploaded and updated in Live Storefront Preview.</span></span>';
+      } else {
+        banner.className = 'hidden';
+        banner.innerHTML = '';
+      }
+    }
+
+    function syncCoverToPreview() {
+      const img = document.getElementById('prev-cover-img');
+      const empty = document.getElementById('prev-cover-empty');
+      if (!coverVisible) {
+        img.classList.add('hidden');
+        empty.classList.remove('hidden');
+      } else {
+        img.src = coverAssets[coverIndex].src;
+        img.style.objectPosition = `${coverPosX}% ${coverPosY}%`;
+        img.classList.remove('hidden');
+        empty.classList.add('hidden');
+      }
+    }
+
+    function setCoverState(state) {
+      coverState = state;
+      coverSuccessMsg = (state === 'uploaded');
+      coverVisible = (state === 'uploaded' || state === 'reposition');
+      renderCoverUploader();
+      syncCoverToPreview();
+    }
+
+    function triggerCoverUpload() {
+      document.getElementById('cover-file-input').click();
+    }
+
+    function handleCoverFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['jpg', 'jpeg', 'png', 'webp'].includes(ext)) {
+        coverState = 'error-format';
+        coverSuccessMsg = false;
+        renderCoverUploader();
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        coverState = 'error-size';
+        coverSuccessMsg = false;
+        renderCoverUploader();
+        return;
+      }
+      coverAssets[0] = {
+        src: URL.createObjectURL(file),
+        name: file.name,
+        meta: `${ext.toUpperCase()} • ${Math.max(1, Math.round(file.size / 1024))} KB • 16:9`
+      };
+      coverIndex = 0;
+      coverState = 'uploading';
+      renderCoverUploader();
+      setTimeout(() => {
+        coverState = 'uploaded';
+        coverVisible = true;
+        coverSuccessMsg = true;
+        renderCoverUploader();
+        syncCoverToPreview();
+      }, 650);
+    }
+
+    function cycleCover() {
+      coverIndex = (coverIndex + 1) % coverAssets.length;
+      coverPosX = 50;
+      coverPosY = 50;
+      setCoverState('uploaded');
+    }
+
+    function removeCover() {
+      coverVisible = false;
+      coverSuccessMsg = false;
+      coverState = 'empty';
+      renderCoverUploader();
+      syncCoverToPreview();
+    }
+
+    function updateCoverPosition(x, y) {
+      coverPosX = Number(x);
+      coverPosY = Number(y);
+      const edImg = document.getElementById('editor-cover-img');
+      if (edImg) edImg.style.objectPosition = `${coverPosX}% ${coverPosY}%`;
+      syncCoverToPreview();
+    }
+
+    function renderCoverUploader() {
+      const body = document.getElementById('cover-uploader-body');
+      const pill = document.getElementById('cover-state-pill');
+      const banner = document.getElementById('cover-feedback-banner');
+      const asset = coverAssets[coverIndex];
+
+      document.querySelectorAll('.cover-state-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cover-state') === coverState;
+        btn.className = active
+          ? 'cover-state-btn px-2 py-0.5 rounded text-[10px] font-bold bg-plum text-white cursor-pointer'
+          : 'cover-state-btn px-2 py-0.5 rounded text-[10px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      });
+
+      if (coverState === 'uploaded') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[12px]">check_circle</span><span>Uploaded</span>';
+      } else if (coverState === 'reposition') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-plum-tint text-plum border border-plum-border text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[12px]">crop</span><span>Repositioning</span>';
+      } else if (coverState === 'uploading') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-plum-tint text-plum border border-plum-border text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[12px]">sync</span><span>Uploading</span>';
+      } else if (coverState.startsWith('error')) {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span class="material-symbols-outlined text-[12px]">error</span><span>Attention</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream text-charcoal-muted border border-cream-border text-[10px] font-bold shrink-0';
+        pill.innerHTML = '<span>Not Set</span>';
+      }
+
+      if (coverState === 'empty' || coverState === 'dragging') {
+        const isDrag = coverState === 'dragging';
+        body.innerHTML = `
+          <div ondragover="event.preventDefault(); if(coverState!=='dragging') setCoverState('dragging');"
+               ondragleave="setCoverState('empty');"
+               ondrop="event.preventDefault(); setCoverState('uploaded');"
+               class="aspect-video w-full rounded-xl border-2 border-dashed ${isDrag ? 'border-plum bg-plum-tint/70' : 'border-cream-muted bg-cream/35 hover:border-plum/60'} p-5 flex flex-col items-center justify-center text-center space-y-2.5 transition-colors">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center ${isDrag ? 'bg-plum text-white' : 'bg-white border border-cream-border text-plum'} shadow-xs">
+              <span class="material-symbols-outlined text-[22px]">${isDrag ? 'file_download' : 'panorama'}</span>
+            </div>
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold text-charcoal">${isDrag ? 'Drop landscape cover image here' : 'Drag and drop an image here'}</p>
+              <p class="text-[11px] text-charcoal-muted">Recommended aspect ratio: 16:9 • Supported formats: JPG, PNG, WebP (max 5MB)</p>
+            </div>
+            <button type="button" onclick="triggerCoverUpload()" class="px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px]">upload</span>
+              <span>Upload Cover Image</span>
+            </button>
+          </div>
+        `;
+      } else if (coverState === 'uploading') {
+        body.innerHTML = `
+          <div class="rounded-xl border border-plum-border bg-plum-tint/30 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white border border-cream-border flex items-center justify-center text-plum shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">panorama</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-charcoal truncate">${asset.name}</p>
+                  <p class="text-[11px] text-charcoal-muted">Uploading cover banner (16:9)… 74%</p>
+                </div>
+              </div>
+              <button type="button" onclick="setCoverState('empty')" class="text-[11px] font-bold text-charcoal-muted hover:text-charcoal cursor-pointer">Cancel</button>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-cream overflow-hidden">
+              <div class="h-full bg-plum rounded-full" style="width: 74%;"></div>
+            </div>
+          </div>
+        `;
+      } else if (coverState === 'uploaded' || coverState === 'reposition') {
+        const isRepo = coverState === 'reposition';
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="relative aspect-video w-full rounded-xl overflow-hidden border ${isRepo ? 'border-2 border-plum' : 'border-cream-border'} bg-cream shadow-xs">
+              <img id="editor-cover-img" src="${asset.src}" alt="Boutique cover preview" class="w-full h-full object-cover transition-all" style="object-position: ${coverPosX}% ${coverPosY}%;" />
+              ${isRepo ? `
+                <div class="absolute inset-0 bg-charcoal/20 pointer-events-none flex items-center justify-center">
+                  <span class="px-3 py-1 rounded-full bg-charcoal/80 text-white text-[11px] font-bold">Adjust focal position below</span>
+                </div>
+              ` : ''}
+            </div>
+            ${isRepo ? `
+              <div class="p-3 rounded-xl bg-plum-tint/40 border border-plum-border space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-plum">Crop &amp; Reposition Cover</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="updateCoverPosition(50, 20)" class="px-2 py-0.5 rounded bg-white border border-cream-border text-[10px] font-bold text-charcoal cursor-pointer">Top</button>
+                    <button type="button" onclick="updateCoverPosition(50, 50)" class="px-2 py-0.5 rounded bg-white border border-cream-border text-[10px] font-bold text-charcoal cursor-pointer">Center</button>
+                    <button type="button" onclick="updateCoverPosition(50, 80)" class="px-2 py-0.5 rounded bg-white border border-cream-border text-[10px] font-bold text-charcoal cursor-pointer">Bottom</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="text-[10px] font-bold text-charcoal space-y-1 block">
+                    <span>Horizontal (${coverPosX}%)</span>
+                    <input type="range" min="0" max="100" value="${coverPosX}" oninput="updateCoverPosition(this.value, coverPosY)" class="w-full accent-plum" />
+                  </label>
+                  <label class="text-[10px] font-bold text-charcoal space-y-1 block">
+                    <span>Vertical (${coverPosY}%)</span>
+                    <input type="range" min="0" max="100" value="${coverPosY}" oninput="updateCoverPosition(coverPosX, this.value)" class="w-full accent-plum" />
+                  </label>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                  <button type="button" onclick="updateCoverPosition(50, 50); setCoverState('uploaded');" class="px-2.5 py-1 rounded-lg bg-white border border-cream-border text-[11px] font-bold text-charcoal cursor-pointer">Reset</button>
+                  <button type="button" onclick="setCoverState('uploaded')" class="px-3 py-1 rounded-lg bg-plum text-white text-[11px] font-bold cursor-pointer">Apply Position</button>
+                </div>
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-charcoal truncate">${asset.name}</p>
+                  <p class="text-[11px] text-charcoal-muted">${asset.meta}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="setCoverState('reposition')" class="px-2.5 py-1.5 rounded-lg bg-cream hover:bg-cream-border/60 text-charcoal border border-cream-border text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">crop</span>
+                    <span>Reposition</span>
+                  </button>
+                  <button type="button" onclick="cycleCover()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-plum-tint text-plum border border-plum-border text-[11px] font-bold cursor-pointer">Replace</button>
+                  <button type="button" onclick="removeCover()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-700 border border-cream-border text-[11px] font-bold cursor-pointer">Remove</button>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      } else {
+        const errMap = {
+          'error-format': 'Unsupported file format (.gif). Please upload JPG, PNG, or WebP.',
+          'error-size': 'File too large (8.4 MB). Cover image must be 5 MB or smaller.',
+          'error-upload': 'Upload failed due to a network timeout. Please try again.'
+        };
+        body.innerHTML = `
+          <div class="rounded-xl border border-red-200 bg-red-50/60 p-4 space-y-2.5 text-center">
+            <div class="w-10 h-10 rounded-xl mx-auto bg-white border border-red-200 text-red-700 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">error_outline</span>
+            </div>
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold text-red-800">${errMap[coverState]}</p>
+              <p class="text-[11px] text-charcoal-muted">Recommended 16:9 • JPG, PNG, WebP • Max 5 MB</p>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" onclick="triggerCoverUpload()" class="px-3.5 py-1.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold cursor-pointer">${coverState === 'error-upload' ? 'Retry Upload' : 'Choose Another Image'}</button>
+              <button type="button" onclick="setCoverState('empty')" class="px-3 py-1.5 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Dismiss</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (coverSuccessMsg && coverState === 'uploaded') {
+        banner.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-mint-soft border border-mint-container text-[11px] font-bold text-mint-dark';
+        banner.innerHTML = '<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">check_circle</span><span>Cover image uploaded and synced to desktop &amp; mobile previews.</span></span>';
+      } else {
+        banner.className = 'hidden';
+        banner.innerHTML = '';
+      }
+    }
+
+    function syncColor(key, val) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(val)) return;
+      theme[key] = val.toUpperCase();
+      document.getElementById('color-' + key + '-picker').value = theme[key];
+      document.getElementById('color-' + key + '-hex').value = theme[key];
+      document.getElementById('swatch-' + key).style.background = theme[key];
+      applyThemeToPreview();
+    }
+
+    function applyPreset(p, s, a, b, t) {
+      syncColor('primary', p);
+      syncColor('secondary', s);
+      syncColor('accent', a);
+      syncColor('bg', b);
+      syncColor('text', t);
+    }
+
+    function resetThemeDefaults() {
+      applyPreset('#422047', '#006B54', '#8BE0C3', '#F7F2EA', '#29212B');
+    }
+
+    function applyThemeToPreview() {
+      const frame = document.getElementById('storefront-preview-frame');
+      frame.style.backgroundColor = theme.bg;
+      frame.style.color = theme.text;
+      document.getElementById('prev-logo-box').style.backgroundColor = theme.primary;
+      document.getElementById('prev-mobile-logo-box').style.backgroundColor = theme.primary;
+      document.getElementById('prev-follow-btn').style.backgroundColor = theme.primary;
+      document.getElementById('prev-store-name').style.color = theme.text;
+      document.getElementById('prev-mobile-store-name').style.color = theme.text;
+      document.getElementById('prev-store-desc').style.color = theme.text;
+      document.getElementById('prev-verified-tag').style.backgroundColor = theme.accent;
+      document.getElementById('prev-verified-tag').style.color = '#29212B';
+      updateStoreTabStyles();
+      renderStorefrontBody();
+    }
+
+    function updateStoreTabStyles() {
+      ['featured', 'collections', 'all', 'branches'].forEach((t) => {
+        const el = document.getElementById('store-tab-' + t);
+        if (t === activeStoreTab) {
+          el.style.color = theme.primary;
+          el.style.borderColor = theme.primary;
+          el.classList.remove('opacity-70', 'border-transparent');
+        } else {
+          el.style.color = theme.text;
+          el.style.borderColor = 'transparent';
+          el.classList.add('opacity-70', 'border-transparent');
+        }
+      });
+    }
+
+    function setStoreTab(tab) {
+      activeStoreTab = tab;
+      activeCollectionId = null;
+      activeProductId = null;
+      activeBranchId = null;
+      updateStoreTabStyles();
+      renderStorefrontBody();
+    }
+
+    function openCollection(id) {
+      activeStoreTab = 'collections';
+      activeCollectionId = id;
+      activeProductId = null;
+      updateStoreTabStyles();
+      renderStorefrontBody();
+    }
+
+    function openProduct(id) {
+      activeStoreTab = 'all';
+      activeProductId = id;
+      updateStoreTabStyles();
+      renderStorefrontBody();
+    }
+
+    function openBranch(id) {
+      activeStoreTab = 'branches';
+      activeBranchId = id;
+      updateStoreTabStyles();
+      renderStorefrontBody();
+    }
+
+    function renderProductCard(p) {
+      return `
+        <article onclick="openProduct('${p.id}')" class="rounded-xl bg-white border border-cream-border overflow-hidden flex flex-col justify-between shadow-xs hover:border-plum-border transition-colors cursor-pointer">
+          <div class="aspect-[4/3] bg-cream overflow-hidden">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-2.5 sm:p-3 space-y-1.5">
+            <div>
+              <h5 class="text-xs font-bold text-charcoal truncate">${p.name}</h5>
+              <p class="text-[10px] text-charcoal-muted truncate">${p.branch}</p>
+            </div>
+            <div class="flex items-center justify-between gap-1.5 pt-1">
+              <span class="text-xs font-extrabold tabular-nums" style="color: ${theme.primary};">${p.price}</span>
+              <span class="px-2 py-1 rounded-lg text-[10px] font-bold text-white shrink-0" style="background-color: ${theme.primary};">View</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderStorefrontBody() {
+      const body = document.getElementById('prev-dynamic-body');
+      const isMob = previewMode === 'mobile';
+      const prodGridCls = isMob ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-3 gap-3';
+      const colGridCls = isMob ? 'grid grid-cols-1 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+      // 1. PRODUCT DETAIL PREVIEW
+      if (activeProductId) {
+        const p = catalogProducts.find(item => item.id === activeProductId) || catalogProducts[0];
+        body.innerHTML = `
+          <div class="space-y-4">
+            <button type="button" onclick="setStoreTab('all')" class="inline-flex items-center gap-1 text-xs font-bold cursor-pointer" style="color: ${theme.primary};">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span>Back to All Pieces</span>
+            </button>
+            <div class="${isMob ? 'flex flex-col gap-4' : 'grid grid-cols-1 sm:grid-cols-2 gap-5'} bg-white rounded-xl border border-cream-border p-4">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-cream">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+              </div>
+              <div class="space-y-3 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full inline-block" style="background-color: ${theme.accent}; color: #29212B;">${p.stock}</span>
+                  <h4 class="text-base font-extrabold text-charcoal">${p.name}</h4>
+                  <p class="text-base font-extrabold tabular-nums" style="color: ${theme.primary};">${p.price}</p>
+                  <p class="text-xs text-charcoal-muted leading-relaxed">${p.desc}</p>
+                  <div class="pt-2">
+                    <span class="text-[11px] font-bold text-charcoal block mb-1.5">Select Size</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2.5 py-1 rounded-lg border border-cream-border text-xs font-bold text-charcoal">S</span>
+                      <span class="px-2.5 py-1 rounded-lg border-2 text-xs font-bold text-white" style="background-color: ${theme.primary}; border-color: ${theme.primary};">M</span>
+                      <span class="px-2.5 py-1 rounded-lg border border-cream-border text-xs font-bold text-charcoal">L</span>
+                      <span class="px-2.5 py-1 rounded-lg border border-cream-border text-xs font-bold text-charcoal">XL</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-2 pt-2">
+                  <button type="button" class="w-full py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer" style="background-color: ${theme.primary};">Reserve for In-Store Try-On</button>
+                  <button type="button" class="w-full py-2 rounded-xl text-xs font-bold border border-cream-border bg-white text-charcoal cursor-pointer">Request Home Delivery</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. FEATURED TAB
+      if (activeStoreTab === 'featured') {
+        const pubCols = collections.filter(c => c.status === 'Published').slice(0, 2);
+        const featProds = catalogProducts.filter(p => p.featured);
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold tracking-tight" style="color: ${theme.primary};">Curated Collections</h4>
+              <button type="button" onclick="setStoreTab('collections')" class="text-[11px] font-bold cursor-pointer" style="color: ${theme.secondary};">View all</button>
+            </div>
+            <div class="${colGridCls}">
+              ${pubCols.map(c => `
+                <div onclick="openCollection('${c.id}')" class="rounded-xl bg-white border border-cream-border overflow-hidden flex items-center gap-3 p-2.5 shadow-xs hover:border-plum-border cursor-pointer transition-colors">
+                  <img src="${c.cover}" alt="${c.name}" class="w-14 h-14 rounded-lg object-cover shrink-0" />
+                  <div class="min-w-0 space-y-0.5">
+                    <h5 class="text-xs font-extrabold text-charcoal truncate">${c.name}</h5>
+                    <p class="text-[11px] text-charcoal-muted line-clamp-2">${c.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold tracking-tight" style="color: ${theme.primary};">Featured Pieces</h4>
+              <button type="button" onclick="setStoreTab('all')" class="text-[11px] font-bold cursor-pointer" style="color: ${theme.secondary};">Shop all</button>
+            </div>
+            <div class="${prodGridCls}">
+              ${featProds.map(p => renderProductCard(p)).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. COLLECTIONS TAB (Overview + Detail)
+      if (activeStoreTab === 'collections') {
+        if (activeCollectionId) {
+          const col = collections.find(c => c.id === activeCollectionId) || collections[0];
+          const colProds = catalogProducts.filter(p => col.productIds.includes(p.id));
+          body.innerHTML = `
+            <div class="space-y-4">
+              <button type="button" onclick="setStoreTab('collections')" class="inline-flex items-center gap-1 text-xs font-bold cursor-pointer" style="color: ${theme.primary};">
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                <span>Back to Collections</span>
+              </button>
+              <div class="rounded-xl bg-white border border-cream-border p-4 flex items-center gap-3.5">
+                <img src="${col.cover}" alt="${col.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+                <div>
+                  <h4 class="text-base font-extrabold" style="color: ${theme.primary};">${col.name}</h4>
+                  <p class="text-xs text-charcoal-muted">${col.desc}</p>
+                  <span class="text-[11px] font-bold text-charcoal mt-1 inline-block">${colProds.length} catalog pieces</span>
+                </div>
+              </div>
+              <div class="${prodGridCls}">
+                ${colProds.map(p => renderProductCard(p)).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          const pubCols = collections.filter(c => c.status === 'Published');
+          body.innerHTML = `
+            <div class="space-y-3">
+              <div>
+                <h4 class="text-base font-extrabold tracking-tight" style="color: ${theme.primary};">Collections</h4>
+                <p class="text-xs text-charcoal-muted">Explore curated edits assembled from our seasonal catalog.</p>
+              </div>
+              <div class="${colGridCls}">
+                ${pubCols.map(c => `
+                  <article onclick="openCollection('${c.id}')" class="rounded-xl bg-white border border-cream-border overflow-hidden shadow-xs hover:border-plum-border cursor-pointer transition-colors">
+                    <div class="h-28 bg-cream overflow-hidden">
+                      <img src="${c.cover}" alt="${c.name}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-3 space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <h5 class="text-xs font-extrabold text-charcoal truncate">${c.name}</h5>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background-color: ${theme.accent}; color: #29212B;">${c.productIds.length} items</span>
+                      </div>
+                      <p class="text-[11px] text-charcoal-muted line-clamp-2">${c.desc}</p>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      // 4. ALL PIECES TAB
+      if (activeStoreTab === 'all') {
+        let items = catalogProducts.filter(p => {
+          const matchCat = allPiecesCategory === 'All' || p.category === allPiecesCategory;
+          const matchQ = !allPiecesQuery || p.name.toLowerCase().includes(allPiecesQuery.toLowerCase());
+          return matchCat && matchQ;
+        });
+        if (allPiecesSort === 'low') items = [...items].sort((a, b) => a.priceNum - b.priceNum);
+        if (allPiecesSort === 'high') items = [...items].sort((a, b) => b.priceNum - a.priceNum);
+
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-base font-extrabold tracking-tight" style="color: ${theme.primary};">All Pieces</h4>
+              <span class="text-xs font-bold text-charcoal-muted tabular-nums">${items.length} products</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" value="${allPiecesQuery}" oninput="allPiecesQuery=this.value; renderStorefrontBody();" placeholder="Search boutique pieces..." class="flex-1 rounded-xl border border-cream-border bg-white px-3 py-1.5 text-xs text-charcoal outline-none" />
+              <select onchange="allPiecesSort=this.value; renderStorefrontBody();" class="rounded-xl border border-cream-border bg-white px-2.5 py-1.5 text-xs font-semibold text-charcoal outline-none">
+                <option value="featured" ${allPiecesSort==='featured'?'selected':''}>Sort: Featured</option>
+                <option value="low" ${allPiecesSort==='low'?'selected':''}>Price: Low to High</option>
+                <option value="high" ${allPiecesSort==='high'?'selected':''}>Price: High to Low</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              ${['All', 'Shirting', 'Trousers', 'Outerwear'].map(cat => `
+                <button type="button" onclick="allPiecesCategory='${cat}'; renderStorefrontBody();" class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer ${allPiecesCategory===cat ? 'text-white' : 'bg-white border border-cream-border text-charcoal'}" style="${allPiecesCategory===cat ? 'background-color:'+theme.primary+';' : ''}">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+            <div class="${prodGridCls}">
+              ${items.map(p => renderProductCard(p)).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 5. BRANCHES TAB (Overview + Detail)
+      if (activeStoreTab === 'branches') {
+        if (activeBranchId) {
+          const b = branches.find(item => item.id === activeBranchId) || branches[0];
+          body.innerHTML = `
+            <div class="space-y-4">
+              <button type="button" onclick="setStoreTab('branches')" class="inline-flex items-center gap-1 text-xs font-bold cursor-pointer" style="color: ${theme.primary};">
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                <span>Back to Our Boutiques</span>
+              </button>
+              <div class="rounded-xl bg-white border border-cream-border p-4 space-y-3">
+                <h4 class="text-base font-extrabold" style="color: ${theme.primary};">${b.name}</h4>
+                <div class="space-y-1.5 text-xs text-charcoal">
+                  <p class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-charcoal-muted">location_on</span><span>${b.address}</span></p>
+                  <p class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-charcoal-muted">schedule</span><span>${b.hours}</span></p>
+                  <p class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-charcoal-muted">call</span><span class="tabular-nums">${b.phone}</span></p>
+                </div>
+                <div class="p-3 rounded-lg bg-cream/60 border border-cream-border text-xs space-y-1">
+                  <p class="font-bold text-charcoal">Services &amp; Stock</p>
+                  <p class="text-charcoal-muted">${b.services}</p>
+                  <p class="text-[11px] text-charcoal-muted pt-1">${b.notes}</p>
+                </div>
+                <button type="button" class="w-full py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer" style="background-color: ${theme.primary};">Get Directions</button>
+              </div>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div class="space-y-3">
+              <div>
+                <h4 class="text-base font-extrabold tracking-tight" style="color: ${theme.primary};">Our Boutiques</h4>
+                <p class="text-xs text-charcoal-muted">Visit our physical atelier locations for in-store fitting and styling.</p>
+              </div>
+              <div class="${colGridCls}">
+                ${branches.map(b => `
+                  <article class="rounded-xl bg-white border border-cream-border p-3.5 space-y-2.5 shadow-xs">
+                    <h5 class="text-xs font-extrabold text-charcoal">${b.name}</h5>
+                    <div class="space-y-1 text-[11px] text-charcoal-muted">
+                      <p class="flex items-start gap-1.5"><span class="material-symbols-outlined text-[14px] shrink-0 mt-0.5">location_on</span><span>${b.address}</span></p>
+                      <p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] shrink-0">schedule</span><span>${b.hours}</span></p>
+                      <p class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] shrink-0">call</span><span class="tabular-nums">${b.phone}</span></p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                      <button type="button" onclick="openBranch('${b.id}')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold text-white cursor-pointer" style="background-color: ${theme.primary};">Branch Details</button>
+                      <button type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border border-cream-border text-charcoal cursor-pointer">Directions</button>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function renderEditorProducts() {
+      const container = document.getElementById('editor-product-list');
+      container.innerHTML = catalogProducts.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-cream-border bg-white">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${p.img}" alt="${p.name}" class="w-10 h-10 rounded-lg object-cover border border-cream-border shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-charcoal truncate">${p.name}</p>
+              <p class="text-[11px] text-charcoal-muted tabular-nums">${p.price} • ${p.branch}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="moveProduct(${idx}, -1)" title="Move Up" class="p-1 rounded hover:bg-cream text-charcoal-muted cursor-pointer">
+              <span class="material-symbols-outlined text-[15px]">arrow_upward</span>
+            </button>
+            <button type="button" onclick="toggleFeature(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${p.featured ? 'bg-mint-soft text-mint-dark border border-mint-container' : 'bg-cream text-charcoal-muted border border-cream-border'}">
+              ${p.featured ? 'Featured' : 'Hidden'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveProduct(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= catalogProducts.length) return;
+      const tmp = catalogProducts[idx];
+      catalogProducts[idx] = catalogProducts[target];
+      catalogProducts[target] = tmp;
+      renderEditorProducts();
+      renderStorefrontBody();
+    }
+
+    function toggleFeature(idx) {
+      catalogProducts[idx].featured = !catalogProducts[idx].featured;
+      renderEditorProducts();
+      renderStorefrontBody();
+    }
+
+    function renderEditorCollections() {
+      const container = document.getElementById('editor-collection-list');
+      container.innerHTML = collections.map((c, idx) => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-cream-border bg-white">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${c.cover}" alt="${c.name}" class="w-10 h-10 rounded-lg object-cover border border-cream-border shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-charcoal truncate">${c.name}</p>
+              <p class="text-[11px] text-charcoal-muted">${c.productIds.length} items • ${c.status}</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleCollectionStatus(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer shrink-0 ${c.status === 'Published' ? 'bg-plum-tint text-plum border border-plum-border' : 'bg-cream text-charcoal-muted border border-cream-border'}">
+            ${c.status}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCollectionStatus(idx) {
+      collections[idx].status = collections[idx].status === 'Published' ? 'Draft' : 'Published';
+      renderEditorCollections();
+      renderStorefrontBody();
+    }
+
+    function createCollection() {
+      collections.unshift({
+        id: 'c' + (collections.length + 1),
+        name: 'Weekend Linen Capsule',
+        desc: 'Lightweight seasonal pieces curated from catalog.',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAZpVCkTerV6x-SocE1kO_jEsjCC8Lh4zLhP9TFUmEtFC1-UWQWSUMOk-LddkpYVuHCyLJ4RlUEAr18cZPGnlxBaekm55UKgjJ9bkAT2yenDDSg_xNFFfO6Zg9C8SK6LBAdyfJljjoUJ8AKDDdYDd0rnro01vlpFDLDucdCxG0CG2xgdjNULN0-pMEbC0OUOyvwP8S5TwHiSunzMMZhcP1DaF7QeQpw-0tfxlcdcLF3vVvBfQ',
+        productIds: ['p1', 'p2'],
+        status: 'Published'
+      });
+      renderEditorCollections();
+      renderStorefrontBody();
+    }
+
+    function setPreviewMode(mode) {
+      previewMode = mode;
+      const frame = document.getElementById('storefront-preview-frame');
+      const dBtn = document.getElementById('prev-btn-desktop');
+      const mBtn = document.getElementById('prev-btn-mobile');
+      const statusbar = document.getElementById('mobile-device-statusbar');
+      const homebar = document.getElementById('mobile-device-homebar');
+      const deskChrome = document.getElementById('prev-desktop-chrome');
+      const mobHeader = document.getElementById('prev-mobile-header');
+      const idBlock = document.getElementById('prev-identity-block');
+      const idRow = document.getElementById('prev-identity-row');
+      const logoBox = document.getElementById('prev-logo-box');
+      const followBtn = document.getElementById('prev-follow-btn');
+      const coverWrap = document.getElementById('prev-cover-wrap');
+
+      if (mode === 'mobile') {
+        frame.className = 'w-[390px] max-w-full rounded-[32px] border-[6px] border-charcoal shadow-xl overflow-hidden transition-colors';
+        statusbar.classList.remove('hidden');
+        homebar.classList.remove('hidden');
+        deskChrome.classList.add('hidden');
+        mobHeader.classList.remove('hidden');
+        idBlock.className = 'px-4 pb-3 pt-3 bg-white border-b border-cream-border';
+        idRow.className = 'flex flex-col gap-3';
+        if (logoVisible) logoBox.classList.add('hidden');
+        followBtn.classList.add('w-full');
+        coverWrap.className = 'relative h-36 w-full overflow-hidden';
+        mBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-plum shadow-xs flex items-center gap-1.5 cursor-pointer';
+        dBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer';
+      } else {
+        frame.className = 'w-full rounded-xl border border-cream-border shadow-sm overflow-hidden transition-colors';
+        statusbar.classList.add('hidden');
+        homebar.classList.add('hidden');
+        deskChrome.classList.remove('hidden');
+        mobHeader.classList.add('hidden');
+        idBlock.className = 'px-5 pb-4 pt-4 bg-white border-b border-cream-border';
+        idRow.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        if (logoVisible) logoBox.classList.remove('hidden');
+        followBtn.classList.remove('w-full');
+        coverWrap.className = 'relative h-36 sm:h-44 w-full overflow-hidden';
+        dBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-plum shadow-xs flex items-center gap-1.5 cursor-pointer';
+        mBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer';
+      }
+      renderStorefrontBody();
+    }
+
+    function saveDraft() {
+      const toast = document.getElementById('draft-saved-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    function focusPreview() {
+      document.getElementById('live-preview-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function togglePublish() {
+      isPublished = !isPublished;
+      const badge = document.getElementById('pub-status-badge');
+      const dot = document.getElementById('pub-status-dot');
+      const txt = document.getElementById('pub-status-text');
+      const btnText = document.getElementById('btn-publish-text');
+      const hDot = document.getElementById('header-storefront-dot');
+      const hLabel = document.getElementById('header-storefront-label');
+
+      if (isPublished) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark text-[11px] font-bold border border-mint-container';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-mint-dark';
+        txt.textContent = 'Storefront: Published Live';
+        btnText.textContent = 'Unpublish Storefront';
+        hDot.className = 'w-2 h-2 rounded-full bg-mint-dark';
+        hLabel.textContent = 'Storefront • Published Live';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold border border-amber-200';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+        txt.textContent = 'Storefront: Unpublished Draft';
+        btnText.textContent = 'Publish Storefront';
+        hDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        hLabel.textContent = 'Draft Storefront • Unpublished';
+      }
+    }
+
+    renderLogoUploader();
+    renderCoverUploader();
+    renderEditorProducts();
+    renderEditorCollections();
+    renderStorefrontBody();
+  </script>
+
+
+</body></html>

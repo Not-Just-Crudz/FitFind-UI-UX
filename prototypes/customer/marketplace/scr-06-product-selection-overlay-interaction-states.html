@@ -1,0 +1,865 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind — SCR-06 Product Selection Overlay &amp; Interaction States</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              plum: '#422047',
+              'plum-dark': '#321836',
+              'plum-light': '#582b5f',
+              mint: '#8BE0C3',
+              'mint-light': '#e6f9f3',
+              'mint-dark': '#55b596',
+              cream: '#FEF9F1',
+              'cream-dark': '#F7F2EA',
+              charcoal: '#29212B',
+              'charcoal-muted': '#5E5263',
+              border: '#E8DFD3',
+              card: '#FFFFFF',
+              sand: '#EFE7DA'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          },
+          borderRadius: {
+            'custom': '10px',
+            'card': '12px',
+            'drawer': '16px'
+          },
+          boxShadow: {
+            'subtle': '0 2px 10px rgba(41, 33, 43, 0.05)',
+            'overlay': '0 20px 45px -10px rgba(66, 32, 71, 0.18), 0 8px 16px -6px rgba(41, 33, 43, 0.08)',
+            'card-hover': '0 10px 24px -4px rgba(66, 32, 71, 0.1)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F7F2EA;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D8CFBF;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #422047;
+    }
+    .tab-active {
+      background-color: #422047;
+      color: #FEF9F1;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #5E5263;
+      border: 1px solid #E8DFD3;
+    }
+  </style>
+</head>
+<body class="p-6 md:p-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP HEADER / BOARD SPECIFICATION BAR -->
+  <header class="max-w-[1440px] mx-auto mb-10 pb-6 border-b border-brand-border">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-brand-plum text-brand-cream">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
+            SCR-06 TASK 05
+          </span>
+          <span class="text-xs uppercase tracking-widest font-bold text-brand-charcoal-muted">Standalone Component &amp; Interaction Showcase</span>
+          <span class="text-xs text-brand-charcoal-muted bg-brand-sand px-2.5 py-0.5 rounded font-mono">1440px Canvas Reference</span>
+        </div>
+        <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-plum">
+          Product Selection Overlay &amp; Interaction States
+        </h1>
+        <p class="text-brand-charcoal-muted text-sm mt-1 max-w-3xl">
+          Standalone catalog drawer &amp; selection overlays for the FitFind Outfit Builder. Illustrating context-aware category filtering (Top, Bottom, Shoes, Accessories), live variant configuration, replace safeguards, and graceful search/inventory edge states.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-card border border-brand-border shadow-subtle">
+          <div class="w-3.5 h-3.5 rounded-full bg-[#422047]"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-[#8BE0C3]"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-[#FEF9F1] border border-gray-300"></div>
+          <div class="w-3.5 h-3.5 rounded-full bg-[#29212B]"></div>
+          <span class="text-xs font-semibold text-brand-charcoal ml-1">Tokens Verified</span>
+        </div>
+        <a href="#interactive-sandbox" class="px-4 py-2.5 rounded-card bg-brand-plum text-brand-cream text-xs font-bold hover:bg-brand-plum-dark transition-all flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Jump to Interactive Drawer Sandbox
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto space-y-16">
+
+    <!-- ==========================================
+         SECTION A & C: MAIN PRODUCT SELECTION DRAWER OVERVIEW
+         ========================================== -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-brand-plum uppercase">Section A &amp; C</span>
+          <h2 class="text-2xl font-bold text-brand-charcoal">Main Product Selection Drawer Component (Default Browse)</h2>
+          <p class="text-xs text-brand-charcoal-muted">Clean 640px slide-out drawer architecture anchored to the right, showing catalog grid, search, filters &amp; item action buttons.</p>
+        </div>
+        <span class="text-xs bg-brand-mint/30 text-brand-plum font-semibold px-3 py-1 rounded-full">Slot-Targeted: Top Slot Active</span>
+      </div>
+
+      <!-- VISUAL CANVAS FOR THE SELECTION DRAWER (CONTAINED SHOWCASE) -->
+      <div class="bg-brand-sand/60 p-6 md:p-8 rounded-card border border-brand-border">
+        <div class="max-w-4xl mx-auto bg-white rounded-drawer border border-brand-border shadow-overlay overflow-hidden">
+          
+          <!-- DRAWER HEADER -->
+          <div class="px-6 py-5 border-b border-brand-border flex items-start justify-between bg-brand-cream">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-plum text-brand-cream">
+                  <svg class="w-3 h-3 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                  Layer Slot 01 • Top
+                </span>
+                <span class="text-xs text-brand-charcoal-muted">3 Curated Results Available</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-brand-plum">Choose an Item</h3>
+              <p class="text-xs text-brand-charcoal-muted">Select a tailored upper-body piece from independent menswear boutiques.</p>
+            </div>
+            <button class="p-2 rounded-full text-brand-charcoal-muted hover:text-brand-plum hover:bg-brand-sand transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+
+          <!-- SEARCH & COMPACT FILTER BAR (SECTION D) -->
+          <div class="px-6 py-3.5 bg-white border-b border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative flex-1">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-brand-charcoal-muted">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              </span>
+              <input type="text" placeholder="Search shirts, linen, overshirts by name..." value class="w-full pl-9 pr-3 py-2 text-xs rounded-custom border border-brand-border bg-brand-cream/40 focus:outline-none focus:ring-1 focus:ring-brand-plum focus:bg-white text-brand-charcoal placeholder-brand-charcoal-muted/70">
+            </div>
+            <div class="flex items-center gap-2">
+              <select class="text-xs border border-brand-border rounded-custom px-2.5 py-2 bg-white text-brand-charcoal focus:outline-none focus:ring-1 focus:ring-brand-plum">
+                <option>All Ateliers (3)</option>
+                <option>Northline Studio (Zamalek)</option>
+                <option>District Menswear (Maadi)</option>
+                <option>Form &amp; Fabric (New Cairo)</option>
+              </select>
+              <select class="text-xs border border-brand-border rounded-custom px-2.5 py-2 bg-white text-brand-charcoal focus:outline-none focus:ring-1 focus:ring-brand-plum">
+                <option>Sort: Curated</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PRODUCT BROWSING GRID (SECTION C: TOPS) -->
+          <div class="p-6 bg-brand-cream/30 max-h-[500px] overflow-y-auto custom-scroll">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+              <!-- Product 1: Classic Linen Shirt (Northline Studio) -->
+              <div class="bg-white rounded-card border-2 border-brand-plum shadow-subtle p-3 flex flex-col justify-between relative group">
+                <div class="absolute top-4 left-4 z-10">
+                  <span class="bg-brand-mint text-brand-plum font-extrabold text-[10px] px-2 py-0.5 rounded-full tracking-wide uppercase">Selected</span>
+                </div>
+                <div>
+                  <div class="w-full h-48 rounded-custom bg-brand-cream-dark overflow-hidden mb-3 relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS" alt="Classic Linen Shirt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <div class="flex items-baseline justify-between mb-0.5">
+                    <span class="text-[11px] font-bold text-brand-plum uppercase tracking-wider">Northline Studio</span>
+                    <span class="text-xs font-mono font-bold text-brand-charcoal">EGP 950</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-brand-charcoal">Classic Linen Shirt</h4>
+                  <p class="text-[11px] text-brand-charcoal-muted mt-0.5 line-clamp-1">100% Normandy flax, relaxed spread collar.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-brand-border/60">
+                  <button class="w-full py-1.5 rounded-custom bg-brand-plum text-brand-cream text-xs font-bold flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Selected Item
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product 2: Oxford Cotton Shirt (District Menswear) -->
+              <div class="bg-white rounded-card border border-brand-border hover:border-brand-plum/50 shadow-subtle p-3 flex flex-col justify-between group transition-all">
+                <div>
+                  <div class="w-full h-48 rounded-custom bg-brand-cream-dark overflow-hidden mb-3 relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZKOvvDE0av0q4O7EYEsVArNntfBvzzrAIZr2CC4IWx2D5e28At8On_ll6FEWZ0iOwv_zOz9oPkDf51RjrLYpnSPp1LjAyhO-0ngHJy4bcXuKIzMqS1vzh2AWbF-mfpusKohNlTNeIJu0y2VkzdLoCLWam17pkWYWvn9THdUcPs9kHRc36UwebgmPSmVxW_5KHa05oyB2INSt61itMJPoLsjXCI0Rr3HgyFnAYdgic" alt="Oxford Cotton Shirt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <div class="flex items-baseline justify-between mb-0.5">
+                    <span class="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">District Menswear</span>
+                    <span class="text-xs font-mono font-bold text-brand-charcoal">EGP 1,100</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-brand-charcoal">Oxford Cotton Shirt</h4>
+                  <p class="text-[11px] text-brand-charcoal-muted mt-0.5 line-clamp-1">Washed sage olive, button-down collar.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-brand-border/60">
+                  <button class="w-full py-1.5 rounded-custom border border-brand-border text-brand-plum hover:bg-brand-plum hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+                    Select This Item
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product 3: Minimal Polo Shirt (Form & Fabric) -->
+              <div class="bg-white rounded-card border border-brand-border hover:border-brand-plum/50 shadow-subtle p-3 flex flex-col justify-between group transition-all">
+                <div>
+                  <div class="w-full h-48 rounded-custom bg-brand-cream-dark overflow-hidden mb-3 relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUCWiCas-9gbyMSXTo_UOyfKIxl1VkWA3Inkg2RFzbjambEJdfEirmGdrBr5WfUefbVtVhq2vYwtvcq77cJG5aGEH5DuQwmj6K8bkNTFKJjyPFUyLBjvCm2neAbArERPm18ZMLEvhY92FUGcXp2wmkbXF7sHpYC7hARp6CGkf8Uxb8SkDIaxKsU47pUDcwrUyjttEebEmZ_FTyXSqaUHnHhZa4HNMSsqhGS2dhTuU" alt="Minimal Structured Overshirt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <div class="flex items-baseline justify-between mb-0.5">
+                    <span class="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Form &amp; Fabric</span>
+                    <span class="text-xs font-mono font-bold text-brand-charcoal">EGP 780</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-brand-charcoal">Minimal Structured Polo</h4>
+                  <p class="text-[11px] text-brand-charcoal-muted mt-0.5 line-clamp-1">Dark navy cotton twill, horn buttons.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-brand-border/60">
+                  <button class="w-full py-1.5 rounded-custom border border-brand-border text-brand-plum hover:bg-brand-plum hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+                    Select This Item
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- DRAWER FOOTER / CONFIRMATION BAR -->
+          <div class="px-6 py-4 bg-white border-t border-brand-border flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-custom bg-brand-cream-dark overflow-hidden flex-shrink-0 border border-brand-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS" alt="Active Choice" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="text-[11px] font-bold text-brand-plum">Ready to Add: <span class="font-normal text-brand-charcoal">Classic Linen Shirt (Beige / L)</span></div>
+                <div class="text-[10px] text-brand-charcoal-muted">Target Slot: Layer 01 (Top) • EGP 950</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="px-4 py-2 rounded-custom border border-brand-border text-xs font-semibold text-brand-charcoal hover:bg-brand-cream transition-colors">
+                Cancel
+              </button>
+              <button class="px-5 py-2 rounded-custom bg-brand-plum text-brand-cream text-xs font-bold hover:bg-brand-plum-dark transition-all flex items-center gap-1.5 shadow-sm">
+                <span>Add to Outfit</span>
+                <svg class="w-3.5 h-3.5 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         SECTION B: CATEGORY CONTEXTS (B1–B4)
+         ========================================== -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-brand-plum uppercase">Section B</span>
+          <h2 class="text-2xl font-bold text-brand-charcoal">Category Context Headers (B1–B4)</h2>
+          <p class="text-xs text-brand-charcoal-muted">Slot-aware query dispatch: Each layer slot triggers a dedicated filtered drawer state preventing cross-category misplacement.</p>
+        </div>
+        <span class="text-xs font-mono bg-white border border-brand-border px-3 py-1 rounded text-brand-charcoal">4 Distinct Context Envelopes</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- B1: Top Selection -->
+        <div class="bg-white rounded-card border-2 border-brand-plum p-4 shadow-subtle relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-7 h-7 rounded-full bg-brand-plum text-brand-mint flex items-center justify-center text-xs font-bold">01</span>
+            <span class="text-[10px] font-bold bg-brand-plum text-brand-cream px-2 py-0.5 rounded-full uppercase">Target: Top</span>
+          </div>
+          <h4 class="text-base font-extrabold text-brand-plum mb-0.5">Choose a Top</h4>
+          <p class="text-xs text-brand-charcoal-muted mb-3">Select shirts, knits, or unconstructed jackets for upper drape.</p>
+          <div class="p-2.5 rounded-custom bg-brand-cream border border-brand-border/80 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-brand-charcoal">Filter applied:</span>
+            <span class="text-[11px] font-mono font-bold text-brand-plum bg-white px-2 py-0.5 rounded border border-brand-border">category=top</span>
+          </div>
+        </div>
+
+        <!-- B2: Bottom Selection -->
+        <div class="bg-white rounded-card border border-brand-border p-4 shadow-subtle hover:border-brand-plum/40 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-7 h-7 rounded-full bg-brand-sand text-brand-plum flex items-center justify-center text-xs font-bold">02</span>
+            <span class="text-[10px] font-bold bg-brand-sand text-brand-plum px-2 py-0.5 rounded-full uppercase">Target: Bottom</span>
+          </div>
+          <h4 class="text-base font-extrabold text-brand-plum mb-0.5">Choose Bottoms</h4>
+          <p class="text-xs text-brand-charcoal-muted mb-3">Select tailored trousers, chinos, or pleated wool trousers.</p>
+          <div class="p-2.5 rounded-custom bg-brand-cream border border-brand-border/80 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-brand-charcoal">Filter applied:</span>
+            <span class="text-[11px] font-mono font-bold text-brand-plum bg-white px-2 py-0.5 rounded border border-brand-border">category=bottom</span>
+          </div>
+        </div>
+
+        <!-- B3: Shoes Selection -->
+        <div class="bg-white rounded-card border border-brand-border p-4 shadow-subtle hover:border-brand-plum/40 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-7 h-7 rounded-full bg-brand-sand text-brand-plum flex items-center justify-center text-xs font-bold">03</span>
+            <span class="text-[10px] font-bold bg-brand-sand text-brand-plum px-2 py-0.5 rounded-full uppercase">Target: Shoes</span>
+          </div>
+          <h4 class="text-base font-extrabold text-brand-plum mb-0.5">Choose Shoes</h4>
+          <p class="text-xs text-brand-charcoal-muted mb-3">Select minimal calfskin sneakers, loafers, or Chelsea boots.</p>
+          <div class="p-2.5 rounded-custom bg-brand-cream border border-brand-border/80 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-brand-charcoal">Filter applied:</span>
+            <span class="text-[11px] font-mono font-bold text-brand-plum bg-white px-2 py-0.5 rounded border border-brand-border">category=footwear</span>
+          </div>
+        </div>
+
+        <!-- B4: Accessories Selection -->
+        <div class="bg-white rounded-card border border-brand-border p-4 shadow-subtle hover:border-brand-plum/40 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-7 h-7 rounded-full bg-brand-sand text-brand-plum flex items-center justify-center text-xs font-bold">04</span>
+            <span class="text-[10px] font-bold bg-brand-sand text-brand-plum px-2 py-0.5 rounded-full uppercase">Target: Accessories</span>
+          </div>
+          <h4 class="text-base font-extrabold text-brand-plum mb-0.5">Choose Accessories</h4>
+          <p class="text-xs text-brand-charcoal-muted mb-3">Select Italian leather belts, minimal watches, or sunglasses.</p>
+          <div class="p-2.5 rounded-custom bg-brand-cream border border-brand-border/80 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-brand-charcoal">Filter applied:</span>
+            <span class="text-[11px] font-mono font-bold text-brand-plum bg-white px-2 py-0.5 rounded border border-brand-border">category=accessory</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         SECTIONS E, F & G: PRODUCT PREVIEW & LIVE VARIANT SELECTION (COLOR & SIZE)
+         ========================================== -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-brand-plum uppercase">Sections E, F &amp; G</span>
+          <h2 class="text-2xl font-bold text-brand-charcoal">Selected Product Preview &amp; Variant Selector (CMP-TRYON-VARIANTS)</h2>
+          <p class="text-xs text-brand-charcoal-muted">Focused selection card: Inspect item drape, choose active color swatches and verified sizes before confirming slot injection.</p>
+        </div>
+        <span class="text-xs bg-brand-plum text-brand-cream font-bold px-3 py-1 rounded">Pre-Confirmation View</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white p-6 md:p-8 rounded-card border border-brand-border shadow-subtle">
+        
+        <!-- LARGE PREVIEW IMAGE -->
+        <div class="lg:col-span-5 bg-brand-cream-dark rounded-card p-4 flex flex-col items-center justify-center border border-brand-border">
+          <div class="w-full h-80 rounded-custom overflow-hidden relative shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS" alt="Classic Linen Shirt in Normandy Beige" class="w-full h-full object-cover">
+            <span class="absolute bottom-3 left-3 bg-brand-plum/90 backdrop-blur-sm text-brand-cream text-[10px] font-mono px-2.5 py-1 rounded">
+              Northline Studio Atelier • Zamalek
+            </span>
+          </div>
+          <div class="flex items-center justify-center gap-2 mt-3">
+            <span class="w-2 h-2 rounded-full bg-brand-plum"></span>
+            <span class="w-2 h-2 rounded-full bg-brand-border"></span>
+            <span class="w-2 h-2 rounded-full bg-brand-border"></span>
+            <span class="text-[11px] text-brand-charcoal-muted ml-1">Photo 1 of 3 (Main Drape)</span>
+          </div>
+        </div>
+
+        <!-- PRODUCT DETAILS & VARIANT PICKERS -->
+        <div class="lg:col-span-7 flex flex-col justify-between pl-0 lg:pl-4">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Northline Studio</span>
+                <h3 class="text-2xl font-black text-brand-charcoal mt-0.5">Classic Linen Shirt</h3>
+                <p class="text-xs text-brand-charcoal-muted">100% Normandy Flax Linen • Relaxed Spread Collar</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-brand-charcoal-muted">Boutique Retail</span>
+                <div class="text-2xl font-black font-mono text-brand-plum">EGP 950</div>
+              </div>
+            </div>
+
+            <!-- VARIANT SELECTION (COLOR SWATCHES) -->
+            <div class="my-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-brand-charcoal uppercase tracking-wider">Color: <span class="text-brand-plum font-extrabold">Normandy Beige</span></span>
+                <span class="text-[11px] text-brand-mint-dark font-semibold">In Stock at Zamalek Flagship</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <!-- Color 1 (Selected) -->
+                <button class="flex items-center gap-2 px-3 py-1.5 rounded-custom border-2 border-brand-plum bg-brand-cream text-xs font-bold text-brand-plum">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#E4D7C5] border border-gray-400"></span>
+                  Normandy Beige
+                </button>
+                <!-- Color 2 -->
+                <button class="flex items-center gap-2 px-3 py-1.5 rounded-custom border border-brand-border bg-white text-xs font-medium text-brand-charcoal hover:border-brand-plum/50">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#FFFFFF] border border-gray-300"></span>
+                  Chalk Ecru
+                </button>
+                <!-- Color 3 (Depleted) -->
+                <button disabled class="flex items-center gap-2 px-3 py-1.5 rounded-custom border border-dashed border-gray-300 bg-gray-50 text-xs text-gray-400 cursor-not-allowed line-through">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#3D4856] opacity-40"></span>
+                  Midnight Navy
+                </button>
+              </div>
+            </div>
+
+            <!-- VARIANT SELECTION (SIZES) -->
+            <div class="mb-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-brand-charcoal uppercase tracking-wider">Size: <span class="text-brand-plum font-extrabold">L (Relaxed Fit)</span></span>
+                <span class="text-[11px] text-brand-charcoal-muted underline cursor-pointer">FitFind Size Guide</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="w-10 h-10 rounded-custom border border-brand-border bg-white text-xs font-semibold text-brand-charcoal hover:border-brand-plum">S</button>
+                <button class="w-10 h-10 rounded-custom border border-brand-border bg-white text-xs font-semibold text-brand-charcoal hover:border-brand-plum">M</button>
+                <button class="w-10 h-10 rounded-custom border-2 border-brand-plum bg-brand-plum text-brand-cream text-xs font-extrabold shadow-sm">L</button>
+                <button class="w-10 h-10 rounded-custom border border-brand-border bg-white text-xs font-semibold text-brand-charcoal hover:border-brand-plum">XL</button>
+                <button disabled class="w-10 h-10 rounded-custom border border-dashed border-gray-300 bg-gray-50 text-xs text-gray-300 cursor-not-allowed line-through">XXL</button>
+              </div>
+            </div>
+
+            <!-- VALIDATION CALLOUT -->
+            <div class="p-3 bg-brand-mint-light rounded-custom border border-brand-mint/60 flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-brand-mint-dark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span class="text-xs text-brand-charcoal font-medium">Ready for Outfit Builder • Normandy Beige (Size L) confirmed available for Layer 01.</span>
+            </div>
+          </div>
+
+          <!-- ACTIONS BAR (SECTION H) -->
+          <div class="pt-5 mt-4 border-t border-brand-border flex items-center justify-between">
+            <button class="text-xs font-semibold text-brand-charcoal-muted hover:text-brand-plum flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+              Back to Tops Grid
+            </button>
+            <div class="flex items-center gap-3">
+              <button class="px-4 py-2 text-xs font-bold text-brand-charcoal rounded-custom hover:bg-brand-cream border border-brand-border">
+                Cancel
+              </button>
+              <button class="px-6 py-2.5 rounded-custom bg-brand-plum text-brand-cream text-xs font-extrabold hover:bg-brand-plum-dark transition-all flex items-center gap-2 shadow-sm">
+                <span>Add to Outfit</span>
+                <svg class="w-4 h-4 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         SECTION I: REPLACEMENT CONFIRMATION SCENARIO (MODAL DIALOG)
+         ========================================== -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-brand-plum uppercase">Section I</span>
+          <h2 class="text-2xl font-bold text-brand-charcoal">Replacement Scenario (Non-Destructive Confirmation)</h2>
+          <p class="text-xs text-brand-charcoal-muted">When a customer picks an item for a layer that already contains a garment, FitFind intercepts with an isolated confirmation dialog.</p>
+        </div>
+        <span class="text-xs font-mono bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded font-bold">Safety Intercept Dialog</span>
+      </div>
+
+      <div class="bg-brand-sand/40 p-6 md:p-8 rounded-card border border-brand-border flex items-center justify-center">
+        <!-- MODAL CARD ITSELF (CMP-TRYON-REPLACE-DIALOG) -->
+        <div class="max-w-md w-full bg-white rounded-drawer border border-brand-border shadow-overlay p-6 relative">
+          
+          <button class="absolute top-4 right-4 text-brand-charcoal-muted hover:text-brand-plum">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-brand-plum/10 text-brand-plum flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-brand-plum">Replace Current Top?</h3>
+              <p class="text-xs text-brand-charcoal-muted">Slot 01 (Top) is currently occupied in your outfit.</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-brand-charcoal-muted mb-4 leading-relaxed">
+            Adding this item will replace the current garment in your <strong>Top slot</strong>. Your remaining items (Bottoms, Shoes, Accessories) will remain completely untouched.
+          </p>
+
+          <!-- SIDE-BY-SIDE REPLACEMENT MATRIX -->
+          <div class="bg-brand-cream p-3 rounded-card border border-brand-border mb-5 flex items-center justify-between gap-3">
+            <!-- Current Item -->
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-custom bg-white border border-brand-border overflow-hidden flex-shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS" alt="Current Shirt" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <span class="text-[9px] uppercase tracking-wider text-brand-charcoal-muted block font-bold">Current</span>
+                <span class="text-xs font-bold text-brand-charcoal block line-clamp-1">Classic Linen Shirt</span>
+              </div>
+            </div>
+
+            <!-- Arrow -->
+            <svg class="w-4 h-4 text-brand-plum flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+
+            <!-- New Proposed Item -->
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-custom bg-white border-2 border-brand-plum overflow-hidden flex-shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZKOvvDE0av0q4O7EYEsVArNntfBvzzrAIZr2CC4IWx2D5e28At8On_ll6FEWZ0iOwv_zOz9oPkDf51RjrLYpnSPp1LjAyhO-0ngHJy4bcXuKIzMqS1vzh2AWbF-mfpusKohNlTNeIJu0y2VkzdLoCLWam17pkWYWvn9THdUcPs9kHRc36UwebgmPSmVxW_5KHa05oyB2INSt61itMJPoLsjXCI0Rr3HgyFnAYdgic" alt="New Shirt" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <span class="text-[9px] uppercase tracking-wider text-brand-plum block font-extrabold">New Choice</span>
+                <span class="text-xs font-bold text-brand-plum block line-clamp-1">Oxford Cotton Shirt</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5">
+            <button class="px-4 py-2 rounded-custom border border-brand-border text-xs font-bold text-brand-charcoal hover:bg-brand-cream transition-colors">
+              Keep Current Item
+            </button>
+            <button class="px-4 py-2 rounded-custom bg-brand-plum text-brand-cream text-xs font-extrabold hover:bg-brand-plum-dark transition-all flex items-center gap-1.5 shadow-sm">
+              <span>Replace Item</span>
+              <svg class="w-3.5 h-3.5 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         SECTION J: EMPTY & ERROR STATES (J1–J5)
+         ========================================== -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-brand-plum uppercase">Section J</span>
+          <h2 class="text-2xl font-bold text-brand-charcoal">Drawer Empty, Validation &amp; Error States (J1–J5)</h2>
+          <p class="text-xs text-brand-charcoal-muted">Resilient feedback states: clear recovery actions without breaking the customer&#39;s lookbook or dropping other layer slots.</p>
+        </div>
+        <span class="text-xs font-mono bg-white border border-brand-border px-3 py-1 rounded text-brand-charcoal">Edge Case Matrix</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+
+        <!-- J1: No Products Found (Search Zero State) -->
+        <div class="bg-white rounded-card border border-brand-border p-4 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-full bg-brand-sand text-brand-plum flex items-center justify-center text-xs mb-3 font-bold">
+              J1
+            </div>
+            <h4 class="text-sm font-extrabold text-brand-plum mb-1">No Search Matches</h4>
+            <p class="text-xs text-brand-charcoal-muted mb-4">&#34;No products match your search query: &#39;Cashmere Blazer&#39;.&#34;</p>
+          </div>
+          <button class="w-full py-1.5 text-xs font-bold bg-brand-cream border border-brand-border rounded-custom text-brand-plum hover:bg-brand-plum hover:text-white transition-colors">
+            Clear Search Filter
+          </button>
+        </div>
+
+        <!-- J2: Category Empty -->
+        <div class="bg-white rounded-card border border-brand-border p-4 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-full bg-brand-sand text-brand-plum flex items-center justify-center text-xs mb-3 font-bold">
+              J2
+            </div>
+            <h4 class="text-sm font-extrabold text-brand-plum mb-1">Category Empty</h4>
+            <p class="text-xs text-brand-charcoal-muted mb-4">&#34;No items are currently listed in this category across active ateliers.&#34;</p>
+          </div>
+          <button class="w-full py-1.5 text-xs font-bold bg-brand-cream border border-brand-border rounded-custom text-brand-plum hover:bg-brand-plum hover:text-white transition-colors">
+            Browse All Menswear
+          </button>
+        </div>
+
+        <!-- J3: Product Unavailable -->
+        <div class="bg-white rounded-card border border-brand-border p-4 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-full bg-red-100 text-red-700 flex items-center justify-center text-xs mb-3 font-bold">
+              J3
+            </div>
+            <h4 class="text-sm font-extrabold text-red-900 mb-1">Product Depleted</h4>
+            <p class="text-xs text-brand-charcoal-muted mb-4">&#34;This specific variant is currently out of stock at all verified boutique racks.&#34;</p>
+          </div>
+          <button disabled class="w-full py-1.5 text-xs font-bold bg-gray-100 border border-gray-200 rounded-custom text-gray-400 cursor-not-allowed">
+            Selection Disabled
+          </button>
+        </div>
+
+        <!-- J4: Product Data Failed to Load -->
+        <div class="bg-white rounded-card border border-brand-border p-4 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs mb-3 font-bold">
+              J4
+            </div>
+            <h4 class="text-sm font-extrabold text-brand-plum mb-1">Load Interrupted</h4>
+            <p class="text-xs text-brand-charcoal-muted mb-4">&#34;We couldn&#39;t load atelier products right now due to a network glitch.&#34;</p>
+          </div>
+          <button class="w-full py-1.5 text-xs font-bold bg-brand-plum text-brand-cream rounded-custom hover:bg-brand-plum-dark transition-colors flex items-center justify-center gap-1">
+            <svg class="w-3.5 h-3.5 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            Retry Catalog Sync
+          </button>
+        </div>
+
+        <!-- J5: Selection Validation Error -->
+        <div class="bg-white rounded-card border-2 border-brand-plum p-4 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-full bg-brand-plum text-brand-mint flex items-center justify-center text-xs mb-3 font-bold">
+              J5
+            </div>
+            <h4 class="text-sm font-extrabold text-brand-plum mb-1">Selection Incomplete</h4>
+            <p class="text-xs text-brand-charcoal-muted mb-4">&#34;Please select an available size to proceed with adding to Layer 01.&#34;</p>
+          </div>
+          <span class="inline-block text-center w-full py-1.5 text-[11px] font-bold text-brand-plum bg-brand-sand rounded-custom">
+            Size Choice Required
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         SECTION K: INTERACTIVE DRAWER SANDBOX CONTROLLER
+         ========================================== -->
+    <section id="interactive-sandbox" class="pt-8 border-t border-brand-border">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-brand-plum uppercase">Interactive Prototype Engine</span>
+          <h2 class="text-2xl font-bold text-brand-charcoal">Live Drawer Switcher Sandbox</h2>
+          <p class="text-xs text-brand-charcoal-muted">Click any category button below to simulate opening the Product Selection Overlay targeted to that specific outfit slot.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchCategory(&#39;top&#39;)" id="btn-top" class="px-3.5 py-2 rounded-custom text-xs font-extrabold transition-all tab-active flex items-center gap-1.5">
+            <span>👕 Layer 01: Top</span>
+          </button>
+          <button onclick="switchCategory(&#39;bottom&#39;)" id="btn-bottom" class="px-3.5 py-2 rounded-custom text-xs font-extrabold transition-all tab-inactive flex items-center gap-1.5">
+            <span>👖 Layer 02: Bottom</span>
+          </button>
+          <button onclick="switchCategory(&#39;shoes&#39;)" id="btn-shoes" class="px-3.5 py-2 rounded-custom text-xs font-extrabold transition-all tab-inactive flex items-center gap-1.5">
+            <span>👟 Layer 03: Shoes</span>
+          </button>
+          <button onclick="switchCategory(&#39;accessories&#39;)" id="btn-accessories" class="px-3.5 py-2 rounded-custom text-xs font-extrabold transition-all tab-inactive flex items-center gap-1.5">
+            <span>⌚ Layer 04: Accessories</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE SIMULATOR VIEWPORT -->
+      <div class="bg-white rounded-drawer border-2 border-brand-plum shadow-overlay p-6 md:p-8">
+        
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-brand-border">
+          <div>
+            <span id="sandbox-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-plum text-brand-cream inline-block mb-1">
+              Active Category: Tops
+            </span>
+            <h3 id="sandbox-title" class="text-xl font-black text-brand-plum">Choose a Top for Your Outfit</h3>
+            <p id="sandbox-desc" class="text-xs text-brand-charcoal-muted">Browsing independent menswear ateliers for upper-body layering pieces.</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-brand-charcoal-muted block">Simulated Outfit State</span>
+            <span class="text-xs font-mono font-bold text-brand-mint-dark bg-brand-mint-light px-2.5 py-1 rounded">Target Slot Locked</span>
+          </div>
+        </div>
+
+        <!-- DYNAMIC PRODUCTS CONTAINER (SWITCHES VIA JS) -->
+        <div id="sandbox-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div id="sandbox-toast" class="mt-6 p-4 rounded-custom bg-brand-cream border border-brand-border flex items-center justify-between hidden transition-all">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-brand-mint text-brand-plum flex items-center justify-center text-xs font-bold">✓</div>
+            <span id="toast-text" class="text-xs font-bold text-brand-charcoal">Item selected and confirmed for outfit layer!</span>
+          </div>
+          <button onclick="document.getElementById(&#39;sandbox-toast&#39;).classList.add(&#39;hidden&#39;)" class="text-xs text-brand-charcoal-muted hover:text-brand-plum underline">Dismiss</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER SPECIFICATION BAR -->
+  <footer class="max-w-[1440px] mx-auto mt-20 pt-6 border-t border-brand-border text-xs text-brand-charcoal-muted flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <span class="font-bold text-brand-plum">FitFind Design Board</span>
+      <span>•</span>
+      <span>SCR-06 Task 05 (Product Selection Overlay)</span>
+      <span>•</span>
+      <span>Desktop 1440px Reference</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span>Colors: Deep Plum (#422047), Mint (#8BE0C3), Warm Cream (#FEF9F1)</span>
+      <span>•</span>
+      <span>Typography: Manrope &amp; Alexandria</span>
+    </div>
+  </footer>
+
+  <!-- SCRIPT FOR LIVE SANDBOX INTERACTIVITY -->
+  <script>
+    const catalogData = {
+      top: {
+        badge: "Active Category: Tops",
+        title: "Choose a Top for Your Outfit",
+        desc: "Browsing independent menswear ateliers for upper-body layering pieces.",
+        products: [
+          {
+            name: "Classic Linen Shirt",
+            store: "Northline Studio (Zamalek)",
+            price: "EGP 950",
+            desc: "100% Normandy flax, relaxed spread collar in Normandy Beige.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS"
+          },
+          {
+            name: "Oxford Cotton Shirt",
+            store: "District Menswear (Maadi)",
+            price: "EGP 1,100",
+            desc: "Washed sage olive, button-down collar, tailored chest pocket.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrDZKOvvDE0av0q4O7EYEsVArNntfBvzzrAIZr2CC4IWx2D5e28At8On_ll6FEWZ0iOwv_zOz9oPkDf51RjrLYpnSPp1LjAyhO-0ngHJy4bcXuKIzMqS1vzh2AWbF-mfpusKohNlTNeIJu0y2VkzdLoCLWam17pkWYWvn9THdUcPs9kHRc36UwebgmPSmVxW_5KHa05oyB2INSt61itMJPoLsjXCI0Rr3HgyFnAYdgic"
+          },
+          {
+            name: "Minimal Polo Shirt",
+            store: "Form & Fabric (New Cairo)",
+            price: "EGP 780",
+            desc: "Dark navy cotton twill, horn buttons, structured collar.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrAUCWiCas-9gbyMSXTo_UOyfKIxl1VkWA3Inkg2RFzbjambEJdfEirmGdrBr5WfUefbVtVhq2vYwtvcq77cJG5aGEH5DuQwmj6K8bkNTFKJjyPFUyLBjvCm2neAbArERPm18ZMLEvhY92FUGcXp2wmkbXF7sHpYC7hARp6CGkf8Uxb8SkDIaxKsU47pUDcwrUyjttEebEmZ_FTyXSqaUHnHhZa4HNMSsqhGS2dhTuU"
+          }
+        ]
+      },
+      bottom: {
+        badge: "Active Category: Bottoms",
+        title: "Choose Bottoms for Your Outfit",
+        desc: "Tailored trousers, casual chinos, and pleated wool trousers from local cutters.",
+        products: [
+          {
+            name: "Tailored Chino Trousers",
+            store: "District Menswear (Maadi)",
+            price: "EGP 1,250",
+            desc: "Warm camel taupe wool blend, single pleat, medium rise.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY"
+          },
+          {
+            name: "Straight Fit Denim",
+            store: "Northline Studio (Zamalek)",
+            price: "EGP 1,400",
+            desc: "Raw selvedge Japanese denim, relaxed straight cut, mid-wash.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrCII7BSYjaMPfmYTkZwcUVeNLFEi0GvKSrwOU6xhWVssGzRqrjXwesRWTEcqxJTHCJf66zAWcbGXDFwweLR1zkVQdd4dOYIfX_I54G0UXjxH4S_6sCg7wI25rRAoCBac1qLd1STVFCcVX9p-zkDlK9pgGIcYRvEiyU2K2u9P8DC7Y5wjOmkfRT8Cpgny3k295GL0oiGwtAWDtwRhzpyXNkMewae-TvuSFGZTEkk1alO"
+          }
+        ]
+      },
+      shoes: {
+        badge: "Active Category: Shoes",
+        title: "Choose Footwear for Your Outfit",
+        desc: "Handcrafted calfskin sneakers, loafers, and minimal dress footwear.",
+        products: [
+          {
+            name: "Minimal Leather Sneakers",
+            store: "Form & Fabric (New Cairo)",
+            price: "EGP 1,850",
+            desc: "Chalk white Italian nappa leather, margom rubber sole.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrCrH1V2hoenT7mj6AHna0gU9zPlysNQHZ16Rv_uvnJtFbmPllLVs7HtnqWbvB_pUucluxBnK4vO7UEXb-5U5___IZ7n0FkG3e2Z-YTlVQeQpvBuZ3Od331InSPcktO_kTk53WMJzhC4_dcfqmErpicuEoESDTKiB8reB5rY8tj5oo-I3S-LUNyG2590z5Pcy0GbM2jRI8YDX09IZB1qD4KnTfH6gvWVIB-OGqDK3MOk"
+          },
+          {
+            name: "Classic Suede Loafers",
+            store: "Atelier No. 08 (Alexandria)",
+            price: "EGP 2,100",
+            desc: "Dark espresso calfskin suede, Goodyear welted sole.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrC6R7SuNqo2g-tdiPTzPpXvc3g3Z4OuEacEaUso8SLGzBvZ_qLTPxpV4S1zKX_2zr2rhkIRXpGo7jnUVEWCz1dOynB3H6i4SPW5hpEEG3LZQc74F2EpyvT96-ZsWtvbViGZPdJwMYc1IvCjatf8ihtR4X0DjJHHgPv_fdpoLhUq30Yi50LPQxZjLbvs3y4QYOA5KAgSmHivZ3Clxyve95hpsKBHSiZu10tZQG3a1r3j"
+          }
+        ]
+      },
+      accessories: {
+        badge: "Active Category: Accessories",
+        title: "Choose Accessories for Your Outfit",
+        desc: "Finishing menswear accents: full-grain leather belts, watches, and goods.",
+        products: [
+          {
+            name: "Cognac Leather Belt",
+            store: "Atelier No. 08 (Alexandria)",
+            price: "EGP 650",
+            desc: "Rich dark cognac Italian leather, solid brushed brass buckle.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrD-0IVbEWwK4QrORrkgB78FI_qoddW_G_7t9ecDUHCQnUfTL4LuU3r1RRLczguZ0gJUIDtP6ExvyCsJrYetFEmnMSuXAJfVt618Bn8k6FVzTU2yoRzkKI_aksTt3szSq-u5P8WiatDtHWXplNWUtkkEGBjn__EVWPTbHShtuOxvpppX1rXjBbVXjFKaa8tk3mJB65bOdGiYXdGjwr5YwE7GPQCw8EXCTDPPtKBbPTYx"
+          },
+          {
+            name: "Minimal Architectural Watch",
+            store: "Northline Studio (Zamalek)",
+            price: "EGP 1,500",
+            desc: "Stainless steel case, sapphire crystal, minimal black dial.",
+            img: "https://lh3.googleusercontent.com/aida/ALJJyrD1nwn87CxfddFaxDmu-9TP1GkVwvnBoxewmlFnkIuMVLbi26VAfjmXXfzMabcHMhg3NVB4urcd3FPsaBp0yC5xfkl6JA18knTldaOLDsp8s6z4bO8RqYZ3fh8pl3BcFyxuRBJbrsWgb3P8o3uyHpbrzps_gxYHiKN5bcBn2IejIIAAvOd_4C6Q57PW4eHUC1XA-xkMEHRJJ39000xRnx8PdGcUxudecpOGz-SS4Ds"
+          }
+        ]
+      }
+    };
+
+    function switchCategory(cat) {
+      // Toggle button styles
+      ['top', 'bottom', 'shoes', 'accessories'].forEach(c => {
+        const btn = document.getElementById(`btn-${c}`);
+        if (c === cat) {
+          btn.className = "px-3.5 py-2 rounded-custom text-xs font-extrabold transition-all tab-active flex items-center gap-1.5";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-custom text-xs font-extrabold transition-all tab-inactive flex items-center gap-1.5";
+        }
+      });
+
+      const data = catalogData[cat];
+      document.getElementById('sandbox-badge').innerText = data.badge;
+      document.getElementById('sandbox-title').innerText = data.title;
+      document.getElementById('sandbox-desc').innerText = data.desc;
+
+      const grid = document.getElementById('sandbox-grid');
+      grid.innerHTML = '';
+
+      data.products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = "bg-brand-cream/40 rounded-card border border-brand-border p-4 flex flex-col justify-between hover:shadow-card-hover transition-all group";
+        card.innerHTML = `
+          <div>
+            <div class="w-full h-48 rounded-custom bg-white border border-brand-border/60 overflow-hidden mb-3 relative">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="flex items-baseline justify-between mb-0.5">
+              <span class="text-[11px] font-bold text-brand-plum uppercase tracking-wider">${p.store}</span>
+              <span class="text-xs font-mono font-bold text-brand-charcoal">${p.price}</span>
+            </div>
+            <h4 class="text-sm font-bold text-brand-charcoal">${p.name}</h4>
+            <p class="text-xs text-brand-charcoal-muted mt-0.5">${p.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center gap-2">
+            <button onclick="confirmSelection('${p.name}', '${cat}')" class="w-full py-2 rounded-custom bg-brand-plum text-brand-cream text-xs font-bold hover:bg-brand-plum-dark transition-colors flex items-center justify-center gap-1.5">
+              <span>Select for Layer</span>
+              <svg class="w-3.5 h-3.5 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function confirmSelection(itemName, category) {
+      const toast = document.getElementById('sandbox-toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.innerHTML = `Confirmed: <strong>${itemName}</strong> assigned exclusively to <strong>${category.toUpperCase()}</strong> slot! Other outfit layers preserved.`;
+      toast.classList.remove('hidden');
+    }
+
+    // Initialize default view
+    switchCategory('top');
+  </script>
+
+
+
+</body></html>

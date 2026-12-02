@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-fixed":"#daeaa4","surface-tint":"#78517b","on-secondary-container":"#0a7058","surface-container-lowest":"#ffffff","outline-variant":"#d0c3cc","on-surface-variant":"#4d444c","secondary-fixed":"#9ef3d5","on-error":"#ffffff","on-primary":"#ffffff","inverse-on-surface":"#f5f0e8","inverse-primary":"#e6b7e8","surface-container-highest":"#e7e2da","primary":"#2b0a31","inverse-surface":"#32302b","surface-dim":"#ded9d2","secondary":"#006b54","on-background":"#1d1c17","on-primary-container":"#b286b4","error":"#ba1a1a","tertiary-container":"#263100","surface-variant":"#e7e2da","on-error-container":"#93000a","on-primary-fixed-variant":"#5e3962","background":"#fef9f1","surface-container-high":"#ece8e0","on-surface":"#1d1c17","primary-container":"#422047","outline":"#7e747d","secondary-container":"#9bf0d3","on-secondary-fixed-variant":"#00513f","on-tertiary-fixed-variant":"#3f4c17","on-tertiary-container":"#8c9b5d","on-secondary-fixed":"#002118","surface":"#fef9f1","surface-container":"#f2ede5","surface-bright":"#fef9f1","primary-fixed-dim":"#e6b7e8","on-tertiary-fixed":"#171e00","surface-container-low":"#f8f3eb","on-primary-fixed":"#2e0d34","on-tertiary":"#ffffff","primary-fixed":"#ffd5ff","tertiary":"#141b00","error-container":"#ffdad6","secondary-fixed-dim":"#82d7ba","on-secondary":"#ffffff","tertiary-fixed-dim":"#becd8b"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{gutter:"1rem",margin:"1.5rem","space-xl":"2rem","space-lg":"1.5rem","space-md":"1rem","space-sm":"0.5rem","space-xs":"0.25rem"},fontFamily:{"display-lg-mobile":["Manrope"],"label-lg":["Manrope"],"headline-lg":["Manrope"],"label-sm":["Manrope"],"body-md":["Manrope"],"body-lg":["Manrope"],"headline-lg-mobile":["Manrope"],"label-md":["Manrope"],"display-lg":["Manrope"],"body-sm":["Manrope"],"title-md":["Manrope"],"headline-sm":["Manrope"],"headline-md":["Manrope"]},fontSize:{"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"headline-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.025em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.005em",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.06)]"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-xs" data-path="explore-marketplace" href="#"><span class="font-headline-md text-headline-md text-primary tracking-tight font-bold">FitFind</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold uppercase tracking-wider ml-space-xs hidden sm:inline-block">Editorial</span></a><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-label-lg text-label-lg"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore-marketplace" href="#">Marketplace</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="curated-lookbooks" href="#">Lookbooks</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="boutiques" href="#">Boutiques</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="order-history" href="#">Orders &amp; Returns</a><a aria-current="page" class="transition-colors text-primary font-label-lg text-label-lg" data-path="write-verified-product-review" href="#">Fit Reviews</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center bg-surface-container-lowest rounded-lg px-space-md py-space-xs shadow-[0_1px_4px_rgba(41,33,43,0.04)]"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><span class="font-body-sm text-body-sm text-outline select-none">Search labels, fits, boutiques...</span></div><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors relative flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[22px]">bookmark</span></button><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors relative flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- Top Prototype Controller / Simulator Bar -->
+<section class="w-full bg-surface-container-high py-space-md shadow-sm">
+<div class="max-w-[1440px] mx-auto px-margin flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">tune</span> CMP-33 Modal Architecture
+          </span>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">
+            SCR-09 Multi-Retailer Concierge
+          </span>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+            Task 05: Write Verified Product Review
+          </span>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-surface-container-lowest text-outline font-label-sm text-label-sm">
+            Classification: FUTURE
+          </span>
+</div>
+<!-- Secondary Context Toggles -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest p-1 rounded-lg shadow-sm">
+<span class="font-label-sm text-label-sm text-outline px-space-xs">Purchase Context:</span>
+<button class="px-space-xs py-1 rounded font-label-sm text-label-sm bg-primary text-on-primary transition-all" id="toggle-res-8891" onclick="setContext(&#39;8891&#39;)">
+            #RES-8891 (In-Store Confirmed)
+          </button>
+<button class="px-space-xs py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container transition-all" id="toggle-res-8924" onclick="setContext(&#39;8924&#39;)">
+            #RES-8924 (Hold Active — Ineligible)
+          </button>
+</div>
+</div>
+<!-- State Selector Buttons -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold mr-space-xs">Interactive States:</span>
+<button class="state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all" id="btn-state-A" onclick="switchState(&#39;A&#39;)">
+          State A: Default Form
+        </button>
+<button class="state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" id="btn-state-B" onclick="switchState(&#39;B&#39;)">
+          State B: Rating Required
+        </button>
+<button class="state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" id="btn-state-C" onclick="switchState(&#39;C&#39;)">
+          State C: Submitting
+        </button>
+<button class="state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" id="btn-state-D" onclick="switchState(&#39;D&#39;)">
+          State D: Success
+        </button>
+<button class="state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" id="btn-state-E" onclick="switchState(&#39;E&#39;)">
+          State E: Network Failure
+        </button>
+<button class="state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" id="btn-state-F" onclick="switchState(&#39;F&#39;)">
+          State F: Already Reviewed
+        </button>
+<button class="state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all" id="btn-state-G" onclick="switchState(&#39;G&#39;)">
+          State G: Not Eligible
+        </button>
+</div>
+</div>
+</section>
+<!-- Central Canvas & Modal Stage -->
+<section class="w-full py-space-xl relative flex items-center justify-center min-h-[760px] px-margin bg-surface">
+<!-- Ambient Backdrop Layer representing the dimmed editorial boutique backdrop -->
+<div class="absolute inset-0 bg-primary/10 backdrop-blur-[2px] pointer-events-none"></div>
+<!-- CMP-33 Standard Standalone Modal -->
+<div class="relative w-full max-w-[620px] bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden z-10 flex flex-col my-auto transition-all">
+<!-- Modal Header -->
+<div class="p-space-lg bg-surface-container-lowest flex flex-col gap-space-xs relative">
+<div class="flex items-start justify-between gap-space-md">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">CMP-33 Client Review Interface</span>
+<h2 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Write a Product Review</h2>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" onclick="closeModalSimulation()" title="Close review modal" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Share authentic fit and garment feedback with fellow menswear collectors.
+        </p>
+<!-- Verified Purchase Badge Header -->
+<div class="mt-space-xs inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container self-start" id="verified-header-badge">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+<span class="font-label-sm text-label-sm font-semibold">Verified Purchase — Northline Studio counter checkout confirmed (Oct 21, 2024)</span>
+</div>
+</div>
+<!-- State B Validation Banner (Initially Hidden) -->
+<div class="hidden px-space-lg py-space-sm bg-error-container text-on-error-container flex items-center gap-space-sm" id="banner-state-B">
+<span class="material-symbols-outlined text-[20px] text-error">error</span>
+<div class="font-body-sm text-body-sm font-semibold">
+          Overall rating is required. Please select from 1 to 5 stars before submitting your review.
+        </div>
+</div>
+<!-- State E Network Failure Banner (Initially Hidden) -->
+<div class="hidden px-space-lg py-space-sm bg-error-container text-on-error-container flex items-center justify-between gap-space-sm" id="banner-state-E">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-error">cloud_off</span>
+<span class="font-body-sm text-body-sm">
+            Submission timed out (Gateway POS-504). Your drafted feedback is safely preserved.
+          </span>
+</div>
+<button class="px-space-sm py-0.5 rounded-lg bg-error text-on-error font-label-sm text-label-sm hover:opacity-90 transition-opacity" onclick="retrySubmission()">
+          Retry Sync
+        </button>
+</div>
+<!-- MAIN MODAL FORM CONTAINER (States A, B, C, E) -->
+<div class="p-space-lg flex flex-col gap-space-md" id="modal-form-view">
+<!-- Section 1: Compact Purchased Product Summary -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center gap-space-md">
+<div class="w-16 h-20 rounded-lg overflow-hidden bg-surface-container-highest shrink-0 shadow-sm relative">
+<img alt="Structured Cotton Overshirt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAUCWiCas-9gbyMSXTo_UOyfKIxl1VkWA3Inkg2RFzbjambEJdfEirmGdrBr5WfUefbVtVhq2vYwtvcq77cJG5aGEH5DuQwmj6K8bkNTFKJjyPFUyLBjvCm2neAbArERPm18ZMLEvhY92FUGcXp2wmkbXF7sHpYC7hARp6CGkf8Uxb8SkDIaxKsU47pUDcwrUyjttEebEmZ_FTyXSqaUHnHhZa4HNMSsqhGS2dhTuU">
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wider">Northline Studio — Cairo Nasr City Boutique</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">#RES-8891-POS</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold truncate">Structured Cotton Overshirt</h3>
+<div class="flex flex-wrap items-center gap-space-xs mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span>Dark Navy</span>
+<span>•</span>
+<span class="font-semibold text-on-surface">Size M</span>
+<span>•</span>
+<span>Qty 1</span>
+<span>•</span>
+<span class="text-primary font-semibold">EGP 1,200</span>
+</div>
+<div class="inline-flex items-center gap-1 text-[11px] text-secondary font-semibold mt-1">
+<span class="material-symbols-outlined text-[13px]">receipt_long</span>
+              Verified In-Store Counter Purchase
+            </div>
+</div>
+</div>
+<!-- Section 2: Overall Product Rating (Required) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-primary font-semibold flex items-center gap-1">
+              Overall Rating <span class="text-error">*</span>
+</label>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-semibold" id="star-score-pill">
+              5 / 5 Stars
+            </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1" id="star-rating-container">
+<button class="star-btn text-amber-500 hover:scale-110 transition-transform" onclick="setRating(1)" type="button">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</button>
+<button class="star-btn text-amber-500 hover:scale-110 transition-transform" onclick="setRating(2)" type="button">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</button>
+<button class="star-btn text-amber-500 hover:scale-110 transition-transform" onclick="setRating(3)" type="button">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</button>
+<button class="star-btn text-amber-500 hover:scale-110 transition-transform" onclick="setRating(4)" type="button">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</button>
+<button class="star-btn text-amber-500 hover:scale-110 transition-transform" onclick="setRating(5)" type="button">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</button>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant italic" id="star-rating-label">
+              5.0 — Exceptional craftsmanship and cut
+            </span>
+</div>
+</div>
+<!-- Section 3: Written Review -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-primary font-semibold flex items-center gap-1" for="review-textarea">
+              Your Review <span class="text-error">*</span>
+</label>
+<span class="font-label-sm text-label-sm text-outline" id="char-counter">240 / 1,000 characters</span>
+</div>
+<div class="relative">
+<textarea class="w-full rounded-xl bg-surface-container-low p-space-md font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all resize-none" id="review-textarea" oninput="updateCharCount(this)" placeholder="Share your experience with this product... (e.g., fabric drape, collar stiffness, how it handles washing, or armhole cut)" rows="4">The Normandy cotton twill weight is outstanding for transitional Cairo weather. Sleeves were adjusted slightly on-site by Master Karim at the Nasr City boutique. Launders cleanly without losing shape.</textarea>
+</div>
+</div>
+<!-- Section 4: Optional Granular Feedback (Compact Assessment Grid) -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">straighten</span>
+              Detailed Garment Assessment (Optional)
+            </span>
+<span class="font-label-sm text-label-sm text-outline">CMP-08 PDP Integration</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<!-- Fit & Sizing -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Fit &amp; Sizing</span>
+<div class="flex flex-col gap-1">
+<button class="assess-fit px-2 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-left transition-colors" onclick="selectAssessment(this, &#39;fit&#39;)" type="button">
+                  Runs Small
+                </button>
+<button class="assess-fit px-2 py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary font-semibold text-left shadow-sm transition-colors" onclick="selectAssessment(this, &#39;fit&#39;)" type="button">
+                  True to Size ✓
+                </button>
+<button class="assess-fit px-2 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-left transition-colors" onclick="selectAssessment(this, &#39;fit&#39;)" type="button">
+                  Runs Large
+                </button>
+</div>
+</div>
+<!-- Material & Quality -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Fabric Quality</span>
+<div class="flex flex-col gap-1">
+<button class="assess-fabric px-2 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-left transition-colors" onclick="selectAssessment(this, &#39;fabric&#39;)" type="button">
+                  Below Standard
+                </button>
+<button class="assess-fabric px-2 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-left transition-colors" onclick="selectAssessment(this, &#39;fabric&#39;)" type="button">
+                  Meets Standard
+                </button>
+<button class="assess-fabric px-2 py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary font-semibold text-left shadow-sm transition-colors" onclick="selectAssessment(this, &#39;fabric&#39;)" type="button">
+                  Exceptional ✓
+                </button>
+</div>
+</div>
+<!-- Accuracy to Photos -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Visual Accuracy</span>
+<div class="flex flex-col gap-1">
+<button class="assess-acc px-2 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-left transition-colors" onclick="selectAssessment(this, &#39;acc&#39;)" type="button">
+                  Slight Variance
+                </button>
+<button class="assess-acc px-2 py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary font-semibold text-left shadow-sm transition-colors" onclick="selectAssessment(this, &#39;acc&#39;)" type="button">
+                  Exactly as Shown ✓
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 5: Modal Actions -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-end gap-space-md">
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface py-2 px-space-md transition-colors" onclick="closeModalSimulation()" type="button">
+              Cancel
+            </button>
+<button class="px-space-lg py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:opacity-95 shadow-md flex items-center gap-space-xs transition-all" id="submit-btn" onclick="triggerSubmit()" type="button">
+<span class="material-symbols-outlined text-[18px]" id="submit-btn-icon">send</span>
+<span id="submit-btn-text">Submit Verified Review</span>
+</button>
+</div>
+<!-- Reassurance Microcopy -->
+<div class="flex items-center gap-1.5 pt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[16px]">verified_user</span>
+<span class="font-label-sm text-label-sm">
+              Your review will be marked with a permanent <strong class="text-secondary font-semibold">Verified Buyer badge</strong> and indexed on the Product Detail Page.
+            </span>
+</div>
+</div>
+</div>
+<!-- STATE D: SUCCESS VIEW (Published Confirmation) -->
+<div class="hidden p-space-xl flex-col items-center text-center gap-space-md" id="modal-success-view">
+<div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+</div>
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wider">Garment Audit Confirmed</span>
+<h3 class="font-headline-md text-headline-md text-primary font-bold">Review Published Successfully</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[460px] mx-auto">
+            Thank you, Julian. Your verified review for the <strong>Structured Cotton Overshirt</strong> is now live on FitFind and synced to Northline Studio&#39;s catalog.
+          </p>
+</div>
+<!-- Loyalty & Audit Pill Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md text-left flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]">stars</span>
+              +150 FitPoints Credited
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">julian.r@example.com</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+            Receipt POS Ref <code class="bg-surface-container px-1 py-0.5 rounded text-primary font-mono text-[11px]">#RES-8891-POS-774</code> has been reconciled. This feedback will help buyers determine true-to-size drape.
+          </div>
+</div>
+<div class="flex items-center gap-space-md pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md hover:bg-surface-container-highest transition-colors" onclick="switchState(&#39;A&#39;)">
+            Back to Active Form
+          </button>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:opacity-95 shadow-sm transition-opacity" onclick="switchState(&#39;F&#39;)">
+            View Live Review (State F)
+          </button>
+</div>
+</div>
+<!-- STATE F: ALREADY REVIEWED VIEW -->
+<div class="hidden p-space-lg flex-col gap-space-md" id="modal-already-view">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified</span>
+<span class="font-title-md text-title-md text-primary font-bold">Your Submitted Product Review</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">
+            Status: Published
+          </span>
+</div>
+<!-- Product Mini Bar -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center gap-space-md">
+<div class="w-14 h-16 rounded-lg overflow-hidden bg-surface-container-highest shrink-0">
+<img alt="Structured Cotton Overshirt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAUCWiCas-9gbyMSXTo_UOyfKIxl1VkWA3Inkg2RFzbjambEJdfEirmGdrBr5WfUefbVtVhq2vYwtvcq77cJG5aGEH5DuQwmj6K8bkNTFKJjyPFUyLBjvCm2neAbArERPm18ZMLEvhY92FUGcXp2wmkbXF7sHpYC7hARp6CGkf8Uxb8SkDIaxKsU47pUDcwrUyjttEebEmZ_FTyXSqaUHnHhZa4HNMSsqhGS2dhTuU">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Northline Studio</span>
+<h4 class="font-title-md text-title-md text-primary font-bold truncate">Structured Cotton Overshirt</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dark Navy · Size M · Verified POS #RES-8891</span>
+</div>
+</div>
+<!-- Past Review Display Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold ml-2">5.0 · Oct 22, 2024</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Verified Buyer</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed italic">
+            &#34;The Normandy cotton twill weight is outstanding for transitional Cairo weather. Sleeves were adjusted slightly on-site by Master Karim at the Nasr City boutique. Launders cleanly without losing shape.&#34;
+          </p>
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Fit: True to Size</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Quality: Exceptional</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Accuracy: 100% As Shown</span>
+</div>
+</div>
+<!-- Review Management Actions -->
+<div class="flex items-center justify-between pt-space-xs">
+<button class="flex items-center gap-1 text-error font-label-md text-label-md hover:underline" onclick="simulateDeleteReview()">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+            Delete Review
+          </button>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1" onclick="simulateEditReview()">
+<span class="material-symbols-outlined text-[16px]">edit</span> Edit Feedback
+            </button>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:opacity-95 shadow-sm transition-opacity" onclick="closeModalSimulation()">
+              Done
+            </button>
+</div>
+</div>
+</div>
+<!-- STATE G: NOT ELIGIBLE VIEW (Unconfirmed / Hold Active) -->
+<div class="hidden p-space-xl flex-col items-center text-center gap-space-md" id="modal-ineligible-view">
+<div class="w-16 h-16 rounded-full bg-surface-container-high text-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-[36px]">lock_clock</span>
+</div>
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-error uppercase font-semibold tracking-wider">Purchase Verification Required</span>
+<h3 class="font-headline-md text-headline-md text-primary font-bold">Review Submission Unavailable</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[460px] mx-auto">
+            Order reference <span class="font-mono text-primary font-semibold">#RES-8924</span> is currently an <strong>Active In-Store Hold</strong> awaiting showroom fitting and POS settlement.
+          </p>
+</div>
+<!-- Strict Rules Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md text-left flex flex-col gap-space-xs">
+<div class="flex items-center gap-2 text-primary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[18px] text-outline">info</span>
+            Eligibility Protocol Rule 4.2
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            FitFind safeguards sizing integrity by permitting reviews solely after the atelier confirms garment handover and counter settlement. Unfulfilled reservations, holds, and in-transit parcels cannot submit reviews.
+          </p>
+</div>
+<div class="flex items-center gap-space-md pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:opacity-95 shadow-sm transition-opacity flex items-center gap-1" onclick="setContext(&#39;8891&#39;)">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+            Switch to Completed Order #RES-8891
+          </button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="closeModalSimulation()">
+            Dismiss
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom System Architecture & Strict Eligibility Rules Section -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-margin flex flex-col gap-space-lg">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">FitFind Concierge Infrastructure</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">System Architecture &amp; Review Integrity Rules</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Independent verification protocols ensuring genuine bespoke tailoring and ready-to-wear menswear appraisals.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1: Strict Purchase Eligibility Protocol -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Strict Purchase Eligibility Protocol</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              In-store reservation holds (<code class="text-primary font-mono text-[12px]">#RES-8924</code>) or pending delivery dispatches do not qualify for reviews. Only physical POS receipt reconciliation (<code class="text-primary font-mono text-[12px]">#RES-8891</code>) triggers the verified review token.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+            Zero Unverified Submissions
+          </div>
+</div>
+<!-- Card 2: Independent Product vs. Store Review Separation -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Product vs. Store Separation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              This modal exclusively reviews garment construction, fabric drape, and sizing metrics (indexed directly on CMP-08 Product Detail Pages). Store hospitality, fitting room ambiance, and master tailor conduct are reviewed independently in SCR-08.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center gap-1 text-primary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">arrow_right_alt</span>
+            Dual Channel Feedback Architecture
+          </div>
+</div>
+<!-- Card 3: Audit & Anti-Astroturfing Policy -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Audit &amp; Anti-Astroturfing Policy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Every review payload is cryptographically tied to customer profile <code class="text-primary font-mono text-[12px]">julian.r@example.com</code> and immutable partner POS transaction IDs. Astroturfing, promotional seeding, or boutique self-reviews are detected and rejected at the API gateway.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center gap-1 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+            Immutable Audit Logging
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive JavaScript State Simulator Engine -->
+<script>
+    let currentState = 'A';
+    let currentRating = 5;
+    let currentContext = '8891'; // '8891' (Confirmed) or '8924' (Hold)
+
+    const ratingDescriptions = {
+      1: '1.0 — Poor construction or severe sizing defect',
+      2: '2.0 — Below expectation for price and fabric',
+      3: '3.0 — Acceptable everyday garment; average finish',
+      4: '4.0 — High quality textile and flattering drape',
+      5: '5.0 — Exceptional craftsmanship and cut'
+    };
+
+    function setContext(resId) {
+      currentContext = resId;
+      const btn8891 = document.getElementById('toggle-res-8891');
+      const btn8924 = document.getElementById('toggle-res-8924');
+
+      if (resId === '8891') {
+        btn8891.className = 'px-space-xs py-1 rounded font-label-sm text-label-sm bg-primary text-on-primary transition-all';
+        btn8924.className = 'px-space-xs py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container transition-all';
+        switchState('A');
+      } else {
+        btn8924.className = 'px-space-xs py-1 rounded font-label-sm text-label-sm bg-primary text-on-primary transition-all';
+        btn8891.className = 'px-space-xs py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container transition-all';
+        switchState('G');
+      }
+    }
+
+    function switchState(state) {
+      currentState = state;
+
+      // Update Top State Buttons
+      document.querySelectorAll('.state-btn').forEach(btn => {
+        btn.className = 'state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-all';
+      });
+      const activeBtn = document.getElementById('btn-state-' + state);
+      if (activeBtn) {
+        activeBtn.className = 'state-btn px-space-sm py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all';
+      }
+
+      // Hide all dynamic banners and containers
+      const formView = document.getElementById('modal-form-view');
+      const successView = document.getElementById('modal-success-view');
+      const alreadyView = document.getElementById('modal-already-view');
+      const ineligibleView = document.getElementById('modal-ineligible-view');
+      const bannerB = document.getElementById('banner-state-B');
+      const bannerE = document.getElementById('banner-state-E');
+      const verifiedHeaderBadge = document.getElementById('verified-header-badge');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-btn-text');
+      const submitIcon = document.getElementById('submit-btn-icon');
+
+      bannerB.classList.add('hidden');
+      bannerE.classList.add('hidden');
+      formView.classList.remove('hidden');
+      successView.classList.add('hidden');
+      alreadyView.classList.add('hidden');
+      ineligibleView.classList.add('hidden');
+      verifiedHeaderBadge.classList.remove('hidden');
+
+      // Reset submit button state
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      submitIcon.innerText = 'send';
+      submitText.innerText = 'Submit Verified Review';
+
+      if (state === 'A') {
+        // Default form state
+        setRating(5);
+      } else if (state === 'B') {
+        // Rating Required state
+        bannerB.classList.remove('hidden');
+        setRating(0); // Clear stars
+      } else if (state === 'C') {
+        // Submitting state
+        setRating(5);
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        submitIcon.innerText = 'progress_activity';
+        submitIcon.classList.add('animate-spin');
+        submitText.innerText = 'Encrypting & Posting...';
+      } else if (state === 'D') {
+        // Success confirmation state
+        formView.classList.add('hidden');
+        successView.classList.remove('hidden');
+      } else if (state === 'E') {
+        // Network Failure state
+        bannerE.classList.remove('hidden');
+        setRating(5);
+      } else if (state === 'F') {
+        // Already Reviewed state
+        formView.classList.add('hidden');
+        alreadyView.classList.remove('hidden');
+      } else if (state === 'G') {
+        // Ineligible state
+        formView.classList.add('hidden');
+        verifiedHeaderBadge.classList.add('hidden');
+        ineligibleView.classList.remove('hidden');
+      }
+    }
+
+    function setRating(rating) {
+      currentRating = rating;
+      const starContainer = document.getElementById('star-rating-container');
+      const starBtns = starContainer.querySelectorAll('.star-btn');
+      const label = document.getElementById('star-rating-label');
+      const pill = document.getElementById('star-score-pill');
+
+      starBtns.forEach((btn, index) => {
+        const starIcon = btn.querySelector('.material-symbols-outlined');
+        if (index < rating) {
+          btn.className = 'star-btn text-amber-500 hover:scale-110 transition-transform';
+          starIcon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.className = 'star-btn text-outline-variant hover:scale-110 transition-transform';
+          starIcon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+
+      if (rating > 0) {
+        label.innerText = ratingDescriptions[rating];
+        pill.innerText = rating + ' / 5 Stars';
+        pill.className = 'font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-semibold';
+      } else {
+        label.innerText = 'Please select a star rating (Required)';
+        pill.innerText = 'Unrated';
+        pill.className = 'font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-semibold';
+      }
+    }
+
+    function updateCharCount(el) {
+      const len = el.value.length;
+      document.getElementById('char-counter').innerText = len + ' / 1,000 characters';
+    }
+
+    function selectAssessment(btn, groupClass) {
+      document.querySelectorAll('.assess-' + groupClass).forEach(b => {
+        b.className = 'assess-' + groupClass + ' px-2 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-left transition-colors';
+        b.innerText = b.innerText.replace(' ✓', '');
+      });
+      btn.className = 'assess-' + groupClass + ' px-2 py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary font-semibold text-left shadow-sm transition-colors';
+      btn.innerText = btn.innerText + ' ✓';
+    }
+
+    function triggerSubmit() {
+      if (currentRating === 0) {
+        switchState('B');
+        return;
+      }
+      switchState('C');
+      setTimeout(() => {
+        switchState('D');
+      }, 1200);
+    }
+
+    function retrySubmission() {
+      switchState('C');
+      setTimeout(() => {
+        switchState('D');
+      }, 1000);
+    }
+
+    function simulateEditReview() {
+      switchState('A');
+    }
+
+    function simulateDeleteReview() {
+      if (confirm("Permanently withdraw this verified review? FitPoints awarded for this submission will be adjusted.")) {
+        switchState('A');
+      }
+    }
+
+    function closeModalSimulation() {
+      alert("Modal close simulated. User returns to Order Details (#RES-8891).");
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low pt-space-xl pb-space-lg shadow-[0_-1px_6px_rgba(41,33,43,0.03)]"><div class="max-w-[1440px] mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div class="space-y-space-sm"><div class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">FitFind</div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">The curated menswear marketplace connecting discerning individuals with independent boutiques, precise verified sizing, and editorial craft.</p></div><div class="space-y-space-sm"><div class="font-label-md text-label-md text-primary uppercase tracking-wider font-semibold">Discovery</div><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="explore-marketplace" href="#">Curated Multi-Store Catalog</a></li><li><a class="hover:text-on-surface transition-colors" data-path="curated-lookbooks" href="#">Seasonal Menswear Lookbooks</a></li><li><a class="hover:text-on-surface transition-colors" data-path="boutiques" href="#">Independent Boutiques Directory</a></li><li><span class="text-outline">Fit Comparison Index</span></li></ul></div><div class="space-y-space-sm"><div class="font-label-md text-label-md text-primary uppercase tracking-wider font-semibold">Client Care</div><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="order-history" href="#">Purchases &amp; Sizing Records</a></li><li><a class="hover:text-on-surface transition-colors" data-path="write-verified-product-review" href="#">Submit Verified Fit Review</a></li><li><span class="text-outline">Store Comparison Policy</span></li><li><span class="text-outline">Return Concierge</span></li></ul></div><div class="space-y-space-sm"><div class="font-label-md text-label-md text-primary uppercase tracking-wider font-semibold">Verified Sizing Trust</div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">FitFind verifies garment measurements directly from partnered stores to eliminate sizing guesswork.</p><div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-high"><span class="material-symbols-outlined text-secondary text-[16px]">verified</span><span class="font-label-sm text-label-sm text-on-surface">100% Verified Fit Program</span></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant"><span class="font-body-sm text-body-sm">© 2025 FitFind Menswear Inc. All rights reserved.</span><div class="flex items-center gap-space-lg font-body-sm text-body-sm"><a class="hover:text-on-surface transition-colors" href="#">Privacy Guidelines</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" href="#">Boutique Partnerships</a></div></div></div></footer></body></html>

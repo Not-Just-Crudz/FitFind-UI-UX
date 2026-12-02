@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitFind — UI/UX Prototype Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum: #422047; --mint: #8BE0C3; --mint-dark: #166549;
+      --cream: #F7F2EA; --charcoal: #29212B; --muted: #5F5662;
+      --white: #FFFFFF; --border: #E2D9CC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.5; }
+    header { background: var(--white); border-bottom: 1px solid var(--border); padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; position: sticky; top: 0; z-index: 20; }
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand h1 { font-size: 22px; font-weight: 800; color: var(--plum); letter-spacing: -0.02em; }
+    .brand span { font-size: 12px; font-weight: 700; background: var(--cream); border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px; color: var(--muted); }
+    .nav-links a { font-size: 13.5px; font-weight: 700; color: var(--plum); text-decoration: none; border: 1px solid var(--border); padding: 7px 14px; border-radius: 6px; background: var(--white); }
+    .nav-links a:hover { background: var(--cream); }
+    main { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+    .controls { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 24px; }
+    input[type="search"], select { padding: 9px 12px; border: 1px solid #CFC3B2; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    input[type="search"] { flex: 1; min-width: 240px; background: var(--cream); }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .stat-pill { background: var(--white); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .stat-pill strong { color: var(--plum); font-weight: 800; }
+    .cat-title { font-size: 18px; font-weight: 800; color: var(--plum); margin: 28px 0 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge-id { font-size: 11px; font-weight: 800; background: rgba(66,32,71,0.08); color: var(--plum); padding: 2px 8px; border-radius: 4px; }
+    .badge-avail { font-size: 11px; font-weight: 700; background: rgba(139,224,195,0.28); color: var(--mint-dark); padding: 2px 8px; border-radius: 999px; }
+    .badge-missing { font-size: 11px; font-weight: 700; background: #FEF3C7; color: #B45309; padding: 2px 8px; border-radius: 999px; }
+    .card h3 { font-size: 15px; font-weight: 700; color: var(--charcoal); }
+    .card p { font-size: 12.5px; color: var(--muted); }
+    .open-btn { display: inline-block; text-align: center; background: var(--plum); color: var(--white); text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 6px; }
+    .open-btn:hover { background: #532a59; }
+    .note-box { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    code { background: var(--cream); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>FitFind</h1>
+      <span>UI/UX Prototype Gallery</span>
+    </div>
+    <div class="nav-links">
+      <a href="../README.md">Project README</a>
+    </div>
+  </header>
+  <main>
+    <div class="note-box">
+      <strong>Preview Note:</strong> All 92 prototypes are standalone HTML files using Tailwind CSS CDN and Google Fonts. You can open them directly in a browser, or run <code>python -m http.server 8080</code> from the repository root for local HTTP preview.
+    </div>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search by Screen ID (e.g. SCR-04, SCR-15) or name..." />
+      <select id="catFilter" aria-label="Filter by category">
+        <option value="ALL">All Categories (92 Available)</option>
+        <option value="marketplace">Customer Marketplace</option>
+        <option value="storefront">Storefront</option>
+        <option value="merchant">Merchant Workspace</option>
+        <option value="shared">Shared Components &amp; System States</option>
+      </select>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="gallery"></div>
+
+    <div class="cat-title"><span>Missing Prototypes (Not Exported in This Folder)</span><span>3</span></div>
+    <div class="grid">
+      
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="badge-id">SCR-12</span><span class="badge-missing">Missing Prototype</span></div>
+            <h3 style="margin-top:8px;">Customer Messages & Q&A</h3>
+            <p style="margin-top:4px;">Area: PA-03 · No standalone Stitch HTML prototype exported in this folder.</p>
+          </div>
+        </div>
+      
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="badge-id">SCR-13</span><span class="badge-missing">Missing Prototype</span></div>
+            <h3 style="margin-top:8px;">Customer Support & Return Request</h3>
+            <p style="margin-top:4px;">Area: PA-08 · No standalone Stitch HTML prototype exported in this folder (only modal variant in SCR-09).</p>
+          </div>
+        </div>
+      
+        <div class="card">
+          <div>
+            <div class="card-top"><span class="badge-id">SCR-26</span><span class="badge-missing">Missing Prototype</span></div>
+            <h3 style="margin-top:8px;">Merchant Q&A & Conversations</h3>
+            <p style="margin-top:4px;">Area: PA-05 · No standalone Stitch HTML prototype exported in this folder.</p>
+          </div>
+        </div>
+      
+    </div>
+  </main>
+
+  <script>
+    const ITEMS = [{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"PROTO","name":"Contextual Sign In Protected Action Redirect","href":"customer/marketplace/contextual-sign-in-protected-action-redirect.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"PROTO","name":"Desktop Homepage","href":"customer/marketplace/desktop-homepage.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"PROTO","name":"Guest Pdp Protected Action Intercept Modal","href":"customer/marketplace/guest-pdp-protected-action-intercept-modal.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"PROTO","name":"Post Authentication Return Final Hold Review","href":"customer/marketplace/post-authentication-return-final-hold-review.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-01","name":"Marketplace Home Deep Plum Hero","href":"customer/marketplace/scr-01-marketplace-home-deep-plum-hero.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-01","name":"Marketplace Home Interface States","href":"customer/marketplace/scr-01-marketplace-home-interface-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-01","name":"Marketplace Home Refined Editorial Commerce","href":"customer/marketplace/scr-01-marketplace-home-refined-editorial-commerce.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Authentication Error Loading Submission States","href":"customer/marketplace/scr-02-authentication-error-loading-submission-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Customer Authentication Cmp 03 Tab Control","href":"customer/marketplace/scr-02-customer-authentication-cmp-03-tab-control.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Customer Authentication Create Account","href":"customer/marketplace/scr-02-customer-authentication-create-account.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Customer Authentication Forgot Password","href":"customer/marketplace/scr-02-customer-authentication-forgot-password.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Customer Authentication Phone Otp Verification","href":"customer/marketplace/scr-02-customer-authentication-phone-otp-verification.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Customer Authentication Reset Password","href":"customer/marketplace/scr-02-customer-authentication-reset-password.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Customer Authentication Two Factor Authentication","href":"customer/marketplace/scr-02-customer-authentication-two-factor-authentication.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-02","name":"Customer Authentication","href":"customer/marketplace/scr-02-customer-authentication.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-03","name":"Marketplace Search Category Browse","href":"customer/marketplace/scr-03-marketplace-search-category-browse.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-03","name":"Marketplace Search Visual Search Sub 02b","href":"customer/marketplace/scr-03-marketplace-search-visual-search-sub-02b.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-03","name":"Visual Search Upload Page","href":"customer/marketplace/scr-03-visual-search-upload-page.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-03","name":"Zero Result Recovery Ui","href":"customer/marketplace/scr-03-zero-result-recovery-ui.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Delivery Request Modal","href":"customer/marketplace/scr-04-delivery-request-modal.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Out Of Stock Stock Fetch Error States","href":"customer/marketplace/scr-04-out-of-stock-stock-fetch-error-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Product Actions Interaction States","href":"customer/marketplace/scr-04-product-actions-interaction-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Product Actions Save Watch Compare Ask Virtual Try On","href":"customer/marketplace/scr-04-product-actions-save-watch-compare-ask-virtual-try-on.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Product Detail Page Cmp 07 Media Gallery Fulfillment","href":"customer/marketplace/scr-04-product-detail-page-cmp-07-media-gallery-fulfillment.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Product Detail Page Fulfillment Request Modals","href":"customer/marketplace/scr-04-product-detail-page-fulfillment-request-modals.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Select Branch Reserve Try On Modal","href":"customer/marketplace/scr-04-select-branch-reserve-try-on-modal.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-04","name":"Verified Purchase Reviews Section Cmp 08","href":"customer/marketplace/scr-04-verified-purchase-reviews-section-cmp-08.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-05","name":"Product Comparison View Cmp 08","href":"customer/marketplace/scr-05-product-comparison-view-cmp-08.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Ai Processing Result Comparison States","href":"customer/marketplace/scr-06-ai-processing-result-comparison-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Outfit Editing States","href":"customer/marketplace/scr-06-outfit-editing-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Outfit Layer Slots","href":"customer/marketplace/scr-06-outfit-layer-slots.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Outfit Review Actions","href":"customer/marketplace/scr-06-outfit-review-actions.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Per Item Seller Branch Summary","href":"customer/marketplace/scr-06-per-item-seller-branch-summary.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Photo Upload Management","href":"customer/marketplace/scr-06-photo-upload-management.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Product Selection Overlay Interaction States","href":"customer/marketplace/scr-06-product-selection-overlay-interaction-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Task 09 Save Outfit Modal","href":"customer/marketplace/scr-06-task-09-save-outfit-modal.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Task 10 Share Outfit Modal","href":"customer/marketplace/scr-06-task-10-share-outfit-modal.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-06","name":"Virtual Try On Studio","href":"customer/marketplace/scr-06-virtual-try-on-studio.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-07","name":"Delivery Request Page","href":"customer/marketplace/scr-07-delivery-request-page.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-07","name":"In Store Reservation Request","href":"customer/marketplace/scr-07-in-store-reservation-request.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-07","name":"Shopping Cart Flexible Per Item Fulfillment","href":"customer/marketplace/scr-07-shopping-cart-flexible-per-item-fulfillment.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"PROTO","name":"Customer Account My Fitting Measurements","href":"customer/account/customer-account-my-fitting-measurements.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-09","name":"Customer Request Details Horizontal Timeline Hold Deadline","href":"customer/account/scr-09-customer-request-details-horizontal-timeline-hold-deadline.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-09","name":"Customer Request Details Status Timeline Hold Deadline","href":"customer/account/scr-09-customer-request-details-status-timeline-hold-deadline.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-09","name":"Customer Reservations Orders Main View","href":"customer/account/scr-09-customer-reservations-orders-main-view.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-09","name":"Task 03 Cancel Request Confirmation Modal","href":"customer/account/scr-09-task-03-cancel-request-confirmation-modal.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-09","name":"Task 04 Message Shop Modal","href":"customer/account/scr-09-task-04-message-shop-modal.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-09","name":"Task 05 Write Verified Product Review Modal Eligibility States","href":"customer/account/scr-09-task-05-write-verified-product-review-modal-eligibility-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-09","name":"Task 06 Request Return Modal Preliminary Eligibility States","href":"customer/account/scr-09-task-06-request-return-modal-preliminary-eligibility-states.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-10","name":"Task 01 Customer Profile Details Form Pending Decision","href":"customer/account/scr-10-task-01-customer-profile-details-form-pending-decision.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-10","name":"Task 02 Shopping Preferences Future","href":"customer/account/scr-10-task-02-shopping-preferences-future.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-10","name":"Task 03 Notification Alert Preferences Future","href":"customer/account/scr-10-task-03-notification-alert-preferences-future.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-11","name":"Task 01 Saved Items Recent Followed Future","href":"customer/account/scr-11-task-01-saved-items-recent-followed-future.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-11","name":"Task 02 Saved Product Cards Stale Availability Future","href":"customer/account/scr-11-task-02-saved-product-cards-stale-availability-future.html"},{"cat":"marketplace","catLabel":"Customer Marketplace","area":"PA-01 / PA-03","id":"SCR-11","name":"Task 03 Followed Shops Grid Watch Alert Toggles Future","href":"customer/account/scr-11-task-03-followed-shops-grid-watch-alert-toggles-future.html"},{"cat":"storefront","catLabel":"Storefront","area":"PA-02","id":"SCR-08","name":"Store Branches Northline Studio","href":"customer/storefront/scr-08-store-branches-northline-studio.html"},{"cat":"storefront","catLabel":"Storefront","area":"PA-02","id":"SCR-08","name":"Store Profile Storefront Northline Studio","href":"customer/storefront/scr-08-store-profile-storefront-northline-studio.html"},{"cat":"storefront","catLabel":"Storefront","area":"PA-02","id":"SCR-08","name":"Store Reviews Northline Studio","href":"customer/storefront/scr-08-store-reviews-northline-studio.html"},{"cat":"storefront","catLabel":"Storefront","area":"PA-02","id":"SCR-08","name":"Task 02 Message Atelier Modal","href":"customer/storefront/scr-08-task-02-message-atelier-modal.html"},{"cat":"storefront","catLabel":"Storefront","area":"PA-02","id":"SCR-08","name":"Task 03 Check Branch Availability Modal High Contrast Redesign","href":"customer/storefront/scr-08-task-03-check-branch-availability-modal-high-contrast-redesign.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"PROTO","name":"Merchant Inventory Management","href":"merchant/merchant-inventory-management.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-25","name":"Merchant Merchandising Advertising Scr 25 Proposed","href":"merchant/merchant-merchandising-advertising-scr-25-proposed.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-16","name":"Merchant Workspace Complete Plan Billing Scr 16","href":"merchant/merchant-workspace-complete-plan-billing-scr-16.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-16","name":"Merchant Workspace Plan Billing Scr 16 Tab Based 2","href":"merchant/merchant-workspace-plan-billing-scr-16-tab-based-2.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-16","name":"Merchant Workspace Plan Billing Scr 16 Tab Based","href":"merchant/merchant-workspace-plan-billing-scr-16-tab-based.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-14","name":"Task 01 Merchant Sign Up Sign In","href":"merchant/scr-14-task-01-merchant-sign-up-sign-in.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-14","name":"Task 03 Merchant Registration Success Workspace Entry","href":"merchant/scr-14-task-03-merchant-registration-success-workspace-entry.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-15","name":"Merchant Owner Dashboard","href":"merchant/scr-15-merchant-owner-dashboard.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-15","name":"Task 02 Merchant Workspace Store Setup Checklist","href":"merchant/scr-15-task-02-merchant-workspace-store-setup-checklist.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-16","name":"03 Explore Plans","href":"merchant/scr-16-03-explore-plans.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-16","name":"04 Plan Upgrade Payment","href":"merchant/scr-16-04-plan-upgrade-payment.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-17","name":"Merchant Storefront Builder","href":"merchant/scr-17-merchant-storefront-builder.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-18","name":"Physical Branches Management","href":"merchant/scr-18-physical-branches-management.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-19","name":"Merchant Catalog List","href":"merchant/scr-19-merchant-catalog-list.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-20","name":"Product Create Edit","href":"merchant/scr-20-product-create-edit.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-21","name":"02 Reservation Details","href":"merchant/scr-21-02-reservation-details.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-21","name":"Merchant Reservations Queue","href":"merchant/scr-21-merchant-reservations-queue.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-22","name":"02 Delivery Order Details","href":"merchant/scr-22-02-delivery-order-details.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-22","name":"Merchant Delivery Orders Queue","href":"merchant/scr-22-merchant-delivery-orders-queue.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-23","name":"Staff Permissions Management Future","href":"merchant/scr-23-staff-permissions-management-future.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-24","name":"Bulk Product Upload Preview","href":"merchant/scr-24-bulk-product-upload-preview.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-25","name":"Merchandising Content","href":"merchant/scr-25-merchandising-content.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-27","name":"Merchant Demand Intelligence","href":"merchant/scr-27-merchant-demand-intelligence.html"},{"cat":"merchant","catLabel":"Merchant Workspace","area":"PA-04 / PA-05 / PA-06 / PA-08","id":"SCR-28","name":"Merchant Return Case View","href":"merchant/scr-28-merchant-return-case-view.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"CMP-01","name":"Customer Top Navigation Cmp 01","href":"shared/customer-top-navigation-cmp-01.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"PROTO","name":"Design Foundations Starter Ui Kit","href":"shared/design-foundations-starter-ui-kit.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"CMP-35","name":"Merchant Workspace Sidebar Cmp 35","href":"shared/merchant-workspace-sidebar-cmp-35.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"CMP-33","name":"Reusable Modal System Cmp 33 Cmp 31","href":"shared/reusable-modal-system-cmp-33-cmp-31.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"SCR-29","name":"Task 01 Unified Notifications Center Filter Tabs Future","href":"shared/scr-29-task-01-unified-notifications-center-filter-tabs-future.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"SCR-29","name":"Task 02 Clickable Role Scoped Alert List Destinations Future","href":"shared/scr-29-task-02-clickable-role-scoped-alert-list-destinations-future.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"SCR-30","name":"System Error Offline Access Denied Reusable Fallbacks","href":"shared/scr-30-system-error-offline-access-denied-reusable-fallbacks.html"},{"cat":"shared","catLabel":"Shared Components & System States","area":"PA-07 / Design System","id":"CMP-35","name":"Unified Merchant Sidebar Cmp 35 Consolidated","href":"shared/unified-merchant-sidebar-cmp-35-consolidated.html"}];
+    const CAT_LABELS = {
+      marketplace: '1. Customer Marketplace',
+      storefront: '2. Storefront',
+      merchant: '3. Merchant Workspace',
+      shared: '4. Shared Components & System States'
+    };
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const cat = document.getElementById('catFilter').value;
+      const filtered = ITEMS.filter(it => {
+        if (cat !== 'ALL' && it.cat !== cat) return false;
+        if (q && !(it.id + ' ' + it.name + ' ' + it.href).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const counts = { marketplace: 0, storefront: 0, merchant: 0, shared: 0 };
+      filtered.forEach(i => counts[i.cat]++);
+      document.getElementById('stats').innerHTML =
+        '<div class="stat-pill">Showing <strong>' + filtered.length + '</strong> of <strong>' + ITEMS.length + '</strong> prototypes</div>' +
+        Object.keys(counts).map(k => '<div class="stat-pill">' + CAT_LABELS[k] + ': <strong>' + counts[k] + '</strong></div>').join('');
+
+      let out = '';
+      for (const k of ['marketplace', 'storefront', 'merchant', 'shared']) {
+        const group = filtered.filter(i => i.cat === k);
+        if (!group.length) continue;
+        out += '<div class="cat-title"><span>' + CAT_LABELS[k] + '</span><span>' + group.length + '</span></div>';
+        out += '<div class="grid">' + group.map(i =>
+          '<div class="card">' +
+            '<div>' +
+              '<div class="card-top"><span class="badge-id">' + i.id + '</span><span class="badge-avail">Available</span></div>' +
+              '<h3 style="margin-top:8px;">' + i.name + '</h3>' +
+              '<p style="margin-top:4px;">Area: ' + i.area + ' · <code>' + i.href + '</code></p>' +
+            '</div>' +
+            '<a class="open-btn" href="' + i.href + '" target="_blank" rel="noopener">Open Prototype →</a>' +
+          '</div>'
+        ).join('') + '</div>';
+      }
+      document.getElementById('gallery').innerHTML = out || '<p>No prototypes match your search.</p>';
+    }
+
+    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('catFilter').addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1648 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-27 — Merchant Demand Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            <span>3 Active Branches</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT (CMP-35) -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: SCR-27 MERCHANT DEMAND INTELLIGENCE -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1360px] mx-auto space-y-5">
+
+        <!-- PAGE HEADER & DATA TRUST NOTICE -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-plum bg-plum-tint border border-plum-border px-2 py-0.5 rounded">SCR-27 • FUTURE</span>
+              <span class="text-[10px] font-semibold text-charcoal-muted bg-white border border-cream-border px-2 py-0.5 rounded">Illustrative Analytics Preview</span>
+            </div>
+            <h1 class="font-display text-2xl lg:text-3xl font-bold text-plum tracking-tight">Merchant Demand Intelligence</h1>
+            <p class="text-xs lg:text-sm text-charcoal-muted max-w-2xl">
+              Separate store-level demand signals from anonymized FitFind marketplace trends. Reservations and delivery requests are tracked separately from confirmed purchases.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- INSUFFICIENT DATA DEMO TOGGLE -->
+            <button id="btn-insufficient-toggle" type="button" onclick="toggleInsufficientState()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-cream-border bg-white text-charcoal hover:border-plum-border transition cursor-pointer">
+              <span class="material-symbols-outlined text-[16px] text-amber-700">science</span>
+              <span id="insufficient-toggle-label">Preview Low-Sample State</span>
+            </button>
+
+            <!-- DUAL PRESENTATION MODE TOGGLE: VISUAL ANALYTICS vs DATA VIEW -->
+            <div class="inline-flex p-1 rounded-xl bg-white border border-cream-border shadow-xs" role="group" aria-label="Presentation Mode">
+              <button id="mode-visual" type="button" onclick="setPresentationMode(&#39;visual&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-plum text-white shadow-xs transition cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">bar_chart</span>
+                <span>Visual Analytics</span>
+              </button>
+              <button id="mode-data" type="button" onclick="setPresentationMode(&#39;data&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">table_chart</span>
+                <span>Data View</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP-LEVEL SECTION SWITCHER: MY STORE INSIGHTS vs GLOBAL MARKET INSIGHTS -->
+        <div class="bg-white rounded-2xl border border-cream-border p-2 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
+            <button id="section-store" type="button" onclick="setPrimarySection(&#39;store&#39;)" class="flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-plum text-white shadow-xs transition cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] text-mint">storefront</span>
+              <div class="text-left">
+                <div class="leading-tight">My Store Insights</div>
+                <div class="text-[10px] font-medium text-white/80">Atelier No. 08 • 3 Branches</div>
+              </div>
+            </button>
+            <button id="section-global" type="button" onclick="setPrimarySection(&#39;global&#39;)" class="flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-cream-light text-charcoal hover:bg-cream border border-cream-border transition cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] text-mint-dark">public</span>
+              <div class="text-left">
+                <div class="leading-tight">Global Market Insights</div>
+                <div class="text-[10px] font-medium text-charcoal-muted">Anonymized FitFind Marketplace</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="privacy-guarantee-pill" class="hidden items-center gap-2 px-3 py-2 rounded-xl bg-mint-soft border border-mint/50 text-[11px] font-semibold text-mint-dark">
+            <span class="material-symbols-outlined text-[16px]">verified_user</span>
+            <span>Aggregated marketplace signals only — no competitor or customer identities</span>
+          </div>
+          <div id="store-scope-pill" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-cream-light border border-cream-border text-[11px] font-medium text-charcoal-muted">
+            <span class="material-symbols-outlined text-[16px] text-plum">info</span>
+            <span>Sample window: <strong class="text-charcoal tabular-nums">n = 14,820</strong> store events (Last 30 Days)</span>
+          </div>
+        </div>
+
+        <!-- SHARED FILTER BAR (Branch filter hidden automatically in Global Market Insights) -->
+        <section class="bg-white rounded-2xl border border-cream-border p-4 shadow-xs" aria-label="Analytics Filters">
+          <div class="flex flex-wrap items-end gap-3">
+            <div class="flex flex-col gap-1 min-w-[140px] flex-1">
+              <label for="filter-date" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Date Range</label>
+              <select id="filter-date" onchange="applyFilters()" class="pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="30d" selected>Last 30 Days</option>
+                <option value="90d">Last 90 Days</option>
+                <option value="q4">Autumn / Winter Peak</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1 min-w-[140px] flex-1">
+              <label for="filter-category" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Category</label>
+              <select id="filter-category" onchange="applyFilters()" class="pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all" selected>All Categories</option>
+                <option value="Hoodies">Hoodies</option>
+                <option value="Jackets">Jackets</option>
+                <option value="Sweatshirts">Sweatshirts</option>
+                <option value="T-Shirts">T-Shirts</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1 min-w-[155px] flex-1">
+              <label for="filter-product" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Product</label>
+              <select id="filter-product" onchange="applyFilters()" class="pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all" selected>All Products</option>
+                <option value="hoodie-heavy">Oversized Heavyweight Hoodie</option>
+                <option value="jacket-wool">Cropped Wool-Blend Jacket</option>
+                <option value="sweat-arch">Archival Fleece Sweatshirt</option>
+                <option value="tee-boxy">Boxy Atelier T-Shirt</option>
+              </select>
+            </div>
+            <div id="branch-filter-wrap" class="flex flex-col gap-1 min-w-[160px] flex-1">
+              <label for="filter-branch" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Branch</label>
+              <select id="filter-branch" onchange="applyFilters()" class="pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all" selected>All Branches (3)</option>
+                <option value="tanta-bahr">Tanta — El Bahr St</option>
+                <option value="cairo-zamalek">Cairo — Zamalek</option>
+                <option value="cairo-new">New Cairo — Point 90</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1 min-w-[150px] flex-1">
+              <label for="filter-geo" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Geographic Area</label>
+              <select id="filter-geo" onchange="applyFilters()" class="pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all" selected>All Areas</option>
+                <option value="Tanta — El Bahr St">Tanta — El Bahr St</option>
+                <option value="Tanta — El Estad">Tanta — El Estad</option>
+                <option value="Cairo — Zamalek">Cairo — Zamalek</option>
+                <option value="Cairo — New Cairo">Cairo — New Cairo</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1 min-w-[105px]">
+              <label for="filter-size" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Size</label>
+              <select id="filter-size" onchange="applyFilters()" class="pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all" selected>All Sizes</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1 min-w-[125px]">
+              <label for="filter-color" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Color</label>
+              <select id="filter-color" onchange="applyFilters()" class="pl-3 pr-8 py-1.5 text-xs font-semibold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all" selected>All Colors</option>
+                <option value="Obsidian Black">Obsidian Black</option>
+                <option value="Sage Mist">Sage Mist</option>
+                <option value="Warm Sand">Warm Sand</option>
+                <option value="Deep Plum">Deep Plum</option>
+              </select>
+            </div>
+            <button type="button" onclick="resetFilters()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-plum hover:bg-plum-tint border border-plum-border transition cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <!-- SUB-NAVIGATION TABS (DYNAMIC FOR STORE vs GLOBAL) -->
+        <div id="subnav-store" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1" role="tablist" aria-label="My Store Insights Sections">
+          <button type="button" onclick="setStoreTab(&#39;overview&#39;)" data-store-tab="overview" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-plum text-white shadow-xs transition cursor-pointer">A. Demand Overview</button>
+          <button type="button" onclick="setStoreTab(&#39;products&#39;)" data-store-tab="products" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">B. Product &amp; Category</button>
+          <button type="button" onclick="setStoreTab(&#39;price&#39;)" data-store-tab="price" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">C. Price Intelligence</button>
+          <button type="button" onclick="setStoreTab(&#39;geo&#39;)" data-store-tab="geo" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">D. Geographic Demand</button>
+          <button type="button" onclick="setStoreTab(&#39;unmet&#39;)" data-store-tab="unmet" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">E. Unmet Demand</button>
+          <button type="button" onclick="setStoreTab(&#39;inventory&#39;)" data-store-tab="inventory" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">F. Inventory &amp; Restocking</button>
+          <button type="button" onclick="setStoreTab(&#39;discount&#39;)" data-store-tab="discount" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">G. Discount Intelligence</button>
+          <button type="button" onclick="setStoreTab(&#39;preferences&#39;)" data-store-tab="preferences" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">H. Customer Preferences</button>
+        </div>
+
+        <div id="subnav-global" class="hidden items-center gap-1.5 overflow-x-auto custom-scroll pb-1" role="tablist" aria-label="Global Market Insights Sections">
+          <button type="button" onclick="setGlobalTab(&#39;market-overview&#39;)" data-global-tab="market-overview" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-plum text-white shadow-xs transition cursor-pointer">A. Marketplace Overview</button>
+          <button type="button" onclick="setGlobalTab(&#39;fashion-trends&#39;)" data-global-tab="fashion-trends" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">B. Fashion Demand Trends</button>
+          <button type="button" onclick="setGlobalTab(&#39;market-price&#39;)" data-global-tab="market-price" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">C. Market Price Intelligence</button>
+          <button type="button" onclick="setGlobalTab(&#39;market-geo&#39;)" data-global-tab="market-geo" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">D. Geographic Market Demand</button>
+          <button type="button" onclick="setGlobalTab(&#39;opportunities&#39;)" data-global-tab="opportunities" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">E. Market Opportunities</button>
+        </div>
+
+        <!-- INSUFFICIENT SAMPLE SIZE STATE (TOGGLED VIA DEMO BUTTON) -->
+        <section id="insufficient-state-panel" class="hidden bg-white rounded-2xl border border-amber-300 p-8 shadow-xs text-center">
+          <div class="max-w-lg mx-auto space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
+              <span class="material-symbols-outlined text-[26px]">query_stats</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-charcoal">Insufficient Sample Size for Reliable Breakdown</h2>
+            <p class="text-xs text-charcoal-muted leading-relaxed">
+              The current filter combination returned only <strong class="text-charcoal tabular-nums">n = 19</strong> recorded events over the selected window. FitFind requires at least <strong class="text-charcoal tabular-nums">n = 50</strong> events before displaying conversion rates or confidence-scored AI recommendations.
+            </p>
+            <div class="pt-2 flex items-center justify-center gap-3">
+              <button type="button" onclick="toggleInsufficientState()" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-dark transition cursor-pointer">
+                Return to Full Sample (n = 14,820)
+              </button>
+              <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-lg bg-cream-light border border-cream-border text-xs font-semibold text-charcoal hover:bg-cream transition cursor-pointer">
+                Widen Filters
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACTIVE ANALYTICS STAGE (VISUAL ANALYTICS OR DATA VIEW) -->
+        <div id="analytics-stage" class="space-y-6">
+          <!-- Rendered dynamically from shared structured datasets so Visual Analytics & Data View share 100% identical numbers -->
+        </div>
+
+        <!-- AI RECOMMENDATIONS PANEL (CONTEXTUAL TO MY STORE OR GLOBAL MARKET) -->
+        <section id="ai-recommendations-panel" class="bg-white rounded-2xl border border-plum-border p-5 lg:p-6 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cream-border pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-plum-tint border border-plum-border text-plum flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+              </div>
+              <div>
+                <h2 id="ai-panel-title" class="text-sm font-extrabold text-plum">Evidence-Based AI Recommendations — My Store</h2>
+                <p class="text-[11px] text-charcoal-muted">Every recommendation cites observed sample size, time period, and statistical confidence. No automated price or stock changes are applied without your approval.</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cream-light border border-cream-border text-charcoal-muted">Advisory Only</span>
+          </div>
+
+          <div id="ai-recommendations-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Populated dynamically per active section -->
+          </div>
+        </section>
+
+        <!-- DATA QUALITY & METHODOLOGY FOOTER -->
+        <footer class="bg-white/80 rounded-xl border border-cream-border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-charcoal-muted">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[15px] text-plum">verified</span>
+            <span>All figures shown are illustrative mock data. Searches, cart additions, reservations, delivery requests, and confirmed purchases are tracked as distinct funnel events.</span>
+          </div>
+          <span class="font-mono text-[10px] text-charcoal-muted shrink-0">SCR-27 • FitFind Demand Intelligence</span>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SHARED STRUCTURED DATASETS (SINGLE SOURCE OF TRUTH FOR VISUAL & DATA VIEW)
+    // =========================================================================
+    const STORE_DATA = {
+      overview: {
+        title: 'A. Store Demand Overview',
+        subtitle: 'Funnel separation across searches, product views, cart additions, reservations, delivery requests, and confirmed purchases (Last 30 Days).',
+        sampleSize: 'n = 14,820 store events',
+        kpis: [
+          { label: 'Store Searches', value: '14,820', delta: '+14.2%', tone: 'mint', note: 'Unique search queries' },
+          { label: 'Product Views', value: '9,640', delta: '+11.8%', tone: 'mint', note: '65.0% view-through' },
+          { label: 'Search-to-Cart Rate', value: '18.4%', delta: '+2.1 pts', tone: 'plum', note: '2,727 cart additions' },
+          { label: 'Cart-to-Confirmed Purchase', value: '41.6%', delta: '+1.4 pts', tone: 'mint', note: '1,134 verified purchases' },
+          { label: 'Reservations / Delivery Req.', value: '386 / 294', delta: 'Non-sale holds', tone: 'amber', note: 'Tracked separately from sales' }
+        ],
+        trendSeries: [
+          { label: 'Wk 1', searches: 2140, carts: 375, purchases: 158 },
+          { label: 'Wk 2', searches: 2290, carts: 412, purchases: 171 },
+          { label: 'Wk 3', searches: 2410, carts: 438, purchases: 184 },
+          { label: 'Wk 4', searches: 2580, carts: 479, purchases: 196 },
+          { label: 'Wk 5', searches: 2640, carts: 498, purchases: 209 },
+          { label: 'Wk 6', searches: 2760, carts: 525, purchases: 216 }
+        ],
+        topSizes: [
+          { label: 'Size L', pct: 34, count: 5038 },
+          { label: 'Size M', pct: 29, count: 4298 },
+          { label: 'Size XL', pct: 23, count: 3409 },
+          { label: 'Size S', pct: 14, count: 2075 }
+        ],
+        tableColumns: ['Period', 'Store Searches', 'Cart Additions', 'Confirmed Purchases', 'Search-to-Cart %', 'Cart-to-Purchase %'],
+        tableRows: [
+          ['Week 1 (Oct 1–7)', '2,140', '375', '158', '17.5%', '42.1%'],
+          ['Week 2 (Oct 8–14)', '2,290', '412', '171', '18.0%', '41.5%'],
+          ['Week 3 (Oct 15–21)', '2,410', '438', '184', '18.2%', '42.0%'],
+          ['Week 4 (Oct 22–28)', '2,580', '479', '196', '18.6%', '40.9%'],
+          ['Week 5 (Oct 29–Nov 4)', '2,640', '498', '209', '18.9%', '42.0%'],
+          ['Week 6 (Nov 5–11)', '2,760', '525', '216', '19.0%', '41.1%']
+        ]
+      },
+      products: {
+        title: 'B. Product & Category Demand',
+        subtitle: 'Category comparison (Hoodies vs Jackets vs Sweatshirts vs T-Shirts) and top-performing store SKUs.',
+        sampleSize: 'n = 14,820 store events',
+        categories: [
+          { name: 'Hoodies', searches: 5420, views: 3680, carts: 1120, purchases: 486, topColor: 'Obsidian Black', topSize: 'L / XL' },
+          { name: 'Jackets', searches: 3890, views: 2540, carts: 710, purchases: 284, topColor: 'Deep Plum', topSize: 'M / L' },
+          { name: 'Sweatshirts', searches: 3180, views: 2010, carts: 532, purchases: 221, topColor: 'Sage Mist', topSize: 'M / L' },
+          { name: 'T-Shirts', searches: 2330, views: 1410, carts: 365, purchases: 143, topColor: 'Warm Sand', topSize: 'S / M' }
+        ],
+        topProducts: [
+          { name: 'Oversized Heavyweight Hoodie', category: 'Hoodies', searches: 2480, carts: 564, color: 'Obsidian Black', size: 'XL' },
+          { name: 'Cropped Wool-Blend Jacket', category: 'Jackets', searches: 1920, carts: 398, color: 'Deep Plum', size: 'M' },
+          { name: 'Archival Fleece Sweatshirt', category: 'Sweatshirts', searches: 1640, carts: 312, color: 'Sage Mist', size: 'L' },
+          { name: 'Boxy Atelier T-Shirt', category: 'T-Shirts', searches: 1210, carts: 205, color: 'Warm Sand', size: 'M' }
+        ],
+        tableColumns: ['Category / SKU', 'Searches', 'Product Views', 'Cart Additions', 'Confirmed Purchases', 'Top Color & Size'],
+        tableRows: [
+          ['Hoodies (Category)', '5,420', '3,680', '1,120', '486', 'Obsidian Black • L / XL'],
+          ['Jackets (Category)', '3,890', '2,540', '710', '284', 'Deep Plum • M / L'],
+          ['Sweatshirts (Category)', '3,180', '2,010', '532', '221', 'Sage Mist • M / L'],
+          ['T-Shirts (Category)', '2,330', '1,410', '365', '143', 'Warm Sand • S / M'],
+          ['Oversized Heavyweight Hoodie', '2,480', '1,790', '564', '242', 'Obsidian Black • XL'],
+          ['Cropped Wool-Blend Jacket', '1,920', '1,310', '398', '161', 'Deep Plum • M']
+        ]
+      },
+      price: {
+        title: 'C. Price Intelligence (EGP)',
+        subtitle: 'Most viewed and added-to-cart EGP price bands, purchase conversion, cart abandonment, and observed discount sensitivity.',
+        sampleSize: 'n = 9,640 product views',
+        bands: [
+          { range: '400 – 799 EGP', views: 2180, carts: 620, conversion: 46.2, abandonment: 34.0, discountLift: '+8%' },
+          { range: '800 – 1,199 EGP', views: 3940, carts: 1180, conversion: 44.8, abandonment: 37.5, discountLift: '+19%' },
+          { range: '1,200 – 1,599 EGP', views: 2390, carts: 645, conversion: 36.1, abandonment: 48.2, discountLift: '+27%' },
+          { range: '1,600+ EGP', views: 1130, carts: 282, conversion: 24.8, abandonment: 61.4, discountLift: '+31%' }
+        ],
+        tableColumns: ['Price Band (EGP)', 'Product Views', 'Cart Additions', 'Purchase Conversion %', 'Cart Abandonment %', 'Discount Response'],
+        tableRows: [
+          ['400 – 799 EGP', '2,180', '620', '46.2%', '34.0%', '+8% cart lift'],
+          ['800 – 1,199 EGP', '3,940', '1,180', '44.8%', '37.5%', '+19% cart lift'],
+          ['1,200 – 1,599 EGP', '2,390', '645', '36.1%', '48.2%', '+27% cart lift'],
+          ['1,600+ EGP', '1,130', '282', '24.8%', '61.4%', '+31% cart lift']
+        ]
+      },
+      geo: {
+        title: 'D. Geographic Demand (City / District / Street)',
+        subtitle: 'Aggregated neighborhood demand around your branches. Personal customer addresses are never displayed or stored in analytics.',
+        sampleSize: 'n = 11,420 geo-tagged sessions',
+        areas: [
+          { area: 'Tanta — El Bahr St', searches: 3420, reservations: 148, deliveries: 96, unmet: 410, coverage: 'Branch Present (Flagship)' },
+          { area: 'Tanta — El Estad', searches: 2190, reservations: 84, deliveries: 79, unmet: 295, coverage: 'Limited Coverage (2.8 km)' },
+          { area: 'Cairo — Zamalek', searches: 2680, reservations: 96, deliveries: 68, unmet: 185, coverage: 'Branch Present (Boutique)' },
+          { area: 'Cairo — New Cairo', searches: 1980, reservations: 58, deliveries: 51, unmet: 160, coverage: 'Branch Present (Point 90)' },
+          { area: 'Mansoura — El Gomhoria', searches: 1150, reservations: 0, deliveries: 42, unmet: 340, coverage: 'No Physical Branch' }
+        ],
+        tableColumns: ['City / District / Street', 'Searches', 'Reservations', 'Delivery Requests', 'Unmet Demand', 'Store Coverage'],
+        tableRows: [
+          ['Tanta — El Bahr St', '3,420', '148', '96', '410', 'Branch Present (Flagship)'],
+          ['Tanta — El Estad', '2,190', '84', '79', '295', 'Limited Coverage (2.8 km)'],
+          ['Cairo — Zamalek', '2,680', '96', '68', '185', 'Branch Present (Boutique)'],
+          ['Cairo — New Cairo', '1,980', '58', '51', '160', 'Branch Present (Point 90)'],
+          ['Mansoura — El Gomhoria', '1,150', '0', '42', '340', 'No Physical Branch']
+        ]
+      },
+      unmet: {
+        title: 'E. Unmet Demand',
+        subtitle: 'Repeated searches and views for out-of-stock sizes, unavailable colorways, or unstocked items.',
+        sampleSize: 'n = 1,390 unmet search events',
+        items: [
+          { sku: 'Oversized Heavyweight Hoodie', gap: 'Size XL • Obsidian Black', unmetSearches: 312, branchImpact: 'Tanta — El Bahr St', status: 'High-Interest / Stockout' },
+          { sku: 'Cropped Wool-Blend Jacket', gap: 'Size M • Deep Plum', unmetSearches: 248, branchImpact: 'Cairo — Zamalek', status: 'Low Availability (2 left)' },
+          { sku: 'Archival Fleece Sweatshirt', gap: 'Size L • Sage Mist', unmetSearches: 194, branchImpact: 'Tanta — El Estad', status: 'Repeated Unmet Demand' },
+          { sku: 'Heavyweight Zip Hoodie', gap: 'Category Request (Not in Catalog)', unmetSearches: 176, branchImpact: 'All Branches', status: 'Catalog Gap' }
+        ],
+        tableColumns: ['Product / Request', 'Missing Variant / Gap', 'Unmet Searches', 'Primary Affected Area', 'Signal Type'],
+        tableRows: [
+          ['Oversized Heavyweight Hoodie', 'Size XL • Obsidian Black', '312', 'Tanta — El Bahr St', 'High-Interest / Stockout'],
+          ['Cropped Wool-Blend Jacket', 'Size M • Deep Plum', '248', 'Cairo — Zamalek', 'Low Availability (2 left)'],
+          ['Archival Fleece Sweatshirt', 'Size L • Sage Mist', '194', 'Tanta — El Estad', 'Repeated Unmet Demand'],
+          ['Heavyweight Zip Hoodie', 'Not in Catalog', '176', 'All Branches', 'Catalog Gap']
+        ]
+      },
+      inventory: {
+        title: 'F. Inventory & Restocking Intelligence',
+        subtitle: 'Fast-moving vs slow-moving SKUs, size stockout frequency, days of stock coverage, and branch reallocation suggestions.',
+        sampleSize: 'n = 8 active catalog SKUs across 3 branches',
+        skus: [
+          { sku: 'Oversized Heavyweight Hoodie', velocity: 'Fast-Moving', stockouts: '14 days / mo', coverage: '4 days left', action: 'Reallocate 18 units: New Cairo → Tanta El Bahr St' },
+          { sku: 'Cropped Wool-Blend Jacket', velocity: 'Fast-Moving', stockouts: '9 days / mo', coverage: '7 days left', action: 'Reorder Size M (25 units)' },
+          { sku: 'Archival Fleece Sweatshirt', velocity: 'Steady', stockouts: '4 days / mo', coverage: '16 days left', action: 'Monitor Size L at Zamalek' },
+          { sku: 'Boxy Atelier T-Shirt', velocity: 'Slow-Moving', stockouts: '0 days / mo', coverage: '48 days left', action: 'Bundle with Hoodies; avoid restock' }
+        ],
+        tableColumns: ['SKU', 'Movement Tier', 'Stockout Frequency', 'Stock Coverage', 'Reallocation / Restock Note'],
+        tableRows: [
+          ['Oversized Heavyweight Hoodie', 'Fast-Moving', '14 days / mo', '4 days left', 'Transfer 18 units: New Cairo → Tanta El Bahr St'],
+          ['Cropped Wool-Blend Jacket', 'Fast-Moving', '9 days / mo', '7 days left', 'Reorder Size M (25 units)'],
+          ['Archival Fleece Sweatshirt', 'Steady', '4 days / mo', '16 days left', 'Monitor Size L at Zamalek'],
+          ['Boxy Atelier T-Shirt', 'Slow-Moving', '0 days / mo', '48 days left', 'Bundle with Hoodies; avoid restock']
+        ]
+      },
+      discount: {
+        title: 'G. Discount Intelligence',
+        subtitle: 'Observed before/after campaign performance. Low demand is evaluated alongside stock availability and seasonality rather than assuming price is always the cause.',
+        sampleSize: 'n = 3,120 campaign-window views',
+        campaigns: [
+          { item: 'Boxy Atelier T-Shirt (Warm Sand)', discount: '15% Off (680 → 578 EGP)', beforeCart: '8.4%', afterCart: '11.2%', rootCause: 'Seasonal shift (autumn cooling), not purely price' },
+          { item: 'Midweight Crewneck (800–1,199 EGP)', discount: '20% Off (1,050 → 840 EGP)', beforeCart: '14.1%', afterCart: '23.6%', rootCause: 'Strong price sensitivity in 800–1,199 EGP band' },
+          { item: 'Tailored Trench Coat (1,600+ EGP)', discount: '10% Off (1,890 → 1,701 EGP)', beforeCart: '9.8%', afterCart: '10.4%', rootCause: 'Low conversion driven by missing Size M stock, not price' }
+        ],
+        tableColumns: ['Product / Band', 'Test Discount', 'Before Cart Rate', 'After Cart Rate', 'Diagnostic Assessment'],
+        tableRows: [
+          ['Boxy Atelier T-Shirt (Warm Sand)', '15% Off (680 → 578 EGP)', '8.4%', '11.2%', 'Seasonal shift, not purely price'],
+          ['Midweight Crewneck (800–1,199 EGP)', '20% Off (1,050 → 840 EGP)', '14.1%', '23.6%', 'Strong price sensitivity in 800–1,199 EGP'],
+          ['Tailored Trench Coat (1,600+ EGP)', '10% Off (1,890 → 1,701 EGP)', '9.8%', '10.4%', 'Missing Size M stock, not price']
+        ]
+      },
+      preferences: {
+        title: 'H. Customer Preferences',
+        subtitle: 'Aggregated style, color, size, seasonal preferences, and frequent product combinations across your store.',
+        sampleSize: 'n = 6,410 returning & first-time sessions',
+        combos: [
+          { pair: 'Oversized Heavyweight Hoodie + Archival Fleece Sweatshirt', coRate: '28.4%', topColors: 'Obsidian Black + Sage Mist', season: 'Autumn / Winter' },
+          { pair: 'Cropped Wool-Blend Jacket + Boxy Atelier T-Shirt', coRate: '21.9%', topColors: 'Deep Plum + Warm Sand', season: 'Autumn / Winter' },
+          { pair: 'Archival Fleece Sweatshirt + Wide-Leg Lounge Trouser', coRate: '17.2%', topColors: 'Sage Mist + Obsidian Black', season: 'All-Season' }
+        ],
+        tableColumns: ['Frequent Product Combination', 'Co-View / Co-Cart Rate', 'Preferred Color Pairing', 'Seasonal Peak'],
+        tableRows: [
+          ['Oversized Heavyweight Hoodie + Archival Fleece Sweatshirt', '28.4%', 'Obsidian Black + Sage Mist', 'Autumn / Winter'],
+          ['Cropped Wool-Blend Jacket + Boxy Atelier T-Shirt', '21.9%', 'Deep Plum + Warm Sand', 'Autumn / Winter'],
+          ['Archival Fleece Sweatshirt + Wide-Leg Lounge Trouser', '17.2%', 'Sage Mist + Obsidian Black', 'All-Season']
+        ]
+      }
+    };
+
+    const GLOBAL_DATA = {
+      'market-overview': {
+        title: 'A. FitFind Marketplace Overview',
+        subtitle: 'Anonymized, aggregated search interest and category activity across FitFind. No individual merchant or customer data is exposed.',
+        sampleSize: 'n = 184,500 marketplace events',
+        kpis: [
+          { label: 'Marketplace Searches (30d)', value: '184,500', delta: '+19.4%', tone: 'mint', note: 'Aggregated across all cities' },
+          { label: 'Top Marketplace Category', value: 'Hoodies', delta: '33.8% share', tone: 'plum', note: '62,360 category searches' },
+          { label: 'Fastest Rising Category', value: 'Jackets', delta: '+28.6% MoM', tone: 'mint', note: 'Driven by cropped & wool blends' },
+          { label: 'Median Marketplace Price', value: '980 EGP', delta: 'Sweet spot', tone: 'plum', note: '800–1,199 EGP highest velocity' }
+        ],
+        trendSeries: [
+          { label: 'Wk 1', hoodies: 8900, jackets: 5200, sweatshirts: 6100 },
+          { label: 'Wk 2', hoodies: 9400, jackets: 5800, sweatshirts: 6350 },
+          { label: 'Wk 3', hoodies: 10100, jackets: 6450, sweatshirts: 6600 },
+          { label: 'Wk 4', hoodies: 10850, jackets: 7100, sweatshirts: 6900 },
+          { label: 'Wk 5', hoodies: 11200, jackets: 7650, sweatshirts: 7150 },
+          { label: 'Wk 6', hoodies: 11910, jackets: 8240, sweatshirts: 7420 }
+        ],
+        tableColumns: ['Week', 'Hoodies Searches', 'Jackets Searches', 'Sweatshirts Searches', 'Marketplace Total'],
+        tableRows: [
+          ['Week 1', '8,900', '5,200', '6,100', '27,400'],
+          ['Week 2', '9,400', '5,800', '6,350', '29,100'],
+          ['Week 3', '10,100', '6,450', '6,600', '30,650'],
+          ['Week 4', '10,850', '7,100', '6,900', '31,900'],
+          ['Week 5', '11,200', '7,650', '7,150', '32,450'],
+          ['Week 6', '11,910', '8,240', '7,420', '33,000']
+        ]
+      },
+      'fashion-trends': {
+        title: 'B. Fashion Demand Trends',
+        subtitle: 'Emerging styles, colorways, and size distributions across the FitFind marketplace.',
+        sampleSize: 'n = 184,500 marketplace events',
+        trends: [
+          { name: 'Boxy Heavyweight Hoodies (450gsm+)', growth: '+34%', share: '24.2%', topColor: 'Obsidian Black', topSize: 'L / XL' },
+          { name: 'Cropped Wool-Blend Jackets', growth: '+29%', share: '16.8%', topColor: 'Deep Plum', topSize: 'M / L' },
+          { name: 'Washed Sage Fleece Sweatshirts', growth: '+22%', share: '14.5%', topColor: 'Sage Mist', topSize: 'M / L' },
+          { name: 'Relaxed Neutral Layering Tees', growth: '+11%', share: '12.1%', topColor: 'Warm Sand', topSize: 'S / M' }
+        ],
+        tableColumns: ['Trending Style', 'MoM Growth', 'Marketplace Share', 'Leading Colorway', 'Leading Sizes'],
+        tableRows: [
+          ['Boxy Heavyweight Hoodies (450gsm+)', '+34%', '24.2%', 'Obsidian Black', 'L / XL'],
+          ['Cropped Wool-Blend Jackets', '+29%', '16.8%', 'Deep Plum', 'M / L'],
+          ['Washed Sage Fleece Sweatshirts', '+22%', '14.5%', 'Sage Mist', 'M / L'],
+          ['Relaxed Neutral Layering Tees', '+11%', '12.1%', 'Warm Sand', 'S / M']
+        ]
+      },
+      'market-price': {
+        title: 'C. Market Price Intelligence (EGP)',
+        subtitle: 'Aggregated marketplace price distribution, search interest, and conversion benchmarks by EGP price band.',
+        sampleSize: 'n = 142,000 priced product views',
+        bands: [
+          { range: '400 – 799 EGP', share: 26, conversion: 41.2, interest: 'High (Basics & Tees)' },
+          { range: '800 – 1,199 EGP', share: 42, conversion: 39.8, interest: 'Peak Demand (Hoodies & Sweatshirts)' },
+          { range: '1,200 – 1,599 EGP', share: 21, conversion: 31.4, interest: 'Growing (Outerwear & Jackets)' },
+          { range: '1,600+ EGP', share: 11, conversion: 20.6, interest: 'Selective (Tailored Coats)' }
+        ],
+        tableColumns: ['EGP Price Band', 'Marketplace View Share', 'Avg. Conversion Benchmark', 'Primary Category Fit'],
+        tableRows: [
+          ['400 – 799 EGP', '26%', '41.2%', 'Basics & Tees'],
+          ['800 – 1,199 EGP', '42%', '39.8%', 'Hoodies & Sweatshirts'],
+          ['1,200 – 1,599 EGP', '21%', '31.4%', 'Outerwear & Jackets'],
+          ['1,600+ EGP', '11%', '20.6%', 'Tailored Coats']
+        ]
+      },
+      'market-geo': {
+        title: 'D. Geographic Market Demand',
+        subtitle: 'Aggregated FitFind demand map highlighting high-demand, growing, and under-served areas for potential branch expansion.',
+        sampleSize: 'n = 165,000 geo-aggregated searches',
+        areas: [
+          { area: 'Tanta — El Estad & El Bahr Corridor', searches: 24800, growth: '+26%', supply: 'Under-served in XL Outerwear', opp: 'High Expansion Fit' },
+          { area: 'Mansoura — El Gomhoria St', searches: 19400, growth: '+31%', supply: 'Low Local Boutique Supply', opp: 'High Expansion Fit' },
+          { area: 'Cairo — Zamalek & Maadi', searches: 41200, growth: '+14%', supply: 'Balanced Supply', opp: 'Curated Capsule Focus' },
+          { area: 'Cairo — New Cairo', searches: 36900, growth: '+19%', supply: 'Moderate Supply', opp: 'Weekend Pop-up / Delivery' }
+        ],
+        tableColumns: ['City / District Corridor', 'Marketplace Searches', 'Growth (MoM)', 'Local Supply Signal', 'Opportunity'],
+        tableRows: [
+          ['Tanta — El Estad & El Bahr Corridor', '24,800', '+26%', 'Under-served in XL Outerwear', 'High Expansion Fit'],
+          ['Mansoura — El Gomhoria St', '19,400', '+31%', 'Low Local Boutique Supply', 'High Expansion Fit'],
+          ['Cairo — Zamalek & Maadi', '41,200', '+14%', 'Balanced Supply', 'Curated Capsule Focus'],
+          ['Cairo — New Cairo', '36,900', '+19%', 'Moderate Supply', 'Weekend Pop-up / Delivery']
+        ]
+      },
+      opportunities: {
+        title: 'E. Market Opportunities',
+        subtitle: 'Evidence-based marketplace gaps across rising categories, repeated unmet demand, growing corridors, and price sweet spots.',
+        sampleSize: 'n = 184,500 marketplace events',
+        cards: [
+          { title: 'Heavyweight Zip Hoodies (900–1,150 EGP)', signal: '4,820 unmet marketplace searches', area: 'Delta & Cairo', confidence: 'High (n = 4,820)' },
+          { title: 'Extended Sizing (XL) in Outerwear', signal: '31% of jacket searches filter XL with <12% stock match', area: 'Tanta & Mansoura', confidence: 'High (n = 6,140)' },
+          { title: 'Deep Plum & Sage Mist Autumn Capsule', signal: '+27% search growth ahead of winter peak', area: 'All FitFind Regions', confidence: 'Medium-High (n = 3,910)' }
+        ],
+        tableColumns: ['Opportunity', 'Supporting Marketplace Signal', 'Target Region', 'Confidence & Sample'],
+        tableRows: [
+          ['Heavyweight Zip Hoodies (900–1,150 EGP)', '4,820 unmet marketplace searches', 'Delta & Cairo', 'High (n = 4,820)'],
+          ['Extended Sizing (XL) in Outerwear', '31% filter XL with <12% stock match', 'Tanta & Mansoura', 'High (n = 6,140)'],
+          ['Deep Plum & Sage Mist Autumn Capsule', '+27% search growth ahead of winter peak', 'All FitFind Regions', 'Medium-High (n = 3,910)']
+        ]
+      }
+    };
+
+    const AI_RECOMMENDATIONS = {
+      store: [
+        {
+          title: 'Reallocate 18 Oversized Hoodies (XL) to Tanta — El Bahr St',
+          evidence: '312 unmet searches in Tanta vs. 48 days of excess stock coverage at New Cairo Point 90.',
+          period: 'Last 30 Days',
+          sample: 'n = 2,480 SKU events',
+          confidence: 'High Confidence (92%)',
+          action: 'Draft Branch Transfer'
+        },
+        {
+          title: 'Hold Price on Cropped Wool-Blend Jacket; Restock Size M',
+          evidence: 'A 10% test discount yielded only +0.6 pts lift because 64% of exits occurred on out-of-stock Size M.',
+          period: 'Last 30 Days',
+          sample: 'n = 1,920 SKU views',
+          confidence: 'High Confidence (89%)',
+          action: 'Create Size M Restock'
+        },
+        {
+          title: 'Bundle Boxy Atelier T-Shirt with Heavyweight Hoodies',
+          evidence: '28.4% co-cart affinity between Hoodies and layering basics; standalone T-shirt demand is seasonally softer.',
+          period: 'Last 30 Days',
+          sample: 'n = 1,420 co-views',
+          confidence: 'Medium Confidence (78%)',
+          action: 'Open Merchandising'
+        }
+      ],
+      global: [
+        {
+          title: 'Introduce Heavyweight Zip Hoodies in 850–1,150 EGP Band',
+          evidence: '4,820 repeated unmet marketplace searches in the 800–1,199 EGP sweet spot with +34% category momentum.',
+          period: 'Last 30 Days',
+          sample: 'n = 62,360 category events',
+          confidence: 'High Confidence (91%)',
+          action: 'Add to Catalog Plan'
+        },
+        {
+          title: 'Expand XL Outerwear Allocation for Delta Region',
+          evidence: 'Tanta — El Estad & Mansoura show +26% to +31% search growth with under-served XL jacket availability.',
+          period: 'Last 30 Days',
+          sample: 'n = 24,800 geo events',
+          confidence: 'High Confidence (88%)',
+          action: 'Review Geo Opportunity'
+        },
+        {
+          title: 'Prioritize Deep Plum & Sage Mist for Winter Drop',
+          evidence: 'Both colorways rank in the top 3 fastest-growing marketplace filters ahead of peak autumn/winter buying.',
+          period: 'Last 30 Days',
+          sample: 'n = 18,400 color filters',
+          confidence: 'Medium-High Confidence (82%)',
+          action: 'Preview Trend Brief'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE & NAVIGATION CONTROLLER
+    // =========================================================================
+    let state = {
+      primarySection: 'store',      // 'store' | 'global'
+      presentationMode: 'visual',   // 'visual' | 'data'
+      storeTab: 'overview',
+      globalTab: 'market-overview',
+      insufficientDemo: false,
+      sortCol: null,
+      sortAsc: true,
+      tableSearch: ''
+    };
+
+    function setPrimarySection(sec) {
+      state.primarySection = sec;
+      const btnStore = document.getElementById('section-store');
+      const btnGlobal = document.getElementById('section-global');
+      const subStore = document.getElementById('subnav-store');
+      const subGlobal = document.getElementById('subnav-global');
+      const branchWrap = document.getElementById('branch-filter-wrap');
+      const privacyPill = document.getElementById('privacy-guarantee-pill');
+      const storePill = document.getElementById('store-scope-pill');
+
+      if (sec === 'store') {
+        btnStore.className = 'flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-plum text-white shadow-xs transition cursor-pointer';
+        btnGlobal.className = 'flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-cream-light text-charcoal hover:bg-cream border border-cream-border transition cursor-pointer';
+        subStore.classList.remove('hidden');
+        subStore.classList.add('flex');
+        subGlobal.classList.add('hidden');
+        subGlobal.classList.remove('flex');
+        branchWrap.classList.remove('hidden');
+        privacyPill.classList.add('hidden');
+        privacyPill.classList.remove('flex');
+        storePill.classList.remove('hidden');
+        storePill.classList.add('flex');
+      } else {
+        btnGlobal.className = 'flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-plum text-white shadow-xs transition cursor-pointer';
+        btnStore.className = 'flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-cream-light text-charcoal hover:bg-cream border border-cream-border transition cursor-pointer';
+        subGlobal.classList.remove('hidden');
+        subGlobal.classList.add('flex');
+        subStore.classList.add('hidden');
+        subStore.classList.remove('flex');
+        branchWrap.classList.add('hidden');
+        privacyPill.classList.remove('hidden');
+        privacyPill.classList.add('flex');
+        storePill.classList.add('hidden');
+        storePill.classList.remove('flex');
+      }
+      state.sortCol = null;
+      state.tableSearch = '';
+      render();
+    }
+
+    function setPresentationMode(mode) {
+      state.presentationMode = mode;
+      const btnVisual = document.getElementById('mode-visual');
+      const btnData = document.getElementById('mode-data');
+      if (mode === 'visual') {
+        btnVisual.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-plum text-white shadow-xs transition cursor-pointer';
+        btnData.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer';
+      } else {
+        btnData.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-plum text-white shadow-xs transition cursor-pointer';
+        btnVisual.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer';
+      }
+      render();
+    }
+
+    function setStoreTab(tab) {
+      state.storeTab = tab;
+      state.sortCol = null;
+      state.tableSearch = '';
+      document.querySelectorAll('[data-store-tab]').forEach(btn => {
+        if (btn.getAttribute('data-store-tab') === tab) {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-plum text-white shadow-xs transition cursor-pointer';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer';
+        }
+      });
+      render();
+    }
+
+    function setGlobalTab(tab) {
+      state.globalTab = tab;
+      state.sortCol = null;
+      state.tableSearch = '';
+      document.querySelectorAll('[data-global-tab]').forEach(btn => {
+        if (btn.getAttribute('data-global-tab') === tab) {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-plum text-white shadow-xs transition cursor-pointer';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer';
+        }
+      });
+      render();
+    }
+
+    function toggleInsufficientState() {
+      state.insufficientDemo = !state.insufficientDemo;
+      const panel = document.getElementById('insufficient-state-panel');
+      const stage = document.getElementById('analytics-stage');
+      const aiPanel = document.getElementById('ai-recommendations-panel');
+      const label = document.getElementById('insufficient-toggle-label');
+      if (state.insufficientDemo) {
+        panel.classList.remove('hidden');
+        stage.classList.add('hidden');
+        aiPanel.classList.add('hidden');
+        label.textContent = 'Exit Low-Sample Preview';
+      } else {
+        panel.classList.add('hidden');
+        stage.classList.remove('hidden');
+        aiPanel.classList.remove('hidden');
+        label.textContent = 'Preview Low-Sample State';
+      }
+    }
+
+    function applyFilters() {
+      render();
+    }
+
+    function resetFilters() {
+      ['filter-date', 'filter-category', 'filter-product', 'filter-branch', 'filter-geo', 'filter-size', 'filter-color'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.selectedIndex = 0;
+      });
+      if (state.insufficientDemo) toggleInsufficientState();
+      render();
+    }
+
+    function getActiveDataset() {
+      if (state.primarySection === 'store') {
+        return STORE_DATA[state.storeTab];
+      }
+      return GLOBAL_DATA[state.globalTab];
+    }
+
+    function getFilterSummaryText() {
+      const dateText = document.getElementById('filter-date').selectedOptions[0].text;
+      const catText = document.getElementById('filter-category').selectedOptions[0].text;
+      const geoText = document.getElementById('filter-geo').selectedOptions[0].text;
+      const branchText = state.primarySection === 'store' ? ' • ' + document.getElementById('filter-branch').selectedOptions[0].text : '';
+      return `${dateText} • ${catText} • ${geoText}${branchText}`;
+    }
+
+    // =========================================================================
+    // SVG CHART HELPERS (BESPOKE, CRISP, TABULAR-NUMS)
+    // =========================================================================
+    function renderLineChartSVG(series, keys, colors, labels) {
+      const w = 640, h = 230, padL = 46, padR = 20, padT = 18, padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxVal = Math.max(...series.flatMap(d => keys.map(k => d[k]))) * 1.12;
+      const stepX = plotW / (series.length - 1);
+
+      let gridLines = '';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        const val = Math.round(maxVal * (1 - i / 4));
+        gridLines += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E6DFD4" stroke-dasharray="3 3" />`;
+        gridLines += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#5F5762" font-family="Manrope, sans-serif">${val.toLocaleString()}</text>`;
+      }
+
+      let xLabels = series.map((d, idx) => {
+        const x = padL + idx * stepX;
+        return `<text x="${x}" y="${h - 10}" text-anchor="middle" font-size="10" font-weight="600" fill="#5F5762" font-family="Manrope, sans-serif">${d.label}</text>`;
+      }).join('');
+
+      let paths = keys.map((k, kIdx) => {
+        const pts = series.map((d, idx) => {
+          const x = padL + idx * stepX;
+          const y = padT + plotH - (d[k] / maxVal) * plotH;
+          return { x, y, val: d[k] };
+        });
+        const dAttr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#FFFFFF" stroke="${colors[kIdx]}" stroke-width="2.5"><title>${labels[kIdx]}: ${p.val.toLocaleString()}</title></circle>`).join('');
+        return `<path d="${dAttr}" fill="none" stroke="${colors[kIdx]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />${dots}`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto overflow-visible" role="img" aria-label="Trend line chart">
+          ${gridLines}
+          ${xLabels}
+          ${paths}
+        </svg>
+      `;
+    }
+
+    function renderGeoDemandMapSVG(isGlobal) {
+      return `
+        <svg viewBox="0 0 540 240" class="w-full h-auto rounded-xl bg-cream-light border border-cream-border" role="img" aria-label="Aggregated geographic demand map">
+          <defs>
+            <pattern id="grid-pat" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E6DFD4" stroke-width="0.6"/>
+            </pattern>
+          </defs>
+          <rect width="540" height="240" fill="url(#grid-pat)" />
+          <!-- Nile Delta & Cairo Stylized Corridor -->
+          <path d="M 110 35 Q 190 85 245 135 T 395 195" fill="none" stroke="#D8D0C3" stroke-width="10" stroke-linecap="round" opacity="0.55" />
+          <path d="M 110 35 Q 190 85 245 135 T 395 195" fill="none" stroke="#8BE0C3" stroke-width="2" stroke-dasharray="5 5" />
+
+          <!-- Tanta — El Bahr St -->
+          <circle cx="155" cy="72" r="28" fill="#422047" opacity="0.14" />
+          <circle cx="155" cy="72" r="14" fill="#422047" />
+          <text x="155" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">1</text>
+          <rect x="176" y="54" width="132" height="34" rx="6" fill="#FFFFFF" stroke="#E6DFD4" />
+          <text x="184" y="69" font-size="10" font-weight="700" fill="#29212B">Tanta — El Bahr St</text>
+          <text x="184" y="81" font-size="9" fill="#5F5762">${isGlobal ? '24.8k market searches' : '3,420 searches • 410 unmet'}</text>
+
+          <!-- Tanta — El Estad -->
+          <circle cx="102" cy="112" r="20" fill="#006B54" opacity="0.16" />
+          <circle cx="102" cy="112" r="10" fill="#006B54" />
+          <text x="102" y="116" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">2</text>
+          <rect x="20" y="130" width="128" height="34" rx="6" fill="#FFFFFF" stroke="#E6DFD4" />
+          <text x="28" y="145" font-size="10" font-weight="700" fill="#29212B">Tanta — El Estad</text>
+          <text x="28" y="157" font-size="9" fill="#5F5762">${isGlobal ? '+26% MoM growth' : '2,190 searches • Limited'}</text>
+
+          <!-- Mansoura -->
+          <circle cx="290" cy="58" r="22" fill="#D97706" opacity="0.16" />
+          <circle cx="290" cy="58" r="11" fill="#D97706" />
+          <text x="290" y="62" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">3</text>
+          <rect x="308" y="42" width="144" height="34" rx="6" fill="#FFFFFF" stroke="#E6DFD4" />
+          <text x="316" y="57" font-size="10" font-weight="700" fill="#29212B">Mansoura — El Gomhoria</text>
+          <text x="316" y="69" font-size="9" fill="#5F5762">${isGlobal ? '19.4k • Under-served' : '1,150 searches • No Branch'}</text>
+
+          <!-- Cairo — Zamalek & New Cairo -->
+          <circle cx="345" cy="158" r="26" fill="#422047" opacity="0.14" />
+          <circle cx="345" cy="158" r="12" fill="#422047" />
+          <text x="345" y="162" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">4</text>
+          <rect x="364" y="140" width="152" height="34" rx="6" fill="#FFFFFF" stroke="#E6DFD4" />
+          <text x="372" y="155" font-size="10" font-weight="700" fill="#29212B">Cairo — Zamalek / New Cairo</text>
+          <text x="372" y="167" font-size="9" fill="#5F5762">${isGlobal ? '78.1k combined searches' : '4,660 combined • 2 Branches'}</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // RENDERERS: VISUAL ANALYTICS vs DATA VIEW
+    // =========================================================================
+    function renderVisualAnalytics(ds) {
+      if (state.primarySection === 'store') {
+        const tab = state.storeTab;
+        if (tab === 'overview') {
+          return `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              ${ds.kpis.map(k => `
+                <div class="bg-white rounded-2xl border border-cream-border p-4 shadow-xs flex flex-col justify-between gap-2">
+                  <span class="text-[11px] font-bold text-charcoal-muted">${k.label}</span>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="text-lg font-extrabold text-charcoal tabular-nums whitespace-nowrap">${k.value}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${k.tone === 'mint' ? 'bg-mint-soft text-mint-dark' : k.tone === 'amber' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-plum-tint text-plum'}">${k.delta}</span>
+                  </div>
+                  <span class="text-[10px] text-charcoal-muted">${k.note}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-8 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-charcoal">Search, Cart &amp; Confirmed Purchase Trend</h3>
+                    <p class="text-[11px] text-charcoal-muted">Weekly event volume (${ds.sampleSize})</p>
+                  </div>
+                  <div class="flex items-center gap-4 text-[11px] font-semibold">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-plum"></span>Searches</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mint-dark"></span>Carts</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>Purchases</span>
+                  </div>
+                </div>
+                ${renderLineChartSVG(ds.trendSeries, ['searches', 'carts', 'purchases'], ['#422047', '#006B54', '#D97706'], ['Searches', 'Cart Additions', 'Confirmed Purchases'])}
+              </div>
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">Top Demanded Sizes</h3>
+                  <p class="text-[11px] text-charcoal-muted">Share of size-filtered store searches</p>
+                </div>
+                <div class="space-y-3.5 pt-1">
+                  ${ds.topSizes.map(s => `
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-charcoal">${s.label}</span>
+                        <span class="font-mono text-[11px] text-charcoal-muted tabular-nums">${s.pct}% (${s.count.toLocaleString()})</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-cream overflow-hidden">
+                        <div class="h-full rounded-full bg-plum" style="width: ${s.pct}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'products') {
+          return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">Category Demand Funnel Comparison</h3>
+                  <p class="text-[11px] text-charcoal-muted">Hoodies vs. Jackets vs. Sweatshirts vs. T-Shirts (${ds.sampleSize})</p>
+                </div>
+                <div class="space-y-4">
+                  ${ds.categories.map(c => `
+                    <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-plum">${c.name}</span>
+                        <span class="text-[11px] font-semibold text-charcoal-muted">Top: ${c.topColor} • ${c.topSize}</span>
+                      </div>
+                      <div class="grid grid-cols-4 gap-2 text-[11px] tabular-nums">
+                        <div><span class="text-charcoal-muted block text-[10px]">Searches</span><strong class="text-charcoal">${c.searches.toLocaleString()}</strong></div>
+                        <div><span class="text-charcoal-muted block text-[10px]">Views</span><strong class="text-charcoal">${c.views.toLocaleString()}</strong></div>
+                        <div><span class="text-charcoal-muted block text-[10px]">Carts</span><strong class="text-mint-dark">${c.carts.toLocaleString()}</strong></div>
+                        <div><span class="text-charcoal-muted block text-[10px]">Purchases</span><strong class="text-plum">${c.purchases.toLocaleString()}</strong></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="lg:col-span-5 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">Most Searched &amp; Carted Products</h3>
+                  <p class="text-[11px] text-charcoal-muted">Ranked by 30-day search volume</p>
+                </div>
+                <div class="space-y-3">
+                  ${ds.topProducts.map((p, idx) => `
+                    <div class="flex items-center justify-between p-3 rounded-xl border border-cream-border bg-white">
+                      <div class="min-w-0 pr-3">
+                        <div class="text-xs font-bold text-charcoal truncate">${idx + 1}. ${p.name}</div>
+                        <div class="text-[11px] text-charcoal-muted">${p.category} • ${p.color} (${p.size})</div>
+                      </div>
+                      <div class="text-right shrink-0 tabular-nums">
+                        <div class="text-xs font-extrabold text-plum">${p.searches.toLocaleString()}</div>
+                        <div class="text-[10px] text-mint-dark font-semibold">${p.carts} carts</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'price') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">EGP Price Band Performance &amp; Sensitivity</h3>
+                  <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+                </div>
+                <span class="text-[11px] font-semibold text-plum bg-plum-tint px-2.5 py-1 rounded-lg border border-plum-border">Sweet Spot: 800 – 1,199 EGP</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${ds.bands.map(b => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-plum">${b.range}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-mint-soft text-mint-dark">${b.discountLift}</span>
+                    </div>
+                    <div class="space-y-1 text-xs tabular-nums">
+                      <div class="flex justify-between"><span class="text-charcoal-muted">Views</span><strong class="text-charcoal">${b.views.toLocaleString()}</strong></div>
+                      <div class="flex justify-between"><span class="text-charcoal-muted">Carts</span><strong class="text-charcoal">${b.carts.toLocaleString()}</strong></div>
+                      <div class="flex justify-between"><span class="text-charcoal-muted">Conversion</span><strong class="text-mint-dark">${b.conversion}%</strong></div>
+                      <div class="flex justify-between"><span class="text-charcoal-muted">Abandonment</span><strong class="text-amber-800">${b.abandonment}%</strong></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'geo') {
+          return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-6 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">Aggregated Store Demand Map</h3>
+                  <p class="text-[11px] text-charcoal-muted">District &amp; street-level clusters (no personal addresses)</p>
+                </div>
+                ${renderGeoDemandMapSVG(false)}
+              </div>
+              <div class="lg:col-span-6 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">Ranked Areas &amp; Coverage Gaps</h3>
+                  <p class="text-[11px] text-charcoal-muted">Searches, reservations, delivery requests, and unmet demand</p>
+                </div>
+                <div class="space-y-2.5">
+                  ${ds.areas.map(a => `
+                    <div class="p-3 rounded-xl bg-cream-light border border-cream-border flex items-center justify-between gap-3">
+                      <div>
+                        <div class="text-xs font-bold text-charcoal">${a.area}</div>
+                        <div class="text-[10px] text-charcoal-muted">${a.coverage}</div>
+                      </div>
+                      <div class="text-right tabular-nums text-[11px]">
+                        <div class="font-extrabold text-plum">${a.searches.toLocaleString()} searches</div>
+                        <div class="text-charcoal-muted">${a.reservations} res • ${a.deliveries} del • <span class="text-amber-800 font-bold">${a.unmet} unmet</span></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'unmet') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-charcoal">High-Interest / Unavailable Variant Signals</h3>
+                <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${ds.items.map(i => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">${i.status}</span>
+                      <div class="text-xs font-extrabold text-charcoal pt-1">${i.sku}</div>
+                      <div class="text-[11px] text-charcoal-muted">${i.gap} • ${i.branchImpact}</div>
+                    </div>
+                    <div class="text-right shrink-0 tabular-nums">
+                      <div class="text-lg font-extrabold text-plum">${i.unmetSearches}</div>
+                      <div class="text-[10px] text-charcoal-muted">unmet searches</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'inventory') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-charcoal">Inventory Velocity &amp; Branch Reallocation</h3>
+                <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${ds.skus.map(s => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-charcoal">${s.sku}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded ${s.velocity === 'Fast-Moving' ? 'bg-mint-soft text-mint-dark' : s.velocity === 'Slow-Moving' ? 'bg-amber-50 text-amber-800' : 'bg-plum-tint text-plum'}">${s.velocity}</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-[11px] text-charcoal-muted tabular-nums">
+                      <span>Stockouts: <strong class="text-charcoal">${s.stockouts}</strong></span>
+                      <span>Coverage: <strong class="text-charcoal">${s.coverage}</strong></span>
+                    </div>
+                    <div class="text-[11px] font-semibold text-plum bg-white px-3 py-2 rounded-lg border border-plum-border">${s.action}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'discount') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-charcoal">Discount Response &amp; Root-Cause Diagnostics</h3>
+                <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                ${ds.campaigns.map(c => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border space-y-2.5">
+                    <div class="text-xs font-extrabold text-charcoal">${c.item}</div>
+                    <div class="text-[11px] font-bold text-plum">${c.discount}</div>
+                    <div class="flex items-center gap-3 text-xs tabular-nums">
+                      <span class="text-charcoal-muted">Before: <strong>${c.beforeCart}</strong></span>
+                      <span class="material-symbols-outlined text-[14px] text-charcoal-muted">arrow_forward</span>
+                      <span class="text-mint-dark font-bold">After: ${c.afterCart}</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal-muted bg-white p-2.5 rounded-lg border border-cream-border">${c.rootCause}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'preferences') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-charcoal">Aggregated Customer Preferences &amp; Product Combinations</h3>
+                <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                ${ds.combos.map(c => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-plum-tint text-plum">${c.season}</span>
+                      <span class="text-sm font-extrabold text-mint-dark tabular-nums">${c.coRate} co-cart</span>
+                    </div>
+                    <div class="text-xs font-bold text-charcoal pt-1">${c.pair}</div>
+                    <div class="text-[11px] text-charcoal-muted">Top pairing: ${c.topColors}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        // GLOBAL MARKET INSIGHTS
+        const tab = state.globalTab;
+        if (tab === 'market-overview') {
+          return `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              ${ds.kpis.map(k => `
+                <div class="bg-white rounded-2xl border border-cream-border p-4 shadow-xs flex flex-col justify-between gap-2">
+                  <span class="text-[11px] font-bold text-charcoal-muted">${k.label}</span>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="text-xl font-extrabold text-charcoal tabular-nums">${k.value}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${k.tone === 'mint' ? 'bg-mint-soft text-mint-dark' : 'bg-plum-tint text-plum'}">${k.delta}</span>
+                  </div>
+                  <span class="text-[10px] text-charcoal-muted">${k.note}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">FitFind Marketplace Category Search Velocity</h3>
+                  <p class="text-[11px] text-charcoal-muted">Anonymized 6-week search volume (${ds.sampleSize})</p>
+                </div>
+                <div class="flex items-center gap-4 text-[11px] font-semibold">
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-plum"></span>Hoodies</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mint-dark"></span>Jackets</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>Sweatshirts</span>
+                </div>
+              </div>
+              ${renderLineChartSVG(ds.trendSeries, ['hoodies', 'jackets', 'sweatshirts'], ['#422047', '#006B54', '#D97706'], ['Hoodies', 'Jackets', 'Sweatshirts'])}
+            </div>
+          `;
+        }
+        if (tab === 'fashion-trends') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-charcoal">Trending Silhouettes, Colorways &amp; Sizes</h3>
+                <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${ds.trends.map(t => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="text-xs font-extrabold text-charcoal">${t.name}</div>
+                      <div class="text-[11px] text-charcoal-muted">${t.topColor} • Sizes ${t.topSize}</div>
+                    </div>
+                    <div class="text-right tabular-nums shrink-0">
+                      <div class="text-sm font-extrabold text-mint-dark">${t.growth}</div>
+                      <div class="text-[10px] text-charcoal-muted">${t.share} share</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'market-price') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-charcoal">Marketplace EGP Price Distribution &amp; Conversion Benchmarks</h3>
+                <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${ds.bands.map(b => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border space-y-2.5">
+                    <div class="text-xs font-extrabold text-plum">${b.range}</div>
+                    <div class="text-xl font-extrabold text-charcoal tabular-nums">${b.share}% <span class="text-[11px] font-medium text-charcoal-muted">view share</span></div>
+                    <div class="text-[11px] text-mint-dark font-bold tabular-nums">${b.conversion}% avg. conversion</div>
+                    <div class="text-[11px] text-charcoal-muted">${b.interest}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'market-geo') {
+          return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-6 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">FitFind Marketplace Geographic Demand Map</h3>
+                  <p class="text-[11px] text-charcoal-muted">High-demand &amp; under-served corridors</p>
+                </div>
+                ${renderGeoDemandMapSVG(true)}
+              </div>
+              <div class="lg:col-span-6 bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">Regional Expansion &amp; Supply Signals</h3>
+                  <p class="text-[11px] text-charcoal-muted">Aggregated city &amp; district benchmarks</p>
+                </div>
+                <div class="space-y-2.5">
+                  ${ds.areas.map(a => `
+                    <div class="p-3 rounded-xl bg-cream-light border border-cream-border flex items-center justify-between gap-3">
+                      <div>
+                        <div class="text-xs font-bold text-charcoal">${a.area}</div>
+                        <div class="text-[10px] text-charcoal-muted">${a.supply}</div>
+                      </div>
+                      <div class="text-right tabular-nums text-[11px]">
+                        <div class="font-extrabold text-plum">${a.searches.toLocaleString()} (${a.growth})</div>
+                        <div class="text-mint-dark font-semibold">${a.opp}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (tab === 'opportunities') {
+          return `
+            <div class="bg-white rounded-2xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-charcoal">Evidence-Based Marketplace Opportunities</h3>
+                <p class="text-[11px] text-charcoal-muted">${ds.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                ${ds.cards.map(c => `
+                  <div class="p-4 rounded-xl bg-cream-light border border-cream-border space-y-2">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-mint-soft text-mint-dark">${c.confidence}</span>
+                    <div class="text-xs font-extrabold text-plum pt-1">${c.title}</div>
+                    <p class="text-[11px] text-charcoal-muted">${c.signal}</p>
+                    <div class="text-[10px] font-semibold text-charcoal">Target: ${c.area}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+      return '';
+    }
+
+    function renderDataView(ds) {
+      let rows = [...ds.tableRows];
+      if (state.tableSearch.trim()) {
+        const q = state.tableSearch.toLowerCase();
+        rows = rows.filter(r => r.some(cell => String(cell).toLowerCase().includes(q)));
+      }
+      if (state.sortCol !== null) {
+        const idx = state.sortCol;
+        rows.sort((a, b) => {
+          const av = String(a[idx]).replace(/[,%]/g, '');
+          const bv = String(b[idx]).replace(/[,%]/g, '');
+          const an = parseFloat(av), bn = parseFloat(bv);
+          if (!isNaN(an) && !isNaN(bn)) return state.sortAsc ? an - bn : bn - an;
+          return state.sortAsc ? String(a[idx]).localeCompare(String(b[idx])) : String(b[idx]).localeCompare(String(a[idx]));
+        });
+      }
+
+      return `
+        <div class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+          <div class="p-4 border-b border-cream-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-charcoal">${ds.title} — Data View</h3>
+              <p class="text-[11px] text-charcoal-muted">${ds.sampleSize} • ${getFilterSummaryText()}</p>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined absolute left-3 top-2 text-charcoal-muted text-[16px]">search</span>
+              <input id="data-table-search" type="text" value="${state.tableSearch}" oninput="onTableSearch(this.value)" placeholder="Filter table rows..." class="w-full pl-8 pr-8 py-1.5 text-xs rounded-lg bg-cream-light border border-cream-border focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-cream-light border-b border-cream-border text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                  ${ds.tableColumns.map((col, idx) => `
+                    <th onclick="sortTable(${idx})" class="px-4 py-3 cursor-pointer hover:text-plum select-none whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1">
+                        ${col}
+                        <span class="text-[10px]">${state.sortCol === idx ? (state.sortAsc ? '▲' : '▼') : '⇅'}</span>
+                      </span>
+                    </th>
+                  `).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-cream-border text-xs tabular-nums">
+                ${rows.length ? rows.map(r => `
+                  <tr class="hover:bg-cream-light/70 transition-colors">
+                    ${r.map((cell, cIdx) => `<td class="px-4 py-3 ${cIdx === 0 ? 'font-bold text-charcoal' : 'text-charcoal-muted'}">${cell}</td>`).join('')}
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="${ds.tableColumns.length}" class="px-4 py-6 text-center text-xs text-charcoal-muted">No rows match "${state.tableSearch}".</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function sortTable(colIdx) {
+      if (state.sortCol === colIdx) {
+        state.sortAsc = !state.sortAsc;
+      } else {
+        state.sortCol = colIdx;
+        state.sortAsc = true;
+      }
+      render();
+    }
+
+    function onTableSearch(val) {
+      state.tableSearch = val;
+      render();
+      const input = document.getElementById('data-table-search');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function renderRecommendations() {
+      const list = AI_RECOMMENDATIONS[state.primarySection];
+      document.getElementById('ai-panel-title').textContent =
+        state.primarySection === 'store'
+          ? 'Evidence-Based AI Recommendations — My Store'
+          : 'Evidence-Based AI Recommendations — Global Market';
+
+      document.getElementById('ai-recommendations-grid').innerHTML = list.map(rec => `
+        <article class="p-4 rounded-xl bg-cream-light border border-cream-border flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-mint-soft text-mint-dark">${rec.confidence}</span>
+              <span class="text-[10px] font-mono text-charcoal-muted tabular-nums">${rec.sample}</span>
+            </div>
+            <h3 class="text-xs font-extrabold text-charcoal leading-snug">${rec.title}</h3>
+            <p class="text-[11px] text-charcoal-muted leading-relaxed text-pretty">${rec.evidence}</p>
+          </div>
+          <div class="pt-2 border-t border-cream-border flex items-center justify-between gap-2">
+            <span class="text-[10px] font-semibold text-charcoal-muted">${rec.period}</span>
+            <button type="button" class="px-2.5 py-1 rounded-lg bg-white border border-plum-border text-[11px] font-bold text-plum hover:bg-plum hover:text-white transition cursor-pointer">
+              ${rec.action}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function render() {
+      const ds = getActiveDataset();
+      const stage = document.getElementById('analytics-stage');
+      stage.innerHTML = state.presentationMode === 'visual' ? renderVisualAnalytics(ds) : renderDataView(ds);
+      renderRecommendations();
+    }
+
+    // Initial render
+    render();
+  </script>
+
+
+</body></html>

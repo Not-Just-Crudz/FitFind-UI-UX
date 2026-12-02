@@ -1,0 +1,1446 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-25 — Collections, Promotions &amp; Announcements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            <span>3 Active Branches</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: MERCHANDISING CONTENT -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1360px] mx-auto space-y-5">
+
+        <!-- Breadcrumb & Storefront Preview Trigger -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <nav class="flex items-center gap-1.5 text-xs text-charcoal-muted" aria-label="Breadcrumb">
+            <a href="#" class="hover:text-plum transition-colors">Workspace</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="#" class="hover:text-plum transition-colors">Storefront</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="font-semibold text-plum">Merchandising Content</span>
+          </nav>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="openStorefrontPreview()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-cream-border text-xs font-bold text-plum hover:bg-plum-tint hover:border-plum-border transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">visibility</span>
+              <span>Preview Storefront</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Page Heading -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-extrabold text-plum tracking-tight">Collections, Promotions &amp; Announcements</h1>
+            <p class="text-sm text-charcoal-muted mt-1 text-pretty">Organize your products, highlight special offers, and keep your customers informed.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="toggle-empty-demo-btn" onclick="toggleEmptyDemo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-semibold text-charcoal-muted hover:text-charcoal hover:bg-white transition cursor-pointer">
+              <span class="material-symbols-outlined text-[15px]">layers_clear</span>
+              <span id="toggle-empty-demo-label">Preview Empty State</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Three Internal Tabs -->
+        <div class="border-b border-cream-border flex items-center gap-6" role="tablist" aria-label="Merchandising Content Sections">
+          <button type="button" role="tab" id="tab-btn-collections" aria-selected="true" onclick="switchTab(&#39;collections&#39;)" class="pb-3 text-sm font-bold text-plum border-b-2 border-plum flex items-center gap-2 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">collections_bookmark</span>
+            <span>Collections</span>
+            <span id="tab-badge-collections" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-plum-tint text-plum tabular-nums">5</span>
+          </button>
+          <button type="button" role="tab" id="tab-btn-promotions" aria-selected="false" onclick="switchTab(&#39;promotions&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-2 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">local_offer</span>
+            <span>Promotions &amp; Offers</span>
+            <span id="tab-badge-promotions" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-cream-border text-charcoal-muted tabular-nums">3</span>
+          </button>
+          <button type="button" role="tab" id="tab-btn-announcements" aria-selected="false" onclick="switchTab(&#39;announcements&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-2 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-charcoal-muted">campaign</span>
+            <span>Announcements</span>
+            <span id="tab-badge-announcements" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-cream-border text-charcoal-muted tabular-nums">3</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: COLLECTIONS -->
+        <section id="panel-collections" role="tabpanel" aria-labelledby="tab-btn-collections" class="space-y-5">
+          <!-- Overview Bar -->
+          <div class="bg-white rounded-xl border border-cream-border p-4 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="flex flex-wrap items-center gap-6">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Total Collections</p>
+                <p id="col-stat-total" class="text-xl font-extrabold text-charcoal tabular-nums mt-0.5">5</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Published</p>
+                <p id="col-stat-published" class="text-xl font-extrabold text-mint-dark tabular-nums mt-0.5">3</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Draft</p>
+                <p id="col-stat-draft" class="text-xl font-extrabold text-charcoal-muted tabular-nums mt-0.5">2</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-2 text-charcoal-muted text-[16px]">search</span>
+                <input id="col-search-input" type="text" oninput="renderCollections()" placeholder="Filter collections..." class="pl-8 pr-3 py-1.5 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal placeholder:text-charcoal-muted">
+              </div>
+              <button type="button" onclick="openCollectionModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+                <span>Create Collection</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Validation Banner (e.g. Empty Collection Publish Attempt) -->
+          <div id="col-validation-banner" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs text-amber-900">
+              <span class="material-symbols-outlined text-[18px] text-amber-700">warning</span>
+              <span id="col-validation-text" class="font-semibold">A collection must contain at least one catalog product before it can be published.</span>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;col-validation-banner&#39;).classList.add(&#39;hidden&#39;)" class="text-amber-800 hover:text-amber-950 text-xs font-bold cursor-pointer">Dismiss</button>
+          </div>
+
+          <!-- Collections Grid -->
+          <div id="collections-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch"></div>
+
+          <!-- Collections Empty State -->
+          <div id="collections-empty" class="hidden bg-white rounded-xl border border-cream-border p-12 text-center shadow-xs">
+            <div class="w-12 h-12 rounded-xl bg-plum-tint text-plum flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-[24px]">collections_bookmark</span>
+            </div>
+            <h2 class="text-base font-extrabold text-charcoal">Your collections start here.</h2>
+            <p class="text-xs text-charcoal-muted max-w-md mx-auto mt-1.5">Group products from your unified catalog into seasonal edits, capsule wardrobes, or category highlights for your public Storefront.</p>
+            <button type="button" onclick="openCollectionModal()" class="mt-5 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Create Your First Collection</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 2: PROMOTIONS & OFFERS -->
+        <section id="panel-promotions" role="tabpanel" aria-labelledby="tab-btn-promotions" class="hidden space-y-5">
+          <!-- Overview Bar -->
+          <div class="bg-white rounded-xl border border-cream-border p-4 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="flex flex-wrap items-center gap-6">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Total Promotions</p>
+                <p id="promo-stat-total" class="text-xl font-extrabold text-charcoal tabular-nums mt-0.5">3</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Active</p>
+                <p id="promo-stat-active" class="text-xl font-extrabold text-mint-dark tabular-nums mt-0.5">1</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Scheduled</p>
+                <p id="promo-stat-scheduled" class="text-xl font-extrabold text-plum tabular-nums mt-0.5">1</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Draft</p>
+                <p id="promo-stat-draft" class="text-xl font-extrabold text-charcoal-muted tabular-nums mt-0.5">1</p>
+              </div>
+            </div>
+
+            <button type="button" onclick="openPromotionModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Create Promotion</span>
+            </button>
+          </div>
+
+          <!-- Pricing Integrity Note -->
+          <div class="bg-plum-tint/60 border border-plum-border rounded-xl px-4 py-2.5 flex items-center gap-2.5 text-xs text-plum">
+            <span class="material-symbols-outlined text-[17px] shrink-0">info</span>
+            <span>Promotions display alongside original catalog prices (EGP) on your Storefront without overwriting base product prices or auto-stacking coupon codes.</span>
+          </div>
+
+          <!-- Promotions List -->
+          <div id="promotions-list" class="space-y-4"></div>
+
+          <!-- Promotions Empty State -->
+          <div id="promotions-empty" class="hidden bg-white rounded-xl border border-cream-border p-12 text-center shadow-xs">
+            <div class="w-12 h-12 rounded-xl bg-plum-tint text-plum flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-[24px]">local_offer</span>
+            </div>
+            <h2 class="text-base font-extrabold text-charcoal">Highlight your products with your first offer.</h2>
+            <p class="text-xs text-charcoal-muted max-w-md mx-auto mt-1.5">Run percentage discounts, fixed EGP reductions, or featured seasonal badges across selected products, categories, or collections.</p>
+            <button type="button" onclick="openPromotionModal()" class="mt-5 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Create Promotion</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 3: ANNOUNCEMENTS -->
+        <section id="panel-announcements" role="tabpanel" aria-labelledby="tab-btn-announcements" class="hidden space-y-5">
+          <!-- Overview Bar -->
+          <div class="bg-white rounded-xl border border-cream-border p-4 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div class="flex flex-wrap items-center gap-6">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Total Announcements</p>
+                <p id="ann-stat-total" class="text-xl font-extrabold text-charcoal tabular-nums mt-0.5">3</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Published</p>
+                <p id="ann-stat-published" class="text-xl font-extrabold text-mint-dark tabular-nums mt-0.5">1</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Scheduled</p>
+                <p id="ann-stat-scheduled" class="text-xl font-extrabold text-plum tabular-nums mt-0.5">1</p>
+              </div>
+              <div class="h-8 w-px bg-cream-border hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Draft</p>
+                <p id="ann-stat-draft" class="text-xl font-extrabold text-charcoal-muted tabular-nums mt-0.5">1</p>
+              </div>
+            </div>
+
+            <button type="button" onclick="openAnnouncementModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Create Announcement</span>
+            </button>
+          </div>
+
+          <!-- Announcements List -->
+          <div id="announcements-list" class="space-y-4"></div>
+
+          <!-- Announcements Empty State -->
+          <div id="announcements-empty" class="hidden bg-white rounded-xl border border-cream-border p-12 text-center shadow-xs">
+            <div class="w-12 h-12 rounded-xl bg-plum-tint text-plum flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-[24px]">campaign</span>
+            </div>
+            <h2 class="text-base font-extrabold text-charcoal">Keep your customers informed.</h2>
+            <p class="text-xs text-charcoal-muted max-w-md mx-auto mt-1.5">Publish public Storefront banners for boutique hours, new capsule drops, or seasonal notices.</p>
+            <button type="button" onclick="openAnnouncementModal()" class="mt-5 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Create Announcement</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: CREATE / EDIT COLLECTION + UNIFIED CATALOG SELECTOR -->
+  <div id="collection-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-cream-border shadow-xl w-full max-w-4xl max-h-[921px] flex flex-col overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-cream-border flex items-center justify-between bg-cream-light/60">
+        <div>
+          <h2 id="col-modal-title" class="text-base font-extrabold text-plum">Create Collection</h2>
+          <p class="text-xs text-charcoal-muted mt-0.5">Select products from your unified FitFind catalog and arrange how they appear on your Storefront.</p>
+        </div>
+        <button type="button" onclick="closeCollectionModal()" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6 flex-1">
+        <input type="hidden" id="col-edit-id" value>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="md:col-span-2 space-y-4">
+            <div>
+              <label for="col-name-input" class="block text-xs font-bold text-charcoal mb-1">Collection Name</label>
+              <input id="col-name-input" type="text" placeholder="e.g., Tailored Outerwear" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+            </div>
+            <div>
+              <label for="col-desc-input" class="block text-xs font-bold text-charcoal mb-1">Description</label>
+              <textarea id="col-desc-input" rows="2" placeholder="Short editorial description shown on your public Storefront..." class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal"></textarea>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="col-order-input" class="block text-xs font-bold text-charcoal mb-1">Display Order (Optional)</label>
+              <input id="col-order-input" type="number" min="1" placeholder="1" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal tabular-nums">
+            </div>
+            <div>
+              <label for="col-cover-select" class="block text-xs font-bold text-charcoal mb-1">Cover Image</label>
+              <select id="col-cover-select" class="w-full pl-3 pr-8 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+                <option value="../../assets/899d96652c9997d073e9e280ec1565b8b9f6fbe7f6993e0c81f8f4edb02b17d2.jpg">Editorial Trench &amp; Suiting</option>
+                <option value="../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg">Structured Wool Overcoat</option>
+                <option value="../../assets/f7d53b51701968dfb6ee859740a229b1e3efe7e868f7183fba8db0b6ed37cd43.jpg">Crisp Poplin Shirting</option>
+                <option value="../../assets/c96ad18439cdc1f25908403a32f9a76c1dda51fd7767d44effd338ff175e47e9.jpg">Smart Casual Knitwear</option>
+                <option value="../../assets/e0f4845ff44f185286eb887543117d5ced2286abe792f3d25625095c612738d2.jpg">Winter Cashmere Edit</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Selector Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2 border-t border-cream-border">
+          <!-- Left: Unified Catalog Browser -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">Unified Catalog Products</h3>
+              <span class="text-[11px] text-charcoal-muted">Select products to include</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative flex-1 min-w-[160px]">
+                <span class="material-symbols-outlined absolute left-2.5 top-2 text-charcoal-muted text-[15px]">search</span>
+                <input id="cat-picker-search" type="text" oninput="renderCatalogPicker()" placeholder="Search SKU or name..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+              </div>
+              <select id="cat-picker-category" onchange="renderCatalogPicker()" class="pl-3 pr-8 py-1.5 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+                <option value="All">All Categories</option>
+                <option value="Outerwear">Outerwear</option>
+                <option value="Shirts">Shirts</option>
+                <option value="Knitwear">Knitwear</option>
+                <option value="Trousers">Trousers</option>
+              </select>
+              <select id="cat-picker-status" onchange="renderCatalogPicker()" class="pl-3 pr-8 py-1.5 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+                <option value="All">All Status</option>
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+              </select>
+            </div>
+
+            <div id="catalog-picker-list" class="border border-cream-border rounded-xl divide-y divide-cream-border max-h-64 overflow-y-auto custom-scroll bg-cream-light/40"></div>
+          </div>
+
+          <!-- Right: Selected Products & Reordering -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">Selected in Collection</h3>
+              <span id="col-selected-count" class="text-[11px] font-bold text-plum tabular-nums">0 selected</span>
+            </div>
+            <div id="col-selected-list" class="border border-cream-border rounded-xl divide-y divide-cream-border max-h-[296px] overflow-y-auto custom-scroll bg-white"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/60 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeCollectionModal()" class="px-4 py-2 rounded-lg border border-cream-border bg-white text-xs font-bold text-charcoal hover:bg-cream transition cursor-pointer">Cancel</button>
+        <button type="button" onclick="saveCollection()" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">Save Collection</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CREATE / EDIT PROMOTION -->
+  <div id="promotion-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-cream-border shadow-xl w-full max-w-2xl max-h-[921px] flex flex-col overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-cream-border flex items-center justify-between bg-cream-light/60">
+        <div>
+          <h2 id="promo-modal-title" class="text-base font-extrabold text-plum">Create Promotion</h2>
+          <p class="text-xs text-charcoal-muted mt-0.5">Configure promotional pricing or featured offer badges without altering base catalog prices.</p>
+        </div>
+        <button type="button" onclick="closePromotionModal()" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto custom-scroll space-y-4 flex-1">
+        <input type="hidden" id="promo-edit-id" value>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <label for="promo-name-input" class="block text-xs font-bold text-charcoal mb-1">Promotion Name</label>
+            <input id="promo-name-input" type="text" placeholder="e.g., Winter Collection Offer" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+          </div>
+          <div class="md:col-span-2">
+            <label for="promo-desc-input" class="block text-xs font-bold text-charcoal mb-1">Short Description</label>
+            <input id="promo-desc-input" type="text" placeholder="e.g., Seasonal reduction on curated winter coats and knitwear." class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+          </div>
+          <div>
+            <label for="promo-type-select" class="block text-xs font-bold text-charcoal mb-1">Promotion Type</label>
+            <select id="promo-type-select" class="w-full pl-3 pr-8 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+              <option value="Percentage Discount">Percentage Discount</option>
+              <option value="Fixed Amount Discount">Fixed Amount Discount</option>
+              <option value="Promotional Badge / Featured Offer">Promotional Badge / Featured Offer</option>
+            </select>
+          </div>
+          <div>
+            <label for="promo-value-input" class="block text-xs font-bold text-charcoal mb-1">Value / Badge Label</label>
+            <input id="promo-value-input" type="text" placeholder="e.g., 20% OFF or EGP 500 OFF" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+          </div>
+          <div>
+            <label for="promo-scope-select" class="block text-xs font-bold text-charcoal mb-1">Scope</label>
+            <select id="promo-scope-select" class="w-full pl-3 pr-8 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+              <option value="Entire Collection">Entire Collection</option>
+              <option value="Selected Categories">Selected Categories</option>
+              <option value="Specific Products">Specific Products</option>
+            </select>
+          </div>
+          <div>
+            <label for="promo-status-select" class="block text-xs font-bold text-charcoal mb-1">Status</label>
+            <select id="promo-status-select" class="w-full pl-3 pr-8 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+              <option value="Draft">Draft</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Active">Active</option>
+            </select>
+          </div>
+          <div>
+            <label for="promo-start-input" class="block text-xs font-bold text-charcoal mb-1">Start Date</label>
+            <input id="promo-start-input" type="date" value="2026-12-01" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+          </div>
+          <div>
+            <label for="promo-end-input" class="block text-xs font-bold text-charcoal mb-1">End Date</label>
+            <input id="promo-end-input" type="date" value="2026-12-31" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/60 flex items-center justify-end gap-3">
+        <button type="button" onclick="closePromotionModal()" class="px-4 py-2 rounded-lg border border-cream-border bg-white text-xs font-bold text-charcoal hover:bg-cream transition cursor-pointer">Cancel</button>
+        <button type="button" onclick="savePromotion()" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">Save Promotion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CREATE / EDIT ANNOUNCEMENT -->
+  <div id="announcement-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-cream-border shadow-xl w-full max-w-xl max-h-[921px] flex flex-col overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-cream-border flex items-center justify-between bg-cream-light/60">
+        <div>
+          <h2 id="ann-modal-title" class="text-base font-extrabold text-plum">Create Announcement</h2>
+          <p class="text-xs text-charcoal-muted mt-0.5">Public Storefront notice displayed to visitors across your boutique pages.</p>
+        </div>
+        <button type="button" onclick="closeAnnouncementModal()" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto custom-scroll space-y-4 flex-1">
+        <input type="hidden" id="ann-edit-id" value>
+        <div>
+          <label for="ann-title-input" class="block text-xs font-bold text-charcoal mb-1">Title</label>
+          <input id="ann-title-input" type="text" placeholder="e.g., Holiday Fitting Hours — Zamalek &amp; Maadi" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+        </div>
+        <div>
+          <label for="ann-message-input" class="block text-xs font-bold text-charcoal mb-1">Message</label>
+          <textarea id="ann-message-input" rows="3" placeholder="Share store updates, capsule arrivals, or seasonal service notices..." class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="ann-type-select" class="block text-xs font-bold text-charcoal mb-1">Announcement Type</label>
+            <select id="ann-type-select" class="w-full pl-3 pr-8 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+              <option value="Store Update">Store Update</option>
+              <option value="New Collection">New Collection</option>
+              <option value="Special Notice">Special Notice</option>
+              <option value="Seasonal Announcement">Seasonal Announcement</option>
+            </select>
+          </div>
+          <div>
+            <label for="ann-status-select" class="block text-xs font-bold text-charcoal mb-1">Status</label>
+            <select id="ann-status-select" class="w-full pl-3 pr-8 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+              <option value="Draft">Draft</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+          <div>
+            <label for="ann-start-input" class="block text-xs font-bold text-charcoal mb-1">Start Date</label>
+            <input id="ann-start-input" type="date" value="2026-12-10" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+          </div>
+          <div>
+            <label for="ann-end-input" class="block text-xs font-bold text-charcoal mb-1">End Date</label>
+            <input id="ann-end-input" type="date" value="2026-12-31" class="w-full px-3 py-2 text-xs rounded-lg border border-cream-border bg-cream-light focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none text-charcoal">
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/60 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeAnnouncementModal()" class="px-4 py-2 rounded-lg border border-cream-border bg-white text-xs font-bold text-charcoal hover:bg-cream transition cursor-pointer">Cancel</button>
+        <button type="button" onclick="saveAnnouncement()" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">Save Announcement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CUSTOMER STOREFRONT PREVIEW (SCR-08 VISUAL LANGUAGE) -->
+  <div id="storefront-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 p-4 overflow-y-auto">
+    <div class="bg-cream rounded-2xl border border-cream-border shadow-2xl w-full max-w-3xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-white border-b border-cream-border flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-mint-dark"></span>
+          <span class="text-xs font-extrabold text-plum">Customer Storefront Preview</span>
+          <span class="text-[11px] text-charcoal-muted">Atelier No. 08 Public View</span>
+        </div>
+        <button type="button" onclick="closeStorefrontPreview()" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5 max-h-[839px] overflow-y-auto custom-scroll" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
+        <!-- Announcement Strip -->
+        <div id="preview-announcement-strip" class="rounded-xl bg-plum text-white px-4 py-3 flex items-center justify-between gap-3 shadow-xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-mint text-plum-dark text-[10px] font-extrabold uppercase tracking-wider shrink-0" id="preview-ann-badge">Store Update</span>
+            <p class="text-xs font-semibold truncate" id="preview-ann-text">Holiday Fitting Hours — Zamalek &amp; Maadi open until 10:00 PM daily.</p>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-mint shrink-0">campaign</span>
+        </div>
+
+        <!-- Promotional Banner -->
+        <div id="preview-promo-banner" class="rounded-xl bg-white border border-cream-border p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark text-[11px] font-extrabold">
+              <span class="material-symbols-outlined text-[14px]">local_offer</span>
+              <span id="preview-promo-tag">20% OFF</span>
+            </div>
+            <h3 id="preview-promo-title" class="text-lg font-extrabold text-plum">Winter Collection Offer</h3>
+            <p id="preview-promo-desc" class="text-xs text-charcoal-muted max-w-md">Seasonal offer across Tailored Outerwear. Base catalog prices remain intact.</p>
+          </div>
+          <div class="bg-cream-light border border-cream-border rounded-xl px-4 py-3 text-right shrink-0">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Example Item Price</p>
+            <p class="text-xs text-charcoal-muted line-through tabular-nums mt-0.5" id="preview-promo-orig">EGP 4,200</p>
+            <p class="text-base font-extrabold text-plum tabular-nums" id="preview-promo-final">EGP 3,360</p>
+          </div>
+        </div>
+
+        <!-- Featured Collection Card -->
+        <div class="rounded-xl bg-white border border-cream-border overflow-hidden shadow-xs grid grid-cols-1 sm:grid-cols-12">
+          <div class="sm:col-span-5 h-48 sm:h-auto bg-cream-light">
+            <img id="preview-col-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCAcnKDvkA0pDLmFWCOwfsfBGJz70-XXnF0Fwxr3BYHFsWxp2GpKWNR-DnPKERALasSQP4d71udSfC5i1cAZ6VJVzm6QyJLrE-AGAP12_o5mwcSZ-P7exUVxBJuORjiaRwWYE6Rb0fOQMnJIE-7iWMn_GjJuEUOfZtiRkOWO8CsF7qWlm9PTymp936yVRhUdobdwTNcBhfxEwdrNUUTAF1pk__Pxh7aVLIjf0J7MOoxX80qPOU" alt="Collection Cover" class="w-full h-full object-cover">
+          </div>
+          <div class="sm:col-span-7 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-mint-dark">Featured Collection</span>
+              <h4 id="preview-col-title" class="text-lg font-extrabold text-charcoal mt-1">New Arrivals</h4>
+              <p id="preview-col-desc" class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">Freshly tailored menswear pieces curated for the current season across all branches.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-cream-border flex items-center justify-between">
+              <span id="preview-col-count" class="text-xs font-bold text-charcoal tabular-nums">6 products in collection</span>
+              <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-plum text-white text-xs font-bold">
+                <span>Explore Collection</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CONFIRMATION DIALOG (PUBLISH / UNPUBLISH) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 p-4">
+    <div class="bg-white rounded-2xl border border-cream-border shadow-xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-plum-tint text-plum flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">published_with_changes</span>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-sm font-extrabold text-charcoal">Confirm Status Change</h3>
+          <p id="confirm-message" class="text-xs text-charcoal-muted mt-1 leading-relaxed">Are you sure you want to update this item&#39;s visibility on your public Storefront?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg border border-cream-border bg-white text-xs font-bold text-charcoal hover:bg-cream transition cursor-pointer">Cancel</button>
+        <button type="button" id="confirm-proceed-btn" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="af39424b558645c8===../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg|||54d613070d399351===../../assets/899d96652c9997d073e9e280ec1565b8b9f6fbe7f6993e0c81f8f4edb02b17d2.jpg|||dffc385312a552c7===../../assets/f7d53b51701968dfb6ee859740a229b1e3efe7e868f7183fba8db0b6ed37cd43.jpg|||ef3d0b178dea3cf5===../../assets/c96ad18439cdc1f25908403a32f9a76c1dda51fd7767d44effd338ff175e47e9.jpg|||e9da698736c6834e===../../assets/263156760c5f4fff35db1114f6a4c4d1b7431029f9edbe55dc0f1ed82483a06a.jpg|||b53caee824597bf0===../../assets/e0f4845ff44f185286eb887543117d5ced2286abe792f3d25625095c612738d2.jpg|||c4abb1d218054465===../../assets/605b884074c987885aa307c22b7f662a885fc24d2effe06764063211db5e173a.jpg|||c2168accab7162ed===../../assets/101ad64484d2d595a13c16a565b6515ba15b2e53b61125a5baf3e3ddfbce64f7.jpg|||54d613070d399351===../../assets/899d96652c9997d073e9e280ec1565b8b9f6fbe7f6993e0c81f8f4edb02b17d2.jpg|||dffc385312a552c7===../../assets/f7d53b51701968dfb6ee859740a229b1e3efe7e868f7183fba8db0b6ed37cd43.jpg|||af39424b558645c8===../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg|||ef3d0b178dea3cf5===../../assets/c96ad18439cdc1f25908403a32f9a76c1dda51fd7767d44effd338ff175e47e9.jpg|||b53caee824597bf0===../../assets/e0f4845ff44f185286eb887543117d5ced2286abe792f3d25625095c612738d2.jpg">
+    const CATALOG_PRODUCTS = [
+      { id: 'PRD-101', name: 'Double-Breasted Wool Overcoat', sku: 'AT-OUT-014', category: 'Outerwear', status: 'Published', price: 4200, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCCTYwbuZlFB4DXIymRGH3ZX-owAurujMpD5n3VFQkPJQRfA7w8DkoraFVEKAzVG2wngC1EIcRyEulgjnDOBd5jCLMVDbkc-vg01jBppttjCNvZmCcSM_Cs5pxTUlM_1sVsM76jbN1QC7AQc1qIOup46cSlssaJA6A7Iz6-gJCX0YhcIoY6IH6yMLg8D_W1D8LumtDd6_XwEwpRRDFDXU02f16eqydUxLmXUWX7rmrRVfJtzFk' },
+      { id: 'PRD-102', name: 'Structured Gabardine Trench', sku: 'AT-OUT-021', category: 'Outerwear', status: 'Published', price: 3850, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCAcnKDvkA0pDLmFWCOwfsfBGJz70-XXnF0Fwxr3BYHFsWxp2GpKWNR-DnPKERALasSQP4d71udSfC5i1cAZ6VJVzm6QyJLrE-AGAP12_o5mwcSZ-P7exUVxBJuORjiaRwWYE6Rb0fOQMnJIE-7iWMn_GjJuEUOfZtiRkOWO8CsF7qWlm9PTymp936yVRhUdobdwTNcBhfxEwdrNUUTAF1pk__Pxh7aVLIjf0J7MOoxX80qPOU' },
+      { id: 'PRD-103', name: 'Egyptian Cotton Poplin Shirt', sku: 'AT-SHT-008', category: 'Shirts', status: 'Published', price: 1450, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCaq4s_kXdzBtHwe_CxidJLEdU8HPTjdjZQ9lowWRlht29Fg5R6mWLwMi4wmJZf_ac3Xuj67vrTaFH3c5Kl2gb2jU-BgaLfnldqck6Cl1wa1JdzB_0ZdIx7tSXbjRcUXTB1l3RH12_B0oaFRZsIiv3OBSnohTC4A-J5dx6LbhCvxTLasEeIyhC2qDltxZciyn4DSV7v4nIB3zOyJZTwwxqOzMTu1T5hsmjFCAIcDUXi3fOOzjw' },
+      { id: 'PRD-104', name: 'Merino Crewneck Knit Sweater', sku: 'AT-KNT-019', category: 'Knitwear', status: 'Published', price: 2100, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAZpVCkTerV6x-SocE1kO_jEsjCC8Lh4zLhP9TFUmEtFC1-UWQWSUMOk-LddkpYVuHCyLJ4RlUEAr18cZPGnlxBaekm55UKgjJ9bkAT2yenDDSg_xNFFfO6Zg9C8SK6LBAdyfJljjoUJ8AKDDdYDd0rnro01vlpFDLDucdCxG0CG2xgdjNULN0-pMEbC0OUOyvwP8S5TwHiSunzMMZhcP1DaF7QeQpw-0tfxlcdcLF3vVvBfQ' },
+      { id: 'PRD-105', name: 'Pleated Flannel Dress Trousers', sku: 'AT-TRS-012', category: 'Trousers', status: 'Published', price: 1950, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuI_D6hjEKuE0JSRUkOxcalJsqcYIrspD75tMNnSzXhUyqisIyjpjdyAh_XX7LLeptZY4SDMERC924z1bAit0PrV-YQmKtS1GerDs4zCfD-0Qfh2fPqmpOwUBNM55xFq3TBXZD8cScBpgVq4fqSjwQVD8_B1b-G_uK5HCjIzz_goqysm5GS5U9iopqJFc6uk71DU-fRBY-Z11BHNbZqRdlclsyEFHXIXB2Mx8Hs8bYNG6r_x8' },
+      { id: 'PRD-106', name: 'Cashmere Blend Car Coat', sku: 'AT-OUT-033', category: 'Outerwear', status: 'Draft', price: 4900, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHpUnq17j60gEDhDOjkWreTwEwBwNP_GfiSl3UxY49zxo6EIjkDyzk_2fZ7m8YrzYcgb2k9T-HOmMdHpTs8cs8cWsM488JmGRUafQ2Schoq-ayVIWQg4CG8Dbja72MfnnLFjsRk0lqZsO2xGZ9xFZA2ImYEr1QvH_K30ArcSUEkZkUQaut1s2Ap6qF2YwBa7zoVE1Aa4QqEqpThvsH-hEaWawi9kAQIiYzlBIxQ1PEavXHAQ' },
+      { id: 'PRD-107', name: 'Relaxed Linen Oxford Shirt', sku: 'AT-SHT-017', category: 'Shirts', status: 'Published', price: 1350, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjCW9XtjcZFfot6Unp7eVGJAf-Jdu8x7Kgd-rrIlxFv6HI397h57iUvLQfgCOKIN-g2FhAD5Cd4w6jMqvEtzYiisRGGVT9Y-NX5qYiaIzV1d7d2g_IsC7hRz76HMIvo6HGeiWtPqM8WFa1TRgWfvFA-4N8JMeHx_Kv55HAy-OLMOpVByYc9u09ZKCnoZs0J2_14EZQLidX3mxgaNQQtfWSRisrI72uWip-l99VSxVAnxmNPEE' },
+      { id: 'PRD-108', name: 'Tailored Herringbone Blazer', sku: 'AT-OUT-040', category: 'Outerwear', status: 'Published', price: 3600, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDwJ2YXZeZo1KnXUqi4Hb6SFlAdhp49iaJCCyiSibL66uyuwi8porsSqxMv6iozAcL3Bvo8k4swAxyovK8VyVB77rBDDfFj4OiODEl_NNXjFzsxQkrCBdFLZflddG1kWOqIBkZmSmynRScUgm23mz_N_RCJxbKCOlQRwWbBZHDV8Re9VtAqcRl9Ct2XYkrW_sHDaYYgeYhi0eo2MhlTxrj2lMK2wO8wru1PtjD_0LUl63ikGxk' }
+    ];
+
+    let collections = [
+      { id: 'COL-1', name: 'New Arrivals', description: 'Freshly tailored menswear pieces curated for the current season across all branches.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCAcnKDvkA0pDLmFWCOwfsfBGJz70-XXnF0Fwxr3BYHFsWxp2GpKWNR-DnPKERALasSQP4d71udSfC5i1cAZ6VJVzm6QyJLrE-AGAP12_o5mwcSZ-P7exUVxBJuORjiaRwWYE6Rb0fOQMnJIE-7iWMn_GjJuEUOfZtiRkOWO8CsF7qWlm9PTymp936yVRhUdobdwTNcBhfxEwdrNUUTAF1pk__Pxh7aVLIjf0J7MOoxX80qPOU', order: 1, status: 'Published', productIds: ['PRD-101', 'PRD-102', 'PRD-103', 'PRD-104', 'PRD-105', 'PRD-108'] },
+      { id: 'COL-2', name: 'Essential Shirts', description: 'Breathable Egyptian cotton and relaxed linen shirting built for daily rotation.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCaq4s_kXdzBtHwe_CxidJLEdU8HPTjdjZQ9lowWRlht29Fg5R6mWLwMi4wmJZf_ac3Xuj67vrTaFH3c5Kl2gb2jU-BgaLfnldqck6Cl1wa1JdzB_0ZdIx7tSXbjRcUXTB1l3RH12_B0oaFRZsIiv3OBSnohTC4A-J5dx6LbhCvxTLasEeIyhC2qDltxZciyn4DSV7v4nIB3zOyJZTwwxqOzMTu1T5hsmjFCAIcDUXi3fOOzjw', order: 2, status: 'Published', productIds: ['PRD-103', 'PRD-107', 'PRD-104', 'PRD-105'] },
+      { id: 'COL-3', name: 'Tailored Outerwear', description: 'Structured wool coats, gabardine trenches, and layered blazers for cooler evenings.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCCTYwbuZlFB4DXIymRGH3ZX-owAurujMpD5n3VFQkPJQRfA7w8DkoraFVEKAzVG2wngC1EIcRyEulgjnDOBd5jCLMVDbkc-vg01jBppttjCNvZmCcSM_Cs5pxTUlM_1sVsM76jbN1QC7AQc1qIOup46cSlssaJA6A7Iz6-gJCX0YhcIoY6IH6yMLg8D_W1D8LumtDd6_XwEwpRRDFDXU02f16eqydUxLmXUWX7rmrRVfJtzFk', order: 3, status: 'Published', productIds: ['PRD-101', 'PRD-102', 'PRD-106', 'PRD-108', 'PRD-104'] },
+      { id: 'COL-4', name: 'Smart Casual', description: 'Effortless knitwear and pleated trousers balancing structure with comfort.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAZpVCkTerV6x-SocE1kO_jEsjCC8Lh4zLhP9TFUmEtFC1-UWQWSUMOk-LddkpYVuHCyLJ4RlUEAr18cZPGnlxBaekm55UKgjJ9bkAT2yenDDSg_xNFFfO6Zg9C8SK6LBAdyfJljjoUJ8AKDDdYDd0rnro01vlpFDLDucdCxG0CG2xgdjNULN0-pMEbC0OUOyvwP8S5TwHiSunzMMZhcP1DaF7QeQpw-0tfxlcdcLF3vVvBfQ', order: 4, status: 'Draft', productIds: ['PRD-104', 'PRD-105', 'PRD-107'] },
+      { id: 'COL-5', name: 'Winter Edit', description: 'Upcoming cold-weather capsule awaiting final product selection before launch.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBHpUnq17j60gEDhDOjkWreTwEwBwNP_GfiSl3UxY49zxo6EIjkDyzk_2fZ7m8YrzYcgb2k9T-HOmMdHpTs8cs8cWsM488JmGRUafQ2Schoq-ayVIWQg4CG8Dbja72MfnnLFjsRk0lqZsO2xGZ9xFZA2ImYEr1QvH_K30ArcSUEkZkUQaut1s2Ap6qF2YwBa7zoVE1Aa4QqEqpThvsH-hEaWawi9kAQIiYzlBIxQ1PEavXHAQ', order: 5, status: 'Draft', productIds: [] }
+    ];
+
+    let promotions = [
+      { id: 'PRM-1', name: 'Winter Collection Offer', description: 'Seasonal reduction on Tailored Outerwear items.', type: 'Percentage Discount', value: '20% OFF', scope: 'Entire Collection', startDate: '2026-12-01', endDate: '2026-12-31', status: 'Active', origPrice: 4200, promoPrice: 3360 },
+      { id: 'PRM-2', name: 'Selected Outerwear Promotion', description: 'Fixed savings on structured wool and gabardine coats.', type: 'Fixed Amount Discount', value: 'EGP 500 OFF', scope: 'Selected Categories', startDate: '2026-12-15', endDate: '2027-01-10', status: 'Scheduled', origPrice: 3850, promoPrice: 3350 },
+      { id: 'PRM-3', name: 'New Season Special', description: 'Featured editorial highlight badge on newly arrived pieces.', type: 'Promotional Badge / Featured Offer', value: 'New Season', scope: 'Specific Products', startDate: '2026-12-20', endDate: '2027-01-15', status: 'Draft', origPrice: 1450, promoPrice: 1450 }
+    ];
+
+    let announcements = [
+      { id: 'ANN-1', title: 'Holiday Fitting Hours — Zamalek & Maadi', message: 'Our Zamalek and Maadi branches are open until 10:00 PM daily for in-store fitting reservations.', type: 'Store Update', startDate: '2026-12-10', endDate: '2026-12-31', status: 'Published' },
+      { id: 'ANN-2', title: 'Winter Tailoring Capsule Arriving Soon', message: 'Reserve your fitting slot early for our upcoming cashmere-blend coat delivery.', type: 'New Collection', startDate: '2026-12-18', endDate: '2027-01-05', status: 'Scheduled' },
+      { id: 'ANN-3', title: 'Complimentary Hemming on Trouser Orders', message: 'Every tailored trouser reservation includes complimentary same-day alteration at our flagship.', type: 'Special Notice', startDate: '2026-12-22', endDate: '2027-01-15', status: 'Draft' }
+    ];
+
+    let activeTab = 'collections';
+    let forceEmptyDemo = false;
+    let tempSelectedProductIds = [];
+    let pendingConfirmAction = null;
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['collections', 'promotions', 'announcements'].forEach((t) => {
+        const btn = document.getElementById('tab-btn-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const badge = document.getElementById('tab-badge-' + t);
+        const isActive = t === tab;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        panel.classList.toggle('hidden', !isActive);
+        if (isActive) {
+          btn.className = 'pb-3 text-sm font-bold text-plum border-b-2 border-plum flex items-center gap-2 transition-colors cursor-pointer';
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-plum-tint text-plum tabular-nums';
+        } else {
+          btn.className = 'pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-2 transition-colors cursor-pointer';
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-cream-border text-charcoal-muted tabular-nums';
+        }
+      });
+    }
+
+    function toggleEmptyDemo() {
+      forceEmptyDemo = !forceEmptyDemo;
+      document.getElementById('toggle-empty-demo-label').textContent = forceEmptyDemo ? 'Restore Sample Data' : 'Preview Empty State';
+      renderAll();
+    }
+
+    function renderAll() {
+      renderCollections();
+      renderPromotions();
+      renderAnnouncements();
+    }
+
+    function renderCollections() {
+      const grid = document.getElementById('collections-grid');
+      const empty = document.getElementById('collections-empty');
+      const query = (document.getElementById('col-search-input').value || '').toLowerCase();
+      const source = forceEmptyDemo ? [] : collections.filter((c) => c.name.toLowerCase().includes(query) || c.description.toLowerCase().includes(query));
+
+      const total = forceEmptyDemo ? 0 : collections.length;
+      const pubCount = forceEmptyDemo ? 0 : collections.filter((c) => c.status === 'Published').length;
+      const draftCount = total - pubCount;
+
+      document.getElementById('col-stat-total').textContent = total;
+      document.getElementById('col-stat-published').textContent = pubCount;
+      document.getElementById('col-stat-draft').textContent = draftCount;
+      document.getElementById('tab-badge-collections').textContent = total;
+
+      if (source.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      grid.innerHTML = source.map((col) => {
+        const isPub = col.status === 'Published';
+        const statusCls = isPub ? 'bg-mint-soft text-mint-dark border-mint/40' : 'bg-cream text-charcoal-muted border-cream-border';
+        const toggleLabel = isPub ? 'Unpublish' : 'Publish';
+        const countText = col.productIds.length === 1 ? '1 product' : `${col.productIds.length} products`;
+        return `
+          <article class="bg-white rounded-xl border border-cream-border overflow-hidden shadow-xs flex flex-col h-full">
+            <div class="relative h-44 bg-cream-light overflow-hidden">
+              <img src="${col.cover}" alt="${col.name}" class="w-full h-full object-cover" />
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusCls}">${col.status}</span>
+              </div>
+              <div class="absolute top-3 right-3">
+                <span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-md bg-white/95 text-charcoal text-[10px] font-bold border border-cream-border tabular-nums">Order #${col.order || '-'}</span>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-charcoal">${col.name}</h3>
+                  <span class="text-xs font-bold text-plum tabular-nums shrink-0">${countText}</span>
+                </div>
+                <p class="text-xs text-charcoal-muted mt-1.5 line-clamp-2 leading-relaxed">${col.description}</p>
+              </div>
+              <div class="pt-3 border-t border-cream-border flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="openCollectionModal('${col.id}')" class="px-2.5 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition cursor-pointer">Edit</button>
+                  <button type="button" onclick="openStorefrontPreview('${col.id}', null, null)" class="px-2.5 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition cursor-pointer">Preview</button>
+                </div>
+                <button type="button" onclick="requestToggleCollection('${col.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${isPub ? 'bg-cream text-charcoal hover:bg-cream-muted/40' : 'bg-plum text-white hover:bg-plum-light'}">${toggleLabel}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function requestToggleCollection(id) {
+      const col = collections.find((c) => c.id === id);
+      if (!col) return;
+      const banner = document.getElementById('col-validation-banner');
+      if (col.status !== 'Published' && col.productIds.length === 0) {
+        document.getElementById('col-validation-text').textContent = `"${col.name}" has 0 products. Add at least 1 product from your catalog before publishing.`;
+        banner.classList.remove('hidden');
+        return;
+      }
+      banner.classList.add('hidden');
+      const nextStatus = col.status === 'Published' ? 'Draft' : 'Published';
+      const actionVerb = nextStatus === 'Published' ? 'Publish' : 'Unpublish';
+      openConfirmModal(
+        `${actionVerb} Collection`,
+        `Are you sure you want to ${actionVerb.toLowerCase()} "${col.name}" on your public Storefront?`,
+        () => {
+          col.status = nextStatus;
+          renderCollections();
+        }
+      );
+    }
+
+    function openCollectionModal(id = null) {
+      const modal = document.getElementById('collection-modal');
+      const col = id ? collections.find((c) => c.id === id) : null;
+      document.getElementById('col-modal-title').textContent = col ? `Edit Collection — ${col.name}` : 'Create Collection';
+      document.getElementById('col-edit-id').value = col ? col.id : '';
+      document.getElementById('col-name-input').value = col ? col.name : '';
+      document.getElementById('col-desc-input').value = col ? col.description : '';
+      document.getElementById('col-order-input').value = col ? col.order : collections.length + 1;
+      document.getElementById('col-cover-select').value = col ? col.cover : CATALOG_PRODUCTS[0].img;
+      tempSelectedProductIds = col ? [...col.productIds] : [];
+      renderCatalogPicker();
+      renderSelectedProducts();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCollectionModal() {
+      const modal = document.getElementById('collection-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCatalogPicker() {
+      const list = document.getElementById('catalog-picker-list');
+      const q = (document.getElementById('cat-picker-search').value || '').toLowerCase();
+      const cat = document.getElementById('cat-picker-category').value;
+      const st = document.getElementById('cat-picker-status').value;
+
+      const filtered = CATALOG_PRODUCTS.filter((p) => {
+        const matchQ = p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+        const matchCat = cat === 'All' || p.category === cat;
+        const matchSt = st === 'All' || p.status === st;
+        return matchQ && matchCat && matchSt;
+      });
+
+      list.innerHTML = filtered.map((p) => {
+        const checked = tempSelectedProductIds.includes(p.id);
+        return `
+          <label class="flex items-center justify-between gap-3 p-2.5 hover:bg-white transition cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleProductInCollection('${p.id}')" class="rounded border-cream-border text-plum focus:ring-plum" />
+              <img src="${p.img}" alt="${p.name}" class="w-9 h-9 rounded-lg object-cover border border-cream-border shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-charcoal truncate">${p.name}</p>
+                <p class="text-[11px] text-charcoal-muted truncate">${p.sku} · ${p.category} · ${p.status}</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-charcoal tabular-nums shrink-0">EGP ${p.price.toLocaleString()}</span>
+          </label>
+        `;
+      }).join('') || '<div class="p-6 text-center text-xs text-charcoal-muted">No matching products found.</div>';
+    }
+
+    function toggleProductInCollection(pid) {
+      if (tempSelectedProductIds.includes(pid)) {
+        tempSelectedProductIds = tempSelectedProductIds.filter((x) => x !== pid);
+      } else {
+        tempSelectedProductIds.push(pid);
+      }
+      renderSelectedProducts();
+    }
+
+    function moveSelectedProduct(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= tempSelectedProductIds.length) return;
+      const copy = [...tempSelectedProductIds];
+      const [item] = copy.splice(index, 1);
+      copy.splice(target, 0, item);
+      tempSelectedProductIds = copy;
+      renderSelectedProducts();
+    }
+
+    function renderSelectedProducts() {
+      const container = document.getElementById('col-selected-list');
+      document.getElementById('col-selected-count').textContent = `${tempSelectedProductIds.length} selected`;
+      if (tempSelectedProductIds.length === 0) {
+        container.innerHTML = '<div class="p-6 text-center text-xs text-charcoal-muted">Select products on the left to build this collection.</div>';
+        return;
+      }
+      container.innerHTML = tempSelectedProductIds.map((pid, idx) => {
+        const p = CATALOG_PRODUCTS.find((x) => x.id === pid);
+        if (!p) return '';
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-[10px] font-bold text-charcoal-muted w-4 tabular-nums">${idx + 1}.</span>
+              <img src="${p.img}" alt="${p.name}" class="w-8 h-8 rounded object-cover border border-cream-border shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-charcoal truncate">${p.name}</p>
+                <p class="text-[10px] text-charcoal-muted tabular-nums">EGP ${p.price.toLocaleString()}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="moveSelectedProduct(${idx}, -1)" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer" title="Move Up">
+                <span class="material-symbols-outlined text-[15px]">arrow_upward</span>
+              </button>
+              <button type="button" onclick="moveSelectedProduct(${idx}, 1)" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer" title="Move Down">
+                <span class="material-symbols-outlined text-[15px]">arrow_downward</span>
+              </button>
+              <button type="button" onclick="toggleProductInCollection('${p.id}'); renderCatalogPicker();" class="p-1 rounded hover:bg-red-50 text-charcoal-muted hover:text-red-700 cursor-pointer" title="Remove">
+                <span class="material-symbols-outlined text-[15px]">close</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveCollection() {
+      const id = document.getElementById('col-edit-id').value;
+      const name = document.getElementById('col-name-input').value.trim() || 'Untitled Collection';
+      const description = document.getElementById('col-desc-input').value.trim() || 'Curated menswear selection from Atelier No. 08.';
+      const order = parseInt(document.getElementById('col-order-input').value, 10) || collections.length + 1;
+      const cover = document.getElementById('col-cover-select').value;
+
+      if (id) {
+        const col = collections.find((c) => c.id === id);
+        if (col) {
+          col.name = name;
+          col.description = description;
+          col.order = order;
+          col.cover = cover;
+          col.productIds = [...tempSelectedProductIds];
+          if (col.productIds.length === 0) col.status = 'Draft';
+        }
+      } else {
+        collections.unshift({
+          id: 'COL-' + (collections.length + 1),
+          name,
+          description,
+          cover,
+          order,
+          status: 'Draft',
+          productIds: [...tempSelectedProductIds]
+        });
+      }
+      forceEmptyDemo = false;
+      closeCollectionModal();
+      renderCollections();
+    }
+
+    function renderPromotions() {
+      const list = document.getElementById('promotions-list');
+      const empty = document.getElementById('promotions-empty');
+      const source = forceEmptyDemo ? [] : promotions;
+
+      const total = source.length;
+      const active = source.filter((p) => p.status === 'Active').length;
+      const scheduled = source.filter((p) => p.status === 'Scheduled').length;
+      const draft = source.filter((p) => p.status === 'Draft').length;
+
+      document.getElementById('promo-stat-total').textContent = total;
+      document.getElementById('promo-stat-active').textContent = active;
+      document.getElementById('promo-stat-scheduled').textContent = scheduled;
+      document.getElementById('promo-stat-draft').textContent = draft;
+      document.getElementById('tab-badge-promotions').textContent = total;
+
+      if (source.length === 0) {
+        list.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      list.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      list.innerHTML = source.map((p) => {
+        const badgeCls = p.status === 'Active'
+          ? 'bg-mint-soft text-mint-dark border-mint/40'
+          : p.status === 'Scheduled'
+            ? 'bg-plum-tint text-plum border-plum-border'
+            : 'bg-cream text-charcoal-muted border-cream-border';
+        const priceHtml = p.promoPrice < p.origPrice
+          ? `<span class="text-xs text-charcoal-muted line-through tabular-nums">EGP ${p.origPrice.toLocaleString()}</span> <span class="text-sm font-extrabold text-plum tabular-nums ml-1.5">EGP ${p.promoPrice.toLocaleString()}</span>`
+          : `<span class="text-sm font-extrabold text-plum tabular-nums">EGP ${p.origPrice.toLocaleString()}</span>`;
+
+        return `
+          <article class="bg-white rounded-xl border border-cream-border p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${p.status}</span>
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-plum text-white">${p.value}</span>
+                <span class="text-xs font-semibold text-charcoal-muted">${p.type} · ${p.scope}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-charcoal">${p.name}</h3>
+              <p class="text-xs text-charcoal-muted">${p.description}</p>
+              <p class="text-[11px] text-charcoal-muted tabular-nums pt-0.5">Schedule: ${p.startDate} to ${p.endDate}</p>
+            </div>
+            <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 shrink-0">
+              <div class="text-left lg:text-right">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Illustrative Pricing</p>
+                <div>${priceHtml}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openPromotionModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition cursor-pointer">Edit</button>
+                <button type="button" onclick="openStorefrontPreview(null, '${p.id}', null)" class="px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition cursor-pointer">Preview</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPromotionModal(id = null) {
+      const modal = document.getElementById('promotion-modal');
+      const p = id ? promotions.find((x) => x.id === id) : null;
+      document.getElementById('promo-modal-title').textContent = p ? `Edit Promotion — ${p.name}` : 'Create Promotion';
+      document.getElementById('promo-edit-id').value = p ? p.id : '';
+      document.getElementById('promo-name-input').value = p ? p.name : '';
+      document.getElementById('promo-desc-input').value = p ? p.description : '';
+      document.getElementById('promo-type-select').value = p ? p.type : 'Percentage Discount';
+      document.getElementById('promo-value-input').value = p ? p.value : '15% OFF';
+      document.getElementById('promo-scope-select').value = p ? p.scope : 'Entire Collection';
+      document.getElementById('promo-status-select').value = p ? p.status : 'Draft';
+      document.getElementById('promo-start-input').value = p ? p.startDate : '2026-12-01';
+      document.getElementById('promo-end-input').value = p ? p.endDate : '2026-12-31';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePromotionModal() {
+      const modal = document.getElementById('promotion-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function savePromotion() {
+      const id = document.getElementById('promo-edit-id').value;
+      const name = document.getElementById('promo-name-input').value.trim() || 'Seasonal Storefront Offer';
+      const description = document.getElementById('promo-desc-input').value.trim() || 'Promotional offer applied to selected catalog items.';
+      const type = document.getElementById('promo-type-select').value;
+      const value = document.getElementById('promo-value-input').value.trim() || '15% OFF';
+      const scope = document.getElementById('promo-scope-select').value;
+      const status = document.getElementById('promo-status-select').value;
+      const startDate = document.getElementById('promo-start-input').value;
+      const endDate = document.getElementById('promo-end-input').value;
+
+      if (id) {
+        const p = promotions.find((x) => x.id === id);
+        if (p) Object.assign(p, { name, description, type, value, scope, status, startDate, endDate });
+      } else {
+        promotions.unshift({
+          id: 'PRM-' + (promotions.length + 1),
+          name, description, type, value, scope, startDate, endDate, status,
+          origPrice: 3600, promoPrice: type === 'Promotional Badge / Featured Offer' ? 3600 : 3060
+        });
+      }
+      forceEmptyDemo = false;
+      closePromotionModal();
+      renderPromotions();
+    }
+
+    function renderAnnouncements() {
+      const list = document.getElementById('announcements-list');
+      const empty = document.getElementById('announcements-empty');
+      const source = forceEmptyDemo ? [] : announcements;
+
+      const total = source.length;
+      const pub = source.filter((a) => a.status === 'Published').length;
+      const sched = source.filter((a) => a.status === 'Scheduled').length;
+      const draft = source.filter((a) => a.status === 'Draft').length;
+
+      document.getElementById('ann-stat-total').textContent = total;
+      document.getElementById('ann-stat-published').textContent = pub;
+      document.getElementById('ann-stat-scheduled').textContent = sched;
+      document.getElementById('ann-stat-draft').textContent = draft;
+      document.getElementById('tab-badge-announcements').textContent = total;
+
+      if (source.length === 0) {
+        list.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      list.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      list.innerHTML = source.map((a) => {
+        const isPub = a.status === 'Published';
+        const badgeCls = isPub
+          ? 'bg-mint-soft text-mint-dark border-mint/40'
+          : a.status === 'Scheduled'
+            ? 'bg-plum-tint text-plum border-plum-border'
+            : 'bg-cream text-charcoal-muted border-cream-border';
+        return `
+          <article class="bg-white rounded-xl border border-cream-border p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${a.status}</span>
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cream-light border border-cream-border text-charcoal">${a.type}</span>
+                <span class="text-[11px] text-charcoal-muted tabular-nums">${a.startDate} – ${a.endDate}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-charcoal">${a.title}</h3>
+              <p class="text-xs text-charcoal-muted max-w-2xl leading-relaxed">${a.message}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openAnnouncementModal('${a.id}')" class="px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition cursor-pointer">Edit</button>
+              <button type="button" onclick="openStorefrontPreview(null, null, '${a.id}')" class="px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition cursor-pointer">Preview</button>
+              <button type="button" onclick="requestToggleAnnouncement('${a.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${isPub ? 'bg-cream text-charcoal hover:bg-cream-muted/40' : 'bg-plum text-white hover:bg-plum-light'}">${isPub ? 'Unpublish' : 'Publish'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function requestToggleAnnouncement(id) {
+      const a = announcements.find((x) => x.id === id);
+      if (!a) return;
+      const next = a.status === 'Published' ? 'Draft' : 'Published';
+      const verb = next === 'Published' ? 'Publish' : 'Unpublish';
+      openConfirmModal(
+        `${verb} Announcement`,
+        `Are you sure you want to ${verb.toLowerCase()} "${a.title}" on your public Storefront?`,
+        () => {
+          a.status = next;
+          renderAnnouncements();
+        }
+      );
+    }
+
+    function openAnnouncementModal(id = null) {
+      const modal = document.getElementById('announcement-modal');
+      const a = id ? announcements.find((x) => x.id === id) : null;
+      document.getElementById('ann-modal-title').textContent = a ? `Edit Announcement` : 'Create Announcement';
+      document.getElementById('ann-edit-id').value = a ? a.id : '';
+      document.getElementById('ann-title-input').value = a ? a.title : '';
+      document.getElementById('ann-message-input').value = a ? a.message : '';
+      document.getElementById('ann-type-select').value = a ? a.type : 'Store Update';
+      document.getElementById('ann-status-select').value = a ? a.status : 'Draft';
+      document.getElementById('ann-start-input').value = a ? a.startDate : '2026-12-10';
+      document.getElementById('ann-end-input').value = a ? a.endDate : '2026-12-31';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAnnouncementModal() {
+      const modal = document.getElementById('announcement-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAnnouncement() {
+      const id = document.getElementById('ann-edit-id').value;
+      const title = document.getElementById('ann-title-input').value.trim() || 'Storefront Notice';
+      const message = document.getElementById('ann-message-input').value.trim() || 'Visit our branches for personalized styling and fitting assistance.';
+      const type = document.getElementById('ann-type-select').value;
+      const status = document.getElementById('ann-status-select').value;
+      const startDate = document.getElementById('ann-start-input').value;
+      const endDate = document.getElementById('ann-end-input').value;
+
+      if (id) {
+        const a = announcements.find((x) => x.id === id);
+        if (a) Object.assign(a, { title, message, type, status, startDate, endDate });
+      } else {
+        announcements.unshift({
+          id: 'ANN-' + (announcements.length + 1),
+          title, message, type, status, startDate, endDate
+        });
+      }
+      forceEmptyDemo = false;
+      closeAnnouncementModal();
+      renderAnnouncements();
+    }
+
+    function openStorefrontPreview(colId = null, promoId = null, annId = null) {
+      const col = (colId && collections.find((c) => c.id === colId)) || collections[0];
+      const promo = (promoId && promotions.find((p) => p.id === promoId)) || promotions[0];
+      const ann = (annId && announcements.find((a) => a.id === annId)) || announcements[0];
+
+      if (ann) {
+        document.getElementById('preview-ann-badge').textContent = ann.type;
+        document.getElementById('preview-ann-text').textContent = `${ann.title} — ${ann.message}`;
+      }
+      if (promo) {
+        document.getElementById('preview-promo-tag').textContent = promo.value;
+        document.getElementById('preview-promo-title').textContent = promo.name;
+        document.getElementById('preview-promo-desc').textContent = promo.description;
+        document.getElementById('preview-promo-orig').textContent = `EGP ${promo.origPrice.toLocaleString()}`;
+        document.getElementById('preview-promo-final').textContent = `EGP ${promo.promoPrice.toLocaleString()}`;
+      }
+      if (col) {
+        document.getElementById('preview-col-img').src = col.cover;
+        document.getElementById('preview-col-title').textContent = col.name;
+        document.getElementById('preview-col-desc').textContent = col.description;
+        document.getElementById('preview-col-count').textContent = `${col.productIds.length} products in collection`;
+      }
+
+      const modal = document.getElementById('storefront-preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStorefrontPreview() {
+      const modal = document.getElementById('storefront-preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      pendingConfirmAction = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('confirm-proceed-btn').addEventListener('click', () => {
+      if (pendingConfirmAction) pendingConfirmAction();
+      closeConfirmModal();
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>

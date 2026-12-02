@@ -1,0 +1,943 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>FitFind — Curated Menswear Marketplace</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline-variant":"#d0c3cc","tertiary":"#141b00","on-primary-fixed-variant":"#5e3962","inverse-primary":"#e6b7e8","tertiary-fixed-dim":"#becd8b","surface-container-highest":"#e7e2da","on-secondary":"#ffffff","on-tertiary-fixed":"#171e00","primary-fixed-dim":"#e6b7e8","secondary-fixed":"#9ef3d5","on-secondary-container":"#0a7058","surface-container":"#f2ede5","primary":"#2b0a31","on-secondary-fixed-variant":"#00513f","inverse-surface":"#32302b","surface-bright":"#fef9f1","surface-container-high":"#ece8e0","primary-fixed":"#ffd5ff","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","on-secondary-fixed":"#002118","surface-variant":"#e7e2da","primary-container":"#422047","outline":"#7e747d","on-primary":"#ffffff","surface-container-low":"#f8f3eb","on-primary-container":"#b286b4","secondary-fixed-dim":"#82d7ba","tertiary-fixed":"#daeaa4","on-tertiary-fixed-variant":"#3f4c17","secondary":"#006b54","tertiary-container":"#263100","error":"#ba1a1a","on-error-container":"#93000a","surface":"#fef9f1","on-error":"#ffffff","surface-tint":"#78517b","secondary-container":"#9bf0d3","surface-dim":"#ded9d2","background":"#fef9f1","on-background":"#1d1c17","on-surface":"#1d1c17","inverse-on-surface":"#f5f0e8","on-primary-fixed":"#2e0d34","on-tertiary-container":"#8c9b5d","on-surface-variant":"#4d444c","error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","space-lg":"1.5rem","space-xl":"2rem","margin":"1.5rem","gutter":"1rem"},"fontFamily":{"body-lg":["Manrope"],"headline-lg":["Manrope"],"label-md":["Manrope"],"body-sm":["Manrope"],"title-md":["Manrope"],"label-lg":["Manrope"],"display-lg-mobile":["Manrope"],"label-sm":["Manrope"],"headline-md":["Manrope"],"headline-sm":["Manrope"],"display-lg":["Manrope"],"body-md":["Manrope"],"headline-lg-mobile":["Manrope"]},"fontSize":{"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"400"}],"title-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="marketplace" href="#"><span class="font-headline-sm text-headline-sm tracking-tight text-primary font-bold">FitFind</span><span class="px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">Editorial</span></a><div class="hidden xl:flex items-center bg-surface-container-lowest rounded-lg px-space-md py-space-xs shadow-[0_1px_4px_rgba(41,33,43,0.03)] w-72"><span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-space-sm">search</span><span class="font-body-sm text-body-sm text-on-surface-variant flex-1">Search designers, fit, styles...</span><kbd class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">⌘K</kbd></div></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg"><a aria-current="page" class="px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg" data-path="marketplace" href="#">Marketplace</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="lookbooks" href="#">Lookbooks</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="boutiques" href="#">Boutiques</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="orders-and-returns" href="#">Orders &amp; Returns</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="fit-reviews" href="#">Fit Reviews</a></nav><div class="flex items-center gap-space-md"><button aria-label="Saved Items" class="p-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors relative" type="button"><span class="material-symbols-outlined text-[22px]">bookmark</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span></button><button aria-label="Shopping Bag" class="p-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors relative" type="button"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-primary text-on-primary font-label-sm text-label-sm min-w-[18px] text-center">2</span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Julian Rasheed</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Editorial Member</span></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(1024px-20rem)]" data-stitch-vh="min-h-[calc(1024px-20rem)]===min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Interactive Sandbox & State Switcher Bar (Prototype Testing Rig) -->
+<aside aria-label="Interactive Prototype Simulation Bar" class="w-full bg-primary text-on-primary py-space-sm px-margin shadow-md">
+<div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">tune</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-secondary-fixed font-bold">Patron Ledger Sandbox</span>
+<span class="text-outline-variant font-body-sm text-body-sm hidden md:inline">• SCR-10 CMP-08 State Simulation</span>
+</div>
+<div aria-label="Profile states" class="flex flex-wrap items-center gap-1.5" role="toolbar">
+<button class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm shadow-sm transition-all" id="btn-state-default" onclick="setScreenState(&#39;default&#39;)">
+          State A: Saved (8/10)
+        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-surface-bright font-label-sm text-label-sm transition-all" id="btn-state-empty" onclick="setScreenState(&#39;empty&#39;)">
+          State B: Empty
+        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-surface-bright font-label-sm text-label-sm transition-all" id="btn-state-edit" onclick="setScreenState(&#39;edit&#39;)">
+          State C: Edit Mode
+        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-surface-bright font-label-sm text-label-sm transition-all" id="btn-state-error" onclick="setScreenState(&#39;error&#39;)">
+          State D: Validation Error
+        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-surface-bright font-label-sm text-label-sm transition-all" id="btn-state-saving" onclick="setScreenState(&#39;saving&#39;)">
+          State E: Saving
+        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-surface-bright font-label-sm text-label-sm transition-all" id="btn-state-success" onclick="setScreenState(&#39;success&#39;)">
+          State F: Success Toast
+        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-surface-bright font-label-sm text-label-sm transition-all" id="btn-state-failure" onclick="setScreenState(&#39;failure&#39;)">
+          State G: Network Error
+        </button>
+</div>
+</div>
+</aside>
+<!-- Notification Toasts Container -->
+<div class="max-w-[1440px] w-full mx-auto px-margin">
+<!-- Success Banner (State F) -->
+<div class="hidden mt-space-md p-space-md rounded-xl bg-secondary-container text-on-secondary-container shadow-sm flex items-center justify-between transition-all" id="toast-success">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Fitting measurements successfully synced</p>
+<p class="font-body-sm text-body-sm">Your private patron dimensions are up to date and verified for upcoming atelier holds.</p>
+</div>
+</div>
+<button class="p-1 rounded-lg hover:bg-secondary/10 text-on-secondary-container" onclick="dismissNotification(&#39;toast-success&#39;)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Network / Error Banner (State G) -->
+<div class="hidden mt-space-md p-space-md rounded-xl bg-error-container text-on-error-container shadow-sm flex items-center justify-between transition-all" id="toast-failure">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-error text-[24px]">error</span>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Failed to synchronize ledger records</p>
+<p class="font-body-sm text-body-sm">The atelier server experienced a momentary timeout. Your edited values have been safely cached.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-space-xs rounded-lg bg-error text-on-error font-label-md text-label-md hover:bg-error/90 transition-colors" onclick="retrySaveLedger()">
+          Retry Sync
+        </button>
+<button class="p-1 rounded-lg hover:bg-error/10 text-on-error-container" onclick="dismissNotification(&#39;toast-failure&#39;)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Breadcrumbs & Sizing Governance Header Context -->
+<section class="max-w-[1440px] w-full mx-auto px-margin pt-space-lg pb-space-md">
+<nav aria-label="Breadcrumbs" class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant mb-space-xs">
+<a class="hover:text-primary transition-colors" data-path="marketplace" href="#">Home</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface-variant">Customer Account</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-semibold">Fitting Measurements</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-space-xs">
+<p class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">
+        Account Governance &amp; Sizing Profile — Private Patron Ledger
+      </p>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+        Sovereign 256-bit Encrypted Vault
+      </span>
+</div>
+</section>
+<!-- Master 2-Column Responsive Desktop Architecture (1440px Context) -->
+<div class="max-w-[1440px] w-full mx-auto px-margin pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- ================= SIDEBAR NAVIGATION (4 Cols) ================= -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Patron Identity Badge Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm font-bold shadow-inner">
+              JR
+            </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-title-md text-title-md text-primary font-bold truncate">Julian Rasheed</h3>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Tier II</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">julian.r@example.com</p>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary">storefront</span>
+<span>Hub: Cairo &amp; Alexandria</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Patron since Nov 2023</span>
+<span class="text-secondary font-semibold">Status: Active</span>
+</div>
+<!-- Account Sub-navigation links (SCR-10 Identical Architecture) -->
+<nav aria-label="Customer Account Navigation" class="flex flex-col gap-1 pt-space-xs">
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+                Profile Details (SCR-10.01)
+              </span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+                Shopping Preferences (SCR-10.02)
+              </span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+                Notifications &amp; Alerts (SCR-10.03)
+              </span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</a>
+<!-- ACTIVE ITEM: Fitting Measurements CMP-08 -->
+<a aria-current="page" class="flex items-center justify-between px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary font-label-md text-label-md shadow-sm" href="#">
+<span class="flex items-center gap-space-sm font-semibold">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">straighten</span>
+                Fitting Measurements (CMP-08)
+              </span>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm">Active</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">dry_cleaning</span>
+                Saved Ateliers &amp; Racks
+              </span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">4 Active</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                Reservations &amp; Orders (SCR-09)
+              </span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">security</span>
+                Credentials &amp; 2FA (SCR-02)
+              </span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">chevron_right</span>
+</a>
+</nav>
+<!-- Confidentiality Notice Banner in Sidebar -->
+<div class="mt-space-sm p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span>Private Account Sizing Notice</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Measurements are private account records tied to your profile. They are never shared publicly on marketplace forums and are only referenced during in-store concierge holds when you explicitly consent.
+            </p>
+</div>
+</div>
+<!-- Quick Atelier Contact Card -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">support_agent</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-semibold text-on-surface">Northline Concierge</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sizing consultant available</p>
+</div>
+</div>
+<button class="px-space-sm py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high font-label-sm text-label-sm text-primary transition-colors">
+            Book Fitting
+          </button>
+</div>
+</aside>
+<!-- ================= MAIN CONTENT (8 Cols) ================= -->
+<main class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- SECTION 1: Header Section & Overview Profile -->
+<header class="p-space-lg md:p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">
+                My Fitting Measurements
+              </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                Save your measurements to make future fitting experiences easier across bespoke ateliêrs.
+              </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">event_available</span>
+<span>Last updated: October 18, 2024 · Verified during Northline Studio consultation</span>
+</p>
+</div>
+<!-- Quick Action Unit & Edit Triggers -->
+<div class="flex flex-wrap items-center gap-space-sm self-start">
+<!-- Unit Selector -->
+<div class="flex items-center p-1 rounded-lg bg-surface-container font-label-sm text-label-sm">
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-semibold shadow-xs transition-all" id="unit-metric" onclick="setUnitSystem(&#39;metric&#39;)">
+                  Metric (cm / kg)
+                </button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface transition-all" id="unit-imperial" onclick="setUnitSystem(&#39;imperial&#39;)">
+                  Imperial (in / lbs)
+                </button>
+</div>
+<!-- Primary Edit / Add Action Button -->
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md flex items-center gap-space-xs shadow-sm transition-colors" id="btn-primary-action" onclick="toggleEditMode()">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span id="btn-action-text">Edit Measurements</span>
+</button>
+</div>
+</div>
+<!-- Profile Completeness Indicator Widget -->
+<div class="mt-space-xs p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface flex items-center gap-1.5" id="completeness-label">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>8 / 10 Measurements Calibrated (80% Complete)</span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold" id="completeness-status">
+                Optimal for Tailored Jackets &amp; Trousers
+              </span>
+</div>
+<!-- Interactive Animated CSS Progress Gauge -->
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-500 ease-out" id="completeness-bar" style="width: 80%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Missing: Sleeve Crown Depth, Thigh Circ.</span>
+<a class="text-primary hover:underline font-semibold" href="#" onclick="focusAddMeasurement(); return false;">+ Add Missing 2 Metrics</a>
+</div>
+</div>
+</header>
+<!-- EMPTY STATE VIEW (State B - Hidden by Default) -->
+<section class="hidden p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center text-center" id="empty-state-view">
+<div class="w-20 h-20 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[40px]">straighten</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold mb-space-xs">No Measurements Recorded Yet</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mb-space-lg">
+            Create your sovereign anatomical ledger to unlock curated fit previews, instantaneous size matching across London &amp; Milan labels, and tailored in-store holds.
+          </p>
+<button class="px-space-xl py-space-sm rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg flex items-center gap-space-xs shadow-md transition-colors" onclick="setScreenState(&#39;edit&#39;)">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add First Measurements</span>
+</button>
+</section>
+<!-- SECTION 2: Measurement Groups Form / Display -->
+<form class="flex flex-col gap-space-lg" id="measurements-form" onsubmit="handleFormSave(event)">
+<!-- Validation Warning Banner (State D) -->
+<div class="hidden p-space-md rounded-xl bg-error-container text-on-error-container shadow-sm flex items-start gap-space-sm" id="validation-alert">
+<span class="material-symbols-outlined text-error text-[22px] mt-0.5">warning</span>
+<div>
+<p class="font-label-md text-label-md font-bold">Unrealistic Measurement Values Detected</p>
+<p class="font-body-sm text-body-sm mt-0.5">Please check Chest Circumference (value appears below adult human range &lt; 50cm) and Waistline. Values must reflect realistic tailored garment proportions.</p>
+</div>
+</div>
+<!-- GROUP A: Upper Body -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold">A</span>
+<div>
+<h2 class="font-title-md text-title-md text-primary font-bold">Upper Body</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Essential for blazers, shirts, knitwear, and overcoats</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-1 sm:mt-0">4 of 4 Completed</span>
+</div>
+<!-- Group A Measurements Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- 1. Chest -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Chest Circumference</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Circumference at fullest point under armpits across shoulder blades</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]" title="Measured over lightweight shirt">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<!-- Read-only View Mode -->
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-chest font-headline-sm text-headline-sm font-bold text-primary">102</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+<span class="ml-2 px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Verified</span>
+</div>
+<!-- Edit Input Mode -->
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-chest&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-chest" step="0.5" type="number" value="102">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-chest&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+<!-- 2. Shoulder Width -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Shoulder Width</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tip to tip across upper shoulder seam line</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-shoulder font-headline-sm text-headline-sm font-bold text-primary">46</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-shoulder&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-shoulder" step="0.5" type="number" value="46">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-shoulder&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+<!-- 3. Neck -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Neck Circumference</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Circumference at base of neck where collar sits</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-neck font-headline-sm text-headline-sm font-bold text-primary">41</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-neck&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-neck" step="0.5" type="number" value="41">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-neck&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+<!-- 4. Sleeve Length -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Sleeve Length</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">From center back of neck across shoulder to wrist bone</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-sleeve font-headline-sm text-headline-sm font-bold text-primary">88</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-sleeve&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-sleeve" step="0.5" type="number" value="88">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-sleeve&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP B: Lower Body -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold">B</span>
+<div>
+<h2 class="font-title-md text-title-md text-primary font-bold">Lower Body</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Essential for trousers, pleated pants, and casual shorts</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-1 sm:mt-0">4 of 4 Completed</span>
+</div>
+<!-- Group B Measurements Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- 5. Waist -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Waist</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Natural waistline just above hip bones</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-waist font-headline-sm text-headline-sm font-bold text-primary">84</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-waist&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-waist" step="0.5" type="number" value="84">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-waist&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+<!-- 6. Hips -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Hips / Seat</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fullest point around seat and pelvic bones</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-hips font-headline-sm text-headline-sm font-bold text-primary">98</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-hips&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-hips" step="0.5" type="number" value="98">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-hips&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+<!-- 7. Inseam -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Inseam</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Inside seam from crotch juncture to bottom of ankle/hem</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-inseam font-headline-sm text-headline-sm font-bold text-primary">81</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-inseam&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-inseam" step="0.5" type="number" value="81">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-inseam&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+<!-- 8. Outseam -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Outseam</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Outside waistband top edge down to trouser hem</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">info</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-outseam font-headline-sm text-headline-sm font-bold text-primary">104</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-outseam&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-outseam" step="0.5" type="number" value="104">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-outseam&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP C: General Body Proportions -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold">C</span>
+<div>
+<h2 class="font-title-md text-title-md text-primary font-bold">General</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fundamental proportions for silhouette calibration</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-1 sm:mt-0">2 of 2 Completed</span>
+</div>
+<!-- Group C Measurements Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- 9. Height -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Height (Stature)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Standing bare-feet against vertical plane</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-height font-headline-sm text-headline-sm font-bold text-primary">183</span>
+<span class="unit-label font-label-md text-label-md text-on-surface-variant">cm</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-height&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-height" step="0.5" type="number" value="183">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-height&#39;, 1)" type="button">+</button>
+<span class="unit-label font-label-sm text-label-sm text-on-surface-variant ml-1">cm</span>
+</div>
+</div>
+</div>
+<!-- 10. Weight -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between transition-all">
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Weight</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Standard morning mass for drape gravity</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="view-mode-container flex items-baseline gap-1">
+<span class="val-weight font-headline-sm text-headline-sm font-bold text-primary">79</span>
+<span class="unit-weight-label font-label-md text-label-md text-on-surface-variant">kg</span>
+</div>
+<div class="edit-mode-container hidden flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-weight&#39;, -1)" type="button">−</button>
+<input class="w-20 px-2 py-1.5 rounded-lg bg-surface-container-lowest text-center font-label-lg text-label-lg font-bold text-primary shadow-xs outline-none focus:ring-2 focus:ring-primary" id="input-weight" step="0.5" type="number" value="79">
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center font-bold text-primary" onclick="stepValue(&#39;input-weight&#39;, 1)" type="button">+</button>
+<span class="unit-weight-label font-label-sm text-label-sm text-on-surface-variant ml-1">kg</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Sticky Actions Toolbar (Visible in Edit Mode / State C) -->
+<div class="hidden p-space-md rounded-xl bg-surface-container-lowest shadow-lg flex items-center justify-between transition-all" id="edit-actions-bar">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-secondary">cached</span>
+<span>Changes pending local synchronization</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-lg py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" onclick="cancelEditMode()" type="button">
+                Cancel
+              </button>
+<button class="px-space-xl py-space-sm rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md flex items-center gap-space-xs shadow-md transition-all" id="btn-save-submit" type="submit">
+<span class="hidden animate-spin material-symbols-outlined text-[18px]" id="spinner-saving">progress_activity</span>
+<span id="label-save-submit">Save Measurements</span>
+</button>
+</div>
+</div>
+</form>
+<!-- SECTION 4: Measurement Guide (Compact Help & Visual Anatomy) -->
+<section aria-labelledby="guide-title" class="p-space-lg md:p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm uppercase tracking-wider font-bold">
+<span class="material-symbols-outlined text-[16px]">architecture</span>
+<span>Atelier Sartorial Handbook</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold" id="guide-title">
+              How to Take Accurate Menswear Measurements
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              For best results, use a soft tailor&#39;s tape and measure over a lightweight fitted dress shirt. Do not pull tape taut. Maintain an upright, natural stance.
+            </p>
+</div>
+<!-- 5 Clean Architectural Vector Silhouette Diagrams -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-space-md">
+<!-- 1. Chest Guide -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="w-full h-32 rounded-lg bg-surface-container flex items-center justify-center p-2 mb-space-sm">
+<!-- Tailor's Male Torso SVG with Chest Vector Guide -->
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 100 120">
+<!-- Head & Neck -->
+<path d="M42 20c0-6 3.5-10 8-10s8 4 8 10v6H42v-6z" opacity="0.3"></path>
+<!-- Shoulders & Torso -->
+<path d="M42 26L20 34l6 46h48l6-46-22-8" opacity="0.4"></path>
+<!-- Chest Red Vector Line -->
+<line class="text-secondary stroke-[2.5]" stroke="currentColor" stroke-dasharray="2 2" x1="22" x2="78" y1="46" y2="46"></line>
+<!-- Calibration Markers -->
+<circle class="text-secondary" cx="22" cy="46" fill="currentColor" r="2.5"></circle>
+<circle class="text-secondary" cx="78" cy="46" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+<h4 class="font-label-lg text-label-lg font-bold text-primary">1. Chest</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Horizontal tape across nipple line &amp; broad latissimus muscle.
+                </p>
+</div>
+<div class="mt-space-sm p-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<strong class="text-primary">Pro Tip:</strong> Keep one finger behind tape for ease.
+              </div>
+</div>
+<!-- 2. Shoulder Width Guide -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="w-full h-32 rounded-lg bg-surface-container flex items-center justify-center p-2 mb-space-sm">
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 100 120">
+<path d="M42 20c0-6 3.5-10 8-10s8 4 8 10v6H42v-6z" opacity="0.3"></path>
+<path d="M42 26L20 34l6 46h48l6-46-22-8" opacity="0.4"></path>
+<!-- Shoulder Acromion Line -->
+<line class="text-secondary stroke-[2.5]" stroke="currentColor" x1="20" x2="80" y1="34" y2="34"></line>
+<circle class="text-secondary" cx="20" cy="34" fill="currentColor" r="2.5"></circle>
+<circle class="text-secondary" cx="80" cy="34" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+<h4 class="font-label-lg text-label-lg font-bold text-primary">2. Shoulder Width</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Horizontal line from left acromion bone to right acromion bone.
+                </p>
+</div>
+<div class="mt-space-sm p-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<strong class="text-primary">Pro Tip:</strong> Arch tape naturally across neck base.
+              </div>
+</div>
+<!-- 3. Waist Guide -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="w-full h-32 rounded-lg bg-surface-container flex items-center justify-center p-2 mb-space-sm">
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 100 120">
+<path d="M26 24l4 56h40l4-56" opacity="0.4"></path>
+<!-- Natural Waist Line -->
+<line class="text-secondary stroke-[2.5]" stroke="currentColor" stroke-dasharray="2 2" x1="28" x2="72" y1="58" y2="58"></line>
+<circle class="text-secondary" cx="28" cy="58" fill="currentColor" r="2.5"></circle>
+<circle class="text-secondary" cx="72" cy="58" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+<h4 class="font-label-lg text-label-lg font-bold text-primary">3. Waist</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Tape around natural waistline approximately 2cm above navel.
+                </p>
+</div>
+<div class="mt-space-sm p-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<strong class="text-primary">Pro Tip:</strong> Breathe naturally; do not pull stomach in.
+              </div>
+</div>
+<!-- 4. Hip Guide -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="w-full h-32 rounded-lg bg-surface-container flex items-center justify-center p-2 mb-space-sm">
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 100 120">
+<path d="M30 30l-4 35 14 45 10-45 10 45 14-45-4-35z" opacity="0.4"></path>
+<!-- Hip Seat Line -->
+<line class="text-secondary stroke-[2.5]" stroke="currentColor" stroke-dasharray="2 2" x1="24" x2="76" y1="52" y2="52"></line>
+<circle class="text-secondary" cx="24" cy="52" fill="currentColor" r="2.5"></circle>
+<circle class="text-secondary" cx="76" cy="52" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+<h4 class="font-label-lg text-label-lg font-bold text-primary">4. Hip / Seat</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Level tape wrapped around maximum prominence of gluteals.
+                </p>
+</div>
+<div class="mt-space-sm p-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<strong class="text-primary">Pro Tip:</strong> Empty trouser pockets completely first.
+              </div>
+</div>
+<!-- 5. Inseam Guide -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="w-full h-32 rounded-lg bg-surface-container flex items-center justify-center p-2 mb-space-sm">
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 100 120">
+<path d="M32 20h36l-4 85H52l-2-50-2 50H36z" opacity="0.4"></path>
+<!-- Inseam Vertical Crotch to Ankle -->
+<line class="text-secondary stroke-[2.5]" stroke="currentColor" x1="50" x2="50" y1="55" y2="105"></line>
+<circle class="text-secondary" cx="50" cy="55" fill="currentColor" r="2.5"></circle>
+<circle class="text-secondary" cx="50" cy="105" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+<h4 class="font-label-lg text-label-lg font-bold text-primary">5. Inseam</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Vertical interior line from perineum to bottom ankle bone.
+                </p>
+</div>
+<div class="mt-space-sm p-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<strong class="text-primary">Pro Tip:</strong> Wear dress shoes with intended heel drop.
+              </div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: Privacy & Sovereign Data Handling Guarantee -->
+<section aria-labelledby="policy-guarantee-heading" class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<h2 class="sr-only" id="policy-guarantee-heading">Data Handling &amp; Privacy Commitments</h2>
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[22px]">shield_person</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold mb-space-xs">Strictly Private Account Ledger</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Measurements exist purely within your patron profile. They are never published on store reviews, marketplace community lookbooks, or shared without express reservation consent.
+              </p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-space-md">Zero 3rd-Party Tracking</span>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[22px]">dry_cleaning</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold mb-space-xs">In-Store Try-On Concierge Ready</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                When reserving a 2-hour rack hold at partner ateliers like Northline Studio, certified concierges pre-steam and prepare garments tailored closely to your recorded dimensions.
+              </p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-space-md">Seamless Fitting Suites</span>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[22px]">lock_reset</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold mb-space-xs">Decoupled from Sizing Recommendations</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                We never impose automated black-box algorithmic sizing limits. You retain complete sovereign control over silhouette choices, whether opting for structured or relaxed drape.
+              </p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-space-md">Sovereign Fit Choice</span>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Interactive JavaScript Engine -->
+<script>
+    let currentUnit = 'metric'; // 'metric' or 'imperial'
+    let isEditing = false;
+
+    // Measurement data model
+    const measurementsData = {
+      chest: 102,
+      shoulder: 46,
+      neck: 41,
+      sleeve: 88,
+      waist: 84,
+      hips: 98,
+      inseam: 81,
+      outseam: 104,
+      height: 183,
+      weight: 79
+    };
+
+    function setScreenState(state) {
+      // Clear alert banners
+      document.getElementById('toast-success').classList.add('hidden');
+      document.getElementById('toast-failure').classList.add('hidden');
+      document.getElementById('validation-alert').classList.add('hidden');
+
+      // Update state button highlights
+      const stateBtns = [
+        'btn-state-default', 'btn-state-empty', 'btn-state-edit', 
+        'btn-state-error', 'btn-state-saving', 'btn-state-success', 'btn-state-failure'
+      ];
+      stateBtns.forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.className = 'px-2.5 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-surface-bright font-label-sm text-label-sm transition-all';
+        }
+      });
+      const activeBtn = document.getElementById(`btn-state-${state}`);
+      if (activeBtn) {
+        activeBtn.className = 'px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm shadow-sm transition-all';
+      }
+
+      const emptyView = document.getElementById('empty-state-view');
+      const formView = document.getElementById('measurements-form');
+      const completenessBar = document.getElementById('completeness-bar');
+      const completenessLabel = document.getElementById('completeness-label');
+      const completenessStatus = document.getElementById('completeness-status');
+
+      if (state === 'empty') {
+        emptyView.classList.remove('hidden');
+        formView.classList.add('hidden');
+        completenessBar.style.width = '0%';
+        completenessLabel.innerHTML = '<span class="material-symbols-outlined text-outline-variant text-[20px]">radio_button_unchecked</span><span>0 / 10 Measurements Calibrated (0%)</span>';
+        completenessStatus.textContent = 'Calibration Required';
+        setFormEdit(false);
+      } else {
+        emptyView.classList.add('hidden');
+        formView.classList.remove('hidden');
+        completenessBar.style.width = '80%';
+        completenessLabel.innerHTML = '<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span><span>8 / 10 Measurements Calibrated (80% Complete)</span>';
+        completenessStatus.textContent = 'Optimal for Tailored Jackets & Trousers';
+
+        if (state === 'default') {
+          setFormEdit(false);
+        } else if (state === 'edit') {
+          setFormEdit(true);
+        } else if (state === 'error') {
+          setFormEdit(true);
+          document.getElementById('validation-alert').classList.remove('hidden');
+          // Inject an erroneous value to visually highlight error
+          document.getElementById('input-chest').value = 42;
+        } else if (state === 'saving') {
+          setFormEdit(true);
+          triggerSavingVisual();
+        } else if (state === 'success') {
+          setFormEdit(false);
+          document.getElementById('toast-success').classList.remove('hidden');
+        } else if (state === 'failure') {
+          setFormEdit(true);
+          document.getElementById('toast-failure').classList.remove('hidden');
+        }
+      }
+    }
+
+    function toggleEditMode() {
+      setFormEdit(!isEditing);
+    }
+
+    function setFormEdit(edit) {
+      isEditing = edit;
+      const viewNodes = document.querySelectorAll('.view-mode-container');
+      const editNodes = document.querySelectorAll('.edit-mode-container');
+      const bottomToolbar = document.getElementById('edit-actions-bar');
+      const btnActionText = document.getElementById('btn-action-text');
+
+      if (edit) {
+        viewNodes.forEach(el => el.classList.add('hidden'));
+        editNodes.forEach(el => el.classList.remove('hidden'));
+        bottomToolbar.classList.remove('hidden');
+        btnActionText.textContent = 'Cancel Editing';
+      } else {
+        viewNodes.forEach(el => el.classList.remove('hidden'));
+        editNodes.forEach(el => el.classList.add('hidden'));
+        bottomToolbar.classList.add('hidden');
+        btnActionText.textContent = 'Edit Measurements';
+        document.getElementById('validation-alert').classList.add('hidden');
+      }
+    }
+
+    function cancelEditMode() {
+      setFormEdit(false);
+      // Reset input values back to store
+      document.getElementById('input-chest').value = measurementsData.chest;
+      document.getElementById('input-waist').value = measurementsData.waist;
+    }
+
+    function stepValue(inputId, delta) {
+      const input = document.getElementById(inputId);
+      if (input) {
+        let val = parseFloat(input.value) || 0;
+        input.value = Math.max(10, val + delta);
+      }
+    }
+
+    function handleFormSave(e) {
+      e.preventDefault();
+      const chestVal = parseFloat(document.getElementById('input-chest').value);
+      if (chestVal < 50 || chestVal > 180) {
+        document.getElementById('validation-alert').classList.remove('hidden');
+        return;
+      }
+      triggerSavingVisual();
+      setTimeout(() => {
+        setScreenState('success');
+      }, 900);
+    }
+
+    function triggerSavingVisual() {
+      const spinner = document.getElementById('spinner-saving');
+      const label = document.getElementById('label-save-submit');
+      const btn = document.getElementById('btn-save-submit');
+      spinner.classList.remove('hidden');
+      label.textContent = 'Synchronizing...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        spinner.classList.add('hidden');
+        label.textContent = 'Save Measurements';
+        btn.disabled = false;
+      }, 1000);
+    }
+
+    function retrySaveLedger() {
+      document.getElementById('toast-failure').classList.add('hidden');
+      triggerSavingVisual();
+      setTimeout(() => {
+        setScreenState('success');
+      }, 800);
+    }
+
+    function dismissNotification(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function focusAddMeasurement() {
+      setScreenState('edit');
+    }
+
+    function setUnitSystem(system) {
+      currentUnit = system;
+      const metricBtn = document.getElementById('unit-metric');
+      const imperialBtn = document.getElementById('unit-imperial');
+
+      if (system === 'metric') {
+        metricBtn.className = 'px-space-sm py-1 rounded bg-primary text-on-primary font-semibold shadow-xs transition-all';
+        imperialBtn.className = 'px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface transition-all';
+        document.querySelectorAll('.unit-label').forEach(el => el.textContent = 'cm');
+        document.querySelectorAll('.unit-weight-label').forEach(el => el.textContent = 'kg');
+
+        // Restore metric values
+        document.querySelector('.val-chest').textContent = measurementsData.chest;
+        document.querySelector('.val-shoulder').textContent = measurementsData.shoulder;
+        document.querySelector('.val-neck').textContent = measurementsData.neck;
+        document.querySelector('.val-sleeve').textContent = measurementsData.sleeve;
+        document.querySelector('.val-waist').textContent = measurementsData.waist;
+        document.querySelector('.val-hips').textContent = measurementsData.hips;
+        document.querySelector('.val-inseam').textContent = measurementsData.inseam;
+        document.querySelector('.val-outseam').textContent = measurementsData.outseam;
+        document.querySelector('.val-height').textContent = measurementsData.height;
+        document.querySelector('.val-weight').textContent = measurementsData.weight;
+      } else {
+        imperialBtn.className = 'px-space-sm py-1 rounded bg-primary text-on-primary font-semibold shadow-xs transition-all';
+        metricBtn.className = 'px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface transition-all';
+        document.querySelectorAll('.unit-label').forEach(el => el.textContent = 'in');
+        document.querySelectorAll('.unit-weight-label').forEach(el => el.textContent = 'lbs');
+
+        // Convert to inches / lbs for display
+        const toIn = (cm) => (cm * 0.393701).toFixed(1);
+        const toLbs = (kg) => (kg * 2.20462).toFixed(1);
+
+        document.querySelector('.val-chest').textContent = toIn(measurementsData.chest);
+        document.querySelector('.val-shoulder').textContent = toIn(measurementsData.shoulder);
+        document.querySelector('.val-neck').textContent = toIn(measurementsData.neck);
+        document.querySelector('.val-sleeve').textContent = toIn(measurementsData.sleeve);
+        document.querySelector('.val-waist').textContent = toIn(measurementsData.waist);
+        document.querySelector('.val-hips').textContent = toIn(measurementsData.hips);
+        document.querySelector('.val-inseam').textContent = toIn(measurementsData.inseam);
+        document.querySelector('.val-outseam').textContent = toIn(measurementsData.outseam);
+        document.querySelector('.val-height').textContent = toIn(measurementsData.height);
+        document.querySelector('.val-weight').textContent = toLbs(measurementsData.weight);
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_8px_rgba(41,33,43,0.03)] mt-space-xl"><div class="max-w-[1440px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg pb-space-xl"><div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-lowest"><span class="material-symbols-outlined text-secondary text-[26px]">verified</span><div><h4 class="font-title-md text-title-md text-on-surface mb-space-xs">Curated Multi-Store Network</h4><p class="font-body-sm text-body-sm text-on-surface-variant">Every boutique undergoes rigorous authenticity and quality inspection before entering the collective.</p></div></div><div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-lowest"><span class="material-symbols-outlined text-secondary text-[26px]">straighten</span><div><h4 class="font-title-md text-title-md text-on-surface mb-space-xs">Verified Fit Precision</h4><p class="font-body-sm text-body-sm text-on-surface-variant">True-to-measurement guidance calibrated across international sizing standards and silhouettes.</p></div></div><div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-lowest"><span class="material-symbols-outlined text-secondary text-[26px]">sync_alt</span><div><h4 class="font-title-md text-title-md text-on-surface mb-space-xs">Consolidated Returns</h4><p class="font-body-sm text-body-sm text-on-surface-variant">One unified return label and prepaid packaging across all independent designer shipments.</p></div></div></div><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-space-lg py-space-xl"><div class="col-span-2"><div class="flex items-center gap-space-sm mb-space-md"><span class="font-headline-sm text-headline-sm tracking-tight text-primary font-bold">FitFind</span><span class="px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">Editorial</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-space-lg">A unified menswear ecosystem bridging discerning craft with verified multi-retailer inventory across Europe, Japan, and the Americas.</p><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">public</span><span class="font-label-sm text-label-sm text-on-surface-variant">Global Dispatches • Tokyo / Milan / London / New York</span></div></div><div><h5 class="font-label-lg text-label-lg text-on-surface mb-space-md">Curations</h5><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="marketplace" href="#">All Garments</a></li><li><a class="hover:text-on-surface transition-colors" data-path="lookbooks" href="#">Seasonal Lookbooks</a></li><li><a class="hover:text-on-surface transition-colors" data-path="boutiques" href="#">Independent Boutiques</a></li><li><a class="hover:text-on-surface transition-colors" href="#">Heritage Tailoring</a></li><li><a class="hover:text-on-surface transition-colors" href="#">Contemporary Casual</a></li></ul></div><div><h5 class="font-label-lg text-label-lg text-on-surface mb-space-md">Client Care</h5><ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="orders-and-returns" href="#">Orders &amp; Dispatches</a></li><li><a class="hover:text-on-surface transition-colors" href="#">Consolidated Returns</a></li><li><a class="hover:text-on-surface transition-colors" data-path="fit-reviews" href="#">Sizing Protocol</a></li><li><a class="hover:text-on-surface transition-colors" href="#">Boutique Partners Portal</a></li><li><a class="hover:text-on-surface transition-colors" href="#">Concierge Support</a></li></ul></div><div><h5 class="font-label-lg text-label-lg text-on-surface mb-space-md">Editorial Digest</h5><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Curated sartorial releases delivered each Thursday morning.</p><div class="flex items-center gap-space-xs"><input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant outline-none focus:ring-1 focus:ring-primary" placeholder="Your email address" type="email"><button class="px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md whitespace-nowrap" type="button">Join</button></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-space-md pt-space-lg"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 FitFind Sartorial Platform. All rights reserved.</p><div class="flex items-center gap-space-lg font-label-sm text-label-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" href="#">Authenticity Guarantee</a><a class="hover:text-on-surface transition-colors" href="#">Fit Algorithm Patent</a></div></div></div></footer></body></html>

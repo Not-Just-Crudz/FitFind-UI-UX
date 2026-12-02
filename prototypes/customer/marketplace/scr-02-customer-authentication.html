@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>FitFind — Customer Authentication</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Alexandria:wght@300;400;600&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#422047",
+            "primary-dark": "#2b0a31",
+            "primary-container": "#422047",
+            "on-primary": "#ffffff",
+            "surface": "#fef9f1",
+            "surface-warm": "#f7f2ea",
+            "surface-dim": "#ded9d2",
+            "surface-container": "#f2ede5",
+            "surface-container-low": "#f8f3eb",
+            "surface-container-high": "#ece8e0",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#29212b",
+            "on-surface-variant": "#635865",
+            "secondary": "#006b54",
+            "secondary-container": "#8be0c3",
+            "on-secondary-container": "#00382b",
+            "mint-accent": "#8be0c3",
+            "outline-variant": "#e4ddd6",
+            "outline": "#7e747d"
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #fef9f1;
+        color: #29212b;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .rtl-support[dir="rtl"] {
+      font-family: 'Alexandria', 'Manrope', sans-serif;
+    }
+    .tab-transition {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased min-h-[1024px] flex flex-col justify-between selection:bg-primary-container selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Header / Navigation Bar -->
+<header class="w-full border-b border-[#ece5da] bg-[#fef9f1]/90 backdrop-blur-md sticky top-0 z-40 transition-colors">
+<div class="max-w-[1440px] mx-auto px-8 lg:px-14 h-20 flex items-center justify-between">
+<!-- Brand Logo -->
+<a class="group flex items-center gap-3" href="#">
+<span class="font-cormorant text-2xl lg:text-3xl tracking-[0.2em] uppercase font-semibold text-primary transition-opacity group-hover:opacity-85">
+          FitFind
+        </span>
+<span class="hidden md:inline-block text-[11px] uppercase tracking-[0.25em] text-on-surface-variant/70 border-l border-[#dec9d9] pl-3 py-0.5">
+          Atelier Menswear
+        </span>
+</a>
+<!-- Right Actions: Language Switcher & Return to Marketplace -->
+<div class="flex items-center gap-6 md:gap-8">
+<!-- Interactive Language Switcher (EN / العربية) -->
+<button class="flex items-center gap-1.5 text-xs tracking-wider uppercase font-medium text-on-surface-variant hover:text-primary transition-colors py-1.5 px-3 rounded-full hover:bg-surface-container border border-transparent hover:border-[#e2dacd]" id="langToggleBtn" onclick="toggleLanguage()">
+<span class="material-symbols-outlined text-[17px]">language</span>
+<span id="langLabel">العربية</span>
+</button>
+<div class="h-4 w-[1px] bg-[#e6ddd2]"></div>
+<!-- Return to Marketplace Link -->
+<a class="group flex items-center gap-2 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-0.5" id="returnArrow">arrow_back</span>
+<span id="returnText">Return to Marketplace</span>
+</a>
+</div>
+</div>
+</header>
+<!-- Main Content Area: Split Editorial & Authentication Frame -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-8 lg:py-12 flex items-center justify-center">
+<div class="w-full bg-white rounded-3xl shadow-[0_20px_50px_-15px_rgba(43,10,49,0.07)] border border-[#eee7dc] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[720px] transition-all duration-300" id="authContainer">
+<!-- Left Column: Rich Menswear Editorial Panel -->
+<div class="lg:col-span-6 relative overflow-hidden bg-primary min-h-[420px] lg:min-h-full flex flex-col justify-end p-8 sm:p-12 text-white order-2 lg:order-1">
+<!-- High Fashion Editorial Background Image -->
+<img alt="FitFind Curated Menswear - Autumn Winter Campaign" class="absolute inset-0 w-full h-full object-cover object-top scale-100 transition-transform duration-700 ease-out hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrDppzSx6I-oieYCaphamx6sxZh1bKE-NwMtdDswhsb9pdEUAeX-fJ1-a4dIaVr3q5GoUFd4FGjD4CTHDyMhlLv7Pk_2U7lboPZx2T7aRmWwd15owXVp5Ky8h54SiLFKaUS7Ls8S8meMRxZywyfSZ0uscpqIBRCtC4-ETtPcR2IN2CGWPVs0Dk1QaiDt0XziwEFgVGO5uTAwCyG0Z7fOMoNekCD-fOsasnTDQZQEKx3g">
+<!-- Multi-tone Gradient Scrim for atmospheric depth & typography contrast -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent opacity-95"></div>
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[0.5px]"></div>
+<!-- Editorial Top Badge / Location -->
+<div class="relative z-10 mb-auto pt-2 flex items-center justify-between">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[11px] tracking-[0.2em] uppercase font-medium text-[#ffd5ff]">
+<span class="w-1.5 h-1.5 rounded-full bg-mint-accent"></span>
+            Private Fitting Salons
+          </div>
+<span class="text-xs uppercase tracking-widest text-white/60 font-light">AW 2025</span>
+</div>
+<!-- Editorial Bottom Quote & Caption -->
+<div class="relative z-10 flex flex-col gap-3 pt-12">
+<span class="text-[12px] uppercase tracking-[0.3em] font-semibold text-mint-accent" id="editorialTag">
+            Curated Independent Ateliers
+          </span>
+<blockquote class="font-cormorant text-2xl sm:text-3xl lg:text-[34px] leading-tight font-normal text-[#fef9f1]" id="editorialQuote">
+            “Menswear tailored with quiet permanence. Reserve in-store, try before you acquire.”
+          </blockquote>
+<p class="text-xs text-white/70 max-w-md font-normal leading-relaxed pt-1" id="editorialSub">
+            Complimentary personal styling appointments across our accredited European &amp; Mediterranean boutique network.
+          </p>
+</div>
+</div>
+<!-- Right Column: Authentication Card & Interactive Controls -->
+<div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-between bg-[#ffffff] order-1 lg:order-2">
+<div class="w-full max-w-md mx-auto flex flex-col gap-8">
+<!-- Welcome Typography Header -->
+<div class="flex flex-col gap-2.5">
+<h1 class="font-cormorant text-3xl sm:text-4xl text-on-surface font-semibold tracking-tight" id="authTitle">
+              Welcome to FitFind
+            </h1>
+<p class="text-sm text-on-surface-variant leading-relaxed" id="authSubtitle">
+              Enter your atelier credentials to view reserved fittings, wardrobe acquisitions, and curated drops.
+            </p>
+</div>
+<!-- CMP-03 Segmented Tab Control: Sign In / Create Account -->
+<div class="p-1.5 rounded-xl bg-surface-container-low border border-[#ece5da] flex items-center gap-1.5" role="tablist">
+<button aria-selected="true" class="tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center bg-primary text-on-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-mint-accent/80" id="tabSignIn" onclick="switchTab(&#39;signin&#39;)" role="tab">
+              Sign In
+            </button>
+<button aria-selected="false" class="tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center text-on-surface-variant hover:text-primary hover:bg-[#ede6dc]/60 focus:outline-none focus:ring-2 focus:ring-mint-accent/80" id="tabCreate" onclick="switchTab(&#39;create&#39;)" role="tab">
+              Create Account
+            </button>
+</div>
+<!-- Form Panel 1: SIGN IN (Default State) -->
+<form class="flex flex-col gap-5 transition-all duration-200" id="signInForm" onsubmit="event.preventDefault()">
+<!-- Email Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs uppercase font-semibold tracking-wider text-on-surface" for="signinEmail" id="labelSigninEmail">
+                Email Address
+              </label>
+<div class="relative rounded-xl border border-[#ded5c9] bg-surface-container-low focus-within:border-primary focus-within:bg-white focus-within:ring-1 focus-within:ring-primary transition-all">
+<input class="w-full bg-transparent px-4 py-3.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 border-0 focus:ring-0 focus:outline-none rounded-xl" id="signinEmail" placeholder="name@atelier.com" required type="email" value="alex.mercer@atelier.com">
+</div>
+</div>
+<!-- Password Field with Visibility Toggle -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs uppercase font-semibold tracking-wider text-on-surface" for="signinPassword" id="labelSigninPass">
+                  Password
+                </label>
+<a class="text-xs font-semibold text-primary hover:underline hover:opacity-90 transition-opacity" href="#" id="forgotPassLink">
+                  Forgot Password?
+                </a>
+</div>
+<div class="relative rounded-xl border border-[#ded5c9] bg-surface-container-low focus-within:border-primary focus-within:bg-white focus-within:ring-1 focus-within:ring-primary transition-all flex items-center">
+<input class="w-full bg-transparent px-4 py-3.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 border-0 focus:ring-0 focus:outline-none rounded-xl tracking-wider" id="signinPassword" placeholder="••••••••••••" required type="password" value="AtelierBespoke2025">
+<button aria-label="Toggle password visibility" class="p-3 text-on-surface-variant/70 hover:text-primary transition-colors focus:outline-none" onclick="togglePasswordVisibility(&#39;signinPassword&#39;, &#39;signinEyeIcon&#39;)" type="button">
+<span class="material-symbols-outlined text-[20px]" id="signinEyeIcon">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Keep Signed In Checkbox -->
+<div class="flex items-center gap-2.5 pt-1">
+<input checked class="w-4 h-4 rounded text-primary border-[#ded5c9] focus:ring-primary focus:ring-offset-0 bg-surface-container-low cursor-pointer" id="rememberMe" type="checkbox">
+<label class="text-xs text-on-surface-variant cursor-pointer select-none" for="rememberMe" id="labelRemember">
+                Remember this workstation for 30 days
+              </label>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full mt-2 py-4 px-6 rounded-xl bg-primary text-white text-sm font-semibold tracking-wider uppercase transition-all duration-200 hover:bg-primary-dark shadow-md hover:shadow-lg active:scale-[0.99] flex items-center justify-center gap-2 group" type="submit">
+<span id="btnTextSignIn">Sign In to Account</span>
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" id="btnIconSignIn">arrow_forward</span>
+</button>
+</form>
+<!-- Form Panel 2: CREATE ACCOUNT (Interactive State) -->
+<form class="hidden flex-col gap-4 transition-all duration-200" id="createAccountForm" onsubmit="event.preventDefault()">
+<!-- Full Name Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs uppercase font-semibold tracking-wider text-on-surface" for="createName" id="labelCreateName">
+                Full Name
+              </label>
+<div class="relative rounded-xl border border-[#ded5c9] bg-surface-container-low focus-within:border-primary focus-within:bg-white focus-within:ring-1 focus-within:ring-primary transition-all">
+<input class="w-full bg-transparent px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/50 border-0 focus:ring-0 focus:outline-none rounded-xl" id="createName" placeholder="e.g. Julian Vance" required type="text" value="Julian Vance">
+</div>
+</div>
+<!-- Email Address Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs uppercase font-semibold tracking-wider text-on-surface" for="createEmail" id="labelCreateEmail">
+                Email Address
+              </label>
+<div class="relative rounded-xl border border-[#ded5c9] bg-surface-container-low focus-within:border-primary focus-within:bg-white focus-within:ring-1 focus-within:ring-primary transition-all">
+<input class="w-full bg-transparent px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/50 border-0 focus:ring-0 focus:outline-none rounded-xl" id="createEmail" placeholder="name@atelier.com" required type="email" value="julian.vance@atelier.com">
+</div>
+</div>
+<!-- Phone Number Field with Country Code Indicator -->
+<div class="flex flex-col gap-1">
+<label class="text-xs uppercase font-semibold tracking-wider text-on-surface" for="createPhone" id="labelCreatePhone">
+                Phone Number
+              </label>
+<div class="relative flex items-center rounded-xl border border-[#ded5c9] bg-surface-container-low focus-within:border-primary focus-within:bg-white focus-within:ring-1 focus-within:ring-primary transition-all">
+<div class="pl-4 pr-2 text-xs font-semibold text-on-surface-variant flex items-center gap-1 border-r border-[#ded5c9] select-none py-1">
+<span>+1</span>
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</div>
+<input class="w-full bg-transparent px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/50 border-0 focus:ring-0 focus:outline-none rounded-xl" id="createPhone" placeholder="(555) 000-0000" required type="tel" value="(555) 234-8910">
+</div>
+<span class="text-[11px] text-on-surface-variant mt-0.5" id="phoneHelper">
+                Required for private salon appointments &amp; courier verification.
+              </span>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs uppercase font-semibold tracking-wider text-on-surface" for="createPassword" id="labelCreatePass">
+                Create Secure Password
+              </label>
+<div class="relative rounded-xl border border-[#ded5c9] bg-surface-container-low focus-within:border-primary focus-within:bg-white focus-within:ring-1 focus-within:ring-primary transition-all flex items-center">
+<input class="w-full bg-transparent px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/50 border-0 focus:ring-0 focus:outline-none rounded-xl tracking-wider" id="createPassword" placeholder="Minimum 8 characters" required type="password" value="BespokeMember2025">
+<button aria-label="Toggle password visibility" class="p-3 text-on-surface-variant/70 hover:text-primary transition-colors focus:outline-none" onclick="togglePasswordVisibility(&#39;createPassword&#39;, &#39;createEyeIcon&#39;)" type="button">
+<span class="material-symbols-outlined text-[20px]" id="createEyeIcon">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full mt-2 py-4 px-6 rounded-xl bg-primary text-white text-sm font-semibold tracking-wider uppercase transition-all duration-200 hover:bg-primary-dark shadow-md hover:shadow-lg active:scale-[0.99] flex items-center justify-center gap-2 group" type="submit">
+<span id="btnTextCreate">Create Private Client Account</span>
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" id="btnIconCreate">arrow_forward</span>
+</button>
+</form>
+<!-- Guest Checkout & Secondary Navigation Divider -->
+<div class="pt-2 flex flex-col items-center gap-4">
+<div class="w-full flex items-center gap-3">
+<div class="h-[1px] flex-1 bg-[#ece5da]"></div>
+<span class="text-[11px] uppercase tracking-widest text-on-surface-variant/60 font-medium" id="guestOrText">or</span>
+<div class="h-[1px] flex-1 bg-[#ece5da]"></div>
+</div>
+<!-- Continue Browsing as Guest Link -->
+<a class="group inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span id="guestLinkText">Continue Browsing as Guest</span>
+<span class="material-symbols-outlined text-[17px] transition-transform group-hover:translate-x-1" id="guestArrow">east</span>
+</a>
+</div>
+</div>
+<!-- Trust Badges & Guarantee Micro-copy -->
+<div class="w-full max-w-md mx-auto pt-8 mt-6 border-t border-[#f0eae1] flex items-center justify-between text-on-surface-variant text-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span id="badgeSecurity">256-bit Encrypted Reservation</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">storefront</span>
+<span id="badgeAtelier">Verified Ateliers Only</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Luxury E-Commerce Minimal Footer -->
+<footer class="w-full border-t border-[#eee7dc] bg-[#f7f2ea]/70 py-7 mt-8">
+<div class="max-w-[1440px] mx-auto px-8 lg:px-14 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-cormorant font-semibold tracking-wider text-primary text-base">FitFind</span>
+<span>— © 2025 FitFind Inc. Curated Menswear Marketplace. All rights reserved.</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors" href="#">Concierge &amp; Fitting Support</a>
+<span class="text-[#d8cfc3]">•</span>
+<a class="hover:text-primary transition-colors" href="#">Privacy &amp; Security</a>
+<span class="text-[#d8cfc3]">•</span>
+<a class="hover:text-primary transition-colors" href="#">Atelier Partner Inquiries</a>
+</div>
+</div>
+</footer>
+<!-- Interactive JavaScript for Tab Switching, Language Toggle (RTL Arabic), and Password Field Visibility -->
+<script>
+    let currentTab = 'signin';
+    let isRTL = false;
+
+    const copy = {
+      en: {
+        langBtn: 'العربية',
+        returnText: 'Return to Marketplace',
+        editorialTag: 'Curated Independent Ateliers',
+        editorialQuote: '“Menswear tailored with quiet permanence. Reserve in-store, try before you acquire.”',
+        editorialSub: 'Complimentary personal styling appointments across our accredited European & Mediterranean boutique network.',
+        authTitleSignIn: 'Welcome to FitFind',
+        authSubSignIn: 'Enter your atelier credentials to view reserved fittings, wardrobe acquisitions, and curated drops.',
+        authTitleCreate: 'Join FitFind Atelier',
+        authSubCreate: 'Create your private member account to book bespoke fitting sessions and reserve limited silhouettes.',
+        tabSignIn: 'Sign In',
+        tabCreate: 'Create Account',
+        labelEmail: 'Email Address',
+        labelPassword: 'Password',
+        forgotPass: 'Forgot Password?',
+        rememberMe: 'Remember this workstation for 30 days',
+        btnSignIn: 'Sign In to Account',
+        labelName: 'Full Name',
+        labelPhone: 'Phone Number',
+        phoneHelper: 'Required for private salon appointments & courier verification.',
+        labelCreatePass: 'Create Secure Password',
+        btnCreate: 'Create Private Client Account',
+        orText: 'or',
+        guestText: 'Continue Browsing as Guest',
+        badgeSecurity: '256-bit Encrypted Reservation',
+        badgeAtelier: 'Verified Ateliers Only'
+      },
+      ar: {
+        langBtn: 'English',
+        returnText: 'العودة إلى المتجر',
+        editorialTag: 'دور أزياء مستقلة منتقاة',
+        editorialQuote: '«أناقة رجالية مصممة بدقة خالدة. احجز في المتجر وجرب قبل الشراء.»',
+        editorialSub: 'جلسات استشارة وتنسيق أزياء خاصة ومجانية عبر شبكتنا المعتمدة من متاجر الخياطة الراقية.',
+        authTitleSignIn: 'مرحبًا بك في فت فايند',
+        authSubSignIn: 'سجّل الدخول للوصول إلى حجوزات القياس الخاصة بك ومجموعات الأزياء الحصرية.',
+        authTitleCreate: 'انضم إلى فت فايند أتيليه',
+        authSubCreate: 'أنشئ حسابك الخاص لحجز مواعيد القياس الحصرية في البوتيكات المعتمدة.',
+        tabSignIn: 'تسجيل الدخول',
+        tabCreate: 'إنشاء حساب',
+        labelEmail: 'البريد الإلكتروني',
+        labelPassword: 'كلمة المرور',
+        forgotPass: 'نسيت كلمة المرور؟',
+        rememberMe: 'تذكر تسجيل دخولي لمدة 30 يومًا',
+        btnSignIn: 'تسجيل الدخول إلى الحساب',
+        labelName: 'الاسم الكامل',
+        labelPhone: 'رقم الهاتف',
+        phoneHelper: 'مطلوب لحجوزات غرف القياس الخاصة وتأكيد المواعيد.',
+        labelCreatePass: 'كلمة المرور الآمنة',
+        btnCreate: 'إنشاء حساب العضوية الخاصة',
+        orText: 'أو',
+        guestText: 'متابعة التصفح كزائر',
+        badgeSecurity: 'حجوزات مشفرة وآمنة تماماً',
+        badgeAtelier: 'دور أزياء معتمدة فقط'
+      }
+    };
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabCreate = document.getElementById('tabCreate');
+      const signInForm = document.getElementById('signInForm');
+      const createAccountForm = document.getElementById('createAccountForm');
+      const authTitle = document.getElementById('authTitle');
+      const authSubtitle = document.getElementById('authSubtitle');
+      const lang = isRTL ? 'ar' : 'en';
+
+      if (tab === 'signin') {
+        tabSignIn.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center bg-primary text-on-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        tabCreate.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center text-on-surface-variant hover:text-primary hover:bg-[#ede6dc]/60 focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        
+        signInForm.classList.remove('hidden');
+        signInForm.classList.add('flex');
+        createAccountForm.classList.remove('flex');
+        createAccountForm.classList.add('hidden');
+
+        authTitle.innerText = copy[lang].authTitleSignIn;
+        authSubtitle.innerText = copy[lang].authSubSignIn;
+      } else {
+        tabCreate.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center bg-primary text-on-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        tabSignIn.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center text-on-surface-variant hover:text-primary hover:bg-[#ede6dc]/60 focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        
+        createAccountForm.classList.remove('hidden');
+        createAccountForm.classList.add('flex');
+        signInForm.classList.remove('flex');
+        signInForm.classList.add('hidden');
+
+        authTitle.innerText = copy[lang].authTitleCreate;
+        authSubtitle.innerText = copy[lang].authSubCreate;
+      }
+    }
+
+    function toggleLanguage() {
+      isRTL = !isRTL;
+      const html = document.documentElement;
+      const lang = isRTL ? 'ar' : 'en';
+
+      if (isRTL) {
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+        document.body.classList.add('rtl-support');
+      } else {
+        html.setAttribute('dir', 'ltr');
+        html.setAttribute('lang', 'en');
+        document.body.classList.remove('rtl-support');
+      }
+
+      document.getElementById('langLabel').innerText = copy[lang].langBtn;
+      document.getElementById('returnText').innerText = copy[lang].returnText;
+      document.getElementById('editorialTag').innerText = copy[lang].editorialTag;
+      document.getElementById('editorialQuote').innerText = copy[lang].editorialQuote;
+      document.getElementById('editorialSub').innerText = copy[lang].editorialSub;
+      document.getElementById('tabSignIn').innerText = copy[lang].tabSignIn;
+      document.getElementById('tabCreate').innerText = copy[lang].tabCreate;
+      document.getElementById('labelSigninEmail').innerText = copy[lang].labelEmail;
+      document.getElementById('labelSigninPass').innerText = copy[lang].labelPassword;
+      document.getElementById('forgotPassLink').innerText = copy[lang].forgotPass;
+      document.getElementById('labelRemember').innerText = copy[lang].rememberMe;
+      document.getElementById('btnTextSignIn').innerText = copy[lang].btnSignIn;
+      document.getElementById('labelCreateName').innerText = copy[lang].labelName;
+      document.getElementById('labelCreateEmail').innerText = copy[lang].labelEmail;
+      document.getElementById('labelCreatePhone').innerText = copy[lang].labelPhone;
+      document.getElementById('phoneHelper').innerText = copy[lang].phoneHelper;
+      document.getElementById('labelCreatePass').innerText = copy[lang].labelCreatePass;
+      document.getElementById('btnTextCreate').innerText = copy[lang].btnCreate;
+      document.getElementById('guestOrText').innerText = copy[lang].orText;
+      document.getElementById('guestLinkText').innerText = copy[lang].guestText;
+      document.getElementById('badgeSecurity').innerText = copy[lang].badgeSecurity;
+      document.getElementById('badgeAtelier').innerText = copy[lang].badgeAtelier;
+
+      // Update heading for active tab
+      const authTitle = document.getElementById('authTitle');
+      const authSubtitle = document.getElementById('authSubtitle');
+      if (currentTab === 'signin') {
+        authTitle.innerText = copy[lang].authTitleSignIn;
+        authSubtitle.innerText = copy[lang].authSubSignIn;
+      } else {
+        authTitle.innerText = copy[lang].authTitleCreate;
+        authSubtitle.innerText = copy[lang].authSubCreate;
+      }
+
+      // Flip arrows for RTL
+      const returnArrow = document.getElementById('returnArrow');
+      const guestArrow = document.getElementById('guestArrow');
+      const btnIconSignIn = document.getElementById('btnIconSignIn');
+      const btnIconCreate = document.getElementById('btnIconCreate');
+
+      if (isRTL) {
+        returnArrow.innerText = 'arrow_forward';
+        guestArrow.innerText = 'west';
+        btnIconSignIn.innerText = 'arrow_back';
+        btnIconCreate.innerText = 'arrow_back';
+      } else {
+        returnArrow.innerText = 'arrow_back';
+        guestArrow.innerText = 'east';
+        btnIconSignIn.innerText = 'arrow_forward';
+        btnIconCreate.innerText = 'arrow_forward';
+      }
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerText = 'visibility';
+      } else {
+        input.type = 'password';
+        icon.innerText = 'visibility_off';
+      }
+    }
+  </script>
+</body></html>

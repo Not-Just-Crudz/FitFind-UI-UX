@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-fixed":"#daeaa4","surface-tint":"#78517b","on-secondary-container":"#0a7058","surface-container-lowest":"#ffffff","outline-variant":"#d0c3cc","on-surface-variant":"#4d444c","secondary-fixed":"#9ef3d5","on-error":"#ffffff","on-primary":"#ffffff","inverse-on-surface":"#f5f0e8","inverse-primary":"#e6b7e8","surface-container-highest":"#e7e2da","primary":"#2b0a31","inverse-surface":"#32302b","surface-dim":"#ded9d2","secondary":"#006b54","on-background":"#1d1c17","on-primary-container":"#b286b4","error":"#ba1a1a","tertiary-container":"#263100","surface-variant":"#e7e2da","on-error-container":"#93000a","on-primary-fixed-variant":"#5e3962","background":"#fef9f1","surface-container-high":"#ece8e0","on-surface":"#1d1c17","primary-container":"#422047","outline":"#7e747d","secondary-container":"#9bf0d3","on-secondary-fixed-variant":"#00513f","on-tertiary-fixed-variant":"#3f4c17","on-tertiary-container":"#8c9b5d","on-secondary-fixed":"#002118","surface":"#fef9f1","surface-container":"#f2ede5","surface-bright":"#fef9f1","primary-fixed-dim":"#e6b7e8","on-tertiary-fixed":"#171e00","surface-container-low":"#f8f3eb","on-primary-fixed":"#2e0d34","on-tertiary":"#ffffff","primary-fixed":"#ffd5ff","tertiary":"#141b00","error-container":"#ffdad6","secondary-fixed-dim":"#82d7ba","on-secondary":"#ffffff","tertiary-fixed-dim":"#becd8b"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{gutter:"1rem",margin:"1.5rem","space-xl":"2rem","space-lg":"1.5rem","space-md":"1rem","space-sm":"0.5rem","space-xs":"0.25rem"},fontFamily:{"display-lg-mobile":["Manrope"],"label-lg":["Manrope"],"headline-lg":["Manrope"],"label-sm":["Manrope"],"body-md":["Manrope"],"body-lg":["Manrope"],"headline-lg-mobile":["Manrope"],"label-md":["Manrope"],"display-lg":["Manrope"],"body-sm":["Manrope"],"title-md":["Manrope"],"headline-sm":["Manrope"],"headline-md":["Manrope"]},fontSize:{"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"headline-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.025em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.005em",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.06)]"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-xs" data-path="explore-marketplace" href="#"><span class="font-headline-md text-headline-md text-primary tracking-tight font-bold">FitFind</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold uppercase tracking-wider ml-space-xs hidden sm:inline-block">Editorial</span></a><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-label-lg text-label-lg"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore-marketplace" href="#">Marketplace</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="curated-lookbooks" href="#">Lookbooks</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="boutiques" href="#">Boutiques</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="order-history" href="#">Orders &amp; Returns</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="write-verified-product-review" href="#">Fit Reviews</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center bg-surface-container-lowest rounded-lg px-space-md py-space-xs shadow-[0_1px_4px_rgba(41,33,43,0.04)]"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><span class="font-body-sm text-body-sm text-outline select-none">Search labels, fits, boutiques...</span></div><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors relative flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[22px]">bookmark</span></button><button class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors relative flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- Simulation Prototype Controller Bar -->
+<div class="w-full bg-surface-container-high border-b border-surface-container-highest px-margin py-space-sm sticky top-20 z-40">
+<div class="max-w-[1440px] mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-primary text-surface-bright font-label-sm uppercase tracking-widest text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+          Pending Decision
+        </span>
+<span class="font-label-md text-label-md text-primary font-semibold">SCR-10 / Task 01: Customer Profile Details</span>
+<span class="text-outline text-xs hidden sm:inline">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden md:inline">Simulate customer state transitions &amp; policy variants</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Modes:</span>
+<button class="px-3 py-1 rounded text-label-sm font-semibold transition-all bg-primary text-on-primary shadow-sm" id="btn-state-view" onclick="switchState(&#39;view&#39;)" type="button">State A: View</button>
+<button class="px-3 py-1 rounded text-label-sm font-semibold transition-all bg-surface-container-lowest text-on-surface hover:bg-surface-container" id="btn-state-edit" onclick="switchState(&#39;edit&#39;)" type="button">State B: Edit</button>
+<button class="px-3 py-1 rounded text-label-sm font-semibold transition-all bg-surface-container-lowest text-on-surface hover:bg-surface-container" id="btn-state-error" onclick="switchState(&#39;error&#39;)" type="button">State C: Error</button>
+<button class="px-3 py-1 rounded text-label-sm font-semibold transition-all bg-surface-container-lowest text-on-surface hover:bg-surface-container" id="btn-state-saving" onclick="switchState(&#39;saving&#39;)" type="button">State D: Saving</button>
+<button class="px-3 py-1 rounded text-label-sm font-semibold transition-all bg-surface-container-lowest text-on-surface hover:bg-surface-container" id="btn-state-success" onclick="switchState(&#39;success&#39;)" type="button">State E: Success</button>
+<button class="px-3 py-1 rounded text-label-sm font-semibold transition-all bg-surface-container-lowest text-on-surface hover:bg-surface-container" id="btn-state-failure" onclick="switchState(&#39;failure&#39;)" type="button">State F: Retry</button>
+</div>
+</div>
+</div>
+<!-- Main Container -->
+<div class="w-full max-w-[1440px] mx-auto px-margin pt-space-xl pb-space-xl">
+<!-- Breadcrumbs & Heading -->
+<div class="mb-space-lg">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Customer Account</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-medium">Profile Details</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Account Governance &amp; Concierge Registry</span>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold mt-1">Account Profile &amp; Personal Details</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-3xl">
+            Information utilized by our independent partner boutiques to coordinate private atelier fitting passes, personalized concierge hold adjustments, and secure courier consignments.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm bg-surface-container px-space-md py-2 rounded-lg shrink-0">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+<span>Verified Menswear Patron Record</span>
+</div>
+</div>
+<!-- Feature Scope Advisory Banner -->
+<div class="mt-space-md p-space-md rounded-xl bg-surface-container border border-surface-container-highest flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[18px]">policy</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary">Feature Scope Notice: PENDING_DECISION</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-container text-on-secondary-container">Committee Review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Re-verification policies for primary email/phone updates and store profile disclosure settings are currently undergoing partner review. In alignment with product directives, no rigid re-authentication locks or unconfirmed verification mandates are imposed on this profile edit form.
+          </p>
+</div>
+</div>
+</div>
+<!-- Feedback Banners Container (Dynamic States) -->
+<div class="mb-space-md transition-all duration-200" id="status-banner-container">
+<!-- Error / Retry Banner (Initially hidden) -->
+<div class="hidden p-space-md rounded-xl bg-error-container text-on-error-container flex items-center justify-between gap-space-md" id="banner-failure">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-error text-[22px]">error</span>
+<div>
+<div class="font-label-md text-label-md font-semibold text-error">Unable to sync profile updates with the boutique registry.</div>
+<div class="font-body-sm text-body-sm opacity-90">A temporary connection error prevented updating member record #FF-892401. Your pending changes have been preserved locally.</div>
+</div>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary-container transition-colors shrink-0 flex items-center gap-1.5" onclick="retrySave()" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Retry Update</span>
+</button>
+</div>
+<!-- Success Banner (Initially hidden) -->
+<div class="hidden p-space-md rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-between gap-space-md" id="banner-success">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px]">check_circle</span>
+<div>
+<div class="font-label-md text-label-md font-semibold">Profile details updated successfully.</div>
+<div class="font-body-sm text-body-sm">Your contact preferences and concierge notes have synchronized with 14 connected partner boutiques.</div>
+</div>
+</div>
+<button class="text-on-secondary-container hover:opacity-75 transition-opacity" onclick="document.getElementById(&#39;banner-success&#39;).classList.add(&#39;hidden&#39;)" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- 2-Column Responsive Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column / Identity Rail (4 Columns on Desktop) -->
+<aside class="lg:col-span-4 space-y-space-lg">
+<!-- Patron Identity Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-surface-container-highest">
+<div class="flex flex-col items-center text-center">
+<!-- Circular Avatar with luxury styling -->
+<div class="relative group mb-space-md">
+<div class="w-28 h-28 rounded-full bg-surface-container p-1 ring-2 ring-primary/15 shadow-inner flex items-center justify-center overflow-hidden">
+<div class="w-full h-full rounded-full bg-primary flex items-center justify-center text-surface-bright">
+<span class="font-headline-md text-headline-md tracking-wider font-semibold">JR</span>
+</div>
+</div>
+<button class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-surface-container-lowest shadow-md border border-surface-container-highest flex items-center justify-center text-primary hover:bg-surface-container transition-colors" title="Update Profile Portrait" type="button">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+</button>
+</div>
+<!-- Customer Details -->
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold">Julian Rasheed</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">julian.r@example.com</p>
+<div class="mt-space-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Patron Account Active
+            </div>
+<div class="w-full my-space-md border-t border-surface-container"></div>
+<div class="w-full text-left space-y-space-sm">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">Client Status</span>
+<span class="font-semibold text-primary">Member since Nov 2023</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">Verified Fitting Record</span>
+<span class="inline-flex items-center gap-1 font-semibold text-secondary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>4 Garments Calibrated</span>
+</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">Assigned Atelier Hub</span>
+<span class="font-semibold text-primary">Cairo &amp; Alexandria</span>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors font-label-sm text-label-sm text-on-surface-variant flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+<span>View Digital Fitting Pass</span>
+</button>
+</div>
+</div>
+<!-- Account Context Navigation -->
+<nav class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm border border-surface-container-highest">
+<div class="px-space-md py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+            Account Management
+          </div>
+<div class="space-y-1 mt-1">
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm" href="#">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile Details</span>
+</span>
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors group" href="#">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary">straighten</span>
+<span>Fitting Measurements</span>
+</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant group-hover:bg-surface-container-high">CMP-08</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors group" href="#">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary">storefront</span>
+<span>Saved Ateliers &amp; Racks</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 Racks</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors group" href="#">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary">schedule</span>
+<span>Reservations &amp; Orders</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+</a>
+</div>
+<!-- Decoupled Security note -->
+<div class="mt-space-md p-space-sm rounded bg-surface-container-low text-xs text-on-surface-variant flex items-center justify-between">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Credentials &amp; 2FA (Decoupled)</span>
+</span>
+<a class="text-primary font-semibold hover:underline" href="#">SCR-02</a>
+</div>
+</nav>
+<!-- Patron Concierge Card -->
+<div class="rounded-xl bg-surface-container-low p-space-md border border-surface-container-highest">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">support_agent</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Need assistance with atelier holds?</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Our customer concierge can directly calibrate your reservation identity with local stores.</p>
+<a class="inline-block mt-2 font-label-sm text-label-sm text-secondary font-semibold hover:underline" href="#">Contact Concierge Desk →</a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Column / Main Form Workspace (8 Columns on Desktop) -->
+<main class="lg:col-span-8 space-y-space-lg">
+<!-- Profile Details Form Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm border border-surface-container-highest">
+<!-- Card Header & Contextual Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-md border-b border-surface-container">
+<div>
+<h2 class="font-title-md text-title-md text-primary font-bold">Personal Information</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Core patron identifiers synced with verified menswear boutiques.</p>
+</div>
+<!-- Header Action Area (Controlled via State Switcher) -->
+<div class="flex items-center gap-space-sm shrink-0" id="header-actions">
+<!-- View Mode Action (Default) -->
+<div class="flex items-center" id="action-view-group">
+<button class="px-space-md py-2 rounded-lg border border-primary/20 text-primary font-label-md text-label-md font-semibold hover:bg-surface-container transition-colors flex items-center gap-1.5" onclick="switchState(&#39;edit&#39;)" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Profile</span>
+</button>
+</div>
+<!-- Edit Mode Actions -->
+<div class="hidden items-center gap-space-sm" id="action-edit-group">
+<button class="px-space-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" onclick="switchState(&#39;view&#39;)" type="button">
+                  Cancel
+                </button>
+<button class="px-space-lg py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-sm transition-all flex items-center gap-2" id="btn-save-main" onclick="performSave()" type="button">
+<span class="hidden material-symbols-outlined text-[16px] animate-spin" id="spinner-icon">progress_activity</span>
+<span id="save-btn-text">Save Changes</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Form Body -->
+<form class="mt-space-lg space-y-space-lg" id="profile-form" onsubmit="event.preventDefault(); performSave();">
+<!-- Field 1: Full Name -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1" for="input-fullname">
+<span>Full Name</span>
+<span class="text-error">*</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="name-status-badge">Legal Patron Identifier</span>
+</div>
+<div class="relative">
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container-low border border-surface-container-highest text-on-surface font-body-md text-body-md transition-all focus:outline-none read-only:cursor-default read-only:opacity-90" id="input-fullname" readonly type="text" value="Julian Rasheed">
+<span class="hidden absolute right-3 top-3 material-symbols-outlined text-error text-[18px]" id="name-error-icon">error</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" id="name-helper">
+                Displayed on in-store reservation fitting passes and boutique concierge correspondence.
+              </p>
+<p class="hidden font-body-sm text-body-sm text-error font-medium flex items-center gap-1" id="name-error-msg">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>Please enter your full name as recognized on private reservation passes.</span>
+</p>
+</div>
+<!-- Field 2: Email Address -->
+<div class="space-y-1.5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1" for="input-email">
+<span>Email Address</span>
+<span class="text-error">*</span>
+</label>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">info</span>
+<span>Primary Account Email · Pending Policy on Re-verification</span>
+</span>
+</div>
+<div class="relative">
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container-low border border-surface-container-highest text-on-surface font-body-md text-body-md transition-all focus:outline-none read-only:cursor-default read-only:opacity-90" id="input-email" readonly type="email" value="julian.r@example.com">
+<span class="hidden absolute right-3 top-3 material-symbols-outlined text-error text-[18px]" id="email-error-icon">error</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" id="email-helper">
+                  Order confirmations, reservation status alerts, and receipts are sent here.
+                </p>
+<p class="hidden font-body-sm text-body-sm text-error font-medium flex items-center gap-1" id="email-error-msg">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>Please provide a valid email format (e.g. patron@domain.com).</span>
+</p>
+<!-- Honest non-blocking policy microcopy -->
+<div class="mt-1 flex items-start gap-1.5 p-2 rounded bg-surface-container-low border border-surface-container text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline shrink-0 mt-0.5">rule</span>
+<span><strong>Pending Policy Directive:</strong> In accordance with current review, updates to this address will immediately update dispatch notifications without hard lockouts.</span>
+</div>
+</div>
+</div>
+<!-- Field 3: Phone Number -->
+<div class="space-y-1.5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1" for="input-phone">
+<span>Phone Number</span>
+</label>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">chat</span>
+<span>SMS &amp; WhatsApp hold notifications · Policy on OTP re-verification pending</span>
+</span>
+</div>
+<div class="relative">
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container-low border border-surface-container-highest text-on-surface font-body-md text-body-md transition-all focus:outline-none read-only:cursor-default read-only:opacity-90" id="input-phone" readonly type="tel" value="+20 100 482 9104">
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Used by atelier concierges for 2-hour fitting hold extensions and courier delivery coordination in Cairo, Alexandria, and regional boutiques.
+              </p>
+</div>
+<!-- Field 4: Preferred Contact Method -->
+<div class="space-y-2 pt-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold block">
+                Preferred Concierge Contact Method
+              </label>
+<!-- View Mode Display for Contact Preference -->
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low border border-surface-container-highest" id="contact-pref-view">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">mark_chat_unread</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary font-semibold">Email &amp; WhatsApp Concierge (Recommended)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Instant hold notices sent to WhatsApp (+20 100 482 9104) and receipts to email.</div>
+</div>
+</div>
+<!-- Edit Mode Segmented Select -->
+<div class="hidden grid-cols-1 sm:grid-cols-2 gap-space-sm" id="contact-pref-edit">
+<label class="relative flex items-start gap-space-sm p-space-md rounded-lg border-2 border-primary bg-primary/5 cursor-pointer">
+<input checked class="mt-1 text-primary focus:ring-primary" name="contact_method" type="radio" value="both">
+<div>
+<span class="font-label-md text-label-md font-semibold text-primary block">Email &amp; WhatsApp</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Real-time fitting notifications and delivery coordination.</span>
+</div>
+</label>
+<label class="relative flex items-start gap-space-sm p-space-md rounded-lg border border-surface-container-highest bg-surface-container-lowest hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 text-primary focus:ring-primary" name="contact_method" type="radio" value="email_only">
+<div>
+<span class="font-label-md text-label-md font-semibold text-primary block">Email Only</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Traditional dispatch alerts; WhatsApp hold reminders disabled.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Section Divider -->
+<div class="w-full border-t border-surface-container pt-space-sm"></div>
+<!-- Field 5: Account Metadata (Read-Only) -->
+<div class="rounded-xl bg-surface-container-low p-space-md border border-surface-container-highest">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-sm">
+<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<span>Patron Identity Ledger Metadata</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div>
+<div class="text-xs text-on-surface-variant">FitFind Identifier</div>
+<div class="font-label-md text-label-md font-semibold text-primary mt-0.5 font-mono">#FF-892401</div>
+</div>
+<div>
+<div class="text-xs text-on-surface-variant">Patron Registration Date</div>
+<div class="font-label-md text-label-md font-semibold text-primary mt-0.5">Nov 14, 2023</div>
+</div>
+<div>
+<div class="text-xs text-on-surface-variant">Last Profile Calibration</div>
+<div class="font-label-md text-label-md font-semibold text-primary mt-0.5" id="meta-last-update">Oct 18, 2024 · 14:32 EET</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Footer (Visible in Edit Mode) -->
+<div class="hidden pt-space-sm flex items-center justify-end gap-space-md border-t border-surface-container" id="form-edit-footer">
+<button class="px-space-md py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" onclick="switchState(&#39;view&#39;)" type="button">
+                Discard Changes
+              </button>
+<button class="px-space-xl py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-sm transition-all flex items-center gap-2" onclick="performSave()" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Save Profile Changes</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Privacy & Visibility Policy Preview Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-surface-container-highest flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px]">visibility_off</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Atelier Disclosure Boundaries</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Boutiques only receive your full phone contact and name while an active fitting reservation or courier dispatch is pending. Once concluded, patron records are anonymized to garment measurement tokens.
+              </p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-3 py-1 rounded bg-surface-container text-on-surface-variant font-medium shrink-0">
+            Policy RFC-14
+          </span>
+</div>
+</main>
+</div>
+<!-- Architectural Documentation Section: PENDING_DECISION Boundaries -->
+<section class="mt-space-xl pt-space-lg border-t border-surface-container-highest">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="material-symbols-outlined text-primary text-[22px]">architecture</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold">Architectural Policy Decision Documentation</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Official technical boundaries governing SCR-10 Task 01 under PENDING_DECISION status.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-surface-container-highest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-primary text-on-primary uppercase tracking-wider">Policy Card 01</span>
+<span class="material-symbols-outlined text-outline text-[18px]">verified</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary font-bold">Re-Verification Boundary (Pending Policy)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+            Updating the primary email or phone number in SCR-10 is intentionally unblocked. The engineering team has avoided inventing rigid OTP verification dialogues or locking the patron out, pending the finalization of the security committee&#39;s re-authentication guidelines.
+          </p>
+<div class="mt-space-md pt-space-xs border-t border-surface-container flex items-center justify-between text-xs text-on-surface-variant">
+<span>Status: Under Committee RFC</span>
+<span class="font-mono text-primary font-medium">REV-091</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-surface-container-highest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary text-on-secondary uppercase tracking-wider">Policy Card 02</span>
+<span class="material-symbols-outlined text-outline text-[18px]">store</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary font-bold">Store Privacy &amp; Data Exposure</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+            Partner boutiques do not possess open access to the customer directory. Data shared on reservation passes is ephemeral and bound strictly to the 2-hour fitting hold window, ensuring multi-store patron privacy across rival retail establishments.
+          </p>
+<div class="mt-space-md pt-space-xs border-t border-surface-container flex items-center justify-between text-xs text-on-surface-variant">
+<span>Status: Provisionally Approved</span>
+<span class="font-mono text-primary font-medium">DAT-044</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-surface-container-highest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-highest text-on-surface uppercase tracking-wider">Policy Card 03</span>
+<span class="material-symbols-outlined text-outline text-[18px]">vpn_key</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-primary font-bold">Auth vs. Profile Separation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+            Security actions including password rotation, passkey management, and active session revocations remain strictly decoupled in the dedicated security screen (SCR-02), maintaining high cohesion and focused user intent.
+          </p>
+<div class="mt-space-md pt-space-xs border-t border-surface-container flex items-center justify-between text-xs text-on-surface-variant">
+<span>Boundary: SCR-02 vs SCR-10</span>
+<span class="font-mono text-primary font-medium">SEP-108</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Interactive Simulation State Controller Logic -->
+<script>
+  let currentState = 'view';
+
+  function resetFormVisuals() {
+    // Hide all feedback banners
+    document.getElementById('banner-failure').classList.add('hidden');
+    document.getElementById('banner-success').classList.add('hidden');
+
+    // Reset error indications
+    const nameInput = document.getElementById('input-fullname');
+    const emailInput = document.getElementById('input-email');
+    const nameErrIcon = document.getElementById('name-error-icon');
+    const emailErrIcon = document.getElementById('email-error-icon');
+    const nameErrMsg = document.getElementById('name-error-msg');
+    const emailErrMsg = document.getElementById('email-error-msg');
+    const nameHelper = document.getElementById('name-helper');
+    const emailHelper = document.getElementById('email-helper');
+
+    nameInput.classList.remove('border-error', 'ring-1', 'ring-error', 'bg-error-container/20');
+    emailInput.classList.remove('border-error', 'ring-1', 'ring-error', 'bg-error-container/20');
+    nameErrIcon.classList.add('hidden');
+    emailErrIcon.classList.add('hidden');
+    nameErrMsg.classList.add('hidden');
+    emailErrMsg.classList.add('hidden');
+    nameHelper.classList.remove('hidden');
+    emailHelper.classList.remove('hidden');
+
+    // Reset buttons and loading state
+    const spinner = document.getElementById('spinner-icon');
+    const saveText = document.getElementById('save-btn-text');
+    const saveBtn = document.getElementById('btn-save-main');
+    spinner.classList.add('hidden');
+    saveText.innerText = "Save Changes";
+    saveBtn.disabled = false;
+    saveBtn.classList.remove('opacity-75', 'cursor-wait');
+
+    // Enable inputs
+    nameInput.disabled = false;
+    emailInput.disabled = false;
+    document.getElementById('input-phone').disabled = false;
+  }
+
+  function highlightStateButton(stateKey) {
+    const states = ['view', 'edit', 'error', 'saving', 'success', 'failure'];
+    states.forEach(s => {
+      const btn = document.getElementById('btn-state-' + s);
+      if (btn) {
+        if (s === stateKey) {
+          btn.className = "px-3 py-1 rounded text-label-sm font-semibold transition-all bg-primary text-on-primary shadow-sm";
+        } else {
+          btn.className = "px-3 py-1 rounded text-label-sm font-semibold transition-all bg-surface-container-lowest text-on-surface hover:bg-surface-container";
+        }
+      }
+    });
+  }
+
+  function setInputsEditable(editable) {
+    const nameInput = document.getElementById('input-fullname');
+    const emailInput = document.getElementById('input-email');
+    const phoneInput = document.getElementById('input-phone');
+    const actionViewGroup = document.getElementById('action-view-group');
+    const actionEditGroup = document.getElementById('action-edit-group');
+    const formEditFooter = document.getElementById('form-edit-footer');
+    const contactView = document.getElementById('contact-pref-view');
+    const contactEdit = document.getElementById('contact-pref-edit');
+
+    if (editable) {
+      nameInput.removeAttribute('readonly');
+      emailInput.removeAttribute('readonly');
+      phoneInput.removeAttribute('readonly');
+      
+      nameInput.classList.remove('bg-surface-container-low');
+      nameInput.classList.add('bg-surface-container-lowest', 'focus:ring-2', 'focus:ring-primary/20', 'border-outline-variant');
+
+      emailInput.classList.remove('bg-surface-container-low');
+      emailInput.classList.add('bg-surface-container-lowest', 'focus:ring-2', 'focus:ring-primary/20', 'border-outline-variant');
+
+      phoneInput.classList.remove('bg-surface-container-low');
+      phoneInput.classList.add('bg-surface-container-lowest', 'focus:ring-2', 'focus:ring-primary/20', 'border-outline-variant');
+
+      actionViewGroup.classList.add('hidden');
+      actionEditGroup.classList.remove('hidden');
+      actionEditGroup.classList.add('flex');
+      formEditFooter.classList.remove('hidden');
+
+      contactView.classList.add('hidden');
+      contactEdit.classList.remove('hidden');
+      contactEdit.classList.add('grid');
+    } else {
+      nameInput.setAttribute('readonly', true);
+      emailInput.setAttribute('readonly', true);
+      phoneInput.setAttribute('readonly', true);
+
+      nameInput.classList.add('bg-surface-container-low');
+      nameInput.classList.remove('bg-surface-container-lowest', 'focus:ring-2', 'focus:ring-primary/20', 'border-outline-variant');
+
+      emailInput.classList.add('bg-surface-container-low');
+      emailInput.classList.remove('bg-surface-container-lowest', 'focus:ring-2', 'focus:ring-primary/20', 'border-outline-variant');
+
+      phoneInput.classList.add('bg-surface-container-low');
+      phoneInput.classList.remove('bg-surface-container-lowest', 'focus:ring-2', 'focus:ring-primary/20', 'border-outline-variant');
+
+      actionViewGroup.classList.remove('hidden');
+      actionEditGroup.classList.add('hidden');
+      actionEditGroup.classList.remove('flex');
+      formEditFooter.classList.add('hidden');
+
+      contactView.classList.remove('hidden');
+      contactEdit.classList.add('hidden');
+      contactEdit.classList.remove('grid');
+    }
+  }
+
+  function switchState(targetState) {
+    currentState = targetState;
+    resetFormVisuals();
+    highlightStateButton(targetState);
+
+    const nameInput = document.getElementById('input-fullname');
+    const emailInput = document.getElementById('input-email');
+
+    switch (targetState) {
+      case 'view':
+        setInputsEditable(false);
+        nameInput.value = "Julian Rasheed";
+        emailInput.value = "julian.r@example.com";
+        break;
+
+      case 'edit':
+        setInputsEditable(true);
+        nameInput.focus();
+        break;
+
+      case 'error':
+        setInputsEditable(true);
+        nameInput.value = "";
+        emailInput.value = "julian.rasheed-invalid";
+
+        nameInput.classList.add('border-error', 'ring-1', 'ring-error', 'bg-error-container/10');
+        emailInput.classList.add('border-error', 'ring-1', 'ring-error', 'bg-error-container/10');
+
+        document.getElementById('name-error-icon').classList.remove('hidden');
+        document.getElementById('email-error-icon').classList.remove('hidden');
+        document.getElementById('name-error-msg').classList.remove('hidden');
+        document.getElementById('email-error-msg').classList.remove('hidden');
+        document.getElementById('name-helper').classList.add('hidden');
+        document.getElementById('email-helper').classList.add('hidden');
+        break;
+
+      case 'saving':
+        setInputsEditable(true);
+        const spinner = document.getElementById('spinner-icon');
+        const saveText = document.getElementById('save-btn-text');
+        const saveBtn = document.getElementById('btn-save-main');
+        
+        spinner.classList.remove('hidden');
+        saveText.innerText = "Synchronizing Details...";
+        saveBtn.disabled = true;
+        saveBtn.classList.add('opacity-75', 'cursor-wait');
+
+        nameInput.disabled = true;
+        emailInput.disabled = true;
+        document.getElementById('input-phone').disabled = true;
+        break;
+
+      case 'success':
+        setInputsEditable(false);
+        document.getElementById('banner-success').classList.remove('hidden');
+        document.getElementById('meta-last-update').innerText = "Just now · Today";
+        break;
+
+      case 'failure':
+        setInputsEditable(true);
+        document.getElementById('banner-failure').classList.remove('hidden');
+        break;
+    }
+  }
+
+  function performSave() {
+    switchState('saving');
+    setTimeout(() => {
+      switchState('success');
+    }, 1200);
+  }
+
+  function retrySave() {
+    switchState('saving');
+    setTimeout(() => {
+      switchState('success');
+    }, 1400);
+  }
+
+  // Initialize in View state
+  document.addEventListener('DOMContentLoaded', () => {
+    switchState('view');
+  });
+</script></main><footer class="w-full bg-surface-container-low pt-space-xl pb-space-lg shadow-[0_-1px_6px_rgba(41,33,43,0.03)]"><div class="max-w-[1440px] mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div class="space-y-space-sm"><div class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">FitFind</div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">The curated menswear marketplace connecting discerning individuals with independent boutiques, precise verified sizing, and editorial craft.</p></div><div class="space-y-space-sm"><div class="font-label-md text-label-md text-primary uppercase tracking-wider font-semibold">Discovery</div><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="explore-marketplace" href="#">Curated Multi-Store Catalog</a></li><li><a class="hover:text-on-surface transition-colors" data-path="curated-lookbooks" href="#">Seasonal Menswear Lookbooks</a></li><li><a class="hover:text-on-surface transition-colors" data-path="boutiques" href="#">Independent Boutiques Directory</a></li><li><span class="text-outline">Fit Comparison Index</span></li></ul></div><div class="space-y-space-sm"><div class="font-label-md text-label-md text-primary uppercase tracking-wider font-semibold">Client Care</div><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="order-history" href="#">Purchases &amp; Sizing Records</a></li><li><a class="hover:text-on-surface transition-colors" data-path="write-verified-product-review" href="#">Submit Verified Fit Review</a></li><li><span class="text-outline">Store Comparison Policy</span></li><li><span class="text-outline">Return Concierge</span></li></ul></div><div class="space-y-space-sm"><div class="font-label-md text-label-md text-primary uppercase tracking-wider font-semibold">Verified Sizing Trust</div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">FitFind verifies garment measurements directly from partnered stores to eliminate sizing guesswork.</p><div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-high"><span class="material-symbols-outlined text-secondary text-[16px]">verified</span><span class="font-label-sm text-label-sm text-on-surface">100% Verified Fit Program</span></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant"><span class="font-body-sm text-body-sm">© 2025 FitFind Menswear Inc. All rights reserved.</span><div class="flex items-center gap-space-lg font-body-sm text-body-sm"><a class="hover:text-on-surface transition-colors" href="#">Privacy Guidelines</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" href="#">Boutique Partnerships</a></div></div></div></footer></body></html>

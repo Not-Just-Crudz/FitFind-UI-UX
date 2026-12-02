@@ -1,0 +1,1081 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FitFind Merchant Portal — Plan &amp; Billing</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#7A727D',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"></head>
+<body class="bg-[#F7F2EA] min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+<header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+<!-- Left: Identity & Store Switcher -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+<div class="flex flex-col">
+<span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+<span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+</div>
+</div>
+<!-- Vertical Divider -->
+<div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+<!-- Atelier Store Selector -->
+<div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+<div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+<div class="flex flex-col text-left">
+<span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+</span>
+<span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            Cairo &amp; Tanta Branches (2)
+          </span>
+</div>
+</div>
+</div>
+<!-- Center: Global Quick Search Bar -->
+<div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+<input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+<kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+</div>
+</div>
+<!-- Right: Status Indicators & Profile -->
+<div class="flex items-center gap-3.5">
+<!-- Store Status Pill -->
+<div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+</div>
+<!-- Quick Action: Notifications -->
+<button class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition" title="Notifications">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+</button>
+<!-- Vertical Divider -->
+<div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+<!-- Store Manager User Badge -->
+<div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+<span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+</div>
+<span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+</div>
+</div>
+</header>
+<!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+<div class="flex flex-1 overflow-hidden">
+<!-- LEFT SIDEBAR COMPONENT (CMP-35 - Merchant Workspace Navigation) -->
+<aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+<!-- MAIN CONTENT VIEWPORT: PLAN & BILLING -->
+<main class="flex-1 bg-[#F7F2EA] p-6 lg:p-8 overflow-y-auto custom-scroll"><div class="flex flex-col w-full">
+<!-- Interactive State Switcher Bar (Roadmap Prototype Controller) -->
+<div class="mb-6 p-2.5 rounded-xl bg-white border border-cream-border flex flex-wrap items-center justify-between gap-3 shadow-sm">
+<div class="flex items-center gap-2 pl-2">
+<span class="material-symbols-outlined text-[18px] text-primary">science</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Interactive State Prototype</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-bold transition-all bg-primary text-on-primary shadow-xs" data-state="default">
+        1. Free Tier Active
+      </button>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-state="published">
+        2. Pro Plan Selected
+      </button>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-state="loading">
+        3. Skeleton Loading
+      </button>
+<button class="state-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-state="error">
+        4. Error State
+      </button>
+</div>
+</div>
+<!-- STATE 1 & 2 CONTAINER: DEFAULT / PRO SELECTED -->
+<div class="flex flex-col w-full space-y-8" id="view-default">
+<!-- Top Breadcrumb & Page Classification Header -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<div class="space-y-1.5">
+<nav class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="hover:text-on-surface transition-colors cursor-pointer">Workspace</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-on-surface transition-colors cursor-pointer">Settings</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Plan &amp; Billing</span>
+</nav>
+<div class="flex flex-wrap items-center gap-3 pt-0.5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">Plan &amp; Billing</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-bold tracking-wide uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Pending Decision · Roadmap Specification
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Manage your merchant plan and explore the operational capabilities available to Atelier No. 08 across your regional branches.
+        </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="px-3.5 py-2 rounded-lg bg-surface-container-low flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Merchant ID</span>
+<span class="font-label-md text-label-md font-mono text-on-surface font-semibold">#AT-78210</span>
+</div>
+</div>
+</div>
+</header>
+<!-- SECTION 1: Current Account & Plan Overview Card (CMP-42 Compact Decoupled Layout) -->
+<section class="rounded-xl bg-white border border-cream-border shadow-sm overflow-hidden space-y-6">
+<div class="bg-plum text-white p-6 lg:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-white/10 text-mint flex items-center justify-center font-bold shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-[26px]">workspace_premium</span>
+</div>
+<div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<span class="font-title-md text-title-md font-bold text-white">FitFind Free</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+Active Plan
+</span>
+<span class="px-2 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-semibold">
+Active &amp; Verified
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-white/80 mt-0.5">Unrestricted core merchant workspace ledger</p>
+</div>
+</div>
+<div class="flex items-baseline gap-2 bg-white/10 px-4 py-2 rounded-lg border border-white/10">
+<span class="font-headline-md text-headline-md font-bold text-white">0.00 EGP</span>
+<span class="font-label-md text-label-md text-white/80">/ month (Perpetual Free Tier)</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 pt-0 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-5 rounded-lg bg-white border border-cream-border shadow-xs flex flex-col justify-between space-y-3">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-bold text-charcoal-muted">Account Standing</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<p class="font-title-md text-title-md font-bold text-charcoal">Active &amp; Verified</p>
+</div>
+<p class="font-body-sm text-body-sm text-charcoal-muted">
+Full operational access to live inventory ledger, holds, and multi-branch tools across Cairo &amp; Tanta locations.
+</p>
+<div class="pt-2 flex items-center gap-1.5 text-secondary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>No recurring subscription fee</span>
+</div>
+</div>
+<div class="p-5 rounded-lg bg-white border border-cream-border shadow-xs flex flex-col justify-between space-y-3">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-bold text-charcoal-muted">Storefront Exposure</span>
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+</div>
+<p class="font-title-md text-title-md font-bold text-charcoal">Draft · Unpublished</p>
+</div>
+<p class="font-body-sm text-body-sm text-charcoal-muted">
+Storefront status is isolated from account standing. Private curation does not affect merchant workspace operations.
+</p>
+<div class="pt-2">
+<button class="inline-flex items-center gap-1.5 font-label-md text-label-md font-bold text-primary hover:text-plum transition-colors">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview Draft Storefront</span>
+</button>
+</div>
+</div>
+<div class="p-5 rounded-lg bg-white border border-cream-border shadow-xs flex flex-col justify-between space-y-3">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-bold text-charcoal-muted">Payment Method</span>
+<span class="material-symbols-outlined text-[18px] text-charcoal-muted">credit_card_off</span>
+</div>
+<p class="font-title-md text-title-md font-bold text-charcoal">None Required</p>
+</div>
+<p class="font-body-sm text-body-sm text-charcoal-muted">
+Access the core workspace without upfront card details, transaction holds, or platform surcharges.
+</p>
+<div class="pt-2 font-label-sm text-label-sm text-charcoal-muted font-mono">
+Next billing evaluation: N/A
+</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-white border border-cream-border shadow-xs flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-plum">info</span>
+<p class="font-body-sm text-body-sm text-charcoal">
+<strong class="font-bold text-plum">Zero-barrier Operations:</strong> Your free tier grants uninterrupted catalog syndication, physical fitting reservations, and cross-branch fulfillment.
+</p>
+</div>
+<span class="hidden sm:inline-block font-label-sm text-label-sm font-bold uppercase tracking-wider text-charcoal-muted">FitFind Core Standard</span>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Plan Comparison Cards -->
+<section class="space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-charcoal">Available Atelier Tiers</h2>
+<p class="font-body-sm text-body-sm text-charcoal-muted">Choose the scope tailored to your boutique&#39;s operational maturity.</p>
+</div>
+<span class="inline-flex items-center gap-1.5 text-charcoal-muted font-label-sm text-label-sm font-medium bg-white px-3 py-1 rounded-full border border-cream-border shadow-xs">
+<span class="material-symbols-outlined text-[15px]">lock_reset</span>
+Illustrative pricing and plan features — subject to change. [PENDING DECISION]
+</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="rounded-xl bg-white border-2 border-cream-border p-7 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-cream font-label-sm text-label-sm font-bold uppercase tracking-wider text-charcoal-muted">Foundation</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+Current Plan
+</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md font-bold text-plum">FitFind Free</h3>
+<p class="font-body-md text-body-md text-charcoal-muted mt-1">
+Essential tools to manage your menswear boutique and start selling through FitFind.
+</p>
+</div>
+<div class="p-4 rounded-lg bg-cream/50 border border-cream-border flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-charcoal">EGP 0</span>
+<span class="font-label-md text-label-md text-charcoal-muted">/ month</span>
+<span class="ml-auto font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Perpetual</span>
+</div>
+<div class="space-y-3 pt-2">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-charcoal-muted font-bold">Included in Foundation:</p>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-charcoal">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Public Atelier Storefront Profile</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Complete Product Catalog &amp; SKU Management</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Multi-Branch Stock Synchronization (Cairo &amp; Tanta)</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>In-Store Fitting Hold &amp; Reservation Desk</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Courier Delivery Request Management</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Standard Merchant Workspace Operations</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-8">
+<button class="w-full py-3 px-4 rounded-lg bg-cream border border-cream-border text-charcoal-muted font-label-lg text-label-lg font-bold cursor-default text-center" disabled>
+Current Active Plan
+</button>
+</div>
+</div>
+<div class="rounded-xl bg-white border-2 border-plum-border shadow-md p-7 flex flex-col justify-between relative overflow-hidden transition-all group" id="plan-card-pro">
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-primary text-white font-label-sm text-label-sm font-bold uppercase tracking-wider">Atelier Scale</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-plum-tint text-primary font-label-sm text-label-sm font-bold border border-plum-border">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+Illustrative Roadmap Tier
+</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-headline-md font-bold text-plum">FitFind Pro</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">Recommended for Growth</span>
+</div>
+<p class="font-body-md text-body-md text-charcoal-muted mt-1">
+Advanced tools to understand customer sizing trends, business performance, and accelerate boutique discovery.
+</p>
+</div>
+<div class="p-4 rounded-lg bg-plum-tint/50 border border-plum-border flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">EGP 499</span>
+<span class="font-label-md text-label-md text-charcoal-muted">/ month</span>
+<span class="ml-auto font-label-sm text-label-sm text-charcoal-muted font-medium">(Illustrative placeholder)</span>
+</div>
+<div class="space-y-3 pt-2">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-charcoal-muted font-bold">Everything in Free, plus:</p>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-charcoal">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Advanced Performance &amp; Conversion Analytics</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Regional Sales &amp; Sizing Trend Breakdowns</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Deep Catalog Velocity &amp; Stock Turn Insights</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Curated Marketplace Editorial Placements</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">check_circle</span>
+<span>Dedicated Atelier Success Specialist &amp; Priority Channel</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-8 space-y-2">
+<button class="w-full py-3 px-4 rounded-lg bg-plum hover:bg-plum-dark text-white font-label-lg text-label-lg font-bold transition-all shadow-sm flex items-center justify-center gap-2" id="btn-select-pro">
+<span>Choose Pro Plan</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<p class="font-label-sm text-label-sm text-charcoal-muted text-center">
+Selecting Pro leads to a review request without immediately billing or altering access.
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: Interactive Plan Selection Transition Drawer / Confirmation Card (Dynamic on Selection) -->
+<div class="hidden flex-col rounded-xl bg-surface-container-high p-6 lg:p-8 shadow-sm space-y-4" id="selection-confirmation-box">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">verified</span>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">You selected FitFind Pro</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium">
+            EGP 499 / month (Illustrative placeholder) · Billed monthly upon account manager approval
+          </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-highest font-label-md text-label-md font-bold transition-colors" id="btn-cancel-selection">
+            Stay on Free Plan
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary hover:bg-on-primary-fixed text-on-primary font-label-md text-label-md font-bold shadow-sm transition-all flex items-center gap-2" id="btn-proceed-request">
+<span>Continue to Payment Request</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-lowest text-on-surface-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface shrink-0 mt-0.5">help_outline</span>
+<div class="space-y-1 font-body-sm text-body-sm">
+<p class="text-on-surface font-semibold">Payment Request Step Advisory</p>
+<p>
+            Your request will be routed to the FitFind boutique onboarding team for regional allocation. Submitting this request does not immediately charge your card or change your active workspace settings. A commercial representative will confirm your billing details.
+          </p>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Feature Comparison Matrix -->
+<section class="space-y-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Comprehensive Feature Matrix</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Detailed capability demarcation across operating tiers without artificial operational throttles.</p>
+</div>
+<div class="rounded-xl bg-white border border-cream-border overflow-hidden shadow-sm">
+<div class="grid grid-cols-12 p-4 bg-cream/60 font-label-md text-label-md uppercase tracking-wider text-plum font-bold border-b border-cream-border">
+<div class="col-span-6 md:col-span-7">Capability / Workspace Tool</div>
+<div class="col-span-3 md:col-span-2 text-center text-charcoal">FitFind Free</div>
+<div class="col-span-3 md:col-span-3 text-center text-primary font-bold">FitFind Pro</div>
+</div>
+<div class="p-3 bg-cream/40 font-label-sm text-label-sm uppercase tracking-wider text-charcoal font-bold flex items-center gap-2 border-b border-cream-border">
+<span class="material-symbols-outlined text-[16px] text-plum">storefront</span>
+<span>Category 1: Store Operations</span>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-white hover:bg-cream/30 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Public Storefront</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Customizable editorial store profile accessible across FitFind web &amp; mobile.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-cream/20 hover:bg-cream/40 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Product Catalog Management</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Unlimited SKU, fit specification, size chart definitions, and menswear photography uploads.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-white hover:bg-cream/30 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Branch Management</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Multi-store branch registration, operating hours, and localized atelier addresses.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-cream/20 hover:bg-cream/40 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Branch-Level Inventory</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Decentralized stock counts per physical branch location with real-time depletion.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-white hover:bg-cream/30 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Reservation Management</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Customer fitting room holds, appointment confirmation, and release controls.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-cream/20 hover:bg-cream/40 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Delivery Request Management</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Handling incoming delivery requests, courier handoff logs, and fulfillment tracking.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="p-3 bg-cream/40 font-label-sm text-label-sm uppercase tracking-wider text-charcoal font-bold flex items-center gap-2 border-b border-cream-border">
+<span class="material-symbols-outlined text-[16px] text-plum">insights</span>
+<span>Category 2: Business Insights</span>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-white hover:bg-cream/30 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Basic Performance Overview</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Total reservation counts, order tally, and aggregate monthly store views.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-cream/20 hover:bg-cream/40 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Advanced Performance Analytics</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Storefront conversion funnels, fitting room try-on vs. purchase ratios, bounce stats.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="font-label-sm text-label-sm text-charcoal-muted font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+<span class="hidden md:inline">Not Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-white hover:bg-cream/30 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Sales Performance Insights</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Revenue breakdowns by time-of-day, branch attribution, and customer retention metrics.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="font-label-sm text-label-sm text-charcoal-muted font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+<span class="hidden md:inline">Not Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-cream/20 hover:bg-cream/40 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Advanced Catalog Insights</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Sizing demand patterns, high-performing fabric preferences, dead-stock warnings.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="font-label-sm text-label-sm text-charcoal-muted font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+<span class="hidden md:inline">Not Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="p-3 bg-cream/40 font-label-sm text-label-sm uppercase tracking-wider text-charcoal font-bold flex items-center gap-2 border-b border-cream-border">
+<span class="material-symbols-outlined text-[16px] text-plum">rocket_launch</span>
+<span>Category 3: Growth &amp; Support</span>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-white hover:bg-cream/30 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Promotional Campaign Tools</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Boutique flash promos, seasonal clearance badges, customer discount voucher creator.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="font-label-sm text-label-sm text-charcoal-muted font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+<span class="hidden md:inline">Not Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-cream/20 hover:bg-cream/40 transition-colors border-b border-cream-border/50">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Featured Store Placement</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Curated placement in FitFind discovery lookbooks and spotlight boutique rotations.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="font-label-sm text-label-sm text-charcoal-muted font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+<span class="hidden md:inline">Not Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-12 p-4 items-center bg-white hover:bg-cream/30 transition-colors">
+<div class="col-span-6 md:col-span-7 pr-3">
+<span class="font-title-md text-title-md text-charcoal font-semibold block">Priority Merchant Support</span>
+<span class="font-body-sm text-body-sm text-charcoal-muted">Dedicated onboarding specialist with under 2-hour SLA and phone consultations.</span>
+</div>
+<div class="col-span-3 md:col-span-2 flex justify-center">
+<span class="font-label-sm text-label-sm text-charcoal-muted font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+<span class="hidden md:inline">Not Included</span>
+</span>
+</div>
+<div class="col-span-3 md:col-span-3 flex justify-center">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden md:inline">Included</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: FAQs & Transparent Terms -->
+<section class="rounded-xl bg-white border border-cream-border p-6 lg:p-8 space-y-4 shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">help_center</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Plan &amp; Billing Inquiries</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+<div class="space-y-1.5">
+<p class="font-title-md text-title-md font-bold text-on-surface">Will I be charged if I request FitFind Pro?</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            No. Selecting Pro submits an expression of interest to our merchant team. We discuss your branch setup, confirm invoice details, and activate features only upon explicit agreement.
+          </p>
+</div>
+<div class="space-y-1.5">
+<p class="font-title-md text-title-md font-bold text-on-surface">Does the Free tier limit how many garments I can add?</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Not at all. FitFind Free permits unlimited catalog additions, real-time inventory ledger updates across all physical branches, and complete reservation desk usage.
+          </p>
+</div>
+</div>
+</section>
+</div>
+<!-- STATE 3 CONTAINER: SKELETON LOADING VIEW -->
+<div class="hidden flex-col w-full space-y-8 animate-pulse" id="view-loading">
+<!-- Header skeleton -->
+<div class="space-y-3">
+<div class="h-4 bg-surface-container-high rounded w-48"></div>
+<div class="h-10 bg-surface-container-high rounded w-80"></div>
+<div class="h-4 bg-surface-container-high rounded w-96"></div>
+</div>
+<!-- Overview skeleton card -->
+<div class="rounded-xl bg-surface-container-lowest p-8 shadow-sm space-y-6">
+<div class="h-16 bg-surface-container rounded-lg w-full"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="h-32 bg-surface-container rounded-lg"></div>
+<div class="h-32 bg-surface-container rounded-lg"></div>
+<div class="h-32 bg-surface-container rounded-lg"></div>
+</div>
+</div>
+<!-- Cards skeleton -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="rounded-xl bg-surface-container-lowest p-8 shadow-sm h-96"></div>
+<div class="rounded-xl bg-surface-container-lowest p-8 shadow-sm h-96"></div>
+</div>
+<!-- Matrix skeleton -->
+<div class="rounded-xl bg-surface-container-lowest p-8 shadow-sm h-80"></div>
+</div>
+<!-- STATE 4 CONTAINER: ERROR / RETRY VIEW -->
+<div class="hidden flex-col w-full items-center justify-center py-20 px-4" id="view-error">
+<div class="max-w-md w-full rounded-2xl bg-surface-container-lowest p-8 text-center space-y-5 shadow-sm">
+<div class="w-14 h-14 rounded-full bg-error-container text-on-error-container flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-[32px]">sync_problem</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Plan Data Unavailable</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          We encountered an issue synchronizing your boutique&#39;s tier entitlement with the subscription registry. Your storefront and inventory remain unaffected.
+        </p>
+</div>
+<div class="pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-primary hover:bg-on-primary-fixed text-on-primary font-label-lg text-label-lg font-bold shadow-sm transition-all flex items-center justify-center gap-2" id="retry-btn">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Retry Connection</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript Behavior -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const selectProBtn = document.getElementById('btn-select-pro');
+      const confirmationBox = document.getElementById('selection-confirmation-box');
+      const cancelSelectionBtn = document.getElementById('btn-cancel-selection');
+      const proCard = document.getElementById('plan-card-pro');
+
+      function activateProSelection() {
+        if (confirmationBox && proCard) {
+          confirmationBox.classList.remove('hidden');
+          confirmationBox.classList.add('flex');
+          proCard.classList.add('ring-2', 'ring-primary');
+          confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function deactivateProSelection() {
+        if (confirmationBox && proCard) {
+          confirmationBox.classList.add('hidden');
+          confirmationBox.classList.remove('flex');
+          proCard.classList.remove('ring-2', 'ring-primary');
+        }
+      }
+
+      if (selectProBtn) {
+        selectProBtn.addEventListener('click', activateProSelection);
+      }
+
+      if (cancelSelectionBtn) {
+        cancelSelectionBtn.addEventListener('click', deactivateProSelection);
+      }
+
+      // Link state pills to card behavior
+      const statePills = document.querySelectorAll('.state-pill');
+      statePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const state = pill.getAttribute('data-state');
+          if (state === 'published') {
+            activateProSelection();
+          } else if (state === 'default') {
+            deactivateProSelection();
+          }
+        });
+      });
+    });
+  </script>
+</div></main>
+</div>
+<!-- INTERACTIVE CONTROLLER SCRIPT (State Switching) -->
+<script>
+    (function initPlanBillingScreen() {
+      const tabs = document.querySelectorAll('.state-pill');
+      const views = {
+        default: document.getElementById('view-default'),
+        published: document.getElementById('view-published'),
+        loading: document.getElementById('view-loading'),
+        error: document.getElementById('view-error')
+      };
+
+      function switchState(targetState) {
+        // Update Pill Buttons
+        tabs.forEach(tab => {
+          const isTarget = tab.getAttribute('data-state') === targetState;
+          if (isTarget) {
+            tab.className = 'state-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-plum text-white shadow-xs';
+          } else {
+            tab.className = 'state-pill px-2.5 py-1.5 rounded-lg text-xs font-medium text-charcoal-muted hover:text-charcoal hover:bg-cream transition-all';
+          }
+        });
+
+        // Update Visible Component View
+        Object.keys(views).forEach(key => {
+          if (views[key]) {
+            if (key === targetState) {
+              views[key].classList.remove('hidden');
+              views[key].classList.add('flex');
+            } else {
+              views[key].classList.add('hidden');
+              views[key].classList.remove('flex');
+            }
+          }
+        });
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const state = tab.getAttribute('data-state');
+          switchState(state);
+        });
+      });
+
+      const retryBtn = document.getElementById('retry-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          switchState('loading');
+          setTimeout(() => {
+            switchState('default');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

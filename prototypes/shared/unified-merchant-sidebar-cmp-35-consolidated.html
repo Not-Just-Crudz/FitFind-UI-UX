@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind — Unified Merchant Workspace Sidebar (CMP-35 Consolidated)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            display: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #E6DFD4; border-radius: 4px; }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE HEADER -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">FF</div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 border border-cream-border">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">08</div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal flex items-center gap-1.5">Atelier No. 08 <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span></span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span> 3 Active Branches</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span class="px-2.5 py-1 rounded-full bg-plum-tint border border-plum-border text-[11px] font-bold text-plum">CMP-35 • Unified Sidebar Architecture</span>
+      <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream">JD</div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- INTERACTIVE UNIFIED SIDEBAR (EXPANDED & COLLAPSED TOGGLE) -->
+    <aside id="demo-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none transition-all duration-200 min-h-[calc(1024px-64px)]" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <!-- Scope & Collapse Toggle -->
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 sidebar-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="toggleDemoSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Toggle Expanded / Collapsed Sidebar">
+            <span id="demo-collapse-icon" class="material-symbols-outlined text-[17px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <!-- A. WORKSPACE -->
+        <div>
+          <button type="button" onclick="toggleGroup(&#39;grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer sidebar-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] grp-chevron">expand_less</span>
+          </button>
+          <nav id="grp-workspace" class="space-y-0.5">
+            <a href="../merchant/scr-15-merchant-owner-dashboard.html" onclick="setDemoActive(this)" title="Overview (SCR-15)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <span class="material-symbols-outlined text-[18px] text-mint shrink-0">dashboard</span>
+              <span class="sidebar-label truncate">Overview</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- B. STORE MANAGEMENT -->
+        <div>
+          <button type="button" onclick="toggleGroup(&#39;grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer sidebar-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] grp-chevron">expand_less</span>
+          </button>
+          <nav id="grp-store" class="space-y-0.5">
+            <a href="../merchant/scr-17-merchant-storefront-builder.html" onclick="setDemoActive(this)" title="Store Profile (SCR-17)" class="nav-item flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+              <span class="sidebar-label truncate">Store Profile</span>
+            </a>
+            <a href="../merchant/scr-18-physical-branches-management.html" onclick="setDemoActive(this)" title="Branches (SCR-18)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="sidebar-label truncate">Branches</span>
+              </div>
+              <span class="sidebar-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="../merchant/scr-19-merchant-catalog-list.html" onclick="setDemoActive(this)" title="Products (SCR-19 · SCR-20 · SCR-24)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="sidebar-label truncate">Products</span>
+              </div>
+              <span class="sidebar-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="../merchant/merchant-inventory-management.html" onclick="setDemoActive(this)" title="Inventory (Proposed)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="sidebar-label truncate">Inventory</span>
+              </div>
+              <span class="sidebar-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="../merchant/scr-25-merchandising-content.html" onclick="setDemoActive(this)" title="Collections &amp; Promotions (SCR-25)" class="nav-item flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+              <span class="sidebar-label truncate">Collections &amp; Promotions</span>
+            </a>
+            <a href="../merchant/merchant-merchandising-advertising-scr-25-proposed.html" onclick="setDemoActive(this)" title="Product Advertising (Proposed)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="sidebar-label truncate">Product Advertising</span>
+              </div>
+              <span class="sidebar-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- C. ORDERS & FULFILLMENT -->
+        <div>
+          <button type="button" onclick="toggleGroup(&#39;grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer sidebar-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] grp-chevron">expand_less</span>
+          </button>
+          <nav id="grp-orders" class="space-y-0.5">
+            <a href="../merchant/scr-21-merchant-reservations-queue.html" onclick="setDemoActive(this)" title="Reservations (SCR-21)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="sidebar-label truncate">Reservations</span>
+              </div>
+              <span class="sidebar-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="../merchant/scr-22-merchant-delivery-orders-queue.html" onclick="setDemoActive(this)" title="Delivery Orders (SCR-22)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="sidebar-label truncate">Delivery Orders</span>
+              </div>
+              <span class="sidebar-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="../merchant/scr-28-merchant-return-case-view.html" onclick="setDemoActive(this)" title="Returns (SCR-28)" class="nav-item flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+              <span class="sidebar-label truncate">Returns</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- D. BUSINESS INTELLIGENCE -->
+        <div>
+          <button type="button" onclick="toggleGroup(&#39;grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer sidebar-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] grp-chevron">expand_less</span>
+          </button>
+          <nav id="grp-bi" class="space-y-0.5">
+            <div class="space-y-0.5">
+              <a href="../merchant/scr-27-merchant-demand-intelligence.html" onclick="setDemoActive(this)" title="Demand Intelligence (SCR-27 · Pro)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-semibold transition-colors">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                  <span class="sidebar-label truncate">Demand Intelligence</span>
+                </div>
+                <span class="sidebar-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+              </a>
+              <div class="sidebar-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+                <a href="../merchant/scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+                <a href="../merchant/scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <!-- E. TEAM & ACCESS -->
+        <div>
+          <button type="button" onclick="toggleGroup(&#39;grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer sidebar-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] grp-chevron">expand_less</span>
+          </button>
+          <nav id="grp-team" class="space-y-0.5">
+            <a href="../merchant/scr-23-staff-permissions-management-future.html" onclick="setDemoActive(this)" title="Staff &amp; Permissions (SCR-23 · Future)" class="nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="sidebar-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="sidebar-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- F. SUBSCRIPTION -->
+        <div>
+          <button type="button" onclick="toggleGroup(&#39;grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer sidebar-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] grp-chevron">expand_less</span>
+          </button>
+          <nav id="grp-sub" class="space-y-0.5">
+            <a href="../index.html" onclick="setDemoActive(this)" title="Plan &amp; Billing (SCR-16)" class="nav-item flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+              <span class="sidebar-label truncate">Plan &amp; Billing</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bottom User Footer -->
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 sidebar-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted sidebar-label">logout</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN SPEC & INTERACTIVE CONSOLIDATION OVERVIEW -->
+    <main class="flex-1 p-6 lg:p-8 overflow-y-auto custom-scroll space-y-6">
+      <div class="max-w-5xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-plum-tint text-plum border border-plum-border mb-1.5">Navigation Consolidation • CMP-35</span>
+            <h1 class="text-2xl font-extrabold text-plum font-display">Unified Merchant Sidebar Architecture</h1>
+            <p class="text-sm text-charcoal-muted mt-1">Single consistent navigation hierarchy deployed across all 19 existing Merchant Workspace screens with expanded/collapsed states and group persistence.</p>
+          </div>
+          <button type="button" onclick="toggleDemoSidebar()" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+            Toggle Expanded / Collapsed State
+          </button>
+        </div>
+
+        <!-- Comparison: Collapsed Rail Preview + Hierarchy Matrix -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-3 bg-white rounded-xl border border-cream-border p-4 shadow-xs flex flex-col items-center space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted text-center">Collapsed Rail (72px)</p>
+            <div class="w-[72px] bg-white border border-cream-border rounded-xl py-3 flex flex-col items-center gap-2 shadow-xs">
+              <span class="w-9 h-9 rounded-lg bg-plum text-mint flex items-center justify-center" title="Overview"><span class="material-symbols-outlined text-[18px]">dashboard</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Store Profile"><span class="material-symbols-outlined text-[18px]">store</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Branches"><span class="material-symbols-outlined text-[18px]">storefront</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Products"><span class="material-symbols-outlined text-[18px]">inventory_2</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Inventory (Proposed)"><span class="material-symbols-outlined text-[18px]">shelves</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Collections &amp; Promotions"><span class="material-symbols-outlined text-[18px]">collections_bookmark</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Product Advertising (Proposed)"><span class="material-symbols-outlined text-[18px]">ads_click</span></span>
+              <div class="w-6 h-px bg-cream-border my-0.5"></div>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Reservations"><span class="material-symbols-outlined text-[18px]">styler</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Delivery Orders"><span class="material-symbols-outlined text-[18px]">local_shipping</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Returns"><span class="material-symbols-outlined text-[18px]">assignment_return</span></span>
+              <div class="w-6 h-px bg-cream-border my-0.5"></div>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Demand Intelligence (Pro)"><span class="material-symbols-outlined text-[18px]">query_stats</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Staff &amp; Permissions (Future)"><span class="material-symbols-outlined text-[18px]">group</span></span>
+              <span class="w-9 h-9 rounded-lg text-charcoal-muted hover:bg-cream flex items-center justify-center" title="Plan &amp; Billing"><span class="material-symbols-outlined text-[18px]">credit_card</span></span>
+            </div>
+            <p class="text-[11px] text-charcoal-muted text-center">Hover icons show native tooltips</p>
+          </div>
+
+          <div class="lg:col-span-9 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+            <h2 class="text-sm font-extrabold text-charcoal">Consolidated Screen Mapping (Zero Duplicates)</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-cream-light border-b border-cream-border text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                    <th class="py-2.5 px-3">Group</th>
+                    <th class="py-2.5 px-3">Sidebar Item</th>
+                    <th class="py-2.5 px-3">Target Screen</th>
+                    <th class="py-2.5 px-3">Availability / Badge</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-cream-border">
+                  <tr><td class="py-2 px-3 font-bold text-plum">A. Workspace</td><td class="py-2 px-3 font-semibold">Overview</td><td class="py-2 px-3 text-charcoal-muted">SCR-15 Owner Dashboard</td><td class="py-2 px-3">Core</td></tr>
+                  <tr><td class="py-2 px-3 font-bold text-plum" rowspan="6">B. Store Management</td><td class="py-2 px-3 font-semibold">Store Profile</td><td class="py-2 px-3 text-charcoal-muted">SCR-17 Storefront &amp; Profile Editor</td><td class="py-2 px-3">Core</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">Branches</td><td class="py-2 px-3 text-charcoal-muted">SCR-18 Branch Management</td><td class="py-2 px-3">Core</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">Products</td><td class="py-2 px-3 text-charcoal-muted">SCR-19 Catalog (includes SCR-20 &amp; SCR-24 workflows)</td><td class="py-2 px-3">Core</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">Inventory</td><td class="py-2 px-3 text-charcoal-muted">Merchant Inventory Management</td><td class="py-2 px-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Proposed</span></td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">Collections &amp; Promotions</td><td class="py-2 px-3 text-charcoal-muted">SCR-25 Merchandising Content</td><td class="py-2 px-3">Future</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">Product Advertising</td><td class="py-2 px-3 text-charcoal-muted">Merchant Product Advertising</td><td class="py-2 px-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-mint-soft text-mint-dark border border-mint/40">Proposed</span></td></tr>
+                  <tr><td class="py-2 px-3 font-bold text-plum" rowspan="3">C. Orders &amp; Fulfillment</td><td class="py-2 px-3 font-semibold">Reservations</td><td class="py-2 px-3 text-charcoal-muted">SCR-21 Reservations Queue (links to SCR-21/02)</td><td class="py-2 px-3">Core</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">Delivery Orders</td><td class="py-2 px-3 text-charcoal-muted">SCR-22 Delivery Orders Queue (links to SCR-22/02)</td><td class="py-2 px-3">Core</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold">Returns</td><td class="py-2 px-3 text-charcoal-muted">SCR-28 Return Case View</td><td class="py-2 px-3">Pending Decision</td></tr>
+                  <tr><td class="py-2 px-3 font-bold text-plum">D. Business Intelligence</td><td class="py-2 px-3 font-semibold">Demand Intelligence</td><td class="py-2 px-3 text-charcoal-muted">SCR-27 (My Store Insights &amp; Global Market Insights)</td><td class="py-2 px-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-plum-tint text-plum border border-plum-border">Pro • Future</span></td></tr>
+                  <tr><td class="py-2 px-3 font-bold text-plum">E. Team &amp; Access</td><td class="py-2 px-3 font-semibold">Staff &amp; Permissions</td><td class="py-2 px-3 text-charcoal-muted">SCR-23 Staff &amp; Permissions</td><td class="py-2 px-3">Future</td></tr>
+                  <tr><td class="py-2 px-3 font-bold text-plum">F. Subscription</td><td class="py-2 px-3 font-semibold">Plan &amp; Billing</td><td class="py-2 px-3 text-charcoal-muted">SCR-16 Plan &amp; Billing (links to Explore &amp; Upgrade)</td><td class="py-2 px-3">Core</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let demoCollapsed = false;
+    function toggleDemoSidebar() {
+      demoCollapsed = !demoCollapsed;
+      const aside = document.getElementById('demo-sidebar');
+      const icon = document.getElementById('demo-collapse-icon');
+      aside.classList.toggle('w-64', !demoCollapsed);
+      aside.classList.toggle('w-[72px]', demoCollapsed);
+      icon.textContent = demoCollapsed ? 'left_panel_open' : 'left_panel_close';
+      document.querySelectorAll('#demo-sidebar .sidebar-label').forEach((el) => {
+        el.classList.toggle('hidden', demoCollapsed);
+      });
+    }
+    function toggleGroup(id) {
+      const nav = document.getElementById(id);
+      if (!nav) return;
+      nav.classList.toggle('hidden');
+      const chevron = nav.previousElementSibling.querySelector('.grp-chevron');
+      if (chevron) chevron.textContent = nav.classList.contains('hidden') ? 'expand_more' : 'expand_less';
+    }
+    function setDemoActive(el) {
+      document.querySelectorAll('#demo-sidebar .nav-item').forEach((item) => {
+        item.className = 'nav-item flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors';
+        const ic = item.querySelector('.material-symbols-outlined');
+        if (ic) ic.classList.replace('text-mint', 'text-charcoal-muted');
+      });
+      el.className = 'nav-item flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs';
+      const ic = el.querySelector('.material-symbols-outlined');
+      if (ic) ic.classList.replace('text-charcoal-muted', 'text-mint');
+    }
+  </script>
+
+
+</body></html>

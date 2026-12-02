@@ -1,0 +1,1732 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-24 — Bulk Product Upload &amp; Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            <span>3 Active Branches</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: BULK PRODUCT UPLOAD & PREVIEW WIZARD -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1360px] mx-auto space-y-5">
+
+        <!-- Breadcrumb & Back to Product Catalog -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <nav class="flex items-center gap-1.5 text-xs text-charcoal-muted">
+            <a href="#" class="hover:text-plum transition-colors">Workspace</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="#" class="hover:text-plum transition-colors">Catalog</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="scr-19-merchant-catalog-list.html" class="hover:text-plum transition-colors">Products</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="font-semibold text-plum">Bulk Upload</span>
+          </nav>
+
+          <a href="scr-19-merchant-catalog-list.html" onclick="goToCatalog(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition shadow-xs">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            <span>Back to Product Catalog</span>
+          </a>
+        </div>
+
+        <!-- PROTOTYPE STATE SWITCHER (ALL 12 STATES) -->
+        <div class="bg-white rounded-xl border border-cream-border p-3 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-plum">tune</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Wizard State:</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-pstate="initial_upload" onclick="applyPreset(&#39;initial_upload&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-bold bg-plum text-white cursor-pointer">1. Initial Upload</button>
+            <button type="button" data-pstate="data_selected" onclick="applyPreset(&#39;data_selected&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">2. File Selected</button>
+            <button type="button" data-pstate="images_uploaded" onclick="applyPreset(&#39;images_uploaded&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">3. Images Uploaded</button>
+            <button type="button" data-pstate="file_error" onclick="applyPreset(&#39;file_error&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">4. File Error</button>
+            <button type="button" data-pstate="review_valid" onclick="applyPreset(&#39;review_valid&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">5. Review Valid</button>
+            <button type="button" data-pstate="review_warnings" onclick="applyPreset(&#39;review_warnings&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">6. Warnings</button>
+            <button type="button" data-pstate="review_invalid" onclick="applyPreset(&#39;review_invalid&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">7. Invalid Rows</button>
+            <button type="button" data-pstate="inline_edit" onclick="applyPreset(&#39;inline_edit&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">8. Inline Fix</button>
+            <button type="button" data-pstate="import_confirm" onclick="applyPreset(&#39;import_confirm&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">9. Confirm</button>
+            <button type="button" data-pstate="import_progress" onclick="applyPreset(&#39;import_progress&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">10. Progress</button>
+            <button type="button" data-pstate="import_success" onclick="applyPreset(&#39;import_success&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">11. Success</button>
+            <button type="button" data-pstate="import_failure" onclick="applyPreset(&#39;import_failure&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">12. Failure</button>
+            <button type="button" data-pstate="edit_modal" onclick="applyPreset(&#39;edit_modal&#39;)" class="pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer">13. Edit Modal</button>
+          </div>
+        </div>
+
+        <!-- PAGE HEADER & 3-STEP PROGRESS INDICATOR -->
+        <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="text-2xl font-extrabold text-charcoal tracking-tight">Bulk Product Upload &amp; Preview</h1>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cream-light border border-cream-border text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">FUTURE</span>
+              </div>
+              <p class="text-sm text-charcoal-muted text-pretty">
+                Import multiple products into your unified FitFind catalog using CSV or Excel files and matching product images.
+              </p>
+            </div>
+          </div>
+
+          <!-- Horizontal 3-Step Wizard Stepper -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-cream-border" id="wizard-stepper">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- STEP 1: UPLOAD FILES                                             -->
+        <!-- ================================================================ -->
+        <section id="step-1-panel" class="space-y-5">
+
+          <!-- A. Import Template Card -->
+          <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-plum">description</span>
+                <h2 class="text-sm font-extrabold text-charcoal">Start with the FitFind import template</h2>
+              </div>
+              <p class="text-xs text-charcoal-muted text-pretty">
+                Download the template, fill in your product information, and upload it when you&#39;re ready. Required columns: <strong class="text-charcoal">Product Name, SKU, Category, Audience, Variants, Price (EGP), Image Filename</strong>. Optional: <strong class="text-charcoal">Branch Stock</strong>.
+              </p>
+              <a href="#" onclick="showToast(&#39;Opening example completed template preview (atelier08_sample.xlsx)...&#39;); return false;" class="inline-flex items-center gap-1 text-xs font-bold text-plum hover:underline">
+                <span class="material-symbols-outlined text-[15px]">visibility</span>
+                <span>View example completed template</span>
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button type="button" onclick="showToast(&#39;Downloaded fitfind_bulk_catalog_template.csv&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cream-light hover:bg-cream border border-cream-border text-xs font-bold text-charcoal transition cursor-pointer">
+                <span class="material-symbols-outlined text-[16px] text-plum">download</span>
+                <span>Download CSV Template</span>
+              </button>
+              <button type="button" onclick="showToast(&#39;Downloaded fitfind_bulk_catalog_template.xlsx&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">table_view</span>
+                <span>Download Excel Template</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- B & C: Product Data Upload + Product Images Upload -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+            <!-- B. Product Data Upload -->
+            <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">1. Product Data File</h2>
+                    <p class="text-[11px] text-charcoal-muted">Accepted formats: CSV, XLSX, XLS</p>
+                  </div>
+                  <span id="data-file-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cream-light text-charcoal-muted border border-cream-border">No file selected</span>
+                </div>
+
+                <!-- Dropzone or Selected/Error State -->
+                <div id="data-upload-zone">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-cream-border text-[11px] text-charcoal-muted flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px] text-plum">shield</span>
+                <span>Imported products are saved as <strong>Draft</strong> and never overwrite existing catalog SKUs.</span>
+              </div>
+            </div>
+
+            <!-- C. Product Images Upload -->
+            <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">2. Product Images (Optional)</h2>
+                    <p class="text-[11px] text-charcoal-muted">Match filenames to SKU or Product ID (e.g., <code class="font-mono text-plum">AT08-WC-01.jpg</code>)</p>
+                  </div>
+                  <span id="images-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cream-light text-charcoal-muted border border-cream-border">0 images</span>
+                </div>
+
+                <div id="images-upload-zone">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-cream-border text-[11px] text-charcoal-muted flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px] text-plum">image_search</span>
+                <span>Images are matched strictly by SKU / filename—never silently assigned to another product.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- D. Upload Summary & Primary CTA -->
+          <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Data File Status</span>
+                <span id="sum-file-status" class="text-xs font-extrabold text-charcoal mt-0.5 block">Not Uploaded</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Detected Rows</span>
+                <span id="sum-detected-rows" class="text-xs font-extrabold text-charcoal tabular-nums mt-0.5 block">0 rows</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Uploaded Images</span>
+                <span id="sum-images-count" class="text-xs font-extrabold text-charcoal tabular-nums mt-0.5 block">0 images</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Image Matching</span>
+                <span id="sum-image-matching" class="text-xs font-extrabold text-charcoal-muted mt-0.5 block">Pending file</span>
+              </div>
+            </div>
+
+            <button type="button" id="btn-continue-review" onclick="goToStep(2)" disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-cream-muted/50 text-charcoal-muted text-xs font-bold cursor-not-allowed transition shrink-0">
+              <span>Continue to Review</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </div>
+
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- STEP 2: REVIEW & VALIDATE                                        -->
+        <!-- ================================================================ -->
+        <section id="step-2-panel" class="hidden space-y-5">
+
+          <!-- Summary KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5" id="review-kpis">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Selected Row Error Details / Inline Edit Drawer-Card -->
+          <div id="row-editor-panel" class="hidden bg-white rounded-xl border border-plum-border p-5 shadow-xs space-y-4">
+            <!-- Rendered dynamically when a row is selected for inspection/editing -->
+          </div>
+
+          <!-- A. Import Preview Table -->
+          <div class="bg-white rounded-xl border border-cream-border shadow-xs overflow-hidden">
+            <div class="p-4 border-b border-cream-border flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-extrabold text-charcoal">Import Preview &amp; Row Validation</h2>
+                <p class="text-[11px] text-charcoal-muted">Click any row with warnings or errors to edit cells inline or exclude it from import.</p>
+              </div>
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark font-bold">Valid</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold">Warning</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-800 font-bold">Invalid</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto custom-scroll">
+              <table class="w-full text-left border-collapse min-w-[980px]">
+                <thead>
+                  <tr class="bg-cream-light border-b border-cream-border text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">
+                    <th class="py-3 pl-4 pr-2">Row #</th>
+                    <th class="py-3 px-2">Image</th>
+                    <th class="py-3 px-2">Product Name</th>
+                    <th class="py-3 px-2">SKU</th>
+                    <th class="py-3 px-2">Category</th>
+                    <th class="py-3 px-2">Audience</th>
+                    <th class="py-3 px-2">Variants</th>
+                    <th class="py-3 px-2">Price (EGP)</th>
+                    <th class="py-3 px-2">Validation Status</th>
+                    <th class="py-3 pl-2 pr-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="preview-table-body" class="divide-y divide-cream-border text-xs">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- E. Branch Stock Information (Separate from Parent Product) -->
+          <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-border pb-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-plum">storefront</span>
+                <div>
+                  <h3 class="text-sm font-extrabold text-charcoal">Branch Stock &amp; Pricing Entries</h3>
+                  <p class="text-[11px] text-charcoal-muted">Validated against your existing FitFind branches without duplicating parent products.</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-mint-dark bg-mint-soft border border-mint px-2.5 py-0.5 rounded-full">3 Merchant Branches Verified</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-cream-light border border-cream-border flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-charcoal">Cairo Nasr City</div>
+                  <div class="text-[11px] text-charcoal-muted">18 branch stock entries</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark text-[10px] font-bold">Valid Branch</span>
+              </div>
+              <div class="p-3 rounded-lg bg-cream-light border border-cream-border flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-charcoal">Tanta Downtown</div>
+                  <div class="text-[11px] text-charcoal-muted">14 branch stock entries</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark text-[10px] font-bold">Valid Branch</span>
+              </div>
+              <div class="p-3 rounded-lg bg-cream-light border border-cream-border flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-charcoal">Alexandria Sporting</div>
+                  <div class="text-[11px] text-charcoal-muted">10 branch stock entries</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark text-[10px] font-bold">Valid Branch</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- F. Review Summary & Navigation -->
+          <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1 text-xs" id="review-footer-summary">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream transition cursor-pointer">
+                Back to Upload
+              </button>
+              <button type="button" id="btn-continue-import" onclick="goToStep(3)" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                <span>Continue to Import</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- STEP 3: IMPORT PRODUCTS (CONFIRM / PROGRESS / RESULTS)           -->
+        <!-- ================================================================ -->
+        <section id="step-3-panel" class="hidden space-y-5">
+          <div id="step-3-content" class="bg-white rounded-xl border border-cream-border p-6 shadow-xs space-y-5">
+            <!-- Rendered dynamically for Confirm / Progress / Success / Failure -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- EDIT IMPORTED PRODUCT MODAL (SCR-24 / Task 02) -->
+  <div id="edit-product-modal" class="hidden fixed inset-0 z-50 bg-charcoal/55 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-cream-border shadow-2xl w-full max-w-4xl my-auto flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-cream-border flex items-start justify-between gap-4 bg-cream-light/60">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-lg font-extrabold text-charcoal">Edit Imported Product</h2>
+            <span id="modal-row-badge" class="px-2 py-0.5 rounded bg-plum-tint text-plum font-mono text-xs font-bold">Row #6</span>
+            <span id="modal-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-red-50 text-red-800 border-red-200">Invalid</span>
+          </div>
+          <p class="text-xs text-charcoal-muted">Review and update this product before importing it into your catalog.</p>
+        </div>
+        <button type="button" onclick="attemptCloseModal()" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Close modal">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="edit-modal-body" class="p-6 space-y-6 max-h-[768px] overflow-y-auto custom-scroll" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+        <!-- Rendered dynamically by renderEditModal() -->
+      </div>
+
+      <!-- Unsaved Changes Discard Confirmation Bar -->
+      <div id="modal-discard-bar" class="hidden px-6 py-3 bg-amber-50 border-t border-amber-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-amber-900">
+          <span class="material-symbols-outlined text-[18px] text-amber-700">warning</span>
+          <span>You have unsaved changes. Discard edits and close?</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="document.getElementById(&#39;modal-discard-bar&#39;).classList.add(&#39;hidden&#39;)" class="px-3 py-1.5 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream cursor-pointer">
+            Keep Editing
+          </button>
+          <button type="button" onclick="forceCloseModal()" class="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-bold cursor-pointer">
+            Discard Changes
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/60 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-[11px] text-charcoal-muted">Changes update this import row only and will be saved as Draft upon import.</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="attemptCloseModal()" class="px-4 py-2 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" onclick="saveModalChanges(false)" class="px-4 py-2 rounded-lg bg-white border border-plum-border text-xs font-bold text-plum hover:bg-plum-tint transition cursor-pointer">
+            Save Changes
+          </button>
+          <button type="button" onclick="saveModalChanges(true)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">fact_check</span>
+            <span>Save &amp; Re-validate</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-charcoal text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs font-semibold">
+    <span class="material-symbols-outlined text-[18px] text-mint">check_circle</span>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <script data-stitch-original-script="54d613070d399351===../../assets/899d96652c9997d073e9e280ec1565b8b9f6fbe7f6993e0c81f8f4edb02b17d2.jpg|||af39424b558645c8===../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg|||dffc385312a552c7===../../assets/f7d53b51701968dfb6ee859740a229b1e3efe7e868f7183fba8db0b6ed37cd43.jpg|||ef3d0b178dea3cf5===../../assets/c96ad18439cdc1f25908403a32f9a76c1dda51fd7767d44effd338ff175e47e9.jpg|||b53caee824597bf0===../../assets/e0f4845ff44f185286eb887543117d5ced2286abe792f3d25625095c612738d2.jpg|||c4abb1d218054465===../../assets/605b884074c987885aa307c22b7f662a885fc24d2effe06764063211db5e173a.jpg">
+    const ASSETS = {
+      coat: 'https://lh3.googleusercontent.com/aida/ALJJyrCAcnKDvkA0pDLmFWCOwfsfBGJz70-XXnF0Fwxr3BYHFsWxp2GpKWNR-DnPKERALasSQP4d71udSfC5i1cAZ6VJVzm6QyJLrE-AGAP12_o5mwcSZ-P7exUVxBJuORjiaRwWYE6Rb0fOQMnJIE-7iWMn_GjJuEUOfZtiRkOWO8CsF7qWlm9PTymp936yVRhUdobdwTNcBhfxEwdrNUUTAF1pk__Pxh7aVLIjf0J7MOoxX80qPOU',
+      linen: 'https://lh3.googleusercontent.com/aida/ALJJyrCCTYwbuZlFB4DXIymRGH3ZX-owAurujMpD5n3VFQkPJQRfA7w8DkoraFVEKAzVG2wngC1EIcRyEulgjnDOBd5jCLMVDbkc-vg01jBppttjCNvZmCcSM_Cs5pxTUlM_1sVsM76jbN1QC7AQc1qIOup46cSlssaJA6A7Iz6-gJCX0YhcIoY6IH6yMLg8D_W1D8LumtDd6_XwEwpRRDFDXU02f16eqydUxLmXUWX7rmrRVfJtzFk',
+      overshirt: 'https://lh3.googleusercontent.com/aida/ALJJyrCaq4s_kXdzBtHwe_CxidJLEdU8HPTjdjZQ9lowWRlht29Fg5R6mWLwMi4wmJZf_ac3Xuj67vrTaFH3c5Kl2gb2jU-BgaLfnldqck6Cl1wa1JdzB_0ZdIx7tSXbjRcUXTB1l3RH12_B0oaFRZsIiv3OBSnohTC4A-J5dx6LbhCvxTLasEeIyhC2qDltxZciyn4DSV7v4nIB3zOyJZTwwxqOzMTu1T5hsmjFCAIcDUXi3fOOzjw',
+      trousers: 'https://lh3.googleusercontent.com/aida/ALJJyrAZpVCkTerV6x-SocE1kO_jEsjCC8Lh4zLhP9TFUmEtFC1-UWQWSUMOk-LddkpYVuHCyLJ4RlUEAr18cZPGnlxBaekm55UKgjJ9bkAT2yenDDSg_xNFFfO6Zg9C8SK6LBAdyfJljjoUJ8AKDDdYDd0rnro01vlpFDLDucdCxG0CG2xgdjNULN0-pMEbC0OUOyvwP8S5TwHiSunzMMZhcP1DaF7QeQpw-0tfxlcdcLF3vVvBfQ',
+      oxford: 'https://lh3.googleusercontent.com/aida/ALJJyrBHpUnq17j60gEDhDOjkWreTwEwBwNP_GfiSl3UxY49zxo6EIjkDyzk_2fZ7m8YrzYcgb2k9T-HOmMdHpTs8cs8cWsM488JmGRUafQ2Schoq-ayVIWQg4CG8Dbja72MfnnLFjsRk0lqZsO2xGZ9xFZA2ImYEr1QvH_K30ArcSUEkZkUQaut1s2Ap6qF2YwBa7zoVE1Aa4QqEqpThvsH-hEaWawi9kAQIiYzlBIxQ1PEavXHAQ',
+      tweed: 'https://lh3.googleusercontent.com/aida/ALJJyrAjCW9XtjcZFfot6Unp7eVGJAf-Jdu8x7Kgd-rrIlxFv6HI397h57iUvLQfgCOKIN-g2FhAD5Cd4w6jMqvEtzYiisRGGVT9Y-NX5qYiaIzV1d7d2g_IsC7hRz76HMIvo6HGeiWtPqM8WFa1TRgWfvFA-4N8JMeHx_Kv55HAy-OLMOpVByYc9u09ZKCnoZs0J2_14EZQLidX3mxgaNQQtfWSRisrI72uWip-l99VSxVAnxmNPEE'
+    };
+
+    const BASE_ROWS = [
+      { row: 1, thumb: ASSETS.coat, name: 'Double-Breasted Wool Coat', sku: 'AT08-WC-01', category: 'Outerwear', audience: 'Men', variants: 'M, L • Charcoal', price: '4850', status: 'valid', excluded: false, errors: [] },
+      { row: 2, thumb: ASSETS.linen, name: 'Classic Relaxed Linen Shirt', sku: 'AT08-LS-02', category: 'Shirts', audience: 'Men', variants: 'S, M, L • Ecru', price: '1650', status: 'valid', excluded: false, errors: [] },
+      { row: 3, thumb: ASSETS.overshirt, name: 'Structured Cotton Overshirt', sku: 'AT08-OS-03', category: 'Outerwear', audience: 'Men', variants: 'M, L, XL • Navy', price: '2400', status: 'warning', excluded: false, errors: [{ col: 'Variants', msg: 'Size XL branch stock not specified; defaults to 0 until updated.' }] },
+      { row: 4, thumb: ASSETS.trousers, name: 'Pleated Merino Wool Trousers', sku: 'AT08-TR-04', category: 'Trousers', audience: 'Men', variants: '30, 32, 34 • Camel', price: '2950', status: 'valid', excluded: false, errors: [] },
+      { row: 5, thumb: ASSETS.oxford, name: '', sku: 'AT08-OX-05', category: 'Shirts', audience: 'Men', variants: 'M, L • Sage', price: '1800', status: 'invalid', excluded: false, errors: [{ col: 'Product Name', msg: 'Missing Product Name. Required for catalog creation.' }] },
+      { row: 6, thumb: ASSETS.tweed, name: 'Herringbone Tweed Overcoat', sku: 'AT08-WC-01', category: 'Outerwear', audience: 'Men', variants: 'L • Charcoal', price: '0', status: 'invalid', excluded: false, errors: [{ col: 'SKU', msg: 'Duplicate SKU: AT08-WC-01 already exists in your catalog or Row 1.' }, { col: 'Price', msg: 'Invalid Price: must be greater than 0 EGP.' }] }
+    ];
+
+    let state = {
+      step: 1,
+      dataFile: null, // null | 'valid' | 'error'
+      imagesState: 'none', // 'none' | 'uploaded'
+      rows: JSON.parse(JSON.stringify(BASE_ROWS)),
+      selectedRowNum: null,
+      step3Mode: 'confirm', // 'confirm' | 'progress' | 'success' | 'failure'
+      toastTimer: null
+    };
+
+    function showToast(msg) {
+      const b = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      b.classList.remove('hidden');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => b.classList.add('hidden'), 3000);
+    }
+
+    function goToCatalog(e) {
+      if (e) e.preventDefault();
+      showToast('Navigating to SCR-19 Product Catalog (imported products shown as Draft)...');
+    }
+
+    function applyPreset(preset) {
+      document.querySelectorAll('.pstate-btn').forEach(btn => {
+        const active = btn.getAttribute('data-pstate') === preset;
+        btn.className = active
+          ? 'pstate-btn px-2 py-1 rounded-md text-[11px] font-bold bg-plum text-white cursor-pointer'
+          : 'pstate-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted border border-cream-border cursor-pointer';
+      });
+
+      state.rows = JSON.parse(JSON.stringify(BASE_ROWS));
+      state.selectedRowNum = null;
+
+      if (preset === 'initial_upload') {
+        state.step = 1; state.dataFile = null; state.imagesState = 'none';
+      } else if (preset === 'data_selected') {
+        state.step = 1; state.dataFile = 'valid'; state.imagesState = 'none';
+      } else if (preset === 'images_uploaded') {
+        state.step = 1; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+      } else if (preset === 'file_error') {
+        state.step = 1; state.dataFile = 'error'; state.imagesState = 'none';
+      } else if (preset === 'review_valid') {
+        state.step = 2; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.rows = state.rows.slice(0, 4).map(r => ({ ...r, status: 'valid', errors: [] }));
+      } else if (preset === 'review_warnings') {
+        state.step = 2; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.rows = state.rows.slice(0, 4);
+        state.selectedRowNum = 3;
+      } else if (preset === 'review_invalid') {
+        state.step = 2; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.selectedRowNum = 5;
+      } else if (preset === 'inline_edit') {
+        state.step = 2; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.selectedRowNum = 6;
+      } else if (preset === 'import_confirm') {
+        state.step = 3; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.rows[4].excluded = true; state.rows[5].excluded = true;
+        state.step3Mode = 'confirm';
+      } else if (preset === 'import_progress') {
+        state.step = 3; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.rows[4].excluded = true; state.rows[5].excluded = true;
+        state.step3Mode = 'progress';
+      } else if (preset === 'import_success') {
+        state.step = 3; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.rows[4].excluded = true; state.rows[5].excluded = true;
+        state.step3Mode = 'success';
+      } else if (preset === 'import_failure') {
+        state.step = 3; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        state.rows[4].excluded = true; state.rows[5].excluded = true;
+        state.step3Mode = 'failure';
+      } else if (preset === 'edit_modal') {
+        state.step = 2; state.dataFile = 'valid'; state.imagesState = 'uploaded';
+        renderAll();
+        openEditModal(6);
+        return;
+      }
+
+      if (typeof forceCloseModal === 'function') forceCloseModal();
+      renderAll();
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum === 2 && state.dataFile !== 'valid') return;
+      if (stepNum === 3) {
+        const unresolved = state.rows.filter(r => r.status === 'invalid' && !r.excluded);
+        if (unresolved.length > 0) {
+          showToast('Resolve or exclude all invalid rows before proceeding to import.');
+          return;
+        }
+        state.step3Mode = 'confirm';
+      }
+      state.step = stepNum;
+      renderAll();
+    }
+
+    function renderStepper() {
+      const steps = [
+        { num: 1, title: 'Upload Files', desc: 'CSV/Excel data & product images' },
+        { num: 2, title: 'Review & Validate', desc: 'Fix or exclude row-level errors' },
+        { num: 3, title: 'Import Products', desc: 'Confirm & save as Drafts' }
+      ];
+      document.getElementById('wizard-stepper').innerHTML = steps.map(s => {
+        const isCurrent = state.step === s.num;
+        const isDone = state.step > s.num;
+        const clickable = isDone || (s.num === 2 && state.dataFile === 'valid');
+        return `
+          <button type="button" ${clickable ? `onclick="goToStep(${s.num})"` : ''} class="flex items-center gap-3 p-3 rounded-xl border text-left transition ${isCurrent ? 'bg-plum-tint border-plum' : isDone ? 'bg-mint-soft/50 border-mint cursor-pointer' : 'bg-cream-light border-cream-border opacity-90'}">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${isCurrent ? 'bg-plum text-white' : isDone ? 'bg-mint-dark text-white' : 'bg-white border border-cream-border text-charcoal-muted'}">
+              ${isDone ? '<span class="material-symbols-outlined text-[16px]">check</span>' : s.num}
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold ${isCurrent ? 'text-plum' : 'text-charcoal'}">Step ${s.num} — ${s.title}</div>
+              <div class="text-[11px] text-charcoal-muted truncate">${s.desc}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStep1() {
+      const dataZone = document.getElementById('data-upload-zone');
+      const dataBadge = document.getElementById('data-file-badge');
+      const imgZone = document.getElementById('images-upload-zone');
+      const imgBadge = document.getElementById('images-badge');
+
+      if (state.dataFile === null) {
+        dataBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cream-light text-charcoal-muted border border-cream-border';
+        dataBadge.textContent = 'No file selected';
+        dataZone.innerHTML = `
+          <div class="border-2 border-dashed border-cream-muted rounded-xl p-6 text-center bg-cream-light/60 space-y-2.5">
+            <div class="w-10 h-10 rounded-full bg-plum-tint text-plum flex items-center justify-center mx-auto">
+              <span class="material-symbols-outlined text-[20px]">upload_file</span>
+            </div>
+            <div class="text-xs font-bold text-charcoal">Drag and drop your CSV or Excel file here</div>
+            <div class="text-[11px] text-charcoal-muted">Supports .CSV, .XLSX, .XLS up to 10 MB</div>
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+              <button type="button" onclick="state.dataFile='valid'; renderAll(); showToast('Uploaded atelier08_aw26_catalog.xlsx (25 rows detected).');" class="px-3.5 py-1.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold transition cursor-pointer">
+                Browse Files
+              </button>
+              <button type="button" onclick="state.dataFile='error'; renderAll();" class="px-3 py-1.5 rounded-lg bg-white border border-cream-border text-[11px] font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer">
+                Simulate Invalid File
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.dataFile === 'valid') {
+        dataBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-mint-soft text-mint-dark border border-mint';
+        dataBadge.textContent = 'Valid File Ready';
+        dataZone.innerHTML = `
+          <div class="p-4 rounded-xl bg-mint-soft/40 border border-mint space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-lg bg-mint-soft text-mint-dark flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">table_chart</span>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-charcoal truncate">atelier08_aw26_catalog.xlsx</div>
+                  <div class="text-[11px] text-charcoal-muted tabular-nums">148 KB • 6 product rows detected</div>
+                </div>
+              </div>
+              <button type="button" onclick="state.dataFile=null; renderAll();" class="px-2.5 py-1 rounded-md bg-white border border-cream-border text-[11px] font-bold text-charcoal hover:text-red-700 transition cursor-pointer shrink-0">
+                Replace
+              </button>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white overflow-hidden">
+              <div class="h-full bg-mint-dark w-full"></div>
+            </div>
+            <div class="text-[11px] font-semibold text-mint-dark flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">check_circle</span>
+              <span>Headers validated against FitFind catalog schema.</span>
+            </div>
+          </div>
+        `;
+      } else {
+        dataBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-800 border border-red-200';
+        dataBadge.textContent = 'Validation Error';
+        dataZone.innerHTML = `
+          <div class="p-4 rounded-xl bg-red-50 border border-red-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-extrabold text-red-900">
+                <span class="material-symbols-outlined text-[18px] text-red-700">error</span>
+                <span>catalog_export_broken.csv</span>
+              </div>
+              <button type="button" onclick="state.dataFile='valid'; renderAll();" class="px-2.5 py-1 rounded-md bg-white border border-red-200 text-[11px] font-bold text-red-800 cursor-pointer">
+                Upload Valid File
+              </button>
+            </div>
+            <p class="text-[11px] text-red-800">
+              Missing required column header <strong>SKU</strong>. Please use the official FitFind import template and re-upload.
+            </p>
+          </div>
+        `;
+      }
+
+      if (state.imagesState === 'none') {
+        imgBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cream-light text-charcoal-muted border border-cream-border';
+        imgBadge.textContent = '0 images';
+        imgZone.innerHTML = `
+          <div class="border-2 border-dashed border-cream-muted rounded-xl p-6 text-center bg-cream-light/60 space-y-2.5">
+            <div class="w-10 h-10 rounded-full bg-cream text-plum border border-cream-border flex items-center justify-center mx-auto">
+              <span class="material-symbols-outlined text-[20px]">add_photo_alternate</span>
+            </div>
+            <div class="text-xs font-bold text-charcoal">Drop multiple product images here</div>
+            <div class="text-[11px] text-charcoal-muted">PNG or JPG • Name files by SKU (e.g., AT08-WC-01.jpg)</div>
+            <div class="pt-1">
+              <button type="button" onclick="state.imagesState='uploaded'; renderAll(); showToast('Uploaded 6 product images.');" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-cream border border-cream-border text-xs font-bold text-charcoal transition cursor-pointer">
+                Select Images
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        imgBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-mint-soft text-mint-dark border border-mint';
+        imgBadge.textContent = '6 matched • 3 alerts';
+        imgZone.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              <img src="${ASSETS.coat}" alt="AT08-WC-01.jpg" class="w-12 h-12 rounded-lg object-cover border border-mint shrink-0" />
+              <img src="${ASSETS.linen}" alt="AT08-LS-02.jpg" class="w-12 h-12 rounded-lg object-cover border border-mint shrink-0" />
+              <img src="${ASSETS.overshirt}" alt="AT08-OS-03.jpg" class="w-12 h-12 rounded-lg object-cover border border-mint shrink-0" />
+              <img src="${ASSETS.trousers}" alt="AT08-TR-04.jpg" class="w-12 h-12 rounded-lg object-cover border border-mint shrink-0" />
+              <button type="button" onclick="state.imagesState='none'; renderAll();" class="px-2.5 py-1.5 rounded-lg bg-cream-light border border-cream-border text-[11px] font-bold text-charcoal-muted hover:text-charcoal shrink-0 cursor-pointer">
+                Clear
+              </button>
+            </div>
+            <div class="space-y-1 text-[11px]">
+              <div class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                <strong>Duplicate warning:</strong> AT08-LS-02.jpg uploaded twice (kept latest).
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                <strong>Unmatched image:</strong> lookbook_extra.jpg has no matching SKU in your file.
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-800">
+                <strong>Unsupported file:</strong> promo_banner.webp skipped (use JPG or PNG).
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const validFile = state.dataFile === 'valid';
+      document.getElementById('sum-file-status').textContent = validFile ? 'Ready (XLSX)' : state.dataFile === 'error' ? 'Error — Fix Required' : 'Not Uploaded';
+      document.getElementById('sum-detected-rows').textContent = validFile ? `${state.rows.length} rows` : '0 rows';
+      document.getElementById('sum-images-count').textContent = state.imagesState === 'uploaded' ? '6 matched images' : '0 images';
+      document.getElementById('sum-image-matching').textContent = state.imagesState === 'uploaded' ? '6 matched • 2 warnings' : validFile ? 'Optional — none uploaded' : 'Pending file';
+
+      const btn = document.getElementById('btn-continue-review');
+      btn.disabled = !validFile;
+      btn.className = validFile
+        ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition shrink-0 cursor-pointer'
+        : 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-cream-muted/50 text-charcoal-muted text-xs font-bold cursor-not-allowed transition shrink-0';
+    }
+
+    function selectRow(rowNum) {
+      state.selectedRowNum = state.selectedRowNum === rowNum ? null : rowNum;
+      renderStep2();
+    }
+
+    function toggleExcludeRow(rowNum) {
+      const r = state.rows.find(x => x.row === rowNum);
+      if (r) {
+        r.excluded = !r.excluded;
+        showToast(r.excluded ? `Row ${rowNum} excluded from import.` : `Row ${rowNum} restored to import.`);
+        renderStep2();
+      }
+    }
+
+    function saveInlineFix(rowNum) {
+      const r = state.rows.find(x => x.row === rowNum);
+      if (!r) return;
+      const nameVal = document.getElementById('edit-name').value.trim();
+      const skuVal = document.getElementById('edit-sku').value.trim();
+      const priceVal = document.getElementById('edit-price').value.trim();
+      r.name = nameVal;
+      r.sku = skuVal;
+      r.price = priceVal;
+
+      const errs = [];
+      if (!r.name) errs.push({ col: 'Product Name', msg: 'Missing Product Name.' });
+      if (!r.sku) errs.push({ col: 'SKU', msg: 'Missing SKU.' });
+      if (!r.price || Number(r.price) <= 0) errs.push({ col: 'Price', msg: 'Invalid Price: must be > 0 EGP.' });
+
+      r.errors = errs;
+      r.status = errs.length > 0 ? 'invalid' : 'valid';
+      showToast(errs.length === 0 ? `Row ${rowNum} corrected and validated!` : `Row ${rowNum} still has ${errs.length} error(s).`);
+      renderStep2();
+    }
+
+    function renderStep2() {
+      const total = state.rows.length;
+      const validCount = state.rows.filter(r => r.status === 'valid' && !r.excluded).length;
+      const warnCount = state.rows.filter(r => r.status === 'warning' && !r.excluded).length;
+      const invalidCount = state.rows.filter(r => r.status === 'invalid' && !r.excluded).length;
+      const excludedCount = state.rows.filter(r => r.excluded).length;
+
+      document.getElementById('review-kpis').innerHTML = `
+        <div class="bg-white rounded-xl border border-cream-border p-4">
+          <span class="text-[11px] font-semibold text-charcoal-muted uppercase tracking-wider block">Total Rows</span>
+          <span class="text-2xl font-extrabold text-charcoal tabular-nums mt-0.5 block">${total}</span>
+        </div>
+        <div class="bg-white rounded-xl border border-cream-border p-4">
+          <span class="text-[11px] font-semibold text-charcoal-muted uppercase tracking-wider block">Valid Rows</span>
+          <span class="text-2xl font-extrabold text-mint-dark tabular-nums mt-0.5 block">${validCount}</span>
+        </div>
+        <div class="bg-white rounded-xl border border-cream-border p-4">
+          <span class="text-[11px] font-semibold text-charcoal-muted uppercase tracking-wider block">Rows With Warnings</span>
+          <span class="text-2xl font-extrabold text-amber-700 tabular-nums mt-0.5 block">${warnCount}</span>
+        </div>
+        <div class="bg-white rounded-xl border border-cream-border p-4">
+          <span class="text-[11px] font-semibold text-charcoal-muted uppercase tracking-wider block">Invalid Rows</span>
+          <span class="text-2xl font-extrabold text-red-700 tabular-nums mt-0.5 block">${invalidCount}</span>
+        </div>
+      `;
+
+      const editorPanel = document.getElementById('row-editor-panel');
+      const sel = state.rows.find(r => r.row === state.selectedRowNum);
+      if (sel) {
+        editorPanel.classList.remove('hidden');
+        editorPanel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-border pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-plum-tint text-plum font-mono text-xs font-bold">Row ${sel.row}</span>
+              <h3 class="text-sm font-extrabold text-charcoal">Row Validation &amp; Inline Correction</h3>
+            </div>
+            <button type="button" onclick="selectRow(${sel.row})" class="text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Close</button>
+          </div>
+          ${sel.errors.length > 0 ? `
+            <div class="space-y-1.5">
+              ${sel.errors.map(e => `
+                <div class="p-2.5 rounded-lg ${sel.status === 'invalid' ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-amber-50 border border-amber-200 text-amber-900'} text-xs">
+                  <strong>${e.col}:</strong> ${e.msg}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-charcoal block mb-1">Product Name</label>
+              <input id="edit-name" type="text" value="${sel.name}" placeholder="Enter product name..." class="w-full px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-charcoal block mb-1">SKU</label>
+              <input id="edit-sku" type="text" value="${sel.sku}" class="w-full px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-mono text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-charcoal block mb-1">Price (EGP)</label>
+              <input id="edit-price" type="number" value="${sel.price}" class="w-full px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs text-charcoal tabular-nums focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button type="button" onclick="toggleExcludeRow(${sel.row})" class="px-3 py-1.5 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream cursor-pointer">
+              ${sel.excluded ? 'Restore Row' : 'Exclude Row'}
+            </button>
+            <button type="button" onclick="saveInlineFix(${sel.row})" class="px-4 py-1.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold cursor-pointer">
+              Save &amp; Re-validate
+            </button>
+          </div>
+        `;
+      } else {
+        editorPanel.classList.add('hidden');
+      }
+
+      document.getElementById('preview-table-body').innerHTML = state.rows.map(r => {
+        const badge = r.excluded
+          ? '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cream-light text-charcoal-muted border border-cream-border">Excluded</span>'
+          : r.status === 'valid'
+            ? '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-mint-soft text-mint-dark border border-mint">Valid</span>'
+            : r.status === 'warning'
+              ? '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Warning</span>'
+              : '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-800 border border-red-200">Invalid</span>';
+
+        const missingName = !r.name;
+        const badPrice = Number(r.price) <= 0;
+        const dupSku = r.row === 6 && r.sku === 'AT08-WC-01';
+
+        return `
+          <tr class="${r.excluded ? 'bg-cream-light/50 text-charcoal-muted' : 'hover:bg-cream-light/60'} transition-colors">
+            <td class="py-3 pl-4 pr-2 font-mono font-bold tabular-nums">${r.row}</td>
+            <td class="py-3 px-2"><img src="${r.thumb}" alt="${r.name || 'Product'}" class="w-9 h-9 rounded-lg object-cover border border-cream-border bg-cream" /></td>
+            <td class="py-3 px-2 font-bold ${missingName ? 'bg-red-50 text-red-800' : 'text-charcoal'}">${r.name || 'Missing Product Name'}</td>
+            <td class="py-3 px-2 font-mono text-[11px] ${dupSku ? 'bg-red-50 text-red-800 font-bold' : 'text-charcoal'}">${r.sku}</td>
+            <td class="py-3 px-2">${r.category}</td>
+            <td class="py-3 px-2">${r.audience}</td>
+            <td class="py-3 px-2 text-[11px] ${r.status === 'warning' ? 'bg-amber-50 text-amber-900 font-semibold' : ''}">${r.variants}</td>
+            <td class="py-3 px-2 font-bold tabular-nums ${badPrice ? 'bg-red-50 text-red-800' : ''}">EGP ${r.price}</td>
+            <td class="py-3 px-2">${badge}</td>
+            <td class="py-3 pl-2 pr-4 text-right whitespace-nowrap space-x-1">
+              <button type="button" onclick="openEditModal(${r.row})" class="px-2.5 py-1 rounded-md bg-cream-light hover:bg-plum hover:text-white border border-cream-border text-[11px] font-bold text-charcoal transition cursor-pointer">
+                ${r.status === 'valid' ? 'Edit' : 'Fix'}
+              </button>
+              <button type="button" onclick="toggleExcludeRow(${r.row})" class="px-2 py-1 rounded-md bg-white border border-cream-border text-[11px] font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">
+                ${r.excluded ? 'Restore' : 'Exclude'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('review-footer-summary').innerHTML = `
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Ready to Import</span>
+          <span class="font-extrabold text-mint-dark tabular-nums">${validCount + warnCount} products</span>
+        </div>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">With Warnings</span>
+          <span class="font-extrabold text-amber-700 tabular-nums">${warnCount} products</span>
+        </div>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Excluded / Unresolved</span>
+          <span class="font-extrabold text-charcoal tabular-nums">${excludedCount} excluded • ${invalidCount} invalid</span>
+        </div>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Existing Catalog</span>
+          <span class="font-bold text-charcoal-muted">Protected (Draft only)</span>
+        </div>
+      `;
+
+      const nextBtn = document.getElementById('btn-continue-import');
+      const blocked = invalidCount > 0;
+      nextBtn.disabled = blocked;
+      nextBtn.className = blocked
+        ? 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-cream-muted/50 text-charcoal-muted text-xs font-bold cursor-not-allowed'
+        : 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer';
+    }
+
+    function renderStep3() {
+      const box = document.getElementById('step-3-content');
+      const readyCount = state.rows.filter(r => r.status !== 'invalid' && !r.excluded).length;
+      const warnCount = state.rows.filter(r => r.status === 'warning' && !r.excluded).length;
+      const exclCount = state.rows.filter(r => r.excluded).length;
+
+      if (state.step3Mode === 'confirm') {
+        box.innerHTML = `
+          <div class="flex items-center gap-3 border-b border-cream-border pb-4">
+            <span class="w-10 h-10 rounded-xl bg-plum-tint text-plum flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">publish</span>
+            </span>
+            <div>
+              <h2 class="text-base font-extrabold text-charcoal">Ready to Import</h2>
+              <p class="text-xs text-charcoal-muted">Imported products will be saved as Drafts. You can review and publish them later from your Product Catalog.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Products to Import</span>
+              <span class="text-xl font-extrabold text-plum tabular-nums mt-0.5 block">${readyCount}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">With Warnings</span>
+              <span class="text-xl font-extrabold text-amber-700 tabular-nums mt-0.5 block">${warnCount}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Excluded Rows</span>
+              <span class="text-xl font-extrabold text-charcoal tabular-nums mt-0.5 block">${exclCount}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Associated Images</span>
+              <span class="text-xl font-extrabold text-charcoal tabular-nums mt-0.5 block">6</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Branch Entries</span>
+              <span class="text-xl font-extrabold text-charcoal tabular-nums mt-0.5 block">12</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-cream-border">
+            <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream cursor-pointer">
+              Back to Review
+            </button>
+            <button type="button" onclick="state.step3Mode='progress'; renderStep3();" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">check_circle</span>
+              <span>Import Valid Products</span>
+            </button>
+          </div>
+        `;
+      } else if (state.step3Mode === 'progress') {
+        box.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-charcoal">Importing Products into Unified Catalog...</h2>
+              <span class="text-xs font-bold text-plum tabular-nums">65%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-cream overflow-hidden">
+              <div class="h-full bg-plum w-2/3 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2">
+              <div class="p-3 rounded-lg bg-mint-soft border border-mint flex items-center gap-2 font-bold text-mint-dark">
+                <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                <span>1. Preparing Import</span>
+              </div>
+              <div class="p-3 rounded-lg bg-plum-tint border border-plum-border flex items-center gap-2 font-bold text-plum">
+                <span class="material-symbols-outlined text-[16px]">sync</span>
+                <span>2. Importing Products as Draft</span>
+              </div>
+              <div class="p-3 rounded-lg bg-cream-light border border-cream-border flex items-center gap-2 font-semibold text-charcoal-muted">
+                <span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
+                <span>3. Associating Product Images</span>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="state.step3Mode='success'; renderStep3();" class="px-3.5 py-1.5 rounded-lg bg-plum text-white text-xs font-bold cursor-pointer">Complete Import</button>
+              <button type="button" onclick="state.step3Mode='failure'; renderStep3();" class="px-3.5 py-1.5 rounded-lg bg-white border border-red-200 text-red-700 text-xs font-bold cursor-pointer">Simulate Failure</button>
+            </div>
+          </div>
+        `;
+      } else if (state.step3Mode === 'success') {
+        box.innerHTML = `
+          <div class="flex items-start gap-3.5 p-4 rounded-xl bg-mint-soft border border-mint">
+            <span class="material-symbols-outlined text-[24px] text-mint-dark shrink-0">task_alt</span>
+            <div>
+              <h2 class="text-base font-extrabold text-mint-dark">Bulk Import Completed</h2>
+              <p class="text-xs text-charcoal mt-0.5">All valid products have been added to your unified FitFind catalog with <strong>Draft</strong> status.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Imported Successfully</span>
+              <span class="text-2xl font-extrabold text-mint-dark tabular-nums mt-0.5 block">18 Products</span>
+            </div>
+            <div class="p-4 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Imported With Warnings</span>
+              <span class="text-2xl font-extrabold text-amber-700 tabular-nums mt-0.5 block">3 Products</span>
+            </div>
+            <div class="p-4 rounded-xl bg-cream-light border border-cream-border">
+              <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Rows Excluded</span>
+              <span class="text-2xl font-extrabold text-charcoal tabular-nums mt-0.5 block">4 Rows</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-cream-border">
+            <button type="button" onclick="showToast('Downloaded import_summary_report.csv')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>Download Import Report</span>
+            </button>
+            <a href="scr-19-merchant-catalog-list.html" onclick="goToCatalog(event)" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs cursor-pointer">
+              <span>View Imported Products</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="flex items-start gap-3.5 p-4 rounded-xl bg-red-50 border border-red-200">
+            <span class="material-symbols-outlined text-[24px] text-red-700 shrink-0">error</span>
+            <div>
+              <h2 class="text-base font-extrabold text-red-900">Import Failed</h2>
+              <p class="text-xs text-red-800 mt-0.5">Batch write interrupted due to a temporary catalog sync error. No partial duplicates were created.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-cream-border">
+            <button type="button" onclick="showToast('Downloaded import_error_report.csv')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>Download Error Report</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="goToStep(2)" class="px-4 py-2 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:bg-cream cursor-pointer">
+                Back to Review
+              </button>
+              <button type="button" onclick="state.step3Mode='progress'; renderStep3();" class="px-5 py-2 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold cursor-pointer">
+                Retry Import
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderAll() {
+      renderStepper();
+      document.getElementById('step-1-panel').classList.toggle('hidden', state.step !== 1);
+      document.getElementById('step-2-panel').classList.toggle('hidden', state.step !== 2);
+      document.getElementById('step-3-panel').classList.toggle('hidden', state.step !== 3);
+
+      if (state.step === 1) renderStep1();
+      if (state.step === 2) renderStep2();
+      if (state.step === 3) renderStep3();
+    }
+
+    // =========================================================================
+    // EDIT IMPORTED PRODUCT MODAL (SCR-24 / Task 02)
+    // =========================================================================
+    let modalDraft = null;
+    let modalDirty = false;
+    let modalImageUploadState = 'idle'; // 'idle' | 'uploading' | 'success' | 'unsupported' | 'failed' | 'duplicate'
+
+    function buildInitialModalDraft(rowObj) {
+      return {
+        row: rowObj.row,
+        name: rowObj.name || '',
+        sku: rowObj.sku || '',
+        category: rowObj.category || 'Outerwear',
+        audience: rowObj.audience || 'Men',
+        price: rowObj.price || '0',
+        description: rowObj.description || 'Tailored menswear piece from Atelier No. 08 Autumn/Winter collection.',
+        variantList: rowObj.variantList ? JSON.parse(JSON.stringify(rowObj.variantList)) : [
+          { size: 'M', color: 'Dark Charcoal', sku: `${rowObj.sku || 'AT08-ITEM'}-M` },
+          { size: 'L', color: 'Dark Charcoal', sku: `${rowObj.sku || 'AT08-ITEM'}-L` }
+        ],
+        images: rowObj.images ? JSON.parse(JSON.stringify(rowObj.images)) : [
+          { id: 'img1', src: rowObj.thumb, filename: `${rowObj.sku || 'product'}-front.jpg`, primary: true, matched: true },
+          { id: 'img2', src: ASSETS.linen, filename: `${rowObj.sku || 'product'}-detail.jpg`, primary: false, matched: true }
+        ],
+        branchEntries: rowObj.branchEntries ? JSON.parse(JSON.stringify(rowObj.branchEntries)) : (
+          rowObj.row === 6 ? [] : [
+            { branch: 'Cairo Nasr City', variant: 'L • Dark Charcoal', stock: 5, price: rowObj.price || '2400' }
+          ]
+        )
+      };
+    }
+
+    function openEditModal(rowNum) {
+      const r = state.rows.find(x => x.row === rowNum);
+      if (!r) return;
+      modalDraft = buildInitialModalDraft(r);
+      modalDirty = false;
+      modalImageUploadState = 'idle';
+      document.getElementById('modal-discard-bar').classList.add('hidden');
+      document.getElementById('edit-product-modal').classList.remove('hidden');
+      renderEditModal();
+    }
+
+    function attemptCloseModal() {
+      if (modalDirty) {
+        document.getElementById('modal-discard-bar').classList.remove('hidden');
+      } else {
+        forceCloseModal();
+      }
+    }
+
+    function forceCloseModal() {
+      document.getElementById('modal-discard-bar').classList.add('hidden');
+      document.getElementById('edit-product-modal').classList.add('hidden');
+      modalDraft = null;
+      modalDirty = false;
+    }
+
+    function validateModalDraft(draft) {
+      const errors = [];
+      const warnings = [];
+      if (!draft.name.trim()) errors.push({ field: 'Product Name', msg: 'Product Name is required.' });
+      if (!draft.sku.trim()) errors.push({ field: 'SKU', msg: 'SKU is required.' });
+      else {
+        const dup = state.rows.some(r => r.row !== draft.row && !r.excluded && r.sku.toLowerCase() === draft.sku.trim().toLowerCase());
+        if (dup) errors.push({ field: 'SKU', msg: `Duplicate SKU: ${draft.sku.trim()} already exists in another import row or catalog.` });
+      }
+      if (!['Outerwear', 'Shirts', 'Trousers', 'Knitwear', 'Footwear', 'Accessories'].includes(draft.category)) {
+        errors.push({ field: 'Category', msg: 'Category must match an available FitFind catalog category.' });
+      }
+      if (!['Men', 'Women', 'Unisex'].includes(draft.audience)) {
+        errors.push({ field: 'Audience', msg: 'Audience must use a supported value.' });
+      }
+      if (draft.price === '' || isNaN(Number(draft.price)) || Number(draft.price) <= 0) {
+        errors.push({ field: 'Base Price', msg: 'Base Price must be greater than 0 EGP.' });
+      }
+      if (draft.variantList.length === 0) {
+        errors.push({ field: 'Variants', msg: 'At least one size/color variant is required.' });
+      }
+      if (draft.images.length === 0) {
+        warnings.push({ field: 'Product Images', msg: 'No product images attached. You can still import as Draft and add images later.' });
+      } else if (!draft.images.some(img => img.primary)) {
+        warnings.push({ field: 'Primary Image', msg: 'Select a primary image to represent this product.' });
+      }
+      const status = errors.length > 0 ? 'invalid' : warnings.length > 0 ? 'warning' : 'valid';
+      return { status, errors, warnings };
+    }
+
+    function updateDraftField(field, value) {
+      if (!modalDraft) return;
+      modalDraft[field] = value;
+      modalDirty = true;
+      renderEditModalValidationOnly();
+    }
+
+    function addDraftVariant() {
+      modalDraft.variantList.push({ size: 'XL', color: 'Charcoal', sku: `${modalDraft.sku || 'SKU'}-XL` });
+      modalDirty = true;
+      renderEditModal();
+    }
+
+    function removeDraftVariant(idx) {
+      modalDraft.variantList.splice(idx, 1);
+      modalDirty = true;
+      renderEditModal();
+    }
+
+    function updateDraftVariant(idx, key, val) {
+      modalDraft.variantList[idx][key] = val;
+      modalDirty = true;
+      renderEditModalValidationOnly();
+    }
+
+    function setPrimaryImage(id) {
+      modalDraft.images.forEach(img => { img.primary = (img.id === id); });
+      modalDirty = true;
+      renderEditModal();
+    }
+
+    function removeDraftImage(id) {
+      modalDraft.images = modalDraft.images.filter(img => img.id !== id);
+      if (modalDraft.images.length > 0 && !modalDraft.images.some(i => i.primary)) {
+        modalDraft.images[0].primary = true;
+      }
+      modalDirty = true;
+      renderEditModal();
+    }
+
+    function replaceDraftImage(id) {
+      const img = modalDraft.images.find(i => i.id === id);
+      if (!img) return;
+      img.src = img.src === ASSETS.coat ? ASSETS.tweed : ASSETS.coat;
+      img.filename = `${modalDraft.sku || 'AT08-ITEM'}-replaced.jpg`;
+      modalDirty = true;
+      modalImageUploadState = 'success';
+      renderEditModal();
+    }
+
+    function simulateModalImageUpload(mode) {
+      modalImageUploadState = mode;
+      if (mode === 'success') {
+        modalDraft.images.push({
+          id: 'img_' + Date.now(),
+          src: ASSETS.overshirt,
+          filename: `${modalDraft.sku || 'AT08-ITEM'}-angle-${modalDraft.images.length + 1}.jpg`,
+          primary: modalDraft.images.length === 0,
+          matched: true
+        });
+        modalDirty = true;
+      }
+      renderEditModal();
+    }
+
+    function addBranchEntry() {
+      modalDraft.branchEntries.push({ branch: 'Cairo Nasr City', variant: modalDraft.variantList[0]?.size || 'M', stock: 3, price: modalDraft.price || '2400' });
+      modalDirty = true;
+      renderEditModal();
+    }
+
+    function removeBranchEntry(idx) {
+      modalDraft.branchEntries.splice(idx, 1);
+      modalDirty = true;
+      renderEditModal();
+    }
+
+    function updateBranchEntry(idx, key, val) {
+      modalDraft.branchEntries[idx][key] = val;
+      modalDirty = true;
+    }
+
+    function saveModalChanges(revalidate) {
+      if (!modalDraft) return;
+      const r = state.rows.find(x => x.row === modalDraft.row);
+      if (!r) return;
+
+      const check = validateModalDraft(modalDraft);
+      r.name = modalDraft.name.trim();
+      r.sku = modalDraft.sku.trim();
+      r.category = modalDraft.category;
+      r.audience = modalDraft.audience;
+      r.price = modalDraft.price;
+      r.description = modalDraft.description;
+      r.variantList = modalDraft.variantList;
+      r.variants = modalDraft.variantList.map(v => v.size).join(', ') + (modalDraft.variantList[0] ? ` • ${modalDraft.variantList[0].color}` : '');
+      r.images = modalDraft.images;
+      const primaryImg = modalDraft.images.find(i => i.primary) || modalDraft.images[0];
+      if (primaryImg) r.thumb = primaryImg.src;
+      r.branchEntries = modalDraft.branchEntries;
+
+      if (revalidate) {
+        r.status = check.status;
+        r.errors = [...check.errors.map(e => ({ col: e.field, msg: e.msg })), ...check.warnings.map(w => ({ col: w.field, msg: w.msg }))];
+        showToast(check.status === 'valid'
+          ? `Row #${r.row} saved and validated cleanly.`
+          : `Row #${r.row} saved — ${check.errors.length} error(s), ${check.warnings.length} warning(s).`);
+      } else {
+        showToast(`Saved changes to Row #${r.row}.`);
+      }
+
+      forceCloseModal();
+      renderStep2();
+    }
+
+    function renderEditModalValidationOnly() {
+      if (!modalDraft) return;
+      const check = validateModalDraft(modalDraft);
+      const badge = document.getElementById('modal-status-badge');
+      badge.className = check.status === 'valid'
+        ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-mint-soft text-mint-dark border-mint'
+        : check.status === 'warning'
+          ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-amber-50 text-amber-800 border-amber-200'
+          : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-red-50 text-red-800 border-red-200';
+      badge.textContent = check.status === 'valid' ? 'Valid' : check.status === 'warning' ? 'Warning' : 'Invalid';
+
+      const sumEl = document.getElementById('modal-validation-summary');
+      if (sumEl) {
+        sumEl.innerHTML = buildValidationSummaryHtml(check);
+      }
+    }
+
+    function buildValidationSummaryHtml(check) {
+      if (check.status === 'valid') {
+        return `
+          <div class="p-3.5 rounded-xl bg-mint-soft border border-mint flex items-center gap-2.5 text-xs text-mint-dark font-bold">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            <span>Valid — All required fields are correct and ready to import as Draft.</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="p-4 rounded-xl ${check.status === 'invalid' ? 'bg-red-50 border border-red-200' : 'bg-amber-50 border border-amber-200'} space-y-2">
+          <div class="flex items-center gap-2 text-xs font-extrabold ${check.status === 'invalid' ? 'text-red-900' : 'text-amber-900'}">
+            <span class="material-symbols-outlined text-[18px]">${check.status === 'invalid' ? 'error' : 'warning'}</span>
+            <span>${check.status === 'invalid' ? 'Invalid — One or more required fields need correction' : 'Warning — Can be imported, optional details need attention'}</span>
+          </div>
+          <ul class="space-y-1 text-[11px] ${check.status === 'invalid' ? 'text-red-800' : 'text-amber-800'}">
+            ${check.errors.map(e => `<li>• <strong>${e.field}:</strong> ${e.msg}</li>`).join('')}
+            ${check.warnings.map(w => `<li>• <strong>${w.field}:</strong> ${w.msg}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderEditModal() {
+      if (!modalDraft) return;
+      document.getElementById('modal-row-badge').textContent = `Row #${modalDraft.row}`;
+      const check = validateModalDraft(modalDraft);
+      const errMap = {};
+      check.errors.forEach(e => { errMap[e.field] = e.msg; });
+
+      const imgStatusAlert = modalImageUploadState === 'uploading'
+        ? '<div class="p-2.5 rounded-lg bg-plum-tint border border-plum-border text-[11px] font-semibold text-plum">Uploading image and verifying SKU association...</div>'
+        : modalImageUploadState === 'success'
+          ? '<div class="p-2.5 rounded-lg bg-mint-soft border border-mint text-[11px] font-semibold text-mint-dark">Image uploaded and associated with SKU.</div>'
+          : modalImageUploadState === 'unsupported'
+            ? '<div class="p-2.5 rounded-lg bg-red-50 border border-red-200 text-[11px] font-semibold text-red-800">Unsupported file type. Please upload JPG, JPEG, PNG, or WebP.</div>'
+            : modalImageUploadState === 'failed'
+              ? '<div class="p-2.5 rounded-lg bg-red-50 border border-red-200 text-[11px] font-semibold text-red-800">Image upload failed due to network error. Please retry.</div>'
+              : modalImageUploadState === 'duplicate'
+                ? '<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900">Duplicate image warning: this filename is already attached to this product.</div>'
+                : '';
+
+      document.getElementById('edit-modal-body').innerHTML = `
+        <!-- SECTION A — PRODUCT INFORMATION -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-cream-border pb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">A. Product Information (Shared Attributes)</h3>
+            <span class="text-[11px] text-charcoal-muted">Required catalog fields</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+            <div>
+              <label class="font-bold text-charcoal block mb-1">Product Name <span class="text-red-700">*</span></label>
+              <input type="text" value="${modalDraft.name}" oninput="updateDraftField('name', this.value)" class="w-full px-3 py-2 rounded-lg bg-cream-light border ${errMap['Product Name'] ? 'border-red-400 bg-red-50/40' : 'border-cream-border'} focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+              ${errMap['Product Name'] ? `<p class="text-[11px] text-red-700 font-semibold mt-1">${errMap['Product Name']}</p>` : ''}
+            </div>
+            <div>
+              <label class="font-bold text-charcoal block mb-1">SKU <span class="text-red-700">*</span></label>
+              <input type="text" value="${modalDraft.sku}" oninput="updateDraftField('sku', this.value)" class="w-full px-3 py-2 rounded-lg bg-cream-light border font-mono ${errMap['SKU'] ? 'border-red-400 bg-red-50/40' : 'border-cream-border'} focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+              ${errMap['SKU'] ? `<p class="text-[11px] text-red-700 font-semibold mt-1">${errMap['SKU']}</p>` : ''}
+            </div>
+            <div>
+              <label class="font-bold text-charcoal block mb-1">Category</label>
+              <select onchange="updateDraftField('category', this.value)" class="w-full pl-3 pr-8 py-2 rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                ${['Outerwear', 'Shirts', 'Trousers', 'Knitwear', 'Footwear', 'Accessories'].map(c => `<option value="${c}" ${modalDraft.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-bold text-charcoal block mb-1">Audience</label>
+                <select onchange="updateDraftField('audience', this.value)" class="w-full pl-3 pr-8 py-2 rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                  ${['Men', 'Women', 'Unisex'].map(a => `<option value="${a}" ${modalDraft.audience === a ? 'selected' : ''}>${a}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-charcoal block mb-1">Base Price (EGP) <span class="text-red-700">*</span></label>
+                <input type="number" value="${modalDraft.price}" oninput="updateDraftField('price', this.value)" class="w-full px-3 py-2 rounded-lg bg-cream-light border tabular-nums ${errMap['Base Price'] ? 'border-red-400 bg-red-50/40' : 'border-cream-border'} focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+                ${errMap['Base Price'] ? `<p class="text-[11px] text-red-700 font-semibold mt-1">${errMap['Base Price']}</p>` : ''}
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="font-bold text-charcoal block mb-1">Product Description</label>
+              <textarea rows="2" oninput="updateDraftField('description', this.value)" class="w-full px-3 py-2 rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">${modalDraft.description}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION B — VARIANTS -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-cream-border pb-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">B. Product Variants (Individual Combinations)</h3>
+              <p class="text-[11px] text-charcoal-muted">Edit size, color, and variant-specific SKUs without affecting shared product attributes.</p>
+            </div>
+            <button type="button" onclick="addDraftVariant()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-plum-tint text-plum text-[11px] font-bold hover:bg-plum hover:text-white transition cursor-pointer">
+              <span class="material-symbols-outlined text-[14px]">add</span>
+              <span>Add Variant</span>
+            </button>
+          </div>
+          <div class="space-y-2">
+            ${modalDraft.variantList.map((v, idx) => `
+              <div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-lg bg-cream-light border border-cream-border text-xs">
+                <div class="col-span-3">
+                  <input type="text" value="${v.size}" oninput="updateDraftVariant(${idx}, 'size', this.value)" placeholder="Size" class="w-full px-2.5 py-1.5 rounded-md bg-white border border-cream-border text-xs focus:border-plum outline-none" />
+                </div>
+                <div class="col-span-4">
+                  <input type="text" value="${v.color}" oninput="updateDraftVariant(${idx}, 'color', this.value)" placeholder="Color" class="w-full px-2.5 py-1.5 rounded-md bg-white border border-cream-border text-xs focus:border-plum outline-none" />
+                </div>
+                <div class="col-span-4">
+                  <input type="text" value="${v.sku}" oninput="updateDraftVariant(${idx}, 'sku', this.value)" placeholder="Variant SKU" class="w-full px-2.5 py-1.5 rounded-md bg-white border border-cream-border font-mono text-[11px] focus:border-plum outline-none" />
+                </div>
+                <div class="col-span-1 text-right">
+                  <button type="button" onclick="removeDraftVariant(${idx})" class="p-1 text-charcoal-muted hover:text-red-700 cursor-pointer" title="Remove variant">
+                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- SECTION C — PRODUCT IMAGES -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-border pb-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">C. Product Images (Associated by SKU: ${modalDraft.sku || 'Unassigned'})</h3>
+              <p class="text-[11px] text-charcoal-muted">Select primary catalog image, replace, or add JPG, PNG, or WebP images.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="simulateModalImageUpload('success')" class="px-2.5 py-1 rounded-md bg-plum text-white text-[11px] font-bold cursor-pointer">+ Add Image</button>
+              <button type="button" onclick="simulateModalImageUpload('uploading')" class="px-2 py-1 rounded-md bg-cream-light border border-cream-border text-[10px] font-semibold text-charcoal-muted cursor-pointer">Uploading</button>
+              <button type="button" onclick="simulateModalImageUpload('unsupported')" class="px-2 py-1 rounded-md bg-cream-light border border-cream-border text-[10px] font-semibold text-charcoal-muted cursor-pointer">Unsupported</button>
+              <button type="button" onclick="simulateModalImageUpload('duplicate')" class="px-2 py-1 rounded-md bg-cream-light border border-cream-border text-[10px] font-semibold text-charcoal-muted cursor-pointer">Duplicate</button>
+              <button type="button" onclick="simulateModalImageUpload('failed')" class="px-2 py-1 rounded-md bg-cream-light border border-cream-border text-[10px] font-semibold text-charcoal-muted cursor-pointer">Failed</button>
+            </div>
+          </div>
+          ${imgStatusAlert}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${modalDraft.images.map(img => `
+              <div class="p-3 rounded-xl border ${img.primary ? 'border-plum bg-plum-tint/30' : 'border-cream-border bg-white'} flex items-center gap-3">
+                <img src="${img.src}" alt="${img.filename}" class="w-16 h-16 rounded-lg object-cover border border-cream-border shrink-0 bg-cream" />
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-charcoal truncate">${img.filename}</span>
+                    ${img.primary ? '<span class="px-1.5 py-0.5 rounded bg-plum text-white text-[9px] font-bold uppercase shrink-0">Primary</span>' : ''}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    ${!img.primary ? `<button type="button" onclick="setPrimaryImage('${img.id}')" class="font-bold text-plum hover:underline cursor-pointer">Set Primary</button>` : ''}
+                    <button type="button" onclick="replaceDraftImage('${img.id}')" class="font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Replace</button>
+                    <button type="button" onclick="removeDraftImage('${img.id}')" class="font-semibold text-red-700 hover:underline cursor-pointer">Remove</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- SECTION D — BRANCH STOCK & PRICING -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-cream-border pb-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">D. Branch Stock &amp; Pricing</h3>
+              <p class="text-[11px] text-charcoal-muted">Branch-level stock entries linked to this parent product.</p>
+            </div>
+            <button type="button" onclick="addBranchEntry()" class="px-2.5 py-1 rounded-lg bg-cream-light border border-cream-border text-[11px] font-bold text-charcoal hover:bg-cream cursor-pointer">+ Add Branch Entry</button>
+          </div>
+          ${modalDraft.branchEntries.length === 0 ? `
+            <div class="p-3.5 rounded-xl bg-cream-light border border-dashed border-cream-muted text-xs text-charcoal-muted text-center">
+              No branch inventory entries in this imported row. Stock can be configured later in Product Editor.
+            </div>
+          ` : `
+            <div class="space-y-2">
+              ${modalDraft.branchEntries.map((b, idx) => `
+                <div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-lg bg-cream-light border border-cream-border text-xs">
+                  <div class="col-span-4">
+                    <select onchange="updateBranchEntry(${idx}, 'branch', this.value)" class="w-full pl-2.5 pr-7 py-1.5 rounded-md bg-white border border-cream-border text-xs focus:border-plum outline-none">
+                      ${['Cairo Nasr City', 'Tanta Downtown', 'Alexandria Sporting'].map(br => `<option value="${br}" ${b.branch === br ? 'selected' : ''}>${br}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="col-span-3">
+                    <input type="text" value="${b.variant}" oninput="updateBranchEntry(${idx}, 'variant', this.value)" class="w-full px-2.5 py-1.5 rounded-md bg-white border border-cream-border text-xs focus:border-plum outline-none" />
+                  </div>
+                  <div class="col-span-2">
+                    <input type="number" value="${b.stock}" oninput="updateBranchEntry(${idx}, 'stock', this.value)" class="w-full px-2 py-1.5 rounded-md bg-white border border-cream-border text-xs tabular-nums focus:border-plum outline-none" title="Stock qty" />
+                  </div>
+                  <div class="col-span-2">
+                    <input type="number" value="${b.price}" oninput="updateBranchEntry(${idx}, 'price', this.value)" class="w-full px-2 py-1.5 rounded-md bg-white border border-cream-border text-xs tabular-nums focus:border-plum outline-none" title="Branch price EGP" />
+                  </div>
+                  <div class="col-span-1 text-right">
+                    <button type="button" onclick="removeBranchEntry(${idx})" class="p-1 text-charcoal-muted hover:text-red-700 cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+
+        <!-- SECTION E — VALIDATION SUMMARY -->
+        <div id="modal-validation-summary">
+          ${buildValidationSummaryHtml(check)}
+        </div>
+      `;
+
+      renderEditModalValidationOnly();
+    }
+
+    applyPreset('initial_upload');
+  </script>
+
+
+</body></html>

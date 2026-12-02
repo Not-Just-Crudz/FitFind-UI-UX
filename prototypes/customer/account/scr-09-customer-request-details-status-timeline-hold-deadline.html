@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-container":"#9bf0d3","on-secondary":"#ffffff","tertiary":"#141b00","on-background":"#1d1c17","on-tertiary-container":"#8c9b5d","secondary-fixed-dim":"#82d7ba","surface-tint":"#78517b","surface":"#fef9f1","on-secondary-fixed-variant":"#00513f","surface-container-lowest":"#ffffff","outline":"#7e747d","on-surface-variant":"#4d444c","surface-container":"#f2ede5","error":"#ba1a1a","surface-container-highest":"#e7e2da","on-tertiary-fixed-variant":"#3f4c17","on-tertiary-fixed":"#171e00","surface-container-low":"#f8f3eb","tertiary-container":"#263100","inverse-surface":"#32302b","secondary-fixed":"#9ef3d5","secondary":"#006b54","on-surface":"#1d1c17","on-primary-fixed-variant":"#5e3962","on-secondary-fixed":"#002118","on-primary":"#ffffff","tertiary-fixed-dim":"#becd8b","background":"#fef9f1","on-error":"#ffffff","on-primary-container":"#b286b4","surface-variant":"#e7e2da","on-primary-fixed":"#2e0d34","primary-container":"#422047","surface-container-high":"#ece8e0","on-secondary-container":"#0a7058","surface-dim":"#ded9d2","primary-fixed":"#ffd5ff","inverse-on-surface":"#f5f0e8","outline-variant":"#d0c3cc","error-container":"#ffdad6","primary-fixed-dim":"#e6b7e8","tertiary-fixed":"#daeaa4","on-error-container":"#93000a","on-tertiary":"#ffffff","surface-bright":"#fef9f1","inverse-primary":"#e6b7e8","primary":"#2b0a31"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","gutter":"1rem","space-md":"1rem","margin":"1.5rem","space-xl":"2rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"body-lg":["Manrope"],"body-md":["Manrope"],"display-lg-mobile":["Manrope"],"headline-md":["Manrope"],"headline-sm":["Manrope"],"headline-lg":["Manrope"],"body-sm":["Manrope"],"label-sm":["Manrope"],"title-md":["Manrope"],"headline-lg-mobile":["Manrope"],"display-lg":["Manrope"],"label-md":["Manrope"],"label-lg":["Manrope"]},"fontSize":{"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"title-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(41,33,43,0.06)]"><div class="h-20 max-w-[1440px] mx-auto px-margin lg:px-space-xl flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><a class="font-headline-md text-headline-md tracking-tight font-bold text-primary flex items-center gap-space-xs" data-path="discover" href="#">FITFIND</a><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-primary font-bold after:scale-x-100"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs relative" data-path="discover" href="#">Discover</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs relative" data-path="categories" href="#">Categories</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs relative" data-path="stores" href="#">Stores</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs relative" data-path="how-it-works" href="#">How It Works</a></nav></div><div class="flex-1 max-w-md hidden md:block"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant pointer-events-none text-[20px]">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm rounded-lg pl-10 pr-space-md py-space-sm border border-outline-variant/30 focus:outline-none focus:border-primary transition-all duration-200" placeholder="Search designers, boutiques, cuts..." type="text"></div></div><div class="flex items-center gap-space-md"><a aria-label="Saved Bookmarks" class="p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" data-path="bookmarks" href="#"><span class="material-symbols-outlined text-[22px]">bookmark</span></a><a aria-label="Shopping Cart" class="relative p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" data-path="cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary"></span></a><a class="flex items-center gap-space-sm pl-space-xs py-space-xs pr-space-sm rounded-full hover:bg-surface-container transition-colors group" data-path="account-settings" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS"><span class="hidden sm:inline font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors font-semibold">Julian R.</span></a></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(1024px-20rem)]" data-stitch-vh="min-h-[calc(1024px-20rem)]===min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Top Navigation & Interactive Scenario Controller -->
+<section class="w-full bg-surface-container-low/70 py-space-sm border-b border-outline-variant/15">
+<div class="max-w-[1440px] mx-auto px-margin lg:px-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm flex-wrap">
+<a class="inline-flex items-center gap-1 text-primary font-semibold hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          Reservations &amp; Orders
+        </a>
+<span class="text-outline-variant">/</span>
+<span class="hover:text-on-surface cursor-pointer">Home</span>
+<span class="text-outline-variant">/</span>
+<span class="hover:text-on-surface cursor-pointer">My Account</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold" id="breadcrumb-current-ref">#RES-8924</span>
+</div>
+<!-- Prototype Interactive Switcher -->
+<div class="flex items-center gap-space-xs bg-surface-container rounded-lg p-1 overflow-x-auto max-w-full">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider px-2 whitespace-nowrap hidden xl:inline">Simulate:</span>
+<button class="scenario-btn px- space-sm py-1 rounded font-label-sm text-label-sm whitespace-nowrap transition-all duration-200 bg-primary text-on-primary font-semibold shadow-sm" id="btn-scenario-a" onclick="setScenario(&#39;A&#39;)">
+          State A: Hold Active
+        </button>
+<button class="scenario-btn px-space-sm py-1 rounded font-label-sm text-label-sm whitespace-nowrap transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest" id="btn-scenario-b" onclick="setScenario(&#39;B&#39;)">
+          State B: Pending Review
+        </button>
+<button class="scenario-btn px-space-sm py-1 rounded font-label-sm text-label-sm whitespace-nowrap transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest" id="btn-scenario-c" onclick="setScenario(&#39;C&#39;)">
+          State C: Hold Expired
+        </button>
+<button class="scenario-btn px-space-sm py-1 rounded font-label-sm text-label-sm whitespace-nowrap transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest" id="btn-scenario-d" onclick="setScenario(&#39;D&#39;)">
+          State D: Courier Delivery
+        </button>
+</div>
+</div>
+</section>
+<!-- Core Content Area: Asymmetric 2-Column Desktop Grid -->
+<div class="max-w-[1440px] mx-auto px-margin lg:px-space-xl py-space-xl w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT / MAIN COLUMN (approx 65% - 8 cols on desktop) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- 1. Request Identity & Atelier Overview Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider" id="badge-request-type">
+<span class="material-symbols-outlined text-[16px]">checkroom</span>
+              In-Store Try-On Reservation
+            </span>
+<!-- Status Pill Badge -->
+<span class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold tracking-tight shadow-sm" id="badge-status-pill">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span id="badge-status-text">Hold Confirmed — Garments Prepared</span>
+</span>
+</div>
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight" id="text-request-title">
+              Request Reference #RES-8924
+            </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="text-request-submitted">
+              Submitted on Today, Oct 24, 2024 at 1:45 PM via FitFind Atelier Concierge
+            </p>
+</div>
+<!-- Atelier Partnership Lockup -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mt-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-display-lg text-headline-sm font-bold shadow-inner">
+                N
+              </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Northline Studio</h2>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[10px] font-bold uppercase tracking-wider">
+                    Verified Atelier
+                  </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tanta Flagship Atelier &amp; Cut Workshop</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+<span>Resident Tailor: <strong class="text-on-surface font-semibold">Master Karim</strong></span>
+</div>
+</div>
+</div>
+<!-- 2. Reservation Hold / Delivery Dispatch Card -->
+<!-- In-Store Reservation Hold Deadline Box -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md" id="container-hold-deadline">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center" id="hold-icon-bg">
+<span class="material-symbols-outlined text-[24px]" id="hold-icon">timer</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-bold text-on-surface" id="hold-headline">
+                  Complimentary 2-Hour Fitting Hold Active
+                </h3>
+<p class="font-label-lg text-label-lg font-bold text-secondary" id="hold-deadline-time">
+                  Deadline: Today, Oct 24, 2024 at 6:00 PM <span class="font-body-sm font-normal text-on-surface-variant">(1 hr 25 mins remaining)</span>
+</p>
+</div>
+</div>
+<div class="hidden sm:inline-flex items-center gap-1 px-space-sm py-1 rounded bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm font-semibold" id="hold-tag">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+              Fitting Suite 2
+            </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="hold-description">
+            Northline Studio has steam-ironed and staged your items on wooden hangers in <strong class="text-on-surface font-semibold">Private Fitting Suite 2</strong> at the Tanta Flagship Atelier. Please arrive before 6:00 PM to inspect and try on your garments. If you cannot visit within this 2-hour complimentary window, the hold will automatically release back to boutique floor inventory with zero cancellation fee.
+          </p>
+<div class="flex items-center gap-space-xs bg-surface-container p-space-sm rounded-lg text-on-surface font-body-sm text-body-sm" id="hold-notice-pill">
+<span class="material-symbols-outlined text-secondary text-[20px]">info</span>
+<span>Please present your name or Reference <strong class="text-primary font-semibold">#RES-8924</strong> at the atelier reception upon arrival.</span>
+</div>
+</div>
+<!-- Alternate Container for Delivery (Hidden by default, shown in State D) -->
+<div class="hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex-col gap-space-md" id="container-delivery-summary">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-bold text-on-surface">
+                Delivery Address &amp; Courier Dispatch Summary
+              </h3>
+<p class="font-label-lg text-label-lg text-secondary font-semibold">
+                Estimated Delivery: Tomorrow between 11:00 AM – 2:00 PM
+              </p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Destination</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Apartment 4B, 18 Shagaret El-Dorr St.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zamalek, Cairo · Landmark: Near Italian Embassy</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Courier Spec</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Northline Studio Direct Eco-Courier</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hand-pressed in Reusable Linen Garment Bag #042</p>
+</div>
+</div>
+</div>
+<!-- 3. Chronological Status Timeline -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col gap-0.5">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface" id="timeline-heading">
+              Request History &amp; Progress Timeline
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="timeline-subheading">
+              Real-time updates directly from Northline Studio’s atelier POS and concierge team.
+            </p>
+</div>
+<!-- Dynamic Timeline Container -->
+<div class="relative flex flex-col gap-space-lg pl-3 sm:pl-4" id="timeline-container">
+<!-- Continuous line behind steps -->
+<div class="absolute left-[19px] sm:left-[23px] top-3 bottom-3 w-0.5 bg-surface-container-highest"></div>
+<!-- Step 1 -->
+<div class="relative flex items-start gap-space-md" id="tl-step-1">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex flex-wrap items-baseline justify-between gap-x-2">
+<h4 class="font-title-md text-title-md font-bold text-on-surface" id="tl-title-1">Request Submitted by Customer</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="tl-time-1">Oct 24, 2024 · 1:45 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="tl-desc-1">
+                  In-store try-on hold request submitted for 2 garments at Tanta Flagship Atelier.
+                </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex items-start gap-space-md" id="tl-step-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0" id="tl-icon-container-2">
+<span class="material-symbols-outlined text-[18px]" id="tl-icon-2">check</span>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex flex-wrap items-baseline justify-between gap-x-2">
+<h4 class="font-title-md text-title-md font-bold text-on-surface" id="tl-title-2">Boutique Review &amp; Garment Isolation</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="tl-time-2">Oct 24, 2024 · 2:00 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="tl-desc-2">
+                  Stock verified in physical inventory. Master Karim physically isolated items from boutique floor.
+                </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex items-start gap-space-md" id="tl-step-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0 ring-4 ring-secondary-container/40" id="tl-icon-container-3">
+<span class="material-symbols-outlined text-[18px]" id="tl-icon-3">inventory</span>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex flex-wrap items-baseline justify-between gap-x-2">
+<div class="flex items-center gap-2">
+<h4 class="font-title-md text-title-md font-bold text-on-surface" id="tl-title-3">Hold Confirmed — Garments Prepared in Suite</h4>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold" id="tl-badge-3">Current</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-semibold" id="tl-time-3">Oct 24, 2024 · 2:15 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="tl-desc-3">
+                  Garments steamed, tagged, and hung in Fitting Suite 2. 2-Hour hold window initiated until 6:00 PM.
+                </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative flex items-start gap-space-md" id="tl-step-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-semibold z-10 flex-shrink-0" id="tl-icon-container-4">
+<span class="material-symbols-outlined text-[18px]" id="tl-icon-4">person_pin_circle</span>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex flex-wrap items-baseline justify-between gap-x-2">
+<h4 class="font-title-md text-title-md font-semibold text-on-surface-variant" id="tl-title-4">Customer Check-in &amp; Tailor Fitting</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="tl-time-4">Expected by 6:00 PM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="tl-desc-4">
+                  Customer arrives at boutique, provides reference #RES-8924, and tries on garments with master tailor guidance.
+                </p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative flex items-start gap-space-md" id="tl-step-5">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-semibold z-10 flex-shrink-0" id="tl-icon-container-5">
+<span class="material-symbols-outlined text-[18px]" id="tl-icon-5">verified</span>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex flex-wrap items-baseline justify-between gap-x-2">
+<h4 class="font-title-md text-title-md font-semibold text-on-surface-variant" id="tl-title-5">Completed (Counter Purchase or Safe Release)</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="tl-time-5">Pending trial</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="tl-desc-5">
+                  Payment upon in-person trial, or complimentary return of unpurchased items to rack with zero penalty.
+                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Requested Garments Breakdown -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Reserved Garments (2 Items)</h3>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Northline Studio Autumn Edit</span>
+</div>
+<div class="flex flex-col divide-y divide-surface-container-highest/60">
+<!-- Item 1: Classic Relaxed Linen Shirt -->
+<div class="py-space-md first:pt-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-20 h-24 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="Close up photograph of a beige classic relaxed men&#39;s linen button-up shirt neatly hung on a walnut wooden hanger against a neutral textured sandstone atelier wall with soft diffused warm light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK1ArNKpPPIvQb7rIu3TXqw46DH1HQyPBB6mNX7llFYGaJV3RvlYhKpDW8m1Pj9joozN66XoTp77GucOCDbW4jOjQEwG7CED7RVRPxZQ2IzpQIhLl4YXEVrM2UAffIWjeiFf3Nz4XZka9vA2VajV6d7oIBJ-9wBrBHT3bgIAypb5K2oOVEm3Q55I9umm2jeh0h1MmbkEs8WdPduFHXbO0t_93c9H_72oq-c_d0pOw">
+<span class="absolute bottom-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded text-[10px] font-bold text-primary">EU L</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Northline Studio · 100% Normandy Flax</span>
+<h4 class="font-title-md text-title-md font-bold text-on-surface">Classic Relaxed Linen Shirt</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Color: Beige · Size: EU L (Relaxed Fit) · Qty: 1</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold" id="item-1-status">On Hanger · Staged in Fitting Suite 2</span>
+</div>
+</div>
+</div>
+<div class="text-right sm:self-center flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">EGP 950</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pay upon trial</span>
+</div>
+</div>
+<!-- Item 2: Pleated Casual Trousers -->
+<div class="py-space-md last:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-20 h-24 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="High-angle menswear photograph of expertly folded camel taupe pleated wool blend trousers resting on a rustic wooden tailor table with soft ambient studio lighting and dark horn buttons." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2mUz5ZYxEhsaAStYoSot3iKESQK3LRhE-pCgbyoVbZeWitydQpm1CS2jRLa3GNSD4TMhPWf2bPTWLhAkJfBffgn6dPVj8UmqQESYh2kljciDU5yfMnma7br6OPt95NUo_n8l9G7RQxeeLEtFs4D7S_SiKcNmSA-9M52VnF7E_ddBN4KcPn0VlcR_o9srzj-1Fr0gUNGuDidQ1R1xyrEQyFpQXpqbrFj0ViUSA4fY">
+<span class="absolute bottom-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded text-[10px] font-bold text-primary">32</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Northline Studio · Tailored Wool Blend</span>
+<h4 class="font-title-md text-title-md font-bold text-on-surface">Pleated Casual Trousers</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Color: Camel Taupe · Size: 32 (Regular) · Qty: 1</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold" id="item-2-status">On Hanger · Staged in Fitting Suite 2</span>
+</div>
+</div>
+</div>
+<div class="text-right sm:self-center flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">EGP 1,450</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pay upon trial</span>
+</div>
+</div>
+</div>
+<!-- Total Hold Valuation Summary Banner -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm mt-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">shield</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Zero Deposit Charged</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">· Pay only if you decide to buy at boutique counter</span>
+</div>
+<div class="flex items-baseline gap-space-xs sm:self-auto self-end">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Total Hold Valuation:</span>
+<span class="font-title-md text-title-md font-bold text-primary">EGP 2,400</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT / SECONDARY COLUMN (approx 35% - 4 cols on desktop) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- 1. Atelier / Branch Location Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md font-bold text-on-surface">Atelier Destination</h3>
+<span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Open Now
+            </span>
+</div>
+<!-- Stylized Mini-Map / Location Display -->
+<div class="w-full h-36 bg-surface-container rounded-lg relative overflow-hidden flex items-end p-space-sm shadow-inner" data-location="Tanta, Gharbia Governorate, Egypt" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida-public/AB6AXuDtblJ2d4-yy7_jbDqNY0lrloFmUWeI5DMMWRO8EJZVnLP87yRrHsX-Qk9NKJNgL-XHUP-SGqTaDz4hcoq1-jjX8KXD6a3N2oOXDLfxGFfoc_q9MmEF8TRBmo7WdDoHEddNR74dviREC1U-Jryew6aziwiRAecRxokNBqPb9DhrOSQPijxiByoF6uiTFVccX6SFQQ0YeA3LtSUVnpZ_eUrgXh0EnxZE4wNKh_72-lg&#39;)">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+<div class="relative z-10 text-on-primary">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed">Atelier Flagship</p>
+<p class="font-title-md text-title-md font-bold">Northline Studio Tanta</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs text-body-sm font-body-sm">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] flex-shrink-0 mt-0.5">location_on</span>
+<span>Al Geish St., Second Section, Tanta, Gharbia Governorate</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] flex-shrink-0">schedule</span>
+<span>Today’s Hours: <strong class="text-on-surface font-semibold">10:00 AM – 10:00 PM</strong></span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] flex-shrink-0">call</span>
+<span>Direct Atelier Desk: <strong class="text-on-surface font-semibold">+20 40 338 9120</strong></span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] flex-shrink-0">content_cut</span>
+<span>Resident Master Tailor: <strong class="text-on-surface font-semibold">Karim El-Masry</strong></span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="w-full py-space-xs px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+              Directions
+            </button>
+<button class="w-full py-space-xs px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">call</span>
+              Call Atelier
+            </button>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg text-[12px] font-body-sm text-on-surface-variant leading-snug">
+            Present your QR or reference code <strong class="text-primary font-semibold">#RES-8924</strong> to the boutique concierge upon arrival.
+          </div>
+</div>
+<!-- 2. Quick Action Toolbar & Digital Pass -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<h3 class="font-title-md text-title-md font-bold text-on-surface">Concierge Actions</h3>
+<div class="flex flex-col gap-space-sm">
+<button class="w-full py-space-sm px-space-md rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-xs shadow-sm transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+              Display Fitting Pass / QR
+            </button>
+<button class="w-full py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+              Add to Calendar
+            </button>
+</div>
+<div class="pt-space-xs text-center">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors underline underline-offset-4" href="#">
+              Need to reschedule or update fitting plans?
+            </a>
+</div>
+</div>
+<!-- 3. FitFind Fitting Pledge & Protection Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+<h3 class="font-label-lg text-label-lg font-bold text-on-surface uppercase tracking-wider">
+              FitFind In-Store Guarantees
+            </h3>
+</div>
+<ul class="flex flex-col gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0 mt-0.5">check_circle</span>
+<span><strong class="text-on-surface font-semibold">100% Zero Upfront Charge:</strong> You only pay if you decide to purchase after trying the garments on in private suite.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0 mt-0.5">check_circle</span>
+<span><strong class="text-on-surface font-semibold">Complimentary Tailor Pinning:</strong> Resident master tailor will assess posture, sleeve length, and trouser break free of charge.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0 mt-0.5">check_circle</span>
+<span><strong class="text-on-surface font-semibold">No-Penalty Release:</strong> If your schedule changes, the hold quietly releases at the deadline without mark against your account.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function setScenario(type) {
+    // Reset active button states
+    ['a', 'b', 'c', 'd'].forEach(key => {
+      const btn = document.getElementById('btn-scenario-' + key);
+      btn.className = 'scenario-btn px-space-sm py-1 rounded font-label-sm text-label-sm whitespace-nowrap transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest';
+    });
+
+    const activeBtn = document.getElementById('btn-scenario-' + type.toLowerCase());
+    activeBtn.className = 'scenario-btn px-space-sm py-1 rounded font-label-sm text-label-sm whitespace-nowrap transition-all duration-200 bg-primary text-on-primary font-semibold shadow-sm';
+
+    // DOM references
+    const breadcrumbRef = document.getElementById('breadcrumb-current-ref');
+    const badgeReqType = document.getElementById('badge-request-type');
+    const badgeStatusPill = document.getElementById('badge-status-pill');
+    const badgeStatusText = document.getElementById('badge-status-text');
+    const title = document.getElementById('text-request-title');
+    const submitted = document.getElementById('text-request-submitted');
+    const holdCard = document.getElementById('container-hold-deadline');
+    const deliveryCard = document.getElementById('container-delivery-summary');
+    const holdHeadline = document.getElementById('hold-headline');
+    const holdDeadlineTime = document.getElementById('hold-deadline-time');
+    const holdDesc = document.getElementById('hold-description');
+    const holdTag = document.getElementById('hold-tag');
+    const holdNoticePill = document.getElementById('hold-notice-pill');
+    const holdIcon = document.getElementById('hold-icon');
+    const holdIconBg = document.getElementById('hold-icon-bg');
+
+    const item1Status = document.getElementById('item-1-status');
+    const item2Status = document.getElementById('item-2-status');
+
+    // Timeline elements
+    const tlHeading = document.getElementById('timeline-heading');
+    const tlSubheading = document.getElementById('timeline-subheading');
+    const tlTitle1 = document.getElementById('tl-title-1');
+    const tlDesc1 = document.getElementById('tl-desc-1');
+    const tlTime1 = document.getElementById('tl-time-1');
+
+    const tlTitle2 = document.getElementById('tl-title-2');
+    const tlDesc2 = document.getElementById('tl-desc-2');
+    const tlTime2 = document.getElementById('tl-time-2');
+    const tlIconContainer2 = document.getElementById('tl-icon-container-2');
+    const tlIcon2 = document.getElementById('tl-icon-2');
+
+    const tlTitle3 = document.getElementById('tl-title-3');
+    const tlDesc3 = document.getElementById('tl-desc-3');
+    const tlTime3 = document.getElementById('tl-time-3');
+    const tlBadge3 = document.getElementById('tl-badge-3');
+    const tlIconContainer3 = document.getElementById('tl-icon-container-3');
+    const tlIcon3 = document.getElementById('tl-icon-3');
+
+    const tlTitle4 = document.getElementById('tl-title-4');
+    const tlDesc4 = document.getElementById('tl-desc-4');
+    const tlTime4 = document.getElementById('tl-time-4');
+
+    const tlTitle5 = document.getElementById('tl-title-5');
+    const tlDesc5 = document.getElementById('tl-desc-5');
+
+    // Default In-Store Setup
+    holdCard.classList.remove('hidden');
+    deliveryCard.classList.add('hidden');
+    deliveryCard.classList.remove('flex');
+    badgeReqType.innerHTML = '<span class="material-symbols-outlined text-[16px]">checkroom</span> In-Store Try-On Reservation';
+    breadcrumbRef.innerText = '#RES-8924';
+    title.innerText = 'Request Reference #RES-8924';
+    submitted.innerText = 'Submitted on Today, Oct 24, 2024 at 1:45 PM via FitFind Atelier Concierge';
+    tlHeading.innerText = 'Request History & Progress Timeline';
+    tlSubheading.innerText = "Real-time updates directly from Northline Studio’s atelier POS and concierge team.";
+
+    item1Status.innerText = 'On Hanger · Staged in Fitting Suite 2';
+    item2Status.innerText = 'On Hanger · Staged in Fitting Suite 2';
+
+    if (type === 'A') {
+      // Confirmed Hold
+      badgeStatusPill.className = 'inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold tracking-tight shadow-sm';
+      badgeStatusText.innerText = 'Hold Confirmed — Garments Prepared';
+
+      holdIconBg.className = 'w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center';
+      holdIcon.innerText = 'timer';
+      holdHeadline.innerText = 'Complimentary 2-Hour Fitting Hold Active';
+      holdDeadlineTime.innerHTML = 'Deadline: Today, Oct 24, 2024 at 6:00 PM <span class="font-body-sm font-normal text-on-surface-variant">(1 hr 25 mins remaining)</span>';
+      holdDesc.innerHTML = 'Northline Studio has steam-ironed and staged your items on wooden hangers in <strong class="text-on-surface font-semibold">Private Fitting Suite 2</strong> at the Tanta Flagship Atelier. Please arrive before 6:00 PM to inspect and try on your garments. If you cannot visit within this 2-hour complimentary window, the hold will automatically release back to boutique floor inventory with zero cancellation fee.';
+      holdTag.classList.remove('hidden');
+      holdNoticePill.classList.remove('hidden');
+
+      // Timeline
+      tlTitle2.innerText = 'Boutique Review & Garment Isolation';
+      tlTime2.innerText = 'Oct 24, 2024 · 2:00 PM';
+      tlDesc2.innerText = 'Stock verified in physical inventory. Master Karim physically isolated items from boutique floor.';
+      tlIconContainer2.className = 'w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0';
+      tlIcon2.innerText = 'check';
+
+      tlTitle3.innerText = 'Hold Confirmed — Garments Prepared in Suite';
+      tlTime3.innerText = 'Oct 24, 2024 · 2:15 PM';
+      tlDesc3.innerText = 'Garments steamed, tagged, and hung in Fitting Suite 2. 2-Hour hold window initiated until 6:00 PM.';
+      tlBadge3.classList.remove('hidden');
+      tlIconContainer3.className = 'w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0 ring-4 ring-secondary-container/40';
+      tlIcon3.innerText = 'inventory';
+
+      tlTitle4.innerText = 'Customer Check-in & Tailor Fitting';
+      tlTime4.innerText = 'Expected by 6:00 PM';
+      tlDesc4.innerText = 'Customer arrives at boutique, provides reference #RES-8924, and tries on garments with master tailor guidance.';
+
+      tlTitle5.innerText = 'Completed (Counter Purchase or Safe Release)';
+      tlDesc5.innerText = 'Payment upon in-person trial, or complimentary return of unpurchased items to rack with zero penalty.';
+
+    } else if (type === 'B') {
+      // Pending Review
+      badgeStatusPill.className = 'inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-bold tracking-tight shadow-sm';
+      badgeStatusText.innerText = 'Awaiting Atelier Review — Pending Floor Isolation';
+
+      holdIconBg.className = 'w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center';
+      holdIcon.innerText = 'hourglass_top';
+      holdHeadline.innerText = 'Pending Store Review & Floor Stock Check';
+      holdDeadlineTime.innerHTML = 'Deadline: <span class="font-body-sm font-normal text-on-surface-variant">Hold window will activate once items are confirmed on rack.</span>';
+      holdDesc.innerHTML = 'Master Karim and the Northline Studio staff are currently verifying physical stock and sizing in the atelier archive. As soon as the garments are secured in the fitting suite, your 2-hour hold countdown will begin.';
+      holdTag.classList.add('hidden');
+      holdNoticePill.classList.add('hidden');
+
+      item1Status.innerText = 'Checking Rack Stock';
+      item2Status.innerText = 'Checking Rack Stock';
+
+      // Timeline: Stage 2 active
+      tlTitle2.innerText = 'Boutique Review & Garment Isolation (In Progress)';
+      tlTime2.innerText = 'Expected in 10-15 mins';
+      tlDesc2.innerText = 'Tailor checking availability of EU L and Size 32 in physical showroom.';
+      tlIconContainer2.className = 'w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0 ring-4 ring-secondary-container/40';
+      tlIcon2.innerText = 'search';
+
+      tlTitle3.innerText = 'Hold Confirmation';
+      tlTime3.innerText = 'Pending Step 2';
+      tlDesc3.innerText = 'Steaming and staging in private suite.';
+      tlBadge3.classList.add('hidden');
+      tlIconContainer3.className = 'w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-semibold z-10 flex-shrink-0';
+      tlIcon3.innerText = 'pending';
+
+    } else if (type === 'C') {
+      // Hold Expired
+      badgeStatusPill.className = 'inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-bold tracking-tight shadow-sm';
+      badgeStatusText.innerText = 'Reservation Expired — Garments Released';
+
+      holdIconBg.className = 'w-10 h-10 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center';
+      holdIcon.innerText = 'event_busy';
+      holdHeadline.innerText = 'Hold Expired at 6:00 PM';
+      holdDeadlineTime.innerHTML = '<span class="text-error font-body-sm font-semibold">Fitting hold ended automatically with zero penalty or fees.</span>';
+      holdDesc.innerHTML = 'The 2-hour complimentary hold window has concluded. Both items have been safely returned to the boutique floor racks. You are welcome to submit a fresh hold request or drop into the Tanta Flagship Atelier anytime.';
+      holdTag.classList.add('hidden');
+      holdNoticePill.classList.add('hidden');
+
+      item1Status.innerText = 'Released to Boutique Floor';
+      item2Status.innerText = 'Released to Boutique Floor';
+
+      // Timeline
+      tlBadge3.classList.add('hidden');
+      tlTitle3.innerText = 'Hold Window Concluded';
+      tlTime3.innerText = 'Oct 24, 2024 · 6:00 PM';
+      tlDesc3.innerText = 'Fitting hold expired automatically. Items safely returned to rack.';
+      tlIconContainer3.className = 'w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-semibold z-10 flex-shrink-0';
+      tlIcon3.innerText = 'close';
+
+      tlTitle4.innerText = 'Atelier Restock';
+      tlTime4.innerText = 'Oct 24, 2024 · 6:05 PM';
+      tlDesc4.innerText = 'Garments re-entered into physical inventory.';
+
+      tlTitle5.innerText = 'Case Closed (Zero Penalty)';
+      tlDesc5.innerText = 'No fees charged. FitFind guarantee active.';
+
+    } else if (type === 'D') {
+      // Delivery Order State
+      breadcrumbRef.innerText = '#DEL-4109';
+      badgeReqType.innerHTML = '<span class="material-symbols-outlined text-[16px]">local_shipping</span> Direct Boutique Courier Delivery';
+      badgeStatusPill.className = 'inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold tracking-tight shadow-sm';
+      badgeStatusText.innerText = 'In Transit — Out for Courier Delivery';
+      title.innerText = 'Delivery Order #DEL-4109';
+      submitted.innerText = 'Ordered on Yesterday, Oct 23, 2024 at 4:30 PM · Paid via Card ending 8192';
+
+      holdCard.classList.add('hidden');
+      deliveryCard.classList.remove('hidden');
+      deliveryCard.classList.add('flex');
+
+      item1Status.innerText = 'Folded in Protective Garment Pouch';
+      item2Status.innerText = 'Hand-Pressed & Bagged';
+
+      // Delivery Timeline
+      tlHeading.innerText = 'Courier Dispatch Tracking';
+      tlSubheading.innerText = 'Hand-carried by Northline Studio’s private regional courier.';
+
+      tlTitle1.innerText = 'Order Placed & Verified';
+      tlTime1.innerText = 'Oct 23, 2024 · 4:30 PM';
+      tlDesc1.innerText = 'Order received and charged. Tailor cut slips printed.';
+
+      tlTitle2.innerText = 'Boutique Hand-Press & Linen Packaging';
+      tlTime2.innerText = 'Oct 24, 2024 · 9:15 AM';
+      tlDesc2.innerText = 'Garments inspected, steamed, and packed into reusable bag #042.';
+      tlIconContainer2.className = 'w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0';
+      tlIcon2.innerText = 'check';
+
+      tlTitle3.innerText = 'Dispatched to Regional Courier';
+      tlTime3.innerText = 'Oct 24, 2024 · 1:30 PM';
+      tlDesc3.innerText = 'Courier pickup completed at Tanta Atelier. En route to Cairo distribution hub.';
+      tlBadge3.classList.remove('hidden');
+      tlBadge3.innerText = 'Active Transit';
+      tlIconContainer3.className = 'w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-semibold z-10 shadow-sm flex-shrink-0 ring-4 ring-secondary-container/40';
+      tlIcon3.innerText = 'local_shipping';
+
+      tlTitle4.innerText = 'Out for Final Delivery';
+      tlTime4.innerText = 'Expected Tomorrow, 11:00 AM';
+      tlDesc4.innerText = 'Courier will call on +20 100 234 5678 upon arrival at Zamalek address.';
+
+      tlTitle5.innerText = 'Delivery & Fit Guarantee Confirmation';
+      tlDesc5.innerText = 'Enjoy 7-day complimentary home returns or free in-atelier alterations.';
+    }
+  }
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(41,33,43,0.03)] mt-space-xl"><div class="max-w-[1440px] mx-auto px-margin lg:px-space-xl py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-space-xl mb-space-xl"><div class="lg:col-span-2 space-y-space-md"><div class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">FITFIND</div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">A curated menswear aggregation and fit-intelligence marketplace bridging established heritage houses and forward-thinking independent boutiques.</p><div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-secondary inline-block"></span> Multi-Retailer Fit Synchronization Active</div></div><div class="space-y-space-sm"><h4 class="font-label-lg text-label-lg font-semibold text-on-surface uppercase tracking-wider">Curation</h4><ul class="space-y-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="discover" href="#">Editorial Collections</a></li><li><a class="hover:text-primary transition-colors" data-path="categories" href="#">Archival Outerwear</a></li><li><a class="hover:text-primary transition-colors" data-path="categories" href="#">Bespoke Tailoring</a></li><li><a class="hover:text-primary transition-colors" data-path="stores" href="#">Partner Boutiques</a></li></ul></div><div class="space-y-space-sm"><h4 class="font-label-lg text-label-lg font-semibold text-on-surface uppercase tracking-wider">Service &amp; Fit</h4><ul class="space-y-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="how-it-works" href="#">Verified Fit Engine</a></li><li><a class="hover:text-primary transition-colors" data-path="how-it-works" href="#">Store Directory</a></li><li><a class="hover:text-primary transition-colors" data-path="cart" href="#">Unified Bag Policy</a></li><li><a class="hover:text-primary transition-colors" data-path="account-settings" href="#">Fit Profile Concierge</a></li></ul></div><div class="space-y-space-sm"><h4 class="font-label-lg text-label-lg font-semibold text-on-surface uppercase tracking-wider">Registry</h4><p class="font-body-sm text-body-sm text-on-surface-variant">Private weekly briefs on rare drops and fit-matched wardrobe edits.</p><div class="flex items-center gap-space-xs"><input class="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm rounded-lg px-space-sm py-space-xs border border-outline-variant/30 focus:outline-none focus:border-primary" placeholder="Your email" type="email"><button class="px-space-md py-space-xs bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors">Join</button></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm border-t border-outline-variant/20"><p>© 2025 FitFind Inc. Menswear marketplace &amp; fit engineering. All rights reserved.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" href="#">Store Partnerships</a></div></div></div></footer></body></html>

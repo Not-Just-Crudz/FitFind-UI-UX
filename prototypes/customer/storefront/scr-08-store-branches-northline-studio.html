@@ -1,0 +1,788 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>FitFind × Northline Studio</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface": "#fef9f1", "on-secondary": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed": "#daeaa4", "outline-variant": "#d0c3cc", "secondary-fixed": "#9ef3d5", "on-secondary-fixed": "#002118", "tertiary": "#141b00", "on-tertiary-container": "#8c9b5d", "inverse-primary": "#e6b7e8", "outline": "#7e747d", "inverse-surface": "#32302b", "on-tertiary": "#ffffff", "error": "#ba1a1a", "background": "#fef9f1", "on-tertiary-fixed-variant": "#3f4c17", "on-surface": "#1d1c17", "surface-container-low": "#f8f3eb", "on-secondary-fixed-variant": "#00513f", "surface-variant": "#e7e2da", "tertiary-fixed-dim": "#becd8b", "on-background": "#1d1c17", "surface-container-high": "#ece8e0", "primary-fixed-dim": "#e6b7e8", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#171e00", "on-primary-fixed": "#2e0d34", "secondary-fixed-dim": "#82d7ba", "on-surface-variant": "#4d444c", "inverse-on-surface": "#f5f0e8", "surface-container-highest": "#e7e2da", "primary-container": "#422047", "surface-dim": "#ded9d2", "secondary-container": "#9bf0d3", "surface-bright": "#fef9f1", "secondary": "#006b54", "error-container": "#ffdad6", "on-primary-fixed-variant": "#5e3962", "on-error-container": "#93000a", "on-secondary-container": "#0a7058", "on-primary-container": "#b286b4", "primary": "#2b0a31", "primary-fixed": "#ffd5ff", "surface-container": "#f2ede5", "surface-tint": "#78517b", "tertiary-container": "#263100", "on-error": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2rem", "margin": "1.5rem", "gutter": "1rem" }, "fontFamily": { "title-md": ["Manrope"], "headline-sm": ["Manrope"], "headline-md": ["Manrope"], "display-lg": ["Manrope"], "body-sm": ["Manrope"], "label-md": ["Manrope"], "headline-lg-mobile": ["Manrope"], "display-lg-mobile": ["Manrope"], "body-lg": ["Manrope"], "body-md": ["Manrope"], "label-sm": ["Manrope"], "headline-lg": ["Manrope"], "label-lg": ["Manrope"] }, "fontSize": { "title-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-baseline gap-space-xs" data-path="marketplace" href="#"><span class="font-headline-md text-headline-md text-primary tracking-tight font-bold">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Studio</span></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg"><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="marketplace" href="#">Marketplace</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="atelier-collections" href="#">Collections</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="independent-ateliers" href="#">Ateliers</a><a class="px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors rounded" data-path="editorial-lookbook" href="#">Lookbook</a></nav></div><div class="flex items-center gap-space-md flex-1 max-w-md justify-end"><div class="relative w-full max-w-xs hidden sm:block"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span><input class="w-full bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline pl-10 pr-4 py-2 rounded-lg border-0 shadow-[0_1px_4px_rgba(41,33,43,0.06)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search ateliers, garments, fits..." type="search"></div><div class="flex items-center gap-space-sm"><a aria-label="Shopping Cart" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors flex items-center justify-center" data-path="bag" href="#"><span class="material-symbols-outlined text-[24px]">shopping_bag</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] leading-none flex items-center justify-center font-bold">2</span></a><a aria-label="Account" class="p-1" data-path="user-profile" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Prototype Sandbox Control Bar -->
+<aside aria-label="Prototype state controls" class="w-full bg-surface-container-high py-space-sm px-margin shadow-sm">
+<div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">SCR-08 Prototype Sandbox</span>
+<span class="font-body-sm text-body-sm text-outline hidden sm:inline">|</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:inline">Northline Studio Physical Presence Directory</span>
+</div>
+<nav aria-label="Simulated UI States" class="flex flex-wrap items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-all duration-200 shadow-sm flex items-center gap-1" id="btn-state-default" onclick="setDirectoryState(&#39;default&#39;)">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+<span>Default (3 Boutiques)</span>
+</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label-sm text-label-sm transition-all duration-200" id="btn-state-cairo" onclick="setDirectoryState(&#39;cairo&#39;)">
+          Cairo &amp; Delta
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label-sm text-label-sm transition-all duration-200" id="btn-state-loading" onclick="setDirectoryState(&#39;loading&#39;)">
+          Simulate Loading
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label-sm text-label-sm transition-all duration-200" id="btn-state-error" onclick="setDirectoryState(&#39;error&#39;)">
+          Simulate Error
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label-sm text-label-sm transition-all duration-200" id="btn-state-empty" onclick="setDirectoryState(&#39;empty&#39;)">
+          Simulate Empty (0)
+        </button>
+</nav>
+</div>
+</aside>
+<!-- Editorial Boutique Header Canvas -->
+<header class="w-full bg-surface-container-low py-space-xl px-margin">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-lg">
+<!-- Breadcrumb Linkage back to Single Storefront Entity -->
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="tracking-wide">Return to Storefront (Northline Studio)</span>
+</a>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>FitFind Verified Atelier</span>
+</span>
+<span class="inline-flex items-center px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+            Tanta &amp; Cairo, Egypt
+          </span>
+</div>
+</div>
+<!-- Main Editorial Headline Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-end">
+<div class="lg:col-span-8 flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-display-lg text-title-md font-bold shadow-md">
+              N
+            </div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Atelier Monogram · Est. 2018</span>
+<p class="font-title-md text-title-md text-primary font-bold leading-tight">Northline Studio Physical Network</p>
+</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">
+            Our Boutiques &amp; Ateliers
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            Explore the physical workshop flagships and retail suites of Northline Studio. Experience dedicated fitting salons, in-person consultations with resident master tailors, and guaranteed in-store 2-hour try-on holds.
+          </p>
+</div>
+<div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-between gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Physical Footprint:</span>
+<span class="px-space-sm py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold" id="badge-location-count">
+              3 Physical Locations
+            </span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-lowest text-primary hover:bg-surface-variant transition-colors text-right shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px] text-secondary">inventory_2</span>
+<span class="font-label-sm text-label-sm font-medium">Looking for garment availability? Check stock on individual product pages.</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Core Body: 2-Column Balanced Architecture (7fr Directory / 5fr Cartography & Standards) -->
+<main class="w-full max-w-[1440px] mx-auto px-margin py-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT COLUMN (~7 Cols): Physical Boutique Directory Stack -->
+<section aria-labelledby="directory-heading" class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Filter and Search Bar -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm bg-surface-container-low p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[20px]">tune</span>
+<span class="font-title-md text-title-md text-primary font-bold" id="directory-heading">Active Boutiques</span>
+<span class="ml-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm" id="directory-counter-pill">3 of 3</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-medium shadow-sm transition-all" id="pill-filter-all" onclick="filterBoutiques(&#39;all&#39;)">All (3)</button>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium shadow-sm transition-all" id="pill-filter-delta" onclick="filterBoutiques(&#39;delta&#39;)">Gharbia &amp; Delta (1)</button>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium shadow-sm transition-all" id="pill-filter-cairo" onclick="filterBoutiques(&#39;cairo&#39;)">Cairo &amp; Alex (2)</button>
+</div>
+</div>
+<!-- SIMULATED ERROR CONTAINER (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center p-space-xl bg-surface-container-lowest rounded-xl shadow-sm text-center" id="view-error">
+<div class="w-14 h-14 rounded-full bg-error-container text-on-error-container flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[32px]">cloud_off</span>
+</div>
+<h2 class="font-title-md text-title-md text-primary font-bold">Unable to Synchronize Boutique Network</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-xs mb-space-md">
+            We encountered a temporary connection issue while reaching Northline Studio&#39;s live inventory and store dispatch system.
+          </p>
+<button class="px-space-lg py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-md" onclick="setDirectoryState(&#39;default&#39;)">
+            Retry Connection
+          </button>
+</div>
+<!-- SIMULATED EMPTY CONTAINER (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center p-space-xl bg-surface-container-lowest rounded-xl shadow-sm text-center" id="view-empty">
+<div class="w-14 h-14 rounded-full bg-surface-container-high text-outline flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[32px]">location_off</span>
+</div>
+<h2 class="font-title-md text-title-md text-primary font-bold">No Physical Boutiques Matched</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-xs mb-space-md">
+            There are currently no Northline Studio branches matching your filtered geographical query. Northline operates 3 primary ateliers across Egypt.
+          </p>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors" onclick="filterBoutiques(&#39;all&#39;)">
+            Reset Filters
+          </button>
+</div>
+<!-- SIMULATED SKELETON LOADER CONTAINER (Hidden by default) -->
+<div class="hidden flex-col gap-space-lg" id="view-loading">
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg animate-pulse shadow-sm flex flex-col gap-space-md">
+<div class="h-6 bg-surface-container-high rounded w-1/3"></div>
+<div class="h-4 bg-surface-container-high rounded w-2/3"></div>
+<div class="h-28 bg-surface-container-high rounded w-full"></div>
+<div class="h-10 bg-surface-container-high rounded w-1/2"></div>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg animate-pulse shadow-sm flex flex-col gap-space-md">
+<div class="h-6 bg-surface-container-high rounded w-1/4"></div>
+<div class="h-4 bg-surface-container-high rounded w-1/2"></div>
+<div class="h-28 bg-surface-container-high rounded w-full"></div>
+<div class="h-10 bg-surface-container-high rounded w-1/2"></div>
+</div>
+</div>
+<!-- DEFAULT INTERACTIVE DIRECTORY CONTAINER -->
+<div class="flex flex-col gap-space-lg" id="view-boutique-cards">
+<!-- BOUTIQUE 1: Tanta Flagship Atelier & Workshop -->
+<article class="boutique-item bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden" data-region="delta" id="card-tanta">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md mb-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[13px]">military_tech</span>
+                    Flagship Atelier &amp; Main Workshop
+                  </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Open Today · 10:00 – 22:00
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold mt-1">
+                  Tanta Flagship Atelier &amp; Workshop
+                </h3>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">pin_drop</span>
+                  Al Geish St., Second Section, Tanta, Gharbia Governorate, Egypt
+                </p>
+</div>
+<!-- Workshop Badge Indicator -->
+<div class="hidden sm:flex flex-col items-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Atelier Code</span>
+<span class="font-title-md text-title-md text-primary font-bold">NLS-TTA-01</span>
+</div>
+</div>
+<!-- Architectural Photography of Flagship -->
+<div class="w-full h-52 rounded-lg overflow-hidden relative mb-space-md shadow-inner bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Refined architectural interior photograph of a high-end bespoke menswear tailoring atelier and showroom in Tanta Egypt. Minimalist warm travertine walls, brass clothes rails with pristine tailored wool coats, mahogany cutting tables, measuring tools, soft ambient museum lighting, no people, clean symmetrical luxury fashion workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp-1eQusbMC34QsqaNYyqurPM7JqY4heBIuOmjkgrBHxk7lKa6yVSj2deFReIaQ5mwMfI5Tv1X6QBMTXddfLt5DelHILtELnKRkefM56zDZVXT0eNog-sLpjvvQSAG3M6Jbt9XigWnQQE6Naexpujfbk9BVnN7gUXu0twn2ZQd47buEwyoJQkZ4YlxqJi7gnhgNCjoZCn6J4PLzGXhlA_fTJ0REyiY1cZsRe-EWmU">
+<div class="absolute bottom-2 left-2 px-space-sm py-1 rounded bg-primary/90 backdrop-blur-md text-on-primary font-label-sm text-label-sm">
+                Central Bespoke Cutting Room &amp; Master Fitting Suite
+              </div>
+</div>
+<!-- Operational Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mb-space-md bg-surface-container-low p-space-md rounded-lg">
+<!-- Operating Hours -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                  Boutique &amp; Tailor Hours
+                </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li class="flex justify-between"><span>Mon – Thu:</span> <strong class="text-on-surface">10:00 – 22:00</strong></li>
+<li class="flex justify-between"><span>Friday:</span> <strong class="text-on-surface">13:30 – 22:00</strong></li>
+<li class="flex justify-between"><span>Sunday:</span> <span class="text-outline">Master Tailoring Studio Only</span></li>
+</ul>
+</div>
+<!-- Direct Lines -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">call</span>
+                  Direct Atelier Contact
+                </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Direct Line: <strong class="text-on-surface font-title-md">+20 40 338 9120</strong>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">chat</span>
+                  Concierge WhatsApp: Active for measurement consultation
+                </p>
+</div>
+</div>
+<!-- Atelier Services Matrix -->
+<div class="mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-space-xs font-semibold">Specialized Boutique Services</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs">
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">straighten</span>
+<span class="font-body-sm text-body-sm text-on-surface">Full Bespoke Tailoring &amp; Fitting Suite</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">hourglass_top</span>
+<span class="font-body-sm text-body-sm text-on-surface">2-Hour In-Store Try-On Holds</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">design_services</span>
+<span class="font-body-sm text-body-sm text-on-surface">On-Site Sleeve &amp; Trouser Cuff Pinning</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">person_pin_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Master Tailor Resident Consultations</span>
+</div>
+</div>
+</div>
+<!-- Boutique Action Links -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1.5" onclick="openDirectionsSheet(&#39;Tanta Flagship Atelier&#39;, &#39;Al Geish St., Second Section, Tanta, Egypt&#39;)">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+<span>Get Directions</span>
+</button>
+<a class="px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-md text-label-md transition-colors flex items-center gap-1.5" href="tel:+20403389120">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Call Atelier (+20 40 338 9120)</span>
+</a>
+<button class="px-space-sm py-2 rounded-lg text-primary hover:bg-surface-container-high font-label-md text-label-md transition-colors ml-auto flex items-center gap-1" onclick="highlightMarker(&#39;tanta&#39;)">
+<span class="material-symbols-outlined text-[18px]">map</span>
+<span>View on Map</span>
+</button>
+</div>
+</article>
+<!-- BOUTIQUE 2: Cairo Nasr City Boutique -->
+<article class="boutique-item bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden" data-region="cairo" id="card-cairo">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md mb-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[13px]">apartment</span>
+                    Urban Studio
+                  </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Open Today · 10:00 – 22:00
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold mt-1">
+                  Cairo Nasr City Boutique
+                </h3>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">pin_drop</span>
+                  14 Brazil St. &amp; Citystars District, Nasr City, Cairo Governorate, Egypt
+                </p>
+</div>
+<div class="hidden sm:flex flex-col items-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Atelier Code</span>
+<span class="font-title-md text-title-md text-primary font-bold">NLS-CAI-02</span>
+</div>
+</div>
+<!-- Architectural Photography -->
+<div class="w-full h-48 rounded-lg overflow-hidden relative mb-space-md shadow-inner bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern high-end luxury menswear retail showroom boutique in Cairo Egypt. Sleek dark plum accents, polished terrazzo stone flooring, minimalist garment racks displaying crisp men&#39;s shirting and tailored trousers, geometric mirror fitting suites, immaculate studio lighting, no people." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeFVuolBkkg_4B8DmYRdHIualyYe9qY46qE3aRk7z0DYHOxu_18-FSZwrYd5W_am0taynoP4K0k7E22dDBtLwULL2Yr6NX7N37mWH5-lRKMKV5DDBaXd_urOrOtz7Jhn5zCUf6qnTEWHwqRLoFWYuhyzrZxWojUuN-1Kc_NZ1lmEpx26GMf_4Ve2roXS3enECBgFJsZJNfXvg3BDEqbIwHXP4B8sB0GberHQFCTFw">
+<div class="absolute bottom-2 left-2 px-space-sm py-1 rounded bg-primary/90 backdrop-blur-md text-on-primary font-label-sm text-label-sm">
+                Ready-to-Wear Fitting Suite &amp; Fast-Track Courier Hub
+              </div>
+</div>
+<!-- Operational Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mb-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                  Boutique Hours
+                </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li class="flex justify-between"><span>Daily (Sat – Wed):</span> <strong class="text-on-surface">10:00 – 22:00</strong></li>
+<li class="flex justify-between"><span>Thu &amp; Fri:</span> <strong class="text-on-surface">10:00 – 23:00</strong></li>
+</ul>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">call</span>
+                  Direct Contact
+                </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Direct Line: <strong class="text-on-surface font-title-md">+20 2 2401 7890</strong>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Express Courier: Direct Cairo Metro Same-Day Dispatches
+                </p>
+</div>
+</div>
+<!-- Services -->
+<div class="mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-space-xs font-semibold">Specialized Boutique Services</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs">
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">checkroom</span>
+<span class="font-body-sm text-body-sm text-on-surface">Ready-to-Wear Fitting Suites</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">local_shipping</span>
+<span class="font-body-sm text-body-sm text-on-surface">Central Cairo Direct Courier Hub</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">timer</span>
+<span class="font-body-sm text-body-sm text-on-surface">Rapid Alterations (48-hr turnaround)</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">shopping_bag</span>
+<span class="font-body-sm text-body-sm text-on-surface">2-Hour Reservation Holds</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1.5" onclick="openDirectionsSheet(&#39;Cairo Nasr City Boutique&#39;, &#39;14 Brazil St. &amp; Citystars District, Nasr City, Cairo, Egypt&#39;)">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+<span>Get Directions</span>
+</button>
+<a class="px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-md text-label-md transition-colors flex items-center gap-1.5" href="tel:+20224017890">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Call Boutique (+20 2 2401 7890)</span>
+</a>
+<button class="px-space-sm py-2 rounded-lg text-primary hover:bg-surface-container-high font-label-md text-label-md transition-colors ml-auto flex items-center gap-1" onclick="highlightMarker(&#39;cairo&#39;)">
+<span class="material-symbols-outlined text-[18px]">map</span>
+<span>View on Map</span>
+</button>
+</div>
+</article>
+<!-- BOUTIQUE 3: Alexandria Sporting Atelier -->
+<article class="boutique-item bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden" data-region="cairo" id="card-alex">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md mb-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[13px]">sailing</span>
+                    Coastal Tailoring Suite
+                  </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Open Today · 11:00 – 21:00
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold mt-1">
+                  Alexandria Sporting Atelier
+                </h3>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">pin_drop</span>
+                  22 Fouad St., Al Attarin &amp; Sporting, Alexandria Governorate, Egypt
+                </p>
+</div>
+<div class="hidden sm:flex flex-col items-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Atelier Code</span>
+<span class="font-title-md text-title-md text-primary font-bold">NLS-ALX-03</span>
+</div>
+</div>
+<!-- Photography -->
+<div class="w-full h-48 rounded-lg overflow-hidden relative mb-space-md shadow-inner bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Architectural photograph of a bright Mediterranean menswear boutique in historic Alexandria Egypt. Natural soft coastal daylight through tall arched windows, light oak shelving, tailored linen suits, quiet fitting room lounge, refined quiet luxury aesthetic, no people." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC86JbPDRqTZ6uhmlYgl3siIqajAKlkog36ywyx3fZcb1yaKvb7-8ubVF_CHrs9rv93MwooBkQVnq-nCN5fkjImpcvA1oiHIrKRFTpFRLw2XJrkbsAMrXc8Bm79jO9OXU2cW8y3cO-OPMhOtYAKiqI0NbplgNT-BI9EhhOqe01Xr2HTN_syk7uTWOsqNyXIQgpC0nV8BRQ6lbgsDut8waYHg0ccMXocnUAukyAWFAw">
+<div class="absolute bottom-2 left-2 px-space-sm py-1 rounded bg-primary/90 backdrop-blur-md text-on-primary font-label-sm text-label-sm">
+                Linen Tailoring Suite &amp; Coastal Fitting Lounge
+              </div>
+</div>
+<!-- Details -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mb-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                  Boutique Hours
+                </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li class="flex justify-between"><span>Sat – Thu:</span> <strong class="text-on-surface">11:00 – 21:00</strong></li>
+<li class="flex justify-between"><span>Friday:</span> <strong class="text-on-surface">14:00 – 21:00</strong></li>
+</ul>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">call</span>
+                  Direct Contact
+                </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Direct Line: <strong class="text-on-surface font-title-md">+20 3 487 6512</strong>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Private Lounge: Bookings accommodated upon request
+                </p>
+</div>
+</div>
+<!-- Services -->
+<div class="mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block mb-space-xs font-semibold">Specialized Boutique Services</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs">
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">wb_sunny</span>
+<span class="font-body-sm text-body-sm text-on-surface">Resort &amp; Summer Linen Curation</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">weekend</span>
+<span class="font-body-sm text-body-sm text-on-surface">Private Fitting Lounge by Appointment</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">tune</span>
+<span class="font-body-sm text-body-sm text-on-surface">In-House Hem Adjustments</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">store</span>
+<span class="font-body-sm text-body-sm text-on-surface">Click-and-Collect Reservation Holds</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1.5" onclick="openDirectionsSheet(&#39;Alexandria Sporting Atelier&#39;, &#39;22 Fouad St., Al Attarin &amp; Sporting, Alexandria, Egypt&#39;)">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+<span>Get Directions</span>
+</button>
+<a class="px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-md text-label-md transition-colors flex items-center gap-1.5" href="tel:+2034876512">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Call Atelier (+20 3 487 6512)</span>
+</a>
+<button class="px-space-sm py-2 rounded-lg text-primary hover:bg-surface-container-high font-label-md text-label-md transition-colors ml-auto flex items-center gap-1" onclick="highlightMarker(&#39;alex&#39;)">
+<span class="material-symbols-outlined text-[18px]">map</span>
+<span>View on Map</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- RIGHT COLUMN (~5 Cols): Minimalist Architectural Cartography & FitFind Network Standards -->
+<section aria-label="Map and Boutique Network Standards" class="lg:col-span-5 flex flex-col gap-space-lg sticky top-24">
+<!-- Cartographic Visualization Card -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm overflow-hidden flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">explore</span>
+<h2 class="font-title-md text-title-md text-primary font-bold">Regional Distribution Map</h2>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+              Live Network
+            </span>
+</div>
+<!-- Stylized Travertine & Plum Architectural SVG Map -->
+<div class="relative w-full h-[340px] bg-surface-container rounded-lg overflow-hidden flex items-center justify-center p-space-sm">
+<!-- Minimal Nile Delta Map SVG Drawing -->
+<svg class="w-full h-full text-outline-variant/30" fill="none" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+<!-- Subtle terrain guidelines -->
+<path d="M 40 40 C 140 30, 260 20, 360 40" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M 60 280 C 180 270, 240 260, 340 280" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<!-- Mediterranean Coastline abstraction -->
+<path d="M 30 70 Q 120 85 200 95 T 370 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<text class="fill-outline text-[10px] font-medium tracking-widest uppercase" x="70" y="55">Mediterranean Sea</text>
+<!-- Nile Delta Triangular Corridors -->
+<path d="M 195 240 L 110 95" stroke="#7e747d" stroke-opacity="0.35" stroke-width="1.2"></path>
+<path d="M 195 240 L 290 105" stroke="#7e747d" stroke-opacity="0.35" stroke-width="1.2"></path>
+<path d="M 195 240 L 195 160" stroke="#7e747d" stroke-opacity="0.45" stroke-width="1.5"></path>
+<path d="M 195 240 L 195 300" stroke="#7e747d" stroke-opacity="0.35" stroke-width="2"></path>
+<text class="fill-outline text-[10px] font-medium tracking-wider" x="205" y="270">River Nile</text>
+</svg>
+<!-- Marker 1: Alexandria Sporting (Top-Left Coastal) -->
+<div class="absolute top-[82px] left-[78px] flex flex-col items-center group cursor-pointer transition-transform hover:scale-105" id="marker-alex" onclick="scrollToBoutique(&#39;card-alex&#39;)">
+<div class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-[11px] font-semibold shadow-md whitespace-nowrap mb-1">
+                Alexandria Sporting
+              </div>
+<div class="relative flex items-center justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-primary/20"></span>
+</div>
+</div>
+<!-- Marker 2: Tanta Flagship Atelier (Center Delta - Primary Pulse) -->
+<div class="absolute top-[148px] left-[175px] flex flex-col items-center group cursor-pointer transition-transform hover:scale-105" id="marker-tanta" onclick="scrollToBoutique(&#39;card-tanta&#39;)">
+<div class="relative flex items-center justify-center mb-1">
+<span class="absolute w-8 h-8 rounded-full bg-secondary-container/80 animate-ping"></span>
+<span class="px-2.5 py-0.5 rounded bg-secondary text-on-secondary font-label-sm text-[11px] font-bold shadow-lg whitespace-nowrap z-10 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">star</span>
+                  Tanta Flagship (HQ)
+                </span>
+</div>
+<div class="relative flex items-center justify-center">
+<span class="w-4 h-4 rounded-full bg-secondary ring-4 ring-secondary/30"></span>
+</div>
+</div>
+<!-- Marker 3: Cairo Nasr City (South Apex) -->
+<div class="absolute top-[225px] left-[180px] flex flex-col items-center group cursor-pointer transition-transform hover:scale-105" id="marker-cairo" onclick="scrollToBoutique(&#39;card-cairo&#39;)">
+<div class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-[11px] font-semibold shadow-md whitespace-nowrap mb-1">
+                Cairo Nasr City
+              </div>
+<div class="relative flex items-center justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-primary/20"></span>
+</div>
+</div>
+<!-- GPS Consent Banner -->
+<div class="absolute bottom-3 left-3 right-3 bg-surface/90 backdrop-blur-md rounded-lg p-2.5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">my_location</span>
+<span class="font-body-sm text-[12px] text-on-surface">Allow location to calculate road distance?</span>
+</div>
+<button class="px-space-xs py-1 rounded bg-surface-container-high text-primary hover:bg-primary hover:text-on-primary font-label-sm text-[11px] font-semibold transition-colors" onclick="requestGpsNotice(this)">
+                Enable GPS
+              </button>
+</div>
+</div>
+<!-- Network Architecture Information -->
+<div class="flex flex-col gap-space-xs pt-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">cloud_done</span>
+                Unified Central Inventory POS
+              </span>
+<span>Egypt Retail Hub</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Every Northline Studio branch draws from the exact same live warehouse database. Sizing reserved in Tanta is instantly synced to Cairo and Alexandria within 60 seconds.
+            </p>
+</div>
+</div>
+<!-- FitFind Network Standards Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">verified_user</span>
+<h2 class="font-title-md text-title-md text-primary font-bold">FitFind Boutique Guarantees</h2>
+</div>
+<div class="space-y-space-md">
+<!-- Guarantee 1 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[18px]">lock_clock</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-primary font-bold">2-Hour Reservation Protection</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  When you initiate an in-store try-on via FitFind, your garments are physically placed onto personalized wooden hangers in your designated fitting suite for two hours with zero upfront charge.
+                </p>
+</div>
+</div>
+<!-- Guarantee 2 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[18px]">content_cut</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-primary font-bold">Complimentary Master Tailor Pinning</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Standard trouser cuff adjustments and sleeve adjustments on full-price tailored items are pinned on-site by our resident craftsmen free of charge.
+                </p>
+</div>
+</div>
+<!-- Guarantee 3 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-primary font-bold">Direct Human Concierge</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  No automated chatbots. Each listed phone line and concierge number connects directly to the on-duty boutique floor manager at that specific workshop.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BOTTOM SECTION: Frequent Boutique & Visit Inquiries -->
+<section aria-labelledby="faq-section-title" class="w-full bg-surface-container-low py-space-xl px-margin">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs text-center max-w-2xl mx-auto">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Boutique Etiquette &amp; Policies</span>
+<h2 class="font-headline-md text-headline-md text-primary font-bold" id="faq-section-title">
+          Visiting Northline Studio Boutiques
+        </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Clear answers regarding fitting appointments, garment holds, inter-branch transfers, and bespoke services.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- FAQ 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded bg-surface-container text-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Can I try garments before paying?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Yes. FitFind’s 2-hour in-store hold feature lets you reserve up to 3 catalog garments per boutique visit. The branch staff pulls the pieces directly into your fitting suite before your arrival without requiring pre-payment.
+          </p>
+</div>
+<!-- FAQ 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded bg-surface-container text-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Can items be transferred between branches?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Certainly. Because Northline Studio operates as a single store brand with unified logistics, our staff can route any size from the Tanta Workshop to Cairo or Alexandria within 24 to 48 hours.
+          </p>
+</div>
+<!-- FAQ 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded bg-surface-container text-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[18px]">event_seat</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Are walk-ins welcome without appointments?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Walk-in clients are always welcome across all three locations during standard operating hours for ready-to-wear shopping. Appointments are only required for full made-to-measure bespoke suit consultations.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- DIRECTIONS PREVIEW MODAL / DRAWER (DOM Injection for Interactive Micro-interaction) -->
+<dialog class="fixed inset-0 m-auto w-full max-w-lg bg-surface-container-lowest rounded-xl p-0 shadow-2xl backdrop:bg-primary/40 backdrop:backdrop-blur-sm z-50" id="directions-modal">
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">navigation</span>
+<h3 class="font-title-md text-title-md text-primary font-bold" id="modal-branch-title">Boutique Directions</h3>
+</div>
+<button class="p-1 rounded-full text-outline hover:text-on-surface hover:bg-surface-container" onclick="closeDirectionsSheet()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Destination Address</span>
+<p class="font-body-md text-body-md text-on-surface font-medium" id="modal-branch-address"></p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Open Direct Route With</span>
+<div class="grid grid-cols-2 gap-space-sm">
+<a class="p-space-sm rounded-lg bg-surface-container-high hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 font-label-md text-label-md text-primary font-semibold" href="#" id="btn-google-maps" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">map</span>
+<span>Google Maps</span>
+</a>
+<a class="p-space-sm rounded-lg bg-surface-container-high hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 font-label-md text-label-md text-primary font-semibold" href="#" id="btn-apple-maps" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">explore</span>
+<span>Apple Maps</span>
+</a>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-outline text-center">
+        Valet parking is available at the Tanta Flagship and Cairo Nasr City boutique locations.
+      </p>
+<button class="w-full py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" onclick="closeDirectionsSheet()">
+        Close Window
+      </button>
+</div>
+</dialog>
+<!-- Interactive Logic Script -->
+<script>
+    function setDirectoryState(state) {
+      const btnDefault = document.getElementById('btn-state-default');
+      const btnCairo = document.getElementById('btn-state-cairo');
+      const btnLoading = document.getElementById('btn-state-loading');
+      const btnError = document.getElementById('btn-state-error');
+      const btnEmpty = document.getElementById('btn-state-empty');
+
+      const viewCards = document.getElementById('view-boutique-cards');
+      const viewLoading = document.getElementById('view-loading');
+      const viewError = document.getElementById('view-error');
+      const viewEmpty = document.getElementById('view-empty');
+      const badgeCount = document.getElementById('badge-location-count');
+      const counterPill = document.getElementById('directory-counter-pill');
+
+      // Reset all buttons to inactive neutral style
+      [btnDefault, btnCairo, btnLoading, btnError, btnEmpty].forEach(btn => {
+        btn.className = "px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label-sm text-label-sm transition-all duration-200";
+      });
+
+      // Hide all content containers
+      viewCards.classList.add('hidden');
+      viewLoading.classList.add('hidden');
+      viewError.classList.add('hidden');
+      viewEmpty.classList.add('hidden');
+
+      if (state === 'default') {
+        btnDefault.className = "px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-all duration-200 shadow-sm flex items-center gap-1";
+        viewCards.classList.remove('hidden');
+        filterBoutiques('all');
+        badgeCount.textContent = "3 Physical Locations";
+        counterPill.textContent = "3 of 3";
+      } else if (state === 'cairo') {
+        btnCairo.className = "px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-all duration-200 shadow-sm";
+        viewCards.classList.remove('hidden');
+        filterBoutiques('cairo');
+      } else if (state === 'loading') {
+        btnLoading.className = "px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-all duration-200 shadow-sm";
+        viewLoading.classList.remove('hidden');
+        badgeCount.textContent = "Syncing Locations...";
+      } else if (state === 'error') {
+        btnError.className = "px-space-sm py-1 rounded bg-error text-on-error font-label-sm text-label-sm transition-all duration-200 shadow-sm";
+        viewError.classList.remove('hidden');
+        badgeCount.textContent = "Offline";
+      } else if (state === 'empty') {
+        btnEmpty.className = "px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-all duration-200 shadow-sm";
+        viewEmpty.classList.remove('hidden');
+        badgeCount.textContent = "0 Locations Available";
+        counterPill.textContent = "0 of 3";
+      }
+    }
+
+    function filterBoutiques(region) {
+      const items = document.querySelectorAll('.boutique-item');
+      const pillAll = document.getElementById('pill-filter-all');
+      const pillDelta = document.getElementById('pill-filter-delta');
+      const pillCairo = document.getElementById('pill-filter-cairo');
+      const counterPill = document.getElementById('directory-counter-pill');
+
+      // Reset pill styles
+      [pillAll, pillDelta, pillCairo].forEach(pill => {
+        pill.className = "px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium shadow-sm transition-all";
+      });
+
+      let count = 0;
+      items.forEach(item => {
+        if (region === 'all' || item.dataset.region === region) {
+          item.classList.remove('hidden');
+          count++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (region === 'all') pillAll.className = "px-space-sm py-1 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-medium shadow-sm transition-all";
+      if (region === 'delta') pillDelta.className = "px-space-sm py-1 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-medium shadow-sm transition-all";
+      if (region === 'cairo') pillCairo.className = "px-space-sm py-1 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-medium shadow-sm transition-all";
+
+      counterPill.textContent = count + " of 3";
+    }
+
+    function highlightMarker(markerId) {
+      const marker = document.getElementById('marker-' + markerId);
+      if (marker) {
+        marker.classList.add('scale-125');
+        setTimeout(() => marker.classList.remove('scale-125'), 1200);
+      }
+    }
+
+    function scrollToBoutique(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('ring-2', 'ring-secondary');
+        setTimeout(() => card.classList.remove('ring-2', 'ring-secondary'), 1600);
+      }
+    }
+
+    function openDirectionsSheet(title, address) {
+      const dialog = document.getElementById('directions-modal');
+      document.getElementById('modal-branch-title').textContent = title;
+      document.getElementById('modal-branch-address').textContent = address;
+      
+      const encoded = encodeURIComponent(title + ', ' + address);
+      document.getElementById('btn-google-maps').href = "https://www.google.com/maps/search/?api=1&query=" + encoded;
+      document.getElementById('btn-apple-maps').href = "https://maps.apple.com/?q=" + encoded;
+
+      dialog.showModal();
+    }
+
+    function closeDirectionsSheet() {
+      const dialog = document.getElementById('directions-modal');
+      dialog.close();
+    }
+
+    function requestGpsNotice(button) {
+      button.textContent = "Locating...";
+      setTimeout(() => {
+        button.textContent = "Delta Region Active";
+        button.className = "px-space-xs py-1 rounded bg-secondary text-on-secondary font-label-sm text-[11px] font-semibold";
+      }, 700);
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(41,33,43,0.02)]"><div class="max-w-[1440px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl"><div class="space-y-space-sm"><div class="flex items-baseline gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Menswear</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">The independent menswear atelier collective. Precision tailored proportions, verified fit data, and artisanal garments curated across boutique craft houses.</p></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Curation</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="atelier-collections" href="#">Northline Studio Core</a></li><li><a class="hover:text-on-surface transition-colors" data-path="independent-ateliers" href="#">Artisan Directory</a></li><li><a class="hover:text-on-surface transition-colors" data-path="editorial-lookbook" href="#">Autumn / Winter Lookbook</a></li><li><a class="hover:text-on-surface transition-colors" data-path="verified-fit-guide" href="#">Verified Fit Standard</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Client Concierge</h3><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="order-status" href="#">Atelier Dispatch &amp; Tracking</a></li><li><a class="hover:text-on-surface transition-colors" data-path="custom-tailoring" href="#">Made-to-Measure Guidance</a></li><li><a class="hover:text-on-surface transition-colors" data-path="store-comparison" href="#">Multi-Store Checkout FAQ</a></li><li><a class="hover:text-on-surface transition-colors" data-path="returns-exchanges" href="#">Seamless Returns</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Atelier Dispatch</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Private releases, fabric archives, and regional trunk shows delivered bi-weekly.</p><div class="flex gap-space-xs pt-space-xs"><input class="bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline px-space-sm py-2 rounded-lg flex-1 border-0 shadow-[0_1px_4px_rgba(41,33,43,0.04)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Enter your email" type="email"><button class="bg-primary text-on-primary font-label-md text-label-md px-space-md py-2 rounded-lg hover:bg-primary-container transition-colors">Join</button></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md border-t border-surface-container-high"><span class="font-label-sm text-label-sm text-on-surface-variant">© 2025 FitFind Commerce Network. Handcrafted in partnership with Northline Studio.</span><div class="flex items-center gap-space-lg font-label-sm text-label-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Framework</a><a class="hover:text-on-surface transition-colors" data-path="terms-of-sale" href="#">Terms of Sale</a><a class="hover:text-on-surface transition-colors" data-path="accessibility" href="#">Accessibility</a></div></div></div></footer>
+</body></html>

@@ -1,0 +1,103 @@
+# File Rename & Reorganization Map
+
+Total entries processed: **96** (92 unique prototypes, 3 exact duplicates removed, 1 design system doc).
+Broken relative link replacements applied: **261** occurrences across merchant prototypes.
+
+| Original Path | Standardized Path / Action |
+| :--- | :--- |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_contextual_sign_in_protected_action_redirect/code.html` | `prototypes/customer/marketplace/contextual-sign-in-protected-action-redirect.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_customer_account_my_fitting_measurements/code.html` | `prototypes/customer/account/customer-account-my-fitting-measurements.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_customer_top_navigation_cmp_01/code.html` | `prototypes/shared/customer-top-navigation-cmp-01.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_design_foundations_starter_ui_kit/code.html` | `prototypes/shared/design-foundations-starter-ui-kit.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_desktop_homepage/code.html` | `prototypes/customer/marketplace/desktop-homepage.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_guest_pdp_protected_action_intercept_modal/code.html` | `prototypes/customer/marketplace/guest-pdp-protected-action-intercept-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_merchant_inventory_management/code.html` | `prototypes/merchant/merchant-inventory-management.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_merchant_merchandising_advertising_scr_25_proposed/code.html` | `prototypes/merchant/merchant-merchandising-advertising-scr-25-proposed.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_merchant_workspace_complete_plan_billing_scr_16/code.html` | `prototypes/merchant/merchant-workspace-complete-plan-billing-scr-16.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_merchant_workspace_plan_billing_scr_16_tab_based_1/code.html` | `prototypes/merchant/merchant-workspace-plan-billing-scr-16-tab-based.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_merchant_workspace_plan_billing_scr_16_tab_based_2/code.html` | `prototypes/merchant/merchant-workspace-plan-billing-scr-16-tab-based-2.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_merchant_workspace_sidebar_cmp_35_1/code.html` | `prototypes/shared/merchant-workspace-sidebar-cmp-35.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_merchant_workspace_sidebar_cmp_35_2/code.html` | `REMOVED (Exact byte-for-byte duplicate of _1)` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_post_authentication_return_final_hold_review/code.html` | `prototypes/customer/marketplace/post-authentication-return-final-hold-review.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_reusable_modal_system_cmp_33_cmp_31/code.html` | `prototypes/shared/reusable-modal-system-cmp-33-cmp-31.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_01_marketplace_home_deep_plum_hero/code.html` | `prototypes/customer/marketplace/scr-01-marketplace-home-deep-plum-hero.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_01_marketplace_home_interface_states/code.html` | `prototypes/customer/marketplace/scr-01-marketplace-home-interface-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_01_marketplace_home_refined_editorial_commerce/code.html` | `prototypes/customer/marketplace/scr-01-marketplace-home-refined-editorial-commerce.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_authentication_error_loading_submission_states/code.html` | `prototypes/customer/marketplace/scr-02-authentication-error-loading-submission-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_customer_authentication/code.html` | `prototypes/customer/marketplace/scr-02-customer-authentication.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_customer_authentication_cmp_03_tab_control/code.html` | `prototypes/customer/marketplace/scr-02-customer-authentication-cmp-03-tab-control.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_customer_authentication_create_account/code.html` | `prototypes/customer/marketplace/scr-02-customer-authentication-create-account.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_customer_authentication_forgot_password/code.html` | `prototypes/customer/marketplace/scr-02-customer-authentication-forgot-password.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_customer_authentication_phone_otp_verification/code.html` | `prototypes/customer/marketplace/scr-02-customer-authentication-phone-otp-verification.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_customer_authentication_reset_password/code.html` | `prototypes/customer/marketplace/scr-02-customer-authentication-reset-password.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_02_customer_authentication_two_factor_authentication/code.html` | `prototypes/customer/marketplace/scr-02-customer-authentication-two-factor-authentication.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_03_marketplace_search_category_browse/code.html` | `prototypes/customer/marketplace/scr-03-marketplace-search-category-browse.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_03_marketplace_search_visual_search_sub_02b/code.html` | `prototypes/customer/marketplace/scr-03-marketplace-search-visual-search-sub-02b.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_03_visual_search_upload_page/code.html` | `prototypes/customer/marketplace/scr-03-visual-search-upload-page.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_03_zero_result_recovery_ui/code.html` | `prototypes/customer/marketplace/scr-03-zero-result-recovery-ui.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_delivery_request_modal/code.html` | `prototypes/customer/marketplace/scr-04-delivery-request-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_out_of_stock_stock_fetch_error_states/code.html` | `prototypes/customer/marketplace/scr-04-out-of-stock-stock-fetch-error-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_product_actions_save_watch_compare_ask_virtual_try_on/code.html` | `prototypes/customer/marketplace/scr-04-product-actions-save-watch-compare-ask-virtual-try-on.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_product_detail_page_cmp_07_media_gallery_fulfillment_1/code.html` | `prototypes/customer/marketplace/scr-04-product-detail-page-cmp-07-media-gallery-fulfillment.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_product_detail_page_cmp_07_media_gallery_fulfillment_2/code.html` | `REMOVED (Exact byte-for-byte duplicate of _1)` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_product_detail_page_fulfillment_request_modals/code.html` | `prototypes/customer/marketplace/scr-04-product-detail-page-fulfillment-request-modals.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_select_branch_reserve_try_on_modal/code.html` | `prototypes/customer/marketplace/scr-04-select-branch-reserve-try-on-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_04_verified_purchase_reviews_section_cmp_08/code.html` | `prototypes/customer/marketplace/scr-04-verified-purchase-reviews-section-cmp-08.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_05_product_comparison_view_cmp_08/code.html` | `prototypes/customer/marketplace/scr-05-product-comparison-view-cmp-08.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_ai_processing_result_comparison_states/code.html` | `prototypes/customer/marketplace/scr-06-ai-processing-result-comparison-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_outfit_editing_states/code.html` | `prototypes/customer/marketplace/scr-06-outfit-editing-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_outfit_layer_slots/code.html` | `prototypes/customer/marketplace/scr-06-outfit-layer-slots.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_outfit_review_actions/code.html` | `prototypes/customer/marketplace/scr-06-outfit-review-actions.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_per_item_seller_branch_summary/code.html` | `prototypes/customer/marketplace/scr-06-per-item-seller-branch-summary.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_photo_upload_management/code.html` | `prototypes/customer/marketplace/scr-06-photo-upload-management.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_product_selection_overlay_interaction_states/code.html` | `prototypes/customer/marketplace/scr-06-product-selection-overlay-interaction-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_task_09_save_outfit_modal/code.html` | `prototypes/customer/marketplace/scr-06-task-09-save-outfit-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_task_10_share_outfit_modal/code.html` | `prototypes/customer/marketplace/scr-06-task-10-share-outfit-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_06_virtual_try_on_studio/code.html` | `prototypes/customer/marketplace/scr-06-virtual-try-on-studio.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_07_delivery_request_page/code.html` | `prototypes/customer/marketplace/scr-07-delivery-request-page.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_07_in_store_reservation_request/code.html` | `prototypes/customer/marketplace/scr-07-in-store-reservation-request.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_07_shopping_cart_flexible_per_item_fulfillment/code.html` | `prototypes/customer/marketplace/scr-07-shopping-cart-flexible-per-item-fulfillment.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_08_store_branches_northline_studio/code.html` | `prototypes/customer/storefront/scr-08-store-branches-northline-studio.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_08_store_profile_storefront_northline_studio/code.html` | `prototypes/customer/storefront/scr-08-store-profile-storefront-northline-studio.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_08_store_reviews_northline_studio_1/code.html` | `prototypes/customer/storefront/scr-08-store-reviews-northline-studio.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_08_store_reviews_northline_studio_2/code.html` | `REMOVED (Exact byte-for-byte duplicate of _1)` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_08_task_02_message_atelier_modal/code.html` | `prototypes/customer/storefront/scr-08-task-02-message-atelier-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_08_task_03_check_branch_availability_modal_high_contrast_redesign/code.html` | `prototypes/customer/storefront/scr-08-task-03-check-branch-availability-modal-high-contrast-redesign.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_09_customer_request_details_horizontal_timeline_hold_deadline/code.html` | `prototypes/customer/account/scr-09-customer-request-details-horizontal-timeline-hold-deadline.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_09_customer_request_details_status_timeline_hold_deadline/code.html` | `prototypes/customer/account/scr-09-customer-request-details-status-timeline-hold-deadline.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_09_customer_reservations_orders_main_view/code.html` | `prototypes/customer/account/scr-09-customer-reservations-orders-main-view.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_09_task_03_cancel_request_confirmation_modal/code.html` | `prototypes/customer/account/scr-09-task-03-cancel-request-confirmation-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_09_task_04_message_shop_modal/code.html` | `prototypes/customer/account/scr-09-task-04-message-shop-modal.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_09_task_05_write_verified_product_review_modal_eligibility_states/code.html` | `prototypes/customer/account/scr-09-task-05-write-verified-product-review-modal-eligibility-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_09_task_06_request_return_modal_preliminary_eligibility_states/code.html` | `prototypes/customer/account/scr-09-task-06-request-return-modal-preliminary-eligibility-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_10_task_01_customer_profile_details_form_pending_decision/code.html` | `prototypes/customer/account/scr-10-task-01-customer-profile-details-form-pending-decision.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_10_task_02_shopping_preferences_future/code.html` | `prototypes/customer/account/scr-10-task-02-shopping-preferences-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_10_task_03_notification_alert_preferences_future/code.html` | `prototypes/customer/account/scr-10-task-03-notification-alert-preferences-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_11_task_01_saved_items_recent_followed_future/code.html` | `prototypes/customer/account/scr-11-task-01-saved-items-recent-followed-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_11_task_02_saved_product_cards_stale_availability_future/code.html` | `prototypes/customer/account/scr-11-task-02-saved-product-cards-stale-availability-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_11_task_03_followed_shops_grid_watch_alert_toggles_future/code.html` | `prototypes/customer/account/scr-11-task-03-followed-shops-grid-watch-alert-toggles-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_14_task_01_merchant_sign_up_sign_in/code.html` | `prototypes/merchant/scr-14-task-01-merchant-sign-up-sign-in.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_14_task_03_merchant_registration_success_workspace_entry/code.html` | `prototypes/merchant/scr-14-task-03-merchant-registration-success-workspace-entry.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_15_merchant_owner_dashboard/code.html` | `prototypes/merchant/scr-15-merchant-owner-dashboard.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_15_task_02_merchant_workspace_store_setup_checklist/code.html` | `prototypes/merchant/scr-15-task-02-merchant-workspace-store-setup-checklist.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_18_physical_branches_management/code.html` | `prototypes/merchant/scr-18-physical-branches-management.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_19_merchant_catalog_list/code.html` | `prototypes/merchant/scr-19-merchant-catalog-list.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_20_product_create_edit/code.html` | `prototypes/merchant/scr-20-product-create-edit.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_21_02_reservation_details/code.html` | `prototypes/merchant/scr-21-02-reservation-details.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_21_merchant_reservations_queue/code.html` | `prototypes/merchant/scr-21-merchant-reservations-queue.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_22_02_delivery_order_details/code.html` | `prototypes/merchant/scr-22-02-delivery-order-details.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_22_merchant_delivery_orders_queue/code.html` | `prototypes/merchant/scr-22-merchant-delivery-orders-queue.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_23_staff_permissions_management_future/code.html` | `prototypes/merchant/scr-23-staff-permissions-management-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_24_bulk_product_upload_preview/code.html` | `prototypes/merchant/scr-24-bulk-product-upload-preview.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_25_merchandising_content/code.html` | `prototypes/merchant/scr-25-merchandising-content.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_27_merchant_demand_intelligence/code.html` | `prototypes/merchant/scr-27-merchant-demand-intelligence.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_28_merchant_return_case_view/code.html` | `prototypes/merchant/scr-28-merchant-return-case-view.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_29_task_01_unified_notifications_center_filter_tabs_future/code.html` | `prototypes/shared/scr-29-task-01-unified-notifications-center-filter-tabs-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_29_task_02_clickable_role_scoped_alert_list_destinations_future/code.html` | `prototypes/shared/scr-29-task-02-clickable-role-scoped-alert-list-destinations-future.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_scr_30_system_error_offline_access_denied_reusable_fallbacks/code.html` | `prototypes/shared/scr-30-system-error-offline-access-denied-reusable-fallbacks.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/fitfind_unified_merchant_sidebar_cmp_35_consolidated/code.html` | `prototypes/shared/unified-merchant-sidebar-cmp-35-consolidated.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/scr_04_product_actions_interaction_states/code.html` | `prototypes/customer/marketplace/scr-04-product-actions-interaction-states.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/scr_16_03_explore_plans/code.html` | `prototypes/merchant/scr-16-03-explore-plans.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/scr_16_04_plan_upgrade_payment/code.html` | `prototypes/merchant/scr-16-04-plan-upgrade-payment.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/scr_17_merchant_storefront_builder/code.html` | `prototypes/merchant/scr-17-merchant-storefront-builder.html` |
+| `stitch_migrated_copy_of_fitfind_fashion_marketplace/design_system.md` | `docs/design-system/design-system.md` |

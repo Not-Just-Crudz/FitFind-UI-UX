@@ -1,0 +1,1212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-22 / 02 — Delivery Order Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            <span>3 Active Branches</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div id="header-avatar" class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span id="header-user-name" class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span id="header-user-role" class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: DELIVERY ORDER DETAILS PAGE -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1360px] mx-auto space-y-5">
+
+        <!-- Breadcrumb & Back to Queue Action -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <nav class="flex items-center gap-1.5 text-xs text-charcoal-muted">
+            <a href="#" class="hover:text-plum transition-colors">Workspace</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="#" class="hover:text-plum transition-colors">Store Operations</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="scr-22-merchant-delivery-orders-queue.html" class="hover:text-plum transition-colors">Orders (Delivery)</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="font-semibold text-plum">Order Details</span>
+          </nav>
+
+          <a href="scr-22-merchant-delivery-orders-queue.html" onclick="returnBackToQueue(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:text-plum hover:border-plum-border transition shadow-xs">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            <span>Back to Delivery Orders</span>
+          </a>
+        </div>
+
+        <!-- PROTOTYPE INTERACTION STATE SWITCHER (ALL 9 REQUIRED STATES) -->
+        <div class="bg-white rounded-xl border border-cream-border p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-plum">tune</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Prototype State:</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="state-switcher-bar">
+            <button type="button" data-state="pending_unverified" onclick="applyState(&#39;pending_unverified&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-bold bg-plum text-white transition cursor-pointer">
+              1. Pending (Unverified)
+            </button>
+            <button type="button" data-state="available" onclick="applyState(&#39;available&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              2. Stock Available
+            </button>
+            <button type="button" data-state="insufficient" onclick="applyState(&#39;insufficient&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              3. Insufficient Stock
+            </button>
+            <button type="button" data-state="accepted" onclick="applyState(&#39;accepted&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              4. Accepted
+            </button>
+            <button type="button" data-state="preparing" onclick="applyState(&#39;preparing&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              5. Preparing
+            </button>
+            <button type="button" data-state="dispatched" onclick="applyState(&#39;dispatched&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              6. Dispatched
+            </button>
+            <button type="button" data-state="delivered" onclick="applyState(&#39;delivered&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              7. Delivered
+            </button>
+            <button type="button" data-state="rejected" onclick="applyState(&#39;rejected&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              8. Rejected / Closed
+            </button>
+            <button type="button" data-state="restricted" onclick="applyState(&#39;restricted&#39;)" class="state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer">
+              9. Staff Restricted
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTION I: PERMISSION-RESTRICTED VIEW BANNER -->
+        <div id="permission-banner" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-amber-800 text-[20px] mt-0.5 shrink-0">lock</span>
+          <div class="space-y-0.5">
+            <h3 class="text-xs font-extrabold text-amber-900">View-only delivery access (Catalog Editor)</h3>
+            <p class="text-xs text-amber-800">
+              You can review this delivery request, customer destination, and branch stock details, but verifying stock, accepting or rejecting requests, and updating delivery progress require Delivery Management permission from the Store Owner.
+            </p>
+          </div>
+        </div>
+
+        <!-- PAGE HEADER — ORDER IDENTITY -->
+        <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl font-extrabold text-charcoal tracking-tight">Delivery Order Details</h1>
+              <span class="font-mono text-sm font-extrabold text-plum bg-plum-tint border border-plum-border px-2.5 py-0.5 rounded-md tabular-nums">DEL-3310</span>
+              <span id="header-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">Pending Review</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cream-light border border-cream-border text-[11px] font-semibold text-charcoal-muted whitespace-nowrap">
+                <span class="material-symbols-outlined text-[13px] text-plum">pending_actions</span>
+                Provisional Workflow (Pending Decision)
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-charcoal-muted">
+              <span class="inline-flex items-center gap-1.5 tabular-nums">
+                <span class="material-symbols-outlined text-[15px] text-plum">schedule</span>
+                <span>Submitted: <strong class="text-charcoal font-semibold">Dec 2, 2026 • 11:05 AM</strong></span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px] text-plum">storefront</span>
+                <span>Responsible Branch: <strong class="text-charcoal font-semibold">Cairo Nasr City (Atelier No. 08)</strong></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Attention Indicator -->
+          <div id="header-attention-box" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+            <span id="header-attention-text" class="text-xs font-bold">Availability Check Required</span>
+          </div>
+        </section>
+
+        <!-- MAIN WORKSPACE TWO-COLUMN GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- LEFT / MAIN CONTENT COLUMN (8 cols) -->
+          <div class="lg:col-span-8 space-y-5">
+
+            <!-- SECTION A & B: CUSTOMER INFORMATION + DELIVERY DESTINATION -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+              <!-- SECTION A — CUSTOMER INFORMATION -->
+              <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs flex flex-col justify-between space-y-4">
+                <div class="space-y-3.5">
+                  <div class="flex items-center justify-between border-b border-cream-border pb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="w-8 h-8 rounded-lg bg-plum-tint text-plum flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">person</span>
+                      </span>
+                      <div>
+                        <h2 class="text-sm font-extrabold text-charcoal">Customer Information</h2>
+                        <p class="text-[11px] text-charcoal-muted">Account &amp; contact details</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-charcoal-muted">Full Name</span>
+                      <span class="font-bold text-charcoal text-right">Maged El-Shenawy</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-charcoal-muted">Phone Number</span>
+                      <span class="font-semibold text-charcoal tabular-nums text-right">+20 100 482 7419</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-charcoal-muted">Email Address</span>
+                      <span class="font-medium text-charcoal text-right truncate max-w-[190px]">maged.shenawy@fitfind.eg</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-charcoal-muted">Account Ref</span>
+                      <span class="font-mono font-bold text-plum bg-plum-tint px-2 py-0.5 rounded text-[11px]">CUST-88412</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-cream-border flex items-center gap-2">
+                  <button type="button" onclick="showToast(&#39;Opening customer phone dialer for +20 100 482 7419...&#39;)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-cream-light hover:bg-plum hover:text-white border border-cream-border hover:border-plum text-xs font-bold text-charcoal transition cursor-pointer">
+                    <span class="material-symbols-outlined text-[15px]">call</span>
+                    <span>Call Customer</span>
+                  </button>
+                  <button type="button" onclick="showToast(&#39;Opening customer message thread for Maged El-Shenawy...&#39;)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-cream-light hover:bg-plum hover:text-white border border-cream-border hover:border-plum text-xs font-bold text-charcoal transition cursor-pointer">
+                    <span class="material-symbols-outlined text-[15px]">chat</span>
+                    <span>Message</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- SECTION B — DELIVERY DESTINATION -->
+              <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3.5">
+                <div class="flex items-center justify-between border-b border-cream-border pb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-mint-soft text-mint-dark flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]">location_on</span>
+                    </span>
+                    <div>
+                      <h2 class="text-sm font-extrabold text-charcoal">Delivery Destination</h2>
+                      <p class="text-[11px] text-charcoal-muted">Authorized fulfillment address</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-cream-light border border-cream-border space-y-1">
+                  <div class="text-xs font-extrabold text-charcoal">14 Road 9, Bldg 14, Floor 3, Apt 302</div>
+                  <div class="text-xs font-medium text-charcoal-muted">Maadi, Cairo</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-charcoal-muted block">Recipient</span>
+                    <span class="font-bold text-charcoal">Maged El-Shenawy</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-charcoal-muted block">Recipient Phone</span>
+                    <span class="font-semibold text-charcoal tabular-nums">+20 100 482 7419</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-charcoal-muted block">City / Area</span>
+                    <span class="font-medium text-charcoal">Cairo • Maadi</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-charcoal-muted block">Building / Apt</span>
+                    <span class="font-medium text-charcoal">Bldg 14 • Fl 3, Apt 302</span>
+                  </div>
+                </div>
+
+                <div class="p-2.5 rounded-lg bg-plum-tint/50 border border-plum-border text-[11px] text-charcoal">
+                  <span class="font-bold text-plum">Delivery Note:</span> &#34;Please call 15 minutes before arrival; concierge desk at main gate.&#34;
+                </div>
+              </section>
+            </div>
+
+            <!-- SECTION C — ORDERED PRODUCTS -->
+            <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-border pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-plum-tint text-plum flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+                  </span>
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">Ordered Products</h2>
+                    <p class="text-[11px] text-charcoal-muted">Exact garments and variants requested by the customer</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream-light border border-cream-border text-[11px] font-bold text-charcoal">
+                  <span class="w-2 h-2 rounded-full bg-plum"></span>
+                  <span>Atelier No. 08 (Your Store • 2 Items)</span>
+                </span>
+              </div>
+
+              <!-- Store Group: Atelier No. 08 -->
+              <div class="divide-y divide-cream-border border border-cream-border rounded-xl overflow-hidden">
+                <!-- Item 1 -->
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAcnKDvkA0pDLmFWCOwfsfBGJz70-XXnF0Fwxr3BYHFsWxp2GpKWNR-DnPKERALasSQP4d71udSfC5i1cAZ6VJVzm6QyJLrE-AGAP12_o5mwcSZ-P7exUVxBJuORjiaRwWYE6Rb0fOQMnJIE-7iWMn_GjJuEUOfZtiRkOWO8CsF7qWlm9PTymp936yVRhUdobdwTNcBhfxEwdrNUUTAF1pk__Pxh7aVLIjf0J7MOoxX80qPOU" alt="Double-Breasted Wool Coat" class="w-16 h-16 rounded-lg object-cover border border-cream-border shrink-0 bg-cream">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-xs font-extrabold text-charcoal">Double-Breasted Wool Coat</h3>
+                        <span class="text-[10px] font-bold text-plum bg-plum-tint px-2 py-0.5 rounded">Atelier No. 08</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 text-[11px] text-charcoal-muted">
+                        <span>Size: <strong class="text-charcoal">L</strong></span>
+                        <span>•</span>
+                        <span>Color: <strong class="text-charcoal">Dark Charcoal</strong></span>
+                        <span>•</span>
+                        <span class="font-mono text-[10px]">SKU: AT08-WC-L-CHR</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 text-right shrink-0">
+                    <div class="text-xs text-charcoal-muted tabular-nums">Qty: <strong class="text-charcoal">1</strong> × EGP 4,850</div>
+                    <div class="text-sm font-extrabold text-charcoal tabular-nums">EGP 4,850</div>
+                  </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCTYwbuZlFB4DXIymRGH3ZX-owAurujMpD5n3VFQkPJQRfA7w8DkoraFVEKAzVG2wngC1EIcRyEulgjnDOBd5jCLMVDbkc-vg01jBppttjCNvZmCcSM_Cs5pxTUlM_1sVsM76jbN1QC7AQc1qIOup46cSlssaJA6A7Iz6-gJCX0YhcIoY6IH6yMLg8D_W1D8LumtDd6_XwEwpRRDFDXU02f16eqydUxLmXUWX7rmrRVfJtzFk" alt="Classic Relaxed Linen Shirt" class="w-16 h-16 rounded-lg object-cover border border-cream-border shrink-0 bg-cream">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-xs font-extrabold text-charcoal">Classic Relaxed Linen Shirt</h3>
+                        <span class="text-[10px] font-bold text-plum bg-plum-tint px-2 py-0.5 rounded">Atelier No. 08</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 text-[11px] text-charcoal-muted">
+                        <span>Size: <strong class="text-charcoal">M</strong></span>
+                        <span>•</span>
+                        <span>Color: <strong class="text-charcoal">Crisp Ecru</strong></span>
+                        <span>•</span>
+                        <span class="font-mono text-[10px]">SKU: AT08-LS-M-ECR</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 text-right shrink-0">
+                    <div class="text-xs text-charcoal-muted tabular-nums">Qty: <strong class="text-charcoal">2</strong> × EGP 1,650</div>
+                    <div class="text-sm font-extrabold text-charcoal tabular-nums">EGP 3,300</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Multi-Store Responsibility Boundary Note -->
+              <div class="p-3 rounded-lg bg-cream-light border border-cream-border flex items-start gap-2.5 text-[11px] text-charcoal-muted">
+                <span class="material-symbols-outlined text-[16px] text-plum mt-0.5 shrink-0">store</span>
+                <p>
+                  <strong class="text-charcoal">Store Responsibility Scope:</strong> You manage only products belonging to <strong class="text-charcoal">Atelier No. 08</strong>. If a customer&#39;s marketplace checkout includes items from another boutique, that store handles its own items separately.
+                </p>
+              </div>
+            </section>
+
+            <!-- SECTION D — BRANCH AVAILABILITY VERIFICATION -->
+            <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-border pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]">inventory</span>
+                  </span>
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">Branch Availability Verification</h2>
+                    <p class="text-[11px] text-charcoal-muted">Responsible branch: <strong class="text-charcoal">Cairo Nasr City</strong></p>
+                  </div>
+                </div>
+
+                <button type="button" id="check-availability-btn" onclick="runAvailabilityCheck()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">fact_check</span>
+                  <span id="check-availability-label">Check Availability</span>
+                </button>
+              </div>
+
+              <!-- Insufficient / Unavailable Alert Banner -->
+              <div id="availability-warning-banner" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-900">
+                <span class="material-symbols-outlined text-[18px] text-red-700 mt-0.5 shrink-0">error</span>
+                <div>
+                  <strong class="font-extrabold">Fulfillment blocked — Insufficient branch stock</strong>
+                  <p class="text-[11px] text-red-800 mt-0.5">
+                    Cairo Nasr City has only 1 unit of Classic Relaxed Linen Shirt (Size M • Crisp Ecru), but the customer requested 2. You cannot accept this request as fully fulfillable, and variants or branches cannot be silently substituted.
+                  </p>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto border border-cream-border rounded-xl">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-cream-light border-b border-cream-border text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">
+                      <th class="py-2.5 pl-3.5 pr-2">Product &amp; Variant</th>
+                      <th class="py-2.5 px-2 text-center">Requested Qty</th>
+                      <th class="py-2.5 px-2 text-center">Available Branch Stock</th>
+                      <th class="py-2.5 pl-2 pr-3.5 text-right">Availability Result</th>
+                    </tr>
+                  </thead>
+                  <tbody id="availability-table-body" class="divide-y divide-cream-border text-xs">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="text-[11px] text-charcoal-muted flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[14px] text-plum">info</span>
+                <span>Sizes, colors, or branches are never silently substituted. Availability must be verified before accepting the request.</span>
+              </p>
+            </section>
+
+            <!-- SECTION H — DELIVERY ACTIVITY TIMELINE -->
+            <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between border-b border-cream-border pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-cream text-plum border border-cream-border flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]">timeline</span>
+                  </span>
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">Delivery Activity Timeline</h2>
+                    <p class="text-[11px] text-charcoal-muted">Chronological operational history &amp; upcoming workflow steps</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="activity-timeline" class="space-y-3">
+                <!-- Rendered dynamically -->
+              </div>
+            </section>
+
+          </div>
+
+          <!-- RIGHT / SECONDARY COLUMN (4 cols) -->
+          <div class="lg:col-span-4 space-y-5">
+
+            <!-- SECTION F & G — MERCHANT DECISION / PREPARATION & DELIVERY PROGRESS -->
+            <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between border-b border-cream-border pb-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Operational Next Step</span>
+                  <h2 id="action-card-title" class="text-sm font-extrabold text-charcoal mt-0.5">Merchant Decision</h2>
+                </div>
+                <span id="sidebar-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">Pending Review</span>
+              </div>
+
+              <!-- Dynamic Action Panel -->
+              <div id="operational-action-panel" class="space-y-3.5">
+                <!-- Rendered dynamically based on state -->
+              </div>
+            </section>
+
+            <!-- SECTION E — ORDER REVIEW & PRICE SUMMARY -->
+            <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3.5">
+              <div class="flex items-center justify-between border-b border-cream-border pb-3">
+                <div>
+                  <h2 class="text-sm font-extrabold text-charcoal">Order Review &amp; Summary</h2>
+                  <p class="text-[10px] font-semibold text-charcoal-muted">Illustrative Prototype Values (EGP)</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-plum">receipt_long</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal-muted">Products Subtotal (2 items)</span>
+                  <span class="font-bold text-charcoal tabular-nums">EGP 8,150</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal-muted">Delivery Fee</span>
+                  <span class="text-[11px] font-semibold text-charcoal-muted italic">Not calculated yet</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-charcoal-muted">Discounts</span>
+                  <span class="font-medium text-charcoal-muted">None</span>
+                </div>
+                <div class="pt-2.5 border-t border-cream-border flex items-center justify-between">
+                  <span class="font-extrabold text-charcoal">Total Requested Amount</span>
+                  <span class="text-base font-extrabold text-plum tabular-nums">EGP 8,150</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-cream-light border border-cream-border text-[11px] text-charcoal-muted space-y-1">
+                <p><strong class="text-charcoal">Prototype Note:</strong> Delivery fee policies and payment methods are pending final approval.</p>
+                <p>Requested order totals do not represent settled merchant revenue or verified payment.</p>
+              </div>
+            </section>
+
+            <!-- RESPONSIBLE BRANCH & DELIVERY RULE SUMMARY -->
+            <section class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3">
+              <div class="flex items-center gap-2 border-b border-cream-border pb-2.5">
+                <span class="material-symbols-outlined text-[18px] text-plum">storefront</span>
+                <h2 class="text-xs font-extrabold text-charcoal uppercase tracking-wider">Fulfillment Branch</h2>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <div class="font-bold text-charcoal">Cairo Nasr City</div>
+                <div class="text-[11px] text-charcoal-muted">Atelier No. 08 • City Stars Wing, Level 2</div>
+                <div class="text-[11px] text-charcoal-muted tabular-nums">Branch Desk: +20 2 2480 1120</div>
+              </div>
+              <div class="pt-2 border-t border-cream-border text-[11px] text-charcoal-muted">
+                Submitted ≠ Accepted ≠ Dispatched ≠ Delivered. Each stage requires explicit staff action.
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-charcoal text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs font-semibold">
+    <span class="material-symbols-outlined text-[18px] text-mint">check_circle</span>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <script>
+    let currentState = 'pending_unverified';
+    let prepChecklist = { collected: false, verified: false, packaged: false };
+    let showAcceptConfirm = false;
+    let showRejectForm = false;
+    let selectedRejectReason = 'Insufficient branch stock';
+    let rejectNoteText = '';
+    let toastTimer = null;
+
+    const STATUS_BADGE_MAP = {
+      pending_unverified: { label: 'Pending Review', cls: 'bg-amber-50 text-amber-800 border-amber-200', attention: 'Availability Check Required' },
+      available: { label: 'Pending Review', cls: 'bg-amber-50 text-amber-800 border-amber-200', attention: 'Ready for Merchant Decision' },
+      insufficient: { label: 'Pending Review', cls: 'bg-red-50 text-red-800 border-red-200', attention: 'Stock Shortfall — Cannot Accept Full Order' },
+      accepted: { label: 'Accepted', cls: 'bg-plum-tint text-plum border-plum-border', attention: 'Awaiting Preparation' },
+      preparing: { label: 'Preparing', cls: 'bg-plum-tint text-plum border-plum-border', attention: 'Preparation in Progress' },
+      dispatched: { label: 'Dispatched', cls: 'bg-cream text-charcoal border-cream-muted', attention: 'In Transit — Awaiting Delivery Confirmation' },
+      delivered: { label: 'Delivered', cls: 'bg-mint-soft text-mint-dark border-mint', attention: null },
+      rejected: { label: 'Closed (Rejected)', cls: 'bg-cream-light text-charcoal-muted border-cream-border', attention: null },
+      restricted: { label: 'Pending Review', cls: 'bg-amber-50 text-amber-800 border-amber-200', attention: 'View-Only Access' }
+    };
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function returnBackToQueue(e) {
+      if (e) e.preventDefault();
+      showToast('Returning to SCR-22 Delivery Orders Queue (preserving active filters)...');
+    }
+
+    function applyState(state) {
+      currentState = state;
+      showAcceptConfirm = false;
+      showRejectForm = false;
+      if (state === 'preparing') {
+        prepChecklist = { collected: true, verified: true, packaged: false };
+      }
+
+      // Update state pills
+      document.querySelectorAll('.state-pill').forEach(btn => {
+        const active = btn.getAttribute('data-state') === state;
+        btn.className = active
+          ? 'state-pill px-2.5 py-1 rounded-md text-[11px] font-bold bg-plum text-white transition cursor-pointer'
+          : 'state-pill px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cream-light text-charcoal-muted hover:text-charcoal border border-cream-border transition cursor-pointer';
+      });
+
+      const isRestricted = state === 'restricted';
+      document.getElementById('permission-banner').classList.toggle('hidden', !isRestricted);
+      document.getElementById('header-user-name').textContent = isRestricted ? 'Nadia Farid' : 'Julian Drake';
+      document.getElementById('header-user-role').textContent = isRestricted ? 'Catalog Editor (View-Only)' : 'Store Owner';
+      document.getElementById('header-avatar').textContent = isRestricted ? 'NF' : 'JD';
+      document.getElementById('sidebar-user-name').textContent = isRestricted ? 'Nadia Farid' : 'Julian Drake';
+      document.getElementById('sidebar-user-role').textContent = isRestricted ? 'Catalog Editor' : 'Store Owner';
+      document.getElementById('sidebar-avatar').textContent = isRestricted ? 'NF' : 'JD';
+
+      const meta = STATUS_BADGE_MAP[state];
+      const badgeCls = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border whitespace-nowrap ${meta.cls}`;
+      const headerBadge = document.getElementById('header-status-badge');
+      headerBadge.className = badgeCls;
+      headerBadge.textContent = meta.label;
+
+      const sideBadge = document.getElementById('sidebar-status-badge');
+      sideBadge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border whitespace-nowrap ${meta.cls}`;
+      sideBadge.textContent = meta.label;
+
+      const attBox = document.getElementById('header-attention-box');
+      if (meta.attention) {
+        attBox.classList.remove('hidden');
+        document.getElementById('header-attention-text').textContent = meta.attention;
+      } else {
+        attBox.classList.add('hidden');
+      }
+
+      renderAvailability();
+      renderActionPanel();
+      renderTimeline();
+    }
+
+    function runAvailabilityCheck() {
+      if (currentState === 'restricted') return;
+      if (currentState === 'pending_unverified') {
+        applyState('available');
+        showToast('Branch stock verified at Cairo Nasr City: all requested items are available.');
+      } else if (currentState === 'available') {
+        applyState('insufficient');
+        showToast('Simulated insufficient stock check at Cairo Nasr City.');
+      } else {
+        applyState('available');
+        showToast('Branch stock re-verified at Cairo Nasr City.');
+      }
+    }
+
+    function renderAvailability() {
+      const checkBtn = document.getElementById('check-availability-btn');
+      const checkLabel = document.getElementById('check-availability-label');
+      const warnBanner = document.getElementById('availability-warning-banner');
+      const tbody = document.getElementById('availability-table-body');
+
+      const isRestricted = currentState === 'restricted';
+      const isPendingUnverified = currentState === 'pending_unverified' || isRestricted;
+      const isInsufficient = currentState === 'insufficient';
+
+      checkBtn.classList.toggle('hidden', isRestricted || ['accepted', 'preparing', 'dispatched', 'delivered', 'rejected'].includes(currentState));
+      checkLabel.textContent = isPendingUnverified ? 'Check Availability' : 'Re-check Stock';
+      warnBanner.classList.toggle('hidden', !isInsufficient);
+
+      let rows = [];
+      if (isPendingUnverified) {
+        rows = [
+          { name: 'Double-Breasted Wool Coat', variant: 'Size L • Dark Charcoal', req: 1, stock: 'Not checked yet', badge: 'Verification Required', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+          { name: 'Classic Relaxed Linen Shirt', variant: 'Size M • Crisp Ecru', req: 2, stock: 'Not checked yet', badge: 'Verification Required', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' }
+        ];
+      } else if (isInsufficient) {
+        rows = [
+          { name: 'Double-Breasted Wool Coat', variant: 'Size L • Dark Charcoal', req: 1, stock: '3 in stock', badge: 'Available', badgeCls: 'bg-mint-soft text-mint-dark border-mint' },
+          { name: 'Classic Relaxed Linen Shirt', variant: 'Size M • Crisp Ecru', req: 2, stock: '1 in stock', badge: 'Insufficient Stock', badgeCls: 'bg-red-50 text-red-800 border-red-200' }
+        ];
+      } else {
+        rows = [
+          { name: 'Double-Breasted Wool Coat', variant: 'Size L • Dark Charcoal', req: 1, stock: '3 in stock', badge: 'Available', badgeCls: 'bg-mint-soft text-mint-dark border-mint' },
+          { name: 'Classic Relaxed Linen Shirt', variant: 'Size M • Crisp Ecru', req: 2, stock: '4 in stock', badge: 'Available', badgeCls: 'bg-mint-soft text-mint-dark border-mint' }
+        ];
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="bg-white">
+          <td class="py-3 pl-3.5 pr-2">
+            <div class="font-bold text-charcoal">${r.name}</div>
+            <div class="text-[11px] text-charcoal-muted">${r.variant}</div>
+          </td>
+          <td class="py-3 px-2 text-center font-bold text-charcoal tabular-nums">${r.req}</td>
+          <td class="py-3 px-2 text-center font-semibold text-charcoal-muted tabular-nums">${r.stock}</td>
+          <td class="py-3 pl-2 pr-3.5 text-right">
+            <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${r.badgeCls}">${r.badge}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function togglePrepStep(key) {
+      prepChecklist[key] = !prepChecklist[key];
+      renderActionPanel();
+    }
+
+    function renderActionPanel() {
+      const titleEl = document.getElementById('action-card-title');
+      const panel = document.getElementById('operational-action-panel');
+
+      if (currentState === 'restricted') {
+        titleEl.textContent = 'View-Only Mode';
+        panel.innerHTML = `
+          <div class="p-3.5 rounded-lg bg-cream-light border border-cream-border text-xs text-charcoal-muted space-y-1.5">
+            <div class="font-bold text-charcoal flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-amber-700">lock</span>
+              <span>Actions Disabled</span>
+            </div>
+            <p class="text-[11px]">Your current role cannot accept, reject, or update delivery fulfillment statuses.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (['pending_unverified', 'available', 'insufficient'].includes(currentState)) {
+        titleEl.textContent = 'Merchant Decision';
+        const canAccept = currentState === 'available';
+        const isUnverified = currentState === 'pending_unverified';
+        const isInsufficient = currentState === 'insufficient';
+
+        if (showAcceptConfirm && canAccept) {
+          panel.innerHTML = `
+            <div class="p-3.5 rounded-lg bg-plum-tint/70 border border-plum-border space-y-3">
+              <div class="text-xs font-extrabold text-plum">Confirm Delivery Acceptance</div>
+              <p class="text-[11px] text-charcoal">
+                Confirming will assign <strong>Cairo Nasr City</strong> to fulfill 2 items (EGP 8,150 requested total) and move the order to <strong>Accepted</strong>.
+              </p>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="applyState('accepted'); showToast('Delivery request DEL-3310 accepted. Ready for preparation.');" class="flex-1 px-3 py-2 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold transition cursor-pointer">
+                  Confirm Accept
+                </button>
+                <button type="button" onclick="showAcceptConfirm = false; renderActionPanel();" class="px-3 py-2 rounded-lg bg-white border border-cream-border text-xs font-semibold text-charcoal hover:bg-cream transition cursor-pointer">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (showRejectForm) {
+          panel.innerHTML = `
+            <div class="p-3.5 rounded-lg bg-red-50/70 border border-red-200 space-y-3">
+              <div class="text-xs font-extrabold text-red-900">Reject Delivery Request</div>
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-charcoal block">Rejection Reason</label>
+                <select onchange="selectedRejectReason = this.value" class="w-full pl-3 pr-8 py-2 rounded-lg bg-white border border-cream-border text-xs text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                  <option value="Requested variant unavailable">Requested variant unavailable</option>
+                  <option value="Insufficient branch stock" selected>Insufficient branch stock</option>
+                  <option value="Delivery cannot be fulfilled by this branch">Delivery cannot be fulfilled by this branch</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-charcoal block">Optional Note</label>
+                <textarea rows="2" oninput="rejectNoteText = this.value" placeholder="Add context for customer or team..." class="w-full px-3 py-2 rounded-lg bg-white border border-cream-border text-xs text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">${rejectNoteText}</textarea>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="applyState('rejected'); showToast('Delivery request DEL-3310 rejected.');" class="flex-1 px-3 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-bold transition cursor-pointer">
+                  Confirm Rejection
+                </button>
+                <button type="button" onclick="showRejectForm = false; renderActionPanel();" class="px-3 py-2 rounded-lg bg-white border border-cream-border text-xs font-semibold text-charcoal hover:bg-cream transition cursor-pointer">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        panel.innerHTML = `
+          ${isUnverified ? `
+            <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+              Verify branch stock availability first before accepting or rejecting this request.
+            </div>
+          ` : ''}
+          ${isInsufficient ? `
+            <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-[11px] text-red-900">
+              Full order acceptance is blocked because 1 item has insufficient stock at Cairo Nasr City.
+            </div>
+          ` : ''}
+          <button type="button" ${canAccept ? 'onclick="showAcceptConfirm = true; renderActionPanel();"' : 'disabled'} class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold transition ${canAccept ? 'bg-plum hover:bg-plum-dark text-white shadow-xs cursor-pointer' : 'bg-cream-muted/50 text-charcoal-muted cursor-not-allowed'}">
+            <span class="material-symbols-outlined text-[16px]">check_circle</span>
+            <span>Accept Delivery Request</span>
+          </button>
+          <button type="button" ${!isUnverified ? 'onclick="showRejectForm = true; renderActionPanel();"' : 'disabled'} class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border text-xs font-bold transition ${!isUnverified ? 'bg-white border-red-200 text-red-700 hover:bg-red-50 cursor-pointer' : 'bg-cream-light border-cream-border text-charcoal-muted cursor-not-allowed'}">
+            <span class="material-symbols-outlined text-[16px]">cancel</span>
+            <span>Reject Delivery Request</span>
+          </button>
+        `;
+        return;
+      }
+
+      if (currentState === 'accepted') {
+        titleEl.textContent = 'Order Preparation';
+        panel.innerHTML = `
+          <div class="p-3 rounded-lg bg-plum-tint border border-plum-border text-xs text-charcoal space-y-1">
+            <div class="font-bold text-plum">Order accepted</div>
+            <p class="text-[11px] text-charcoal-muted">Products are awaiting preparation at Cairo Nasr City.</p>
+          </div>
+          <button type="button" onclick="applyState('preparing'); showToast('Preparation started at Cairo Nasr City.');" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">package_2</span>
+            <span>Start Preparing</span>
+          </button>
+        `;
+        return;
+      }
+
+      if (currentState === 'preparing') {
+        titleEl.textContent = 'Preparation in Progress';
+        const allDone = prepChecklist.collected && prepChecklist.verified && prepChecklist.packaged;
+        panel.innerHTML = `
+          <div class="p-3 rounded-lg bg-cream-light border border-cream-border text-[11px] text-charcoal-muted">
+            Complete all preparation checks at <strong class="text-charcoal">Cairo Nasr City</strong> before marking as dispatched.
+          </div>
+          <div class="space-y-2 text-xs">
+            <label class="flex items-center gap-2.5 p-2 rounded-lg border border-cream-border hover:bg-cream-light cursor-pointer">
+              <input type="checkbox" ${prepChecklist.collected ? 'checked' : ''} onchange="togglePrepStep('collected')" class="rounded text-plum focus:ring-plum" />
+              <span class="font-medium text-charcoal">Garments collected from branch shelves</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2 rounded-lg border border-cream-border hover:bg-cream-light cursor-pointer">
+              <input type="checkbox" ${prepChecklist.verified ? 'checked' : ''} onchange="togglePrepStep('verified')" class="rounded text-plum focus:ring-plum" />
+              <span class="font-medium text-charcoal">Sizes, colors &amp; quality inspected</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2 rounded-lg border border-cream-border hover:bg-cream-light cursor-pointer">
+              <input type="checkbox" ${prepChecklist.packaged ? 'checked' : ''} onchange="togglePrepStep('packaged')" class="rounded text-plum focus:ring-plum" />
+              <span class="font-medium text-charcoal">Packaged &amp; labeled for customer</span>
+            </label>
+          </div>
+          <button type="button" ${allDone ? 'onclick="applyState(\'dispatched\'); showToast(\'Order DEL-3310 marked as Dispatched.\');"' : 'disabled'} class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold transition ${allDone ? 'bg-plum hover:bg-plum-dark text-white shadow-xs cursor-pointer' : 'bg-cream-muted/50 text-charcoal-muted cursor-not-allowed'}">
+            <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+            <span>Mark as Dispatched</span>
+          </button>
+        `;
+        return;
+      }
+
+      if (currentState === 'dispatched') {
+        titleEl.textContent = 'Dispatched — In Transit';
+        panel.innerHTML = `
+          <div class="p-3.5 rounded-lg bg-cream-light border border-cream-border space-y-1.5 text-xs">
+            <div class="font-bold text-charcoal flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-plum">local_shipping</span>
+              <span>Dispatch Confirmed</span>
+            </div>
+            <div class="text-[11px] text-charcoal-muted tabular-nums">Dispatched: Dec 2, 2026 • 2:15 PM</div>
+            <div class="text-[11px] text-charcoal-muted">Courier integration &amp; live tracking are not enabled in this prototype.</div>
+          </div>
+          <button type="button" onclick="applyState('delivered'); showToast('Order DEL-3310 marked as Delivered.');" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">done_all</span>
+            <span>Mark as Delivered</span>
+          </button>
+        `;
+        return;
+      }
+
+      if (currentState === 'delivered') {
+        titleEl.textContent = 'Delivery Completed';
+        panel.innerHTML = `
+          <div class="p-3.5 rounded-lg bg-mint-soft border border-mint space-y-1.5 text-xs">
+            <div class="font-extrabold text-mint-dark flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">verified</span>
+              <span>Delivered to Customer</span>
+            </div>
+            <div class="text-[11px] text-charcoal tabular-nums">Completed: Dec 2, 2026 • 4:40 PM</div>
+            <div class="text-[11px] text-charcoal-muted">Confirmed by: Julian Drake (Store Owner)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+            Delivery completion does not automatically verify payment or record a completed purchase event.
+          </div>
+        `;
+        return;
+      }
+
+      if (currentState === 'rejected') {
+        titleEl.textContent = 'Request Closed (Rejected)';
+        panel.innerHTML = `
+          <div class="p-3.5 rounded-lg bg-red-50 border border-red-200 space-y-1.5 text-xs">
+            <div class="font-extrabold text-red-900">Delivery Request Rejected</div>
+            <div class="text-[11px] text-red-800"><strong>Reason:</strong> ${selectedRejectReason}</div>
+            ${rejectNoteText ? `<div class="text-[11px] text-red-800"><strong>Note:</strong> ${rejectNoteText}</div>` : ''}
+          </div>
+        `;
+      }
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('activity-timeline');
+      const baseSubmitted = { title: 'Delivery Request Submitted', time: 'Dec 2, 2026 • 11:05 AM', actor: 'Maged El-Shenawy (Customer)', desc: 'Customer submitted delivery request for 2 items to Maadi, Cairo.', done: true };
+
+      let events = [baseSubmitted];
+      const upcoming = [];
+
+      if (['available', 'insufficient', 'accepted', 'preparing', 'dispatched', 'delivered', 'rejected'].includes(currentState)) {
+        events.push({
+          title: 'Branch Availability Verified',
+          time: 'Dec 2, 2026 • 11:18 AM',
+          actor: 'Julian Drake (Store Owner)',
+          desc: currentState === 'insufficient'
+            ? 'Stock check at Cairo Nasr City found 1 unit of Classic Relaxed Linen Shirt (2 requested).'
+            : 'All requested variants confirmed in stock at Cairo Nasr City.',
+          done: true
+        });
+      } else {
+        upcoming.push({ title: 'Branch Availability Verification', desc: 'Pending stock check at Cairo Nasr City.' });
+      }
+
+      if (currentState === 'rejected') {
+        events.push({
+          title: 'Delivery Request Rejected',
+          time: 'Dec 2, 2026 • 11:22 AM',
+          actor: 'Julian Drake (Store Owner)',
+          desc: `Reason: ${selectedRejectReason}.`,
+          done: true,
+          isError: true
+        });
+      } else {
+        if (['accepted', 'preparing', 'dispatched', 'delivered'].includes(currentState)) {
+          events.push({ title: 'Request Accepted', time: 'Dec 2, 2026 • 11:25 AM', actor: 'Julian Drake (Store Owner)', desc: 'Assigned to Cairo Nasr City for fulfillment.', done: true });
+        } else {
+          upcoming.push({ title: 'Merchant Acceptance Decision', desc: 'Awaiting merchant confirmation.' });
+        }
+
+        if (['preparing', 'dispatched', 'delivered'].includes(currentState)) {
+          events.push({ title: 'Order Preparation Started', time: 'Dec 2, 2026 • 12:10 PM', actor: 'Julian Drake (Store Owner)', desc: 'Items being collected and inspected at Cairo Nasr City.', done: true });
+        } else {
+          upcoming.push({ title: 'Order Preparation', desc: 'Collect and inspect garments at branch.' });
+        }
+
+        if (['dispatched', 'delivered'].includes(currentState)) {
+          events.push({ title: 'Order Dispatched', time: 'Dec 2, 2026 • 2:15 PM', actor: 'Julian Drake (Store Owner)', desc: 'Order handed over for delivery to Maadi, Cairo.', done: true });
+        } else {
+          upcoming.push({ title: 'Order Dispatch', desc: 'Pending dispatch confirmation.' });
+        }
+
+        if (currentState === 'delivered') {
+          events.push({ title: 'Delivery Completed', time: 'Dec 2, 2026 • 4:40 PM', actor: 'Julian Drake (Store Owner)', desc: 'Delivery marked completed explicitly.', done: true });
+        } else {
+          upcoming.push({ title: 'Delivery Completion', desc: 'Pending explicit delivery confirmation.' });
+        }
+      }
+
+      const doneHtml = events.map(ev => `
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full ${ev.isError ? 'bg-red-100 text-red-700' : 'bg-mint-soft text-mint-dark'} flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[14px]">${ev.isError ? 'close' : 'check'}</span>
+          </div>
+          <div class="flex-1 pb-3 border-b border-cream-border last:border-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-charcoal">${ev.title}</span>
+              <span class="text-[11px] text-charcoal-muted tabular-nums">${ev.time}</span>
+            </div>
+            <div class="text-[11px] text-charcoal-muted mt-0.5">${ev.desc}</div>
+            <div class="text-[10px] font-semibold text-plum mt-0.5">${ev.actor}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const upcomingHtml = upcoming.map(up => `
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-cream-light border border-dashed border-cream-muted text-charcoal-muted flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[13px]">radio_button_unchecked</span>
+          </div>
+          <div class="flex-1 pb-2">
+            <div class="text-xs font-semibold text-charcoal-muted">${up.title} <span class="text-[10px] font-normal">(Upcoming)</span></div>
+            <div class="text-[11px] text-charcoal-muted">${up.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = doneHtml + upcomingHtml;
+    }
+
+    applyState('pending_unverified');
+  </script>
+
+
+</body></html>

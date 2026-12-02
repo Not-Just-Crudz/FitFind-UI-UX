@@ -1,0 +1,1552 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-23 — Staff &amp; Permissions Management (FUTURE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+  <meta name="classification" content="FUTURE">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            4 Physical Branches
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT (CMP-35) -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: SCR-23 STAFF & PERMISSIONS MANAGEMENT -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1360px] mx-auto space-y-5">
+
+        <!-- PAGE HEADER -->
+        <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-cream-border">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-plum-tint text-plum border border-plum-border text-[10px] font-bold uppercase tracking-wider">SCR-23 • FUTURE</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-charcoal-muted border border-cream-border text-[10px] font-semibold">Illustrative Prototype Data</span>
+            </div>
+            <h1 class="font-display text-2xl lg:text-3xl font-bold text-plum tracking-tight">Staff &amp; Permissions Management</h1>
+            <p class="text-xs lg:text-sm text-charcoal-muted">Manage team access, build custom roles with granular permissions, and inspect the read-only workspace activity log.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" onclick="openRoleEditor(&#39;create&#39;)" class="px-4 py-2 rounded-xl bg-white hover:bg-plum-tint text-plum border border-plum-border text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">shield_person</span>
+              <span>Create Role</span>
+            </button>
+            <button type="button" onclick="openInviteModal()" class="px-4 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">person_add</span>
+              <span>Invite Staff Member</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- INTERNAL TABS + OWNER AUTHORITY GUARD -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <nav class="inline-flex items-center p-1 rounded-xl bg-white border border-cream-border shadow-xs" aria-label="Staff &amp; Permissions Tabs">
+            <button type="button" onclick="switchMainTab(&#39;staff&#39;)" id="tab-btn-staff" class="px-4 py-2 rounded-lg text-xs font-bold bg-plum text-white flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">group</span>
+              <span>Staff Members</span>
+              <span id="tab-count-staff" class="px-1.5 py-0.2 rounded bg-white/20 text-[10px] font-mono tabular-nums">6</span>
+            </button>
+            <button type="button" onclick="switchMainTab(&#39;roles&#39;)" id="tab-btn-roles" class="px-4 py-2 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+              <span>Roles &amp; Permissions</span>
+              <span id="tab-count-roles" class="px-1.5 py-0.2 rounded bg-cream text-[10px] font-mono text-charcoal tabular-nums">5</span>
+            </button>
+            <button type="button" onclick="switchMainTab(&#39;activity&#39;)" id="tab-btn-activity" class="px-4 py-2 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">history</span>
+              <span>Activity Log</span>
+            </button>
+          </nav>
+
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-cream-border text-[11px] text-charcoal-muted">
+            <span class="material-symbols-outlined text-[15px] text-plum">verified_user</span>
+            <span><strong class="text-charcoal">Julian Drake (Store Owner)</strong> holds protected full authority</span>
+          </div>
+        </div>
+
+        <!-- GLOBAL FEEDBACK TOAST -->
+        <div id="global-toast" class="hidden rounded-xl bg-mint-soft border border-mint-container px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-mint-dark">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            <span id="global-toast-text">Changes saved.</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;global-toast&#39;).classList.add(&#39;hidden&#39;)" class="text-mint-dark hover:text-charcoal cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+
+        <!-- ============ TAB 01: STAFF MEMBERS ============ -->
+        <section id="panel-staff" class="space-y-4">
+          <!-- Compact Staff Overview Strip (4 items only, not overloaded) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-xl border border-cream-border px-4 py-3 flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal-muted">Total Staff Members</span>
+              <span id="stat-total" class="text-lg font-extrabold text-charcoal tabular-nums">6</span>
+            </div>
+            <div class="bg-white rounded-xl border border-cream-border px-4 py-3 flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal-muted">Active Members</span>
+              <span id="stat-active" class="text-lg font-extrabold text-mint-dark tabular-nums">3</span>
+            </div>
+            <div class="bg-white rounded-xl border border-cream-border px-4 py-3 flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal-muted">Pending Invitations</span>
+              <span id="stat-pending" class="text-lg font-extrabold text-amber-800 tabular-nums">2</span>
+            </div>
+            <div class="bg-white rounded-xl border border-cream-border px-4 py-3 flex items-center justify-between">
+              <span class="text-xs font-semibold text-charcoal-muted">Suspended Members</span>
+              <span id="stat-suspended" class="text-lg font-extrabold text-red-700 tabular-nums">1</span>
+            </div>
+          </div>
+
+          <!-- Demo State Bar -->
+          <div class="bg-white rounded-xl border border-cream-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-charcoal-muted mr-1">UI State:</span>
+              <button type="button" onclick="setStaffViewMode(&#39;list&#39;)" id="staff-mode-list" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer">Staff List</button>
+              <button type="button" onclick="setStaffViewMode(&#39;empty&#39;)" id="staff-mode-empty" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Empty Staff List</button>
+              <button type="button" onclick="openInviteModal()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Invite Modal (OVR-10)</button>
+            </div>
+            <span class="text-[11px] text-charcoal-muted">Staff cannot modify their own permissions or owner access</span>
+          </div>
+
+          <!-- Staff Table Card -->
+          <div id="staff-table-card" class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+            <div class="p-4 border-b border-cream-border flex flex-col md:flex-row md:items-center justify-between gap-3 bg-cream-light/50">
+              <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+                <input id="staff-search-input" type="text" oninput="renderStaffTable()" placeholder="Search by staff name, email, or role..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-white border border-cream-border focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted outline-none">
+              </div>
+              <div class="inline-flex flex-wrap items-center p-1 rounded-xl bg-cream border border-cream-border gap-0.5">
+                <button type="button" onclick="setStaffStatusFilter(&#39;all&#39;)" id="sf-all" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-plum shadow-xs cursor-pointer">All</button>
+                <button type="button" onclick="setStaffStatusFilter(&#39;Active&#39;)" id="sf-Active" class="px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Active</button>
+                <button type="button" onclick="setStaffStatusFilter(&#39;Pending Invitation&#39;)" id="sf-Pending Invitation" class="px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Pending</button>
+                <button type="button" onclick="setStaffStatusFilter(&#39;Invitation Expired&#39;)" id="sf-Invitation Expired" class="px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Expired</button>
+                <button type="button" onclick="setStaffStatusFilter(&#39;Suspended&#39;)" id="sf-Suspended" class="px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Suspended</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-cream-border bg-cream-light/40 text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                    <th class="py-3 px-4">Staff Member</th>
+                    <th class="py-3 px-4">Assigned Role</th>
+                    <th class="py-3 px-4">Account &amp; Invitation Status</th>
+                    <th class="py-3 px-4">Date Added</th>
+                    <th class="py-3 px-4">Last Active</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-table-body" class="divide-y divide-cream-border text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Empty Staff State -->
+          <div id="staff-empty-card" class="hidden bg-white rounded-2xl border border-cream-border shadow-xs p-12 text-center">
+            <div class="max-w-md mx-auto space-y-4">
+              <div class="w-16 h-16 rounded-2xl bg-plum-tint border border-plum-border text-plum mx-auto flex items-center justify-center">
+                <span class="material-symbols-outlined text-[32px]">group_add</span>
+              </div>
+              <div class="space-y-1.5">
+                <h2 class="font-display text-xl font-bold text-charcoal">No Staff Members Added Yet</h2>
+                <p class="text-xs text-charcoal-muted leading-relaxed">
+                  Only the protected Store Owner account (Julian Drake) currently has access. Invite team members and assign custom roles.
+                </p>
+              </div>
+              <button type="button" onclick="openInviteModal()" class="px-5 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-xs inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">person_add</span>
+                <span>Invite Staff Member</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ TAB 02: ROLES & PERMISSIONS ============ -->
+        <section id="panel-roles" class="hidden space-y-4">
+          <div class="bg-white rounded-xl border border-cream-border px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold text-charcoal-muted">UI State:</span>
+              <button type="button" onclick="setRolesViewMode(&#39;list&#39;)" id="roles-mode-list" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer">Roles List</button>
+              <button type="button" onclick="setRolesViewMode(&#39;empty&#39;)" id="roles-mode-empty" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Empty Roles State</button>
+              <button type="button" onclick="openRoleEditor(&#39;blank-demo&#39;)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Editor (0 Selected)</button>
+            </div>
+            <button type="button" onclick="openRoleEditor(&#39;create&#39;)" class="px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Create Role</span>
+            </button>
+          </div>
+
+          <!-- Protected Owner Role Card -->
+          <div class="rounded-2xl bg-plum text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white/15 text-mint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">verified_user</span>
+              </div>
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-sm font-extrabold">Store Owner (Protected Authority)</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-mint text-charcoal text-[10px] font-extrabold">Highest Authority</span>
+                </div>
+                <p class="text-xs text-white/80">Retains full store control. Staff cannot change the owner&#39;s role, grant themselves permissions, or transfer ownership.</p>
+              </div>
+            </div>
+            <span id="owner-perm-badge" class="text-[11px] font-bold text-mint shrink-0 tabular-nums">All 43 Permissions • Locked</span>
+          </div>
+
+          <!-- Roles Table -->
+          <div id="roles-table-card" class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-cream-border bg-cream-light/50 text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                    <th class="py-3 px-4">Role Name</th>
+                    <th class="py-3 px-4">Description</th>
+                    <th class="py-3 px-4">Assigned Staff</th>
+                    <th class="py-3 px-4">Permissions</th>
+                    <th class="py-3 px-4">Last Updated</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="roles-table-body" class="divide-y divide-cream-border text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Empty Roles State -->
+          <div id="roles-empty-card" class="hidden bg-white rounded-2xl border border-cream-border shadow-xs p-12 text-center">
+            <div class="max-w-md mx-auto space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-plum-tint border border-plum-border text-plum mx-auto flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px]">admin_panel_settings</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-charcoal">No Custom Roles Created Yet</h2>
+              <p class="text-xs text-charcoal-muted">Define custom roles tailored to your store operations, or start from an editable example.</p>
+              <button type="button" onclick="openRoleEditor(&#39;create&#39;)" class="px-5 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+                <span>Create First Role</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ TAB 03: ACTIVITY LOG ============ -->
+        <section id="panel-activity" class="hidden space-y-4">
+          <div class="bg-white rounded-xl border border-cream-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-charcoal-muted mr-1">UI State:</span>
+              <button type="button" onclick="setActivityViewMode(&#39;list&#39;)" id="act-mode-list" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer">Activity Feed</button>
+              <button type="button" onclick="setActivityViewMode(&#39;empty&#39;)" id="act-mode-empty" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Empty Activity Log</button>
+            </div>
+            <span class="text-[11px] text-charcoal-muted flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">lock</span>
+              <span>Read-only audit log • Click any row to inspect details</span>
+            </span>
+          </div>
+
+          <div id="activity-table-card" class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+            <div class="p-4 border-b border-cream-border flex flex-wrap items-center gap-2.5 bg-cream-light/50">
+              <div class="relative flex-1 min-w-[200px]">
+                <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+                <input id="act-search-input" type="text" oninput="renderActivityTable()" placeholder="Search activity description or related item..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-white border border-cream-border focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+              </div>
+              <select id="act-date-filter" onchange="renderActivityTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all">Last 30 Days</option>
+                <option value="today">Today</option>
+                <option value="7d">Last 7 Days</option>
+              </select>
+              <select id="act-staff-filter" onchange="renderActivityTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all">All Staff</option>
+                <option value="Julian Drake">Julian Drake (Owner)</option>
+                <option value="Salma Mansour">Salma Mansour</option>
+                <option value="Omar Abdelrahman">Omar Abdelrahman</option>
+                <option value="Nourhan El-Sayed">Nourhan El-Sayed</option>
+              </select>
+              <select id="act-cat-filter" onchange="renderActivityTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all">All Categories</option>
+                <option value="Products &amp; Catalog">Products &amp; Catalog</option>
+                <option value="Inventory">Inventory</option>
+                <option value="Reservations">Reservations</option>
+                <option value="Delivery Orders">Delivery Orders</option>
+                <option value="Storefront">Storefront</option>
+                <option value="Staff &amp; Permissions">Staff &amp; Permissions</option>
+              </select>
+              <select id="act-type-filter" onchange="renderActivityTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all">All Action Types</option>
+                <option value="Create">Create</option>
+                <option value="Update">Update</option>
+                <option value="Decision">Accept / Reject</option>
+                <option value="Publish">Publish</option>
+                <option value="Access">Invite / Role</option>
+              </select>
+              <select id="act-result-filter" onchange="renderActivityTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                <option value="all">All Results</option>
+                <option value="Success">Success</option>
+                <option value="Blocked">Blocked</option>
+              </select>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-cream-border bg-cream-light/40 text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                    <th class="py-3 px-4">Activity</th>
+                    <th class="py-3 px-4">Staff Member</th>
+                    <th class="py-3 px-4">Action Category</th>
+                    <th class="py-3 px-4">Related Item</th>
+                    <th class="py-3 px-4">Date &amp; Time</th>
+                    <th class="py-3 px-4">Result</th>
+                  </tr>
+                </thead>
+                <tbody id="activity-table-body" class="divide-y divide-cream-border text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="activity-empty-card" class="hidden bg-white rounded-2xl border border-cream-border shadow-xs p-12 text-center">
+            <div class="max-w-md mx-auto space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-cream text-charcoal-muted mx-auto flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px]">history</span>
+              </div>
+              <h2 class="font-display text-lg font-bold text-charcoal">No Workspace Activity Recorded Yet</h2>
+              <p class="text-xs text-charcoal-muted">Read-only workspace actions across catalog, inventory, reservations, deliveries, storefront, and staff access will appear here.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ OVR-10: INVITE STAFF MODAL ============ -->
+  <div id="invite-modal-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-cream-border shadow-2xl overflow-hidden flex flex-col max-h-[921px]" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-cream-border flex items-start justify-between gap-3 bg-cream-light/50">
+        <div>
+          <h2 id="invite-modal-title" class="font-display text-lg font-bold text-plum">Invite Staff Member (OVR-10)</h2>
+          <p class="text-xs text-charcoal-muted mt-0.5">Invited members appear as Pending Invitation until they accept.</p>
+        </div>
+        <button type="button" onclick="closeInviteModal()" class="p-1 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto custom-scroll">
+        <div id="invite-error-banner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 font-semibold"></div>
+        <div id="invite-success-banner" class="hidden rounded-xl bg-mint-soft border border-mint-container p-3 text-xs text-mint-dark font-bold"></div>
+
+        <div>
+          <label for="inv-name" class="block text-xs font-bold text-charcoal mb-1">Full Name <span class="text-charcoal-muted font-normal">(Optional if not known yet)</span></label>
+          <input id="inv-name" type="text" placeholder="e.g. Kareem Mostafa" class="w-full rounded-xl border border-cream-border bg-white pl-3.5 pr-8 py-2 text-xs font-semibold text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+        </div>
+
+        <div>
+          <label for="inv-email" class="block text-xs font-bold text-charcoal mb-1">Email Address <span class="text-red-700">*</span></label>
+          <input id="inv-email" type="email" placeholder="kareem@atelier08.example" class="w-full rounded-xl border border-cream-border bg-white pl-3.5 pr-8 py-2 text-xs text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="inv-role" class="text-xs font-bold text-charcoal">Assigned Role <span class="text-red-700">*</span></label>
+            <button type="button" onclick="closeInviteModal(); openRoleEditor(&#39;create&#39;);" class="text-[11px] font-bold text-plum hover:underline cursor-pointer">+ Create Custom Role</button>
+          </div>
+          <select id="inv-role" onchange="updateInviteRoleExplanation()" class="w-full rounded-xl border border-cream-border bg-white pl-3.5 pr-8 py-2 text-xs font-semibold text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer"></select>
+          <p id="inv-role-desc" class="mt-1.5 text-[11px] text-charcoal-muted bg-cream-light px-3 py-2 rounded-lg border border-cream-border"></p>
+        </div>
+
+        <div>
+          <label for="inv-message" class="block text-xs font-bold text-charcoal mb-1">Invitation Message <span class="text-charcoal-muted font-normal">(Optional)</span></label>
+          <textarea id="inv-message" rows="2" placeholder="Welcome to Atelier No. 08 on FitFind..." class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-xs text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/50 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeInviteModal()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Cancel</button>
+        <button type="button" onclick="submitInvite()" id="btn-send-invite" class="px-5 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold cursor-pointer">Send Invitation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STAFF DETAILS & ROLE EDIT DRAWER ============ -->
+  <div id="staff-detail-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex justify-end">
+    <div class="w-full max-w-lg bg-white h-full shadow-2xl border-l border-cream-border flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-cream-border flex items-start justify-between gap-4 bg-cream-light/50">
+        <div>
+          <h2 class="font-display text-lg font-bold text-plum">Staff Member Details</h2>
+          <p class="text-xs text-charcoal-muted">Inspect profile, invitation history, and access summary.</p>
+        </div>
+        <button type="button" onclick="closeStaffDetails()" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="staff-detail-body" class="flex-1 overflow-y-auto custom-scroll p-6 space-y-5"></div>
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/50 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-charcoal-muted">Staff cannot edit their own permissions.</span>
+        <button type="button" onclick="saveStaffDetailRole()" class="px-5 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold cursor-pointer">Save Role Change</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CREATE / EDIT CUSTOM ROLE DRAWER ============ -->
+  <div id="role-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex justify-end">
+    <div class="w-full max-w-2xl bg-white h-full shadow-2xl border-l border-cream-border flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-cream-border flex items-start justify-between gap-4 bg-cream-light/50 shrink-0">
+        <div>
+          <h2 id="role-drawer-title" class="font-display text-lg font-bold text-plum">Create Custom Role</h2>
+          <p class="text-xs text-charcoal-muted mt-0.5">Configure exact View and Manage permissions across 11 operational categories.</p>
+        </div>
+        <button type="button" onclick="closeRoleEditor()" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto custom-scroll p-6 space-y-4">
+        <div id="role-error-banner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 font-semibold"></div>
+        <div id="role-assigned-warning" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-start gap-2">
+          <span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">warning</span>
+          <span id="role-assigned-warning-text"></span>
+        </div>
+        <div id="role-sensitive-warning" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 flex items-start gap-2">
+          <span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">shield</span>
+          <span><strong>Sensitive permissions enabled:</strong> This role includes destructive, billing, publishing, or role-management authority.</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="role-name-input" class="block text-xs font-bold text-charcoal mb-1">Role Name <span class="text-red-700">*</span></label>
+            <input id="role-name-input" type="text" placeholder="e.g. Boutique Floor Lead" class="w-full rounded-xl border border-cream-border bg-white pl-3.5 pr-8 py-2 text-xs font-semibold text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+          </div>
+          <div>
+            <label for="role-desc-input" class="block text-xs font-bold text-charcoal mb-1">Role Description</label>
+            <input id="role-desc-input" type="text" placeholder="Short summary of responsibilities" class="w-full rounded-xl border border-cream-border bg-white pl-3.5 pr-8 py-2 text-xs text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cream-border">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-charcoal">Permission Matrix</span>
+            <span id="role-perm-count-badge" class="px-2.5 py-0.5 rounded-full bg-plum-tint text-plum border border-plum-border text-[11px] font-bold tabular-nums">0 of 43 selected</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="setAllPermissions(true)" class="px-2.5 py-1 rounded-lg bg-cream hover:bg-cream-border/60 text-[11px] font-bold text-charcoal cursor-pointer">Select All</button>
+            <button type="button" onclick="setAllPermissions(false)" class="px-2.5 py-1 rounded-lg bg-white border border-cream-border text-[11px] font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Clear All</button>
+          </div>
+        </div>
+
+        <div id="permission-matrix-container" class="space-y-3"></div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/50 flex items-center justify-between gap-2.5 shrink-0">
+        <span class="text-[11px] text-charcoal-muted">Owner authority &amp; ownership transfer remain locked.</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeRoleEditor()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Cancel</button>
+          <button type="button" onclick="saveRole()" class="px-5 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold cursor-pointer">Save Role</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DELETE ROLE (BLOCKED WHEN ASSIGNED / REASSIGN) MODAL ============ -->
+  <div id="delete-role-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-cream-border shadow-xl p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">block</span>
+        </div>
+        <div class="space-y-1">
+          <h3 id="del-role-title" class="text-sm font-extrabold text-charcoal">Delete Role</h3>
+          <p id="del-role-desc" class="text-xs text-charcoal-muted leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="del-reassign-box" class="space-y-1.5">
+        <label for="del-reassign-select" class="block text-xs font-bold text-charcoal">Reassign assigned staff members first: <span class="text-red-700">*</span></label>
+        <select id="del-reassign-select" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none"></select>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="closeDeleteRoleModal()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Cancel</button>
+        <button id="del-role-confirm-btn" type="button" onclick="confirmDeleteRole()" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold cursor-pointer">Reassign &amp; Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW ASSIGNED STAFF MODAL ============ -->
+  <div id="assigned-staff-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-cream-border shadow-xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="assigned-staff-title" class="text-sm font-extrabold text-plum">Assigned Staff</h3>
+        <button type="button" onclick="document.getElementById(&#39;assigned-staff-backdrop&#39;).classList.add(&#39;hidden&#39;)" class="text-charcoal-muted hover:text-charcoal cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <div id="assigned-staff-list" class="space-y-2 max-h-64 overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ============ SENSITIVE ACTION CONFIRMATION MODAL ============ -->
+  <div id="confirm-action-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-cream-border shadow-xl p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">warning</span>
+        </div>
+        <div class="space-y-1">
+          <h3 id="confirm-action-title" class="text-sm font-extrabold text-charcoal">Confirm Action</h3>
+          <p id="confirm-action-desc" class="text-xs text-charcoal-muted leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="closeConfirmAction()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Cancel</button>
+        <button id="confirm-action-btn" type="button" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ACTIVITY DETAILS MODAL (READ-ONLY) ============ -->
+  <div id="activity-detail-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-cream-border shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-cream-border flex items-center justify-between bg-cream-light/50">
+        <div>
+          <h3 class="font-display text-base font-bold text-plum">Activity Record Details</h3>
+          <p class="text-[11px] text-charcoal-muted">Read-only workspace audit entry (cannot be edited or deleted).</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;activity-detail-backdrop&#39;).classList.add(&#39;hidden&#39;)" class="text-charcoal-muted hover:text-charcoal cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div id="activity-detail-body" class="p-6 space-y-3 text-xs"></div>
+      <div class="px-6 py-3.5 border-t border-cream-border bg-cream-light/50 flex justify-end">
+        <button type="button" onclick="document.getElementById(&#39;activity-detail-backdrop&#39;).classList.add(&#39;hidden&#39;)" class="px-4 py-2 rounded-xl bg-plum text-white text-xs font-bold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SENSITIVE_PERMS = new Set([
+      'Delete Products',
+      'Edit Roles & Permissions',
+      'Manage Billing',
+      'Publish Storefront Changes',
+      'Create Custom Roles',
+      'Assign Roles'
+    ]);
+
+    const permissionCategories = [
+      { id: 'dashboard', name: '1. Dashboard & Overview', perms: ['View Dashboard', 'View Operational Summaries'] },
+      { id: 'catalog', name: '2. Products & Catalog', perms: ['View Products', 'Create Products', 'Edit Products', 'Delete Products', 'Manage Product Variants', 'Manage Product Images'] },
+      { id: 'inventory', name: '3. Inventory', perms: ['View Inventory', 'Update Stock', 'Manage Branch Stock', 'View Inventory Alerts'] },
+      { id: 'branches', name: '4. Branch Management', perms: ['View Branches', 'Create Branches', 'Edit Branch Details', 'Manage Branch Availability'] },
+      { id: 'reservations', name: '5. Reservations', perms: ['View Reservations', 'Accept Reservations', 'Reject Reservations', 'Update Reservation Status'] },
+      { id: 'delivery', name: '6. Delivery Orders', perms: ['View Delivery Orders', 'Accept Delivery Requests', 'Update Delivery Status', 'Manage Delivery Information'] },
+      { id: 'storefront', name: '7. Storefront Management', perms: ['View Storefront', 'Edit Store Profile', 'Manage Collections', 'Manage Promotions', 'Publish Storefront Changes'] },
+      { id: 'analytics', name: '8. Analytics & Insights', perms: ['View My Store Insights', 'View Global Market Insights', 'View Advanced Analytics'] },
+      { id: 'staff', name: '9. Staff & Permissions', perms: ['View Staff Members', 'Invite Staff', 'Assign Roles', 'Create Custom Roles', 'Edit Roles & Permissions'] },
+      { id: 'billing', name: '10. Billing & Subscription', perms: ['View Subscription', 'Manage Billing', 'View Payment History'] },
+      { id: 'activity', name: '11. Activity Log', perms: ['View Workspace Activity Log'] }
+    ];
+
+    const allPermList = permissionCategories.flatMap(c => c.perms);
+
+    let roles = [
+      {
+        id: 'r1',
+        name: 'Store Manager',
+        desc: 'Oversees daily operations, reservations, deliveries, and team coordination.',
+        updated: 'Nov 10, 2026',
+        perms: ['View Dashboard', 'View Operational Summaries', 'View Products', 'Edit Products', 'View Inventory', 'Update Stock', 'View Inventory Alerts', 'View Branches', 'View Reservations', 'Accept Reservations', 'Reject Reservations', 'Update Reservation Status', 'View Delivery Orders', 'Accept Delivery Requests', 'Update Delivery Status', 'View My Store Insights', 'View Staff Members', 'View Workspace Activity Log']
+      },
+      {
+        id: 'r2',
+        name: 'Branch Manager',
+        desc: 'Manages branch stock, in-store reservations, and local branch details.',
+        updated: 'Nov 08, 2026',
+        perms: ['View Dashboard', 'View Products', 'View Inventory', 'Update Stock', 'Manage Branch Stock', 'View Branches', 'Edit Branch Details', 'View Reservations', 'Accept Reservations', 'Update Reservation Status', 'View Delivery Orders', 'Update Delivery Status']
+      },
+      {
+        id: 'r3',
+        name: 'Inventory Manager',
+        desc: 'Controls catalog variants, stock updates, and branch stock allocations.',
+        updated: 'Nov 04, 2026',
+        perms: ['View Dashboard', 'View Products', 'Create Products', 'Edit Products', 'Manage Product Variants', 'Manage Product Images', 'View Inventory', 'Update Stock', 'Manage Branch Stock', 'View Inventory Alerts']
+      },
+      {
+        id: 'r4',
+        name: 'Sales Assistant',
+        desc: 'Handles customer fitting reservations and delivery status updates.',
+        updated: 'Oct 29, 2026',
+        perms: ['View Dashboard', 'View Products', 'View Inventory', 'View Reservations', 'Accept Reservations', 'Update Reservation Status', 'View Delivery Orders']
+      },
+      {
+        id: 'r5',
+        name: 'Custom Role — Merchandising Lead',
+        desc: 'Custom role focused on Storefront Collections, Promotions, and Analytics.',
+        updated: 'Nov 11, 2026',
+        perms: ['View Dashboard', 'View Products', 'View Storefront', 'Edit Store Profile', 'Manage Collections', 'Manage Promotions', 'View My Store Insights', 'View Global Market Insights']
+      }
+    ];
+
+    let staffMembers = [
+      { id: 's1', initials: 'SM', name: 'Salma Mansour', email: 'salma@atelier08.example', roleId: 'r1', status: 'Active', dateAdded: 'Sep 14, 2026', lastActive: '12 mins ago', inviteHistory: 'Accepted Sep 14, 2026' },
+      { id: 's2', initials: 'OA', name: 'Omar Abdelrahman', email: 'omar@atelier08.example', roleId: 'r3', status: 'Active', dateAdded: 'Sep 28, 2026', lastActive: '2 hours ago', inviteHistory: 'Accepted Sep 29, 2026' },
+      { id: 's3', initials: 'NE', name: 'Nourhan El-Sayed', email: 'nourhan@atelier08.example', roleId: 'r4', status: 'Active', dateAdded: 'Oct 11, 2026', lastActive: 'Yesterday', inviteHistory: 'Accepted Oct 12, 2026' },
+      { id: 's4', initials: 'YM', name: 'Youssef El-Masry', email: 'youssef@atelier08.example', roleId: 'r2', status: 'Pending Invitation', dateAdded: 'Nov 11, 2026', lastActive: 'Invitation pending', inviteHistory: 'Sent Nov 11, 2026 (awaiting acceptance)' },
+      { id: 's5', initials: 'KM', name: 'Kareem Mostafa', email: 'kareem@atelier08.example', roleId: 'r5', status: 'Invitation Expired', dateAdded: 'Oct 20, 2026', lastActive: 'Never signed in', inviteHistory: 'Sent Oct 20, 2026 • Expired Oct 27, 2026' },
+      { id: 's6', initials: 'HG', name: 'Hana El-Gamal', email: 'hana@atelier08.example', roleId: 'r4', status: 'Suspended', dateAdded: 'Aug 05, 2026', lastActive: '18 days ago', inviteHistory: 'Accepted Aug 05, 2026 • Suspended by Owner' }
+    ];
+
+    const activities = [
+      { id: 'a1', title: 'Changed stock quantity', cat: 'Inventory', type: 'Update', actor: 'Omar Abdelrahman', item: 'Oversized Heavyweight Hoodie (XL • Tanta El Bahr)', time: 'Today, 09:18 AM', prev: '14 units', next: '28 units', result: 'Success' },
+      { id: 'a2', title: 'Accepted a reservation', cat: 'Reservations', type: 'Decision', actor: 'Salma Mansour', item: 'Reservation #FF-4092 • Linen Overshirt', time: 'Today, 08:45 AM', prev: 'Pending Review', next: 'Accepted (Hold)', result: 'Success' },
+      { id: 'a3', title: 'Updated product price', cat: 'Products & Catalog', type: 'Update', actor: 'Omar Abdelrahman', item: 'Cropped Wool-Blend Jacket', time: 'Yesterday, 06:20 PM', prev: '1,450 EGP', next: '1,390 EGP', result: 'Success' },
+      { id: 'a4', title: 'Published storefront changes', cat: 'Storefront', type: 'Publish', actor: 'Julian Drake', item: 'Autumn Capsule Banner & Collections', time: 'Yesterday, 04:10 PM', prev: 'Draft', next: 'Published', result: 'Success' },
+      { id: 'a5', title: 'Invited a new staff member', cat: 'Staff & Permissions', type: 'Access', actor: 'Julian Drake', item: 'youssef@atelier08.example (Branch Manager)', time: 'Nov 11, 02:30 PM', prev: 'None', next: 'Pending Invitation', result: 'Success' },
+      { id: 'a6', title: 'Updated role permissions', cat: 'Staff & Permissions', type: 'Access', actor: 'Julian Drake', item: 'Role: Custom Role — Merchandising Lead', time: 'Nov 11, 11:05 AM', prev: '6 permissions', next: '8 permissions', result: 'Success' },
+      { id: 'a7', title: 'Updated delivery status', cat: 'Delivery Orders', type: 'Update', actor: 'Nourhan El-Sayed', item: 'Delivery #DL-2084 • Cairo Zamalek', time: 'Nov 10, 05:12 PM', prev: 'Preparing', next: 'Out for Delivery', result: 'Success' },
+      { id: 'a8', title: 'Rejected a reservation', cat: 'Reservations', type: 'Decision', actor: 'Salma Mansour', item: 'Reservation #FF-4079 (Out of stock at branch)', time: 'Nov 09, 03:40 PM', prev: 'Pending Review', next: 'Rejected', result: 'Success' }
+    ];
+
+    let staffStatusFilter = 'all';
+    let detailStaffId = null;
+    let roleDrawerMode = 'create';
+    let editingRoleId = null;
+    let draftPerms = new Set();
+    let deletingRoleId = null;
+    let pendingConfirmFn = null;
+
+    function showToast(msg) {
+      document.getElementById('global-toast-text').textContent = msg;
+      document.getElementById('global-toast').classList.remove('hidden');
+    }
+
+    function switchMainTab(tab) {
+      ['staff', 'roles', 'activity'].forEach(t => {
+        const btn = document.getElementById('tab-btn-' + t);
+        const panel = document.getElementById('panel-' + t);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-plum text-white flex items-center gap-1.5 cursor-pointer';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateStaffStats() {
+      document.getElementById('tab-count-staff').textContent = staffMembers.length;
+      document.getElementById('stat-total').textContent = staffMembers.length;
+      document.getElementById('stat-active').textContent = staffMembers.filter(s => s.status === 'Active').length;
+      document.getElementById('stat-pending').textContent = staffMembers.filter(s => s.status === 'Pending Invitation' || s.status === 'Invitation Expired').length;
+      document.getElementById('stat-suspended').textContent = staffMembers.filter(s => s.status === 'Suspended').length;
+    }
+
+    function setStaffViewMode(mode) {
+      const tbl = document.getElementById('staff-table-card');
+      const emp = document.getElementById('staff-empty-card');
+      const b1 = document.getElementById('staff-mode-list');
+      const b2 = document.getElementById('staff-mode-empty');
+      if (mode === 'empty') {
+        tbl.classList.add('hidden');
+        emp.classList.remove('hidden');
+        b2.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        b1.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      } else {
+        tbl.classList.remove('hidden');
+        emp.classList.add('hidden');
+        b1.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        b2.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      }
+    }
+
+    function setStaffStatusFilter(val) {
+      staffStatusFilter = val;
+      ['all', 'Active', 'Pending Invitation', 'Invitation Expired', 'Suspended'].forEach(f => {
+        const el = document.getElementById('sf-' + f);
+        if (el) {
+          el.className = f === val
+            ? 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-plum shadow-xs cursor-pointer'
+            : 'px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer';
+        }
+      });
+      renderStaffTable();
+    }
+
+    function renderStaffTable() {
+      updateStaffStats();
+      const q = (document.getElementById('staff-search-input').value || '').trim().toLowerCase();
+      const filtered = staffMembers.filter(s => {
+        const r = roles.find(x => x.id === s.roleId);
+        const roleName = r ? r.name : 'Unassigned';
+        const matchS = staffStatusFilter === 'all' || s.status === staffStatusFilter;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q) || roleName.toLowerCase().includes(q);
+        return matchS && matchQ;
+      });
+
+      const tbody = document.getElementById('staff-table-body');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 px-4 text-center text-xs text-charcoal-muted">No staff members match your current search or status filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const r = roles.find(x => x.id === s.roleId);
+        const roleName = r ? r.name : 'Unassigned';
+        const badge = s.status === 'Active'
+          ? '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[11px] font-bold">Active</span>'
+          : s.status === 'Pending Invitation'
+            ? '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">Pending Invitation</span>'
+            : s.status === 'Invitation Expired'
+              ? '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full bg-cream text-charcoal-muted border border-cream-border text-[11px] font-bold">Invitation Expired</span>'
+              : '<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold">Suspended</span>';
+
+        const resendBtn = (s.status === 'Pending Invitation' || s.status === 'Invitation Expired')
+          ? `<button type="button" onclick="resendInvite('${s.id}')" class="px-2 py-1 rounded-lg bg-white border border-cream-border hover:border-plum text-[11px] font-bold text-plum cursor-pointer">Resend</button>`
+          : '';
+
+        const suspendBtn = s.status === 'Suspended'
+          ? `<button type="button" onclick="promptReactivate('${s.id}')" class="px-2 py-1 rounded-lg bg-white border border-mint-container text-[11px] font-bold text-mint-dark hover:bg-mint-soft cursor-pointer">Reactivate</button>`
+          : `<button type="button" onclick="promptSuspend('${s.id}')" class="px-2 py-1 rounded-lg bg-white border border-cream-border text-[11px] font-bold text-amber-800 hover:bg-amber-50 cursor-pointer">Suspend</button>`;
+
+        return `
+          <tr class="hover:bg-cream-light/50 transition-colors">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-plum-tint text-plum border border-plum-border font-bold text-[11px] flex items-center justify-center shrink-0">${s.initials}</div>
+                <div>
+                  <div class="font-bold text-charcoal">${s.name}</div>
+                  <div class="text-[11px] text-charcoal-muted">${s.email}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4"><span class="inline-block px-2.5 py-0.5 rounded-lg bg-plum-tint text-plum border border-plum-border text-[11px] font-bold">${roleName}</span></td>
+            <td class="py-3.5 px-4">${badge}</td>
+            <td class="py-3.5 px-4 text-charcoal-muted tabular-nums">${s.dateAdded}</td>
+            <td class="py-3.5 px-4 text-charcoal-muted">${s.lastActive}</td>
+            <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
+              <button type="button" onclick="openStaffDetails('${s.id}')" class="px-2 py-1 rounded-lg bg-white border border-cream-border hover:border-plum text-[11px] font-bold text-charcoal cursor-pointer">View Details</button>
+              ${resendBtn}
+              ${suspendBtn}
+              <button type="button" onclick="promptRemoveStaff('${s.id}')" class="px-2 py-1 rounded-lg bg-white border border-cream-border hover:bg-red-50 text-[11px] font-bold text-red-700 cursor-pointer">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function resendInvite(id) {
+      const s = staffMembers.find(x => x.id === id);
+      if (!s) return;
+      s.status = 'Pending Invitation';
+      s.lastActive = 'Invitation resent just now';
+      s.inviteHistory = 'Resent just now (awaiting acceptance)';
+      renderStaffTable();
+      showToast(`Invitation resent to ${s.email}. Status remains Pending Invitation until accepted.`);
+    }
+
+    function openConfirmAction(title, desc, btnText, fn) {
+      document.getElementById('confirm-action-title').textContent = title;
+      document.getElementById('confirm-action-desc').textContent = desc;
+      const btn = document.getElementById('confirm-action-btn');
+      btn.textContent = btnText;
+      pendingConfirmFn = fn;
+      btn.onclick = () => {
+        if (pendingConfirmFn) pendingConfirmFn();
+        closeConfirmAction();
+      };
+      document.getElementById('confirm-action-backdrop').classList.remove('hidden');
+    }
+
+    function closeConfirmAction() {
+      document.getElementById('confirm-action-backdrop').classList.add('hidden');
+    }
+
+    function promptSuspend(id) {
+      const s = staffMembers.find(x => x.id === id);
+      openConfirmAction(
+        `Suspend Access for ${s.name}?`,
+        `${s.name} will immediately lose access to the Atelier No. 08 workspace until reactivated by the Store Owner.`,
+        'Suspend Access',
+        () => {
+          s.status = 'Suspended';
+          renderStaffTable();
+          showToast(`${s.name}'s access has been suspended.`);
+        }
+      );
+    }
+
+    function promptReactivate(id) {
+      const s = staffMembers.find(x => x.id === id);
+      openConfirmAction(
+        `Reactivate Access for ${s.name}?`,
+        `${s.name} will regain workspace access under their assigned role.`,
+        'Reactivate Access',
+        () => {
+          s.status = 'Active';
+          renderStaffTable();
+          showToast(`${s.name}'s access has been reactivated.`);
+        }
+      );
+    }
+
+    function promptRemoveStaff(id) {
+      const s = staffMembers.find(x => x.id === id);
+      openConfirmAction(
+        `Remove ${s.name} from Workspace?`,
+        `This permanently removes ${s.email} from your staff list. Historical activity log records remain read-only.`,
+        'Remove Staff Member',
+        () => {
+          staffMembers = staffMembers.filter(x => x.id !== id);
+          renderStaffTable();
+          renderRolesTable();
+          showToast(`${s.name} removed from staff.`);
+        }
+      );
+    }
+
+    function openInviteModal() {
+      document.getElementById('invite-error-banner').classList.add('hidden');
+      document.getElementById('invite-success-banner').classList.add('hidden');
+      const roleSelect = document.getElementById('inv-role');
+      roleSelect.innerHTML = roles.map(r => `<option value="${r.id}">${r.name} (${r.perms.length} permissions)</option>`).join('');
+      document.getElementById('inv-name').value = '';
+      document.getElementById('inv-email').value = '';
+      document.getElementById('inv-message').value = '';
+      updateInviteRoleExplanation();
+      document.getElementById('invite-modal-backdrop').classList.remove('hidden');
+    }
+
+    function updateInviteRoleExplanation() {
+      const rid = document.getElementById('inv-role').value;
+      const r = roles.find(x => x.id === rid);
+      document.getElementById('inv-role-desc').textContent = r ? `${r.desc} (${r.perms.length} permissions granted)` : '';
+    }
+
+    function closeInviteModal() {
+      document.getElementById('invite-modal-backdrop').classList.add('hidden');
+    }
+
+    function submitInvite() {
+      const err = document.getElementById('invite-error-banner');
+      const suc = document.getElementById('invite-success-banner');
+      err.classList.add('hidden');
+      suc.classList.add('hidden');
+
+      const rawName = document.getElementById('inv-name').value.trim();
+      const email = document.getElementById('inv-email').value.trim();
+      const roleId = document.getElementById('inv-role').value;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = 'A valid Email Address is required to send an invitation.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const displayName = rawName || email.split('@')[0];
+      const initials = displayName.split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+
+      staffMembers.unshift({
+        id: 's' + (Date.now()),
+        initials,
+        name: displayName,
+        email,
+        roleId,
+        status: 'Pending Invitation',
+        dateAdded: 'Today',
+        lastActive: 'Invitation pending',
+        inviteHistory: 'Sent just now (awaiting acceptance)'
+      });
+
+      renderStaffTable();
+      renderRolesTable();
+      suc.textContent = `Invitation sent to ${email}. Status set to Pending Invitation.`;
+      suc.classList.remove('hidden');
+      setTimeout(() => {
+        closeInviteModal();
+        showToast(`Invitation sent to ${email} (Pending Invitation).`);
+      }, 650);
+    }
+
+    function openStaffDetails(id) {
+      detailStaffId = id;
+      const s = staffMembers.find(x => x.id === id);
+      const r = roles.find(x => x.id === s.roleId);
+      document.getElementById('staff-detail-body').innerHTML = `
+        <div class="flex items-center gap-3 p-4 rounded-xl bg-cream-light border border-cream-border">
+          <div class="w-11 h-11 rounded-full bg-plum text-white font-bold text-sm flex items-center justify-center">${s.initials}</div>
+          <div>
+            <div class="text-sm font-extrabold text-charcoal">${s.name}</div>
+            <div class="text-xs text-charcoal-muted">${s.email}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-cream-light border border-cream-border">
+            <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Account Status</span>
+            <strong class="text-charcoal">${s.status}</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-cream-light border border-cream-border">
+            <span class="text-[10px] font-bold uppercase text-charcoal-muted block">Last Activity</span>
+            <strong class="text-charcoal">${s.lastActive}</strong>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-cream-light border border-cream-border text-xs">
+          <span class="text-[10px] font-bold uppercase text-charcoal-muted block mb-1">Invitation History</span>
+          <span class="text-charcoal">${s.inviteHistory}</span>
+        </div>
+        <div>
+          <label for="detail-role-select" class="block text-xs font-bold text-charcoal mb-1">Assigned Role (Owner Only)</label>
+          <select id="detail-role-select" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none">
+            ${roles.map(role => `<option value="${role.id}" ${role.id === s.roleId ? 'selected' : ''}>${role.name}</option>`).join('')}
+          </select>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-charcoal block">Access Summary (${r ? r.perms.length : 0} Permissions)</span>
+          <div class="flex flex-wrap gap-1.5">
+            ${(r ? r.perms : []).map(p => `<span class="px-2 py-0.5 rounded-md bg-plum-tint text-plum border border-plum-border text-[11px] font-semibold">${p}</span>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('staff-detail-backdrop').classList.remove('hidden');
+    }
+
+    function closeStaffDetails() {
+      document.getElementById('staff-detail-backdrop').classList.add('hidden');
+    }
+
+    function saveStaffDetailRole() {
+      const s = staffMembers.find(x => x.id === detailStaffId);
+      const newRoleId = document.getElementById('detail-role-select').value;
+      s.roleId = newRoleId;
+      const r = roles.find(x => x.id === newRoleId);
+      renderStaffTable();
+      renderRolesTable();
+      closeStaffDetails();
+      showToast(`Role changed to "${r ? r.name : ''}" for ${s.name}.`);
+    }
+
+    function setRolesViewMode(mode) {
+      const tbl = document.getElementById('roles-table-card');
+      const emp = document.getElementById('roles-empty-card');
+      const b1 = document.getElementById('roles-mode-list');
+      const b2 = document.getElementById('roles-mode-empty');
+      if (mode === 'empty') {
+        tbl.classList.add('hidden');
+        emp.classList.remove('hidden');
+        b2.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        b1.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      } else {
+        tbl.classList.remove('hidden');
+        emp.classList.add('hidden');
+        b1.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        b2.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      }
+    }
+
+    function renderRolesTable() {
+      document.getElementById('tab-count-roles').textContent = roles.length;
+      document.getElementById('owner-perm-badge').textContent = `All ${allPermList.length} Permissions • Locked`;
+      const tbody = document.getElementById('roles-table-body');
+      tbody.innerHTML = roles.map(r => {
+        const assignedCount = staffMembers.filter(s => s.roleId === r.id).length;
+        return `
+          <tr class="hover:bg-cream-light/50 transition-colors">
+            <td class="py-3.5 px-4 font-bold text-charcoal">${r.name}</td>
+            <td class="py-3.5 px-4 text-charcoal-muted max-w-xs">${r.desc || 'Custom role'}</td>
+            <td class="py-3.5 px-4 tabular-nums">
+              <button type="button" onclick="openAssignedStaffModal('${r.id}')" class="px-2.5 py-0.5 rounded-lg bg-cream hover:bg-plum-tint text-charcoal font-bold text-[11px] cursor-pointer">${assignedCount} staff</button>
+            </td>
+            <td class="py-3.5 px-4 tabular-nums"><span class="px-2.5 py-0.5 rounded-lg bg-mint-soft text-mint-dark font-bold text-[11px]">${r.perms.length} / ${allPermList.length}</span></td>
+            <td class="py-3.5 px-4 text-charcoal-muted tabular-nums">${r.updated}</td>
+            <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
+              <button type="button" onclick="openRoleEditor('edit', '${r.id}')" class="px-2.5 py-1 rounded-lg bg-plum text-white text-[11px] font-bold cursor-pointer">Edit</button>
+              <button type="button" onclick="duplicateRole('${r.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-cream-border hover:border-plum text-[11px] font-bold text-charcoal cursor-pointer">Duplicate</button>
+              <button type="button" onclick="openDeleteRoleModal('${r.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-cream-border hover:bg-red-50 text-[11px] font-bold text-red-700 cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openAssignedStaffModal(roleId) {
+      const r = roles.find(x => x.id === roleId);
+      const list = staffMembers.filter(s => s.roleId === roleId);
+      document.getElementById('assigned-staff-title').textContent = `Staff Assigned to "${r.name}" (${list.length})`;
+      document.getElementById('assigned-staff-list').innerHTML = list.length
+        ? list.map(s => `<div class="p-3 rounded-xl bg-cream-light border border-cream-border flex items-center justify-between text-xs"><div><strong class="text-charcoal">${s.name}</strong><div class="text-[11px] text-charcoal-muted">${s.email}</div></div><span class="text-[11px] font-semibold text-plum">${s.status}</span></div>`).join('')
+        : `<p class="text-xs text-charcoal-muted py-4 text-center">No staff members are currently assigned to this role.</p>`;
+      document.getElementById('assigned-staff-backdrop').classList.remove('hidden');
+    }
+
+    function openRoleEditor(mode, roleId = null) {
+      roleDrawerMode = mode === 'blank-demo' ? 'create' : mode;
+      editingRoleId = roleId;
+      document.getElementById('role-error-banner').classList.add('hidden');
+      const warnBox = document.getElementById('role-assigned-warning');
+      warnBox.classList.add('hidden');
+
+      if (roleDrawerMode === 'edit' && roleId) {
+        const r = roles.find(x => x.id === roleId);
+        const assigned = staffMembers.filter(s => s.roleId === roleId).length;
+        document.getElementById('role-drawer-title').textContent = `Edit Role — ${r.name}`;
+        document.getElementById('role-name-input').value = r.name;
+        document.getElementById('role-desc-input').value = r.desc;
+        draftPerms = new Set(r.perms);
+        if (assigned > 0) {
+          document.getElementById('role-assigned-warning-text').textContent = `${assigned} staff member(s) currently hold this role. Saving permission changes will immediately update their workspace access.`;
+          warnBox.classList.remove('hidden');
+        }
+      } else {
+        document.getElementById('role-drawer-title').textContent = mode === 'blank-demo' ? 'Create Custom Role (0 Permissions)' : 'Create Custom Role';
+        document.getElementById('role-name-input').value = '';
+        document.getElementById('role-desc-input').value = '';
+        draftPerms = mode === 'blank-demo' ? new Set() : new Set(['View Dashboard']);
+      }
+      renderPermissionMatrix();
+      document.getElementById('role-drawer-backdrop').classList.remove('hidden');
+    }
+
+    function closeRoleEditor() {
+      document.getElementById('role-drawer-backdrop').classList.add('hidden');
+    }
+
+    function setAllPermissions(enable) {
+      draftPerms = enable ? new Set(allPermList) : new Set();
+      renderPermissionMatrix();
+    }
+
+    function toggleCategoryPerms(catId, enable) {
+      const cat = permissionCategories.find(c => c.id === catId);
+      cat.perms.forEach(p => enable ? draftPerms.add(p) : draftPerms.delete(p));
+      renderPermissionMatrix();
+    }
+
+    function toggleSinglePerm(perm) {
+      if (draftPerms.has(perm)) draftPerms.delete(perm);
+      else draftPerms.add(perm);
+      updatePermCountSummary();
+    }
+
+    function updatePermCountSummary() {
+      document.getElementById('role-perm-count-badge').textContent = `${draftPerms.size} of ${allPermList.length} selected`;
+      const hasSensitive = Array.from(draftPerms).some(p => SENSITIVE_PERMS.has(p));
+      document.getElementById('role-sensitive-warning').classList.toggle('hidden', !hasSensitive);
+    }
+
+    function renderPermissionMatrix() {
+      const container = document.getElementById('permission-matrix-container');
+      container.innerHTML = permissionCategories.map(cat => {
+        const count = cat.perms.filter(p => draftPerms.has(p)).length;
+        return `
+          <div class="rounded-xl border border-cream-border bg-cream-light/30 overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-white border-b border-cream-border flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-charcoal">${cat.name}</span>
+                <span class="text-[10px] font-bold text-charcoal-muted tabular-nums">(${count}/${cat.perms.length})</span>
+              </div>
+              <div class="flex items-center gap-2 text-[11px]">
+                <button type="button" onclick="toggleCategoryPerms('${cat.id}', true)" class="font-bold text-plum hover:underline cursor-pointer">Select all</button>
+                <span class="text-cream-muted">•</span>
+                <button type="button" onclick="toggleCategoryPerms('${cat.id}', false)" class="font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Clear</button>
+              </div>
+            </div>
+            <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${cat.perms.map(p => {
+                const isView = p.startsWith('View ');
+                return `
+                  <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white border border-cream-border text-xs text-charcoal cursor-pointer">
+                    <span class="flex items-center gap-2">
+                      <input type="checkbox" ${draftPerms.has(p) ? 'checked' : ''} onchange="toggleSinglePerm('${p}')" class="rounded text-plum focus:ring-plum" />
+                      <span>${p}</span>
+                    </span>
+                    <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${isView ? 'bg-cream text-charcoal-muted' : 'bg-plum-tint text-plum'}">${isView ? 'View' : 'Manage'}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      updatePermCountSummary();
+    }
+
+    function saveRole() {
+      const name = document.getElementById('role-name-input').value.trim();
+      const desc = document.getElementById('role-desc-input').value.trim();
+      const err = document.getElementById('role-error-banner');
+      err.classList.add('hidden');
+      if (!name) {
+        err.textContent = 'Role Name is required.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (roleDrawerMode === 'edit' && editingRoleId) {
+        const r = roles.find(x => x.id === editingRoleId);
+        r.name = name;
+        r.desc = desc;
+        r.updated = 'Just now';
+        r.perms = Array.from(draftPerms);
+        showToast(`Permission changes saved for "${name}" (${r.perms.length} permissions).`);
+      } else {
+        roles.unshift({
+          id: 'r' + Date.now(),
+          name,
+          desc,
+          updated: 'Just now',
+          perms: Array.from(draftPerms)
+        });
+        showToast(`Custom role "${name}" created.`);
+      }
+      renderRolesTable();
+      renderStaffTable();
+      closeRoleEditor();
+    }
+
+    function duplicateRole(id) {
+      const r = roles.find(x => x.id === id);
+      roles.unshift({ id: 'r' + Date.now(), name: r.name + ' (Copy)', desc: r.desc, updated: 'Just now', perms: [...r.perms] });
+      renderRolesTable();
+      showToast(`Duplicated "${r.name}".`);
+    }
+
+    function openDeleteRoleModal(id) {
+      deletingRoleId = id;
+      const r = roles.find(x => x.id === id);
+      const assigned = staffMembers.filter(s => s.roleId === id).length;
+      document.getElementById('del-role-title').textContent = assigned > 0
+        ? `Role Deletion Blocked — "${r.name}"`
+        : `Delete "${r.name}"?`;
+      document.getElementById('del-role-desc').textContent = assigned > 0
+        ? `${assigned} staff member(s) are still assigned to this role. Reassign them to another role before deleting.`
+        : 'No staff members are assigned to this role. You may delete it safely.';
+      const sel = document.getElementById('del-reassign-select');
+      sel.innerHTML = roles.filter(x => x.id !== id).map(x => `<option value="${x.id}">${x.name}</option>`).join('');
+      document.getElementById('del-reassign-box').classList.toggle('hidden', assigned === 0);
+      document.getElementById('del-role-confirm-btn').textContent = assigned > 0 ? 'Reassign & Delete' : 'Delete Role';
+      document.getElementById('delete-role-backdrop').classList.remove('hidden');
+    }
+
+    function closeDeleteRoleModal() {
+      document.getElementById('delete-role-backdrop').classList.add('hidden');
+    }
+
+    function confirmDeleteRole() {
+      const targetRoleId = document.getElementById('del-reassign-select').value;
+      staffMembers.forEach(s => { if (s.roleId === deletingRoleId && targetRoleId) s.roleId = targetRoleId; });
+      const r = roles.find(x => x.id === deletingRoleId);
+      roles = roles.filter(x => x.id !== deletingRoleId);
+      closeDeleteRoleModal();
+      renderRolesTable();
+      renderStaffTable();
+      showToast(`Role "${r ? r.name : ''}" deleted.`);
+    }
+
+    function setActivityViewMode(mode) {
+      const tbl = document.getElementById('activity-table-card');
+      const emp = document.getElementById('activity-empty-card');
+      const b1 = document.getElementById('act-mode-list');
+      const b2 = document.getElementById('act-mode-empty');
+      if (mode === 'empty') {
+        tbl.classList.add('hidden');
+        emp.classList.remove('hidden');
+        b2.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        b1.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      } else {
+        tbl.classList.remove('hidden');
+        emp.classList.add('hidden');
+        b1.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        b2.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      }
+    }
+
+    function renderActivityTable() {
+      const q = (document.getElementById('act-search-input').value || '').trim().toLowerCase();
+      const cat = document.getElementById('act-cat-filter').value;
+      const actor = document.getElementById('act-staff-filter').value;
+      const type = document.getElementById('act-type-filter').value;
+      const res = document.getElementById('act-result-filter').value;
+
+      const filtered = activities.filter(a => {
+        const mCat = cat === 'all' || a.cat === cat;
+        const mAct = actor === 'all' || a.actor === actor;
+        const mTyp = type === 'all' || a.type === type;
+        const mRes = res === 'all' || a.result === res;
+        const mQ = !q || a.title.toLowerCase().includes(q) || a.item.toLowerCase().includes(q);
+        return mCat && mAct && mTyp && mRes && mQ;
+      });
+
+      const tbody = document.getElementById('activity-table-body');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 px-4 text-center text-xs text-charcoal-muted">No activity records match the selected filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => `
+        <tr onclick="openActivityDetail('${a.id}')" class="hover:bg-cream-light/60 cursor-pointer transition-colors">
+          <td class="py-3.5 px-4 font-bold text-charcoal">${a.title}</td>
+          <td class="py-3.5 px-4 text-charcoal">${a.actor}</td>
+          <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-cream text-charcoal-muted text-[11px] font-semibold">${a.cat}</span></td>
+          <td class="py-3.5 px-4 text-charcoal-muted">${a.item}</td>
+          <td class="py-3.5 px-4 tabular-nums text-charcoal-muted">${a.time}</td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[11px] font-bold">${a.result}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function openActivityDetail(id) {
+      const a = activities.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('activity-detail-body').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border space-y-1">
+          <span class="text-[10px] font-bold uppercase text-charcoal-muted">Exact Action Performed</span>
+          <div class="text-sm font-extrabold text-charcoal">${a.title}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-cream-light border border-cream-border"><span class="text-[10px] font-bold uppercase text-charcoal-muted block">Staff Member</span><strong class="text-charcoal">${a.actor}</strong></div>
+          <div class="p-3 rounded-xl bg-cream-light border border-cream-border"><span class="text-[10px] font-bold uppercase text-charcoal-muted block">Timestamp</span><strong class="text-charcoal tabular-nums">${a.time}</strong></div>
+        </div>
+        <div class="p-3 rounded-xl bg-cream-light border border-cream-border"><span class="text-[10px] font-bold uppercase text-charcoal-muted block">Related Entity / Record</span><span class="text-charcoal font-semibold">${a.item}</span></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-white border border-cream-border"><span class="text-[10px] font-bold uppercase text-charcoal-muted block">Previous Value</span><span class="text-charcoal-muted font-mono">${a.prev}</span></div>
+          <div class="p-3 rounded-xl bg-mint-soft border border-mint-container"><span class="text-[10px] font-bold uppercase text-mint-dark block">New Value</span><span class="text-mint-dark font-bold font-mono">${a.next}</span></div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-charcoal-muted">Outcome Result</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container font-bold">${a.result}</span>
+        </div>
+      `;
+      document.getElementById('activity-detail-backdrop').classList.remove('hidden');
+    }
+
+    renderStaffTable();
+    renderRolesTable();
+    renderActivityTable();
+  </script>
+
+
+</body></html>

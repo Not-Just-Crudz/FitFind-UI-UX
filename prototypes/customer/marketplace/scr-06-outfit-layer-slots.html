@@ -1,0 +1,1011 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>FitFind — SCR-06 Outfit Layer Slots Specification Board</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#f5f0e8", "tertiary-fixed": "#daeaa4", "background": "#fef9f1", "on-primary-fixed": "#2e0d34", "secondary-fixed": "#9ef3d5", "on-tertiary": "#ffffff", "on-surface-variant": "#4d444c", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#3f4c17", "surface-container-low": "#f8f3eb", "on-primary": "#ffffff", "surface-container": "#f2ede5", "surface-tint": "#78517b", "on-secondary-fixed": "#002118", "on-primary-fixed-variant": "#5e3962", "secondary": "#006b54", "on-tertiary-fixed": "#171e00", "outline-variant": "#d0c3cc", "surface-variant": "#e7e2da", "surface-container-highest": "#e7e2da", "secondary-container": "#9bf0d3", "on-secondary-fixed-variant": "#00513f", "surface-container-high": "#ece8e0", "surface": "#fef9f1", "primary": "#2b0a31", "inverse-primary": "#e6b7e8", "on-primary-container": "#b286b4", "on-tertiary-container": "#8c9b5d", "tertiary-container": "#263100", "on-secondary-container": "#0a7058", "on-secondary": "#ffffff", "error-container": "#ffdad6", "outline": "#7e747d", "tertiary-fixed-dim": "#becd8b", "on-error": "#ffffff", "on-background": "#1d1c17", "surface-bright": "#fef9f1", "secondary-fixed-dim": "#82d7ba", "surface-container-lowest": "#ffffff", "tertiary": "#141b00", "primary-fixed-dim": "#e6b7e8", "primary-fixed": "#ffd5ff", "error": "#ba1a1a", "surface-dim": "#ded9d2", "on-surface": "#1d1c17", "primary-container": "#422047", "inverse-surface": "#32302b" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin": "1.5rem", "gutter": "1rem", "space-xl": "2rem", "space-lg": "1.5rem" }, "fontFamily": { "display-lg": ["Manrope"], "label-sm": ["Manrope"], "title-md": ["Manrope"], "headline-lg": ["Manrope"], "label-md": ["Manrope"], "body-md": ["Manrope"], "headline-md": ["Manrope"], "body-sm": ["Manrope"], "display-lg-mobile": ["Manrope"], "headline-lg-mobile": ["Manrope"], "headline-sm": ["Manrope"], "body-lg": ["Manrope"], "label-lg": ["Manrope"] }, "fontSize": { "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "title-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><span class="text-primary font-headline-sm font-semibold tracking-tight">FitFind</span><span class="h-4 w-px bg-outline-variant/60"></span><span class="text-on-surface-variant font-label-md uppercase tracking-wider">Design Spec Board • SCR-06</span></div><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg"><a aria-current="page" class="px-space-md py-space-xs font-label-lg transition-colors bg-primary-container text-on-primary rounded-lg" data-path="overview-and-architecture" href="#">Architecture</a><a class="px-space-md py-space-xs font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="slot-component-states" href="#">Slot States</a><a class="px-space-md py-space-xs font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="layering-stack-and-ordering" href="#">Layer Stack</a><a class="px-space-md py-space-xs font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="multi-store-interaction-matrix" href="#">Store Matrix</a><a class="px-space-md py-space-xs font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg" data-path="responsive-tokens-and-rules" href="#">Specs &amp; Tokens</a></nav><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-background max-w-[1440px] mx-auto px-margin"><div class="flex flex-col w-full">
+<!-- Top Document Header / Spec Board Title -->
+<section class="py-space-xl relative overflow-hidden bg-surface-container-lowest rounded-xl shadow-sm mb-space-xl">
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-10 bottom-0 w-64 h-64 rounded-full bg-primary-fixed-dim/20 blur-2xl pointer-events-none"></div>
+<div class="relative px-space-xl flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-2xl">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-space-sm py-space-xs rounded-full bg-primary text-on-primary font-label-sm tracking-wider uppercase">SCR-06 Task 04</span>
+<span class="px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-sm tracking-wider uppercase font-semibold">Verified Architecture</span>
+<span class="text-on-surface-variant font-label-sm tracking-widest uppercase">Spec Rev 2.4 • 1440px Canvas</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Outfit Layer Slots</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Standalone Components &amp; Interaction States Board. Visualizing atomic slot behavior, transactional replacement isolation, multi-boutique coexistence, and error boundaries for FitFind’s modular menswear engine.</p>
+</div>
+<!-- Quick Index & System Metadata -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-md p-space-md bg-surface-container rounded-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div>
+<div class="font-label-sm uppercase text-on-surface-variant">Atomic Unit</div>
+<div class="font-label-lg text-on-surface">4 Canonical Slots</div>
+</div>
+</div>
+<div class="h-8 w-px bg-outline-variant/40 hidden sm:block"></div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<div>
+<div class="font-label-sm uppercase text-on-surface-variant">State Scope</div>
+<div class="font-label-lg text-on-surface">Strictly Isolated</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Playground Interactive Segment Controller -->
+<div class="mt-space-lg px-space-xl pt-space-md flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-xs" id="spec-nav-anchors">
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-overview">A. 4-Slots Overview</a>
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-empty">B. Empty States</a>
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-filled">C. Filled Cards</a>
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-add-flow">D. Add Trigger</a>
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-replace">E. Replace Modal</a>
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-remove">F. Remove Flow</a>
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-partial-vs-full">G &amp; H. Coexistence</a>
+<a class="px-space-sm py-space-xs rounded font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#section-edge-cases">I. Edge States</a>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Interactive Sandbox Active</span>
+</div>
+</div>
+</section>
+<!-- SECTION A: OUTFIT LAYER OVERVIEW (The 4 Slots Grid) -->
+<section class="mb-space-xl" id="section-overview">
+<div class="flex items-baseline justify-between mb-space-md">
+<div>
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section A</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Outfit Layer Overview (The 4 Slots Grid)</h2>
+</div>
+<span class="font-body-sm text-on-surface-variant hidden md:inline-block">Desktop 4-column canonical array • 100% viewport modular scale</span>
+</div>
+<!-- 4 Slots Canonical Presentation -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Slot 1: Top -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all duration-300 hover:shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">styler</span>
+<span class="font-label-md uppercase tracking-wider text-primary">Slot 01 • Top</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">Filled</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Classic Relaxed Linen Shirt" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS">
+<span class="absolute bottom-2 left-2 px-space-xs py-0.5 rounded bg-primary/80 backdrop-blur-md text-on-primary font-label-sm">Zamalek</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface truncate">Classic Linen Shirt</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Northline Studio • Ecru</p>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between">
+<button class="px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete_outline</span> Remove
+          </button>
+</div>
+</div>
+<!-- Slot 2: Bottom -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all duration-300 hover:shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">straighten</span>
+<span class="font-label-md uppercase tracking-wider text-primary">Slot 02 • Bottom</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">Filled</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Tailored Chino Trousers" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY">
+<span class="absolute bottom-2 left-2 px-space-xs py-0.5 rounded bg-primary/80 backdrop-blur-md text-on-primary font-label-sm">Maadi</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface truncate">Tailored Chino Trousers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">District Menswear • Camel</p>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between">
+<button class="px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete_outline</span> Remove
+          </button>
+</div>
+</div>
+<!-- Slot 3: Shoes -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all duration-300 hover:shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">steps</span>
+<span class="font-label-md uppercase tracking-wider text-primary">Slot 03 • Shoes</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">Filled</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Minimal Leather Sneakers" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtB7x4-ocx4uv42yUtVSSp8HG6KpYcttHls2wvbAJ1_0cZzZ8Ok90LcO3Sbz3ZMQvXCfB0USBxmE8iDaAQxiGNwKS6d5-xHIHGyMwFJHiPwL5sEVKGeTTKakfWYNIgNWQUetnZxwNFQAIAtd1brE1Z_sT6j0M0nUvCJDT8elknKA8m_69mj9jDWReqmQnFQcJDYPZrrmSbK8WhWSQP0L8gSG4V2QiKOmMXeOWOzPI">
+<span class="absolute bottom-2 left-2 px-space-xs py-0.5 rounded bg-primary/80 backdrop-blur-md text-on-primary font-label-sm">New Cairo</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface truncate">Minimal Leather Sneakers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Form &amp; Fabric • Chalk</p>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between">
+<button class="px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete_outline</span> Remove
+          </button>
+</div>
+</div>
+<!-- Slot 4: Accessories -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all duration-300 hover:shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">watch</span>
+<span class="font-label-md uppercase tracking-wider text-primary">Slot 04 • Accs</span>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">Filled</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Cognac Leather Belt" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC03fvhDqsNEOEUSvZrCEdD0BVt1RnZbUQmVbu6R8ZQ-_6NDGIlXVEUs-OSig8PObEU4jXizWi5bmbW9g3uMap7KStWL22cvxUA-33UK24DrU8bHPEGeC-zj2B32cw4npGRKQn6r6rcD66CQ5MsapFbB-pbvdBTmIeN8FHacbl6BzQML7VSuR8si4VY1pPr4j-uxj_5ssfrq-NC7c8Cps0h7ng62wObWVV_svxDBkk">
+<span class="absolute bottom-2 left-2 px-space-xs py-0.5 rounded bg-primary/80 backdrop-blur-md text-on-primary font-label-sm">Alexandria</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface truncate">Cognac Leather Belt</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Atelier No. 08 • Brass Buckle</p>
+</div>
+<div class="pt-space-md mt-space-sm flex items-center justify-between">
+<button class="px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete_outline</span> Remove
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION B: EMPTY SLOT STATES (B1 to B4 side by side) -->
+<section class="mb-space-xl p-space-lg bg-surface-container-low rounded-xl" id="section-empty">
+<div class="flex items-baseline justify-between mb-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section B</span>
+<span class="text-on-surface-variant font-label-sm">• Baseline Archetypes</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Empty Slot States (B1 – B4)</h2>
+</div>
+<span class="font-body-sm text-on-surface-variant">Tactile cream silhouettes • No generic gray placeholders</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- B1: Empty Top -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm hover:shadow transition-shadow">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-md">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant">Slot Code • B1</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">Vacant</span>
+</div>
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low flex flex-col items-center justify-center p-space-md text-center mb-space-md relative overflow-hidden group">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-space-sm text-primary transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-[32px]">checkroom</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Add a Top</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Choose an upper-body item for your outfit.</p>
+</div>
+</div>
+<button class="w-full py-space-sm rounded-lg bg-primary-container text-on-primary font-label-lg transition-transform active:scale-[0.98] hover:bg-primary flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Top</span>
+</button>
+</div>
+<!-- B2: Empty Bottom -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm hover:shadow transition-shadow">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-md">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant">Slot Code • B2</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">Vacant</span>
+</div>
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low flex flex-col items-center justify-center p-space-md text-center mb-space-md relative overflow-hidden group">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-space-sm text-primary transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-[32px]">straighten</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Add Bottom</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Choose trousers or another bottom item.</p>
+</div>
+</div>
+<button class="w-full py-space-sm rounded-lg bg-primary-container text-on-primary font-label-lg transition-transform active:scale-[0.98] hover:bg-primary flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Bottom</span>
+</button>
+</div>
+<!-- B3: Empty Shoes -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm hover:shadow transition-shadow">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-md">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant">Slot Code • B3</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">Vacant</span>
+</div>
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low flex flex-col items-center justify-center p-space-md text-center mb-space-md relative overflow-hidden group">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-space-sm text-primary transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-[32px]">steps</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Add Shoes</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Complete your outfit with footwear.</p>
+</div>
+</div>
+<button class="w-full py-space-sm rounded-lg bg-primary-container text-on-primary font-label-lg transition-transform active:scale-[0.98] hover:bg-primary flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Shoes</span>
+</button>
+</div>
+<!-- B4: Empty Accessories -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm hover:shadow transition-shadow">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-md">
+<span class="font-label-sm uppercase tracking-wider text-on-surface-variant">Slot Code • B4</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">Vacant</span>
+</div>
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low flex flex-col items-center justify-center p-space-md text-center mb-space-md relative overflow-hidden group">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-space-sm text-primary transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-[32px]">watch</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Add Accessories</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Add the finishing details to your look.</p>
+</div>
+</div>
+<button class="w-full py-space-sm rounded-lg bg-primary-container text-on-primary font-label-lg transition-transform active:scale-[0.98] hover:bg-primary flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Accessories</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION C: FILLED SLOT STATES (C1 to C4 detailed cards) -->
+<section class="mb-space-xl" id="section-filled">
+<div class="flex items-baseline justify-between mb-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section C</span>
+<span class="text-on-surface-variant font-label-sm">• Product Metadata Schema</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Filled Slot States (C1 – C4 Detailed Specifications)</h2>
+</div>
+<span class="font-body-sm text-on-surface-variant">Boutique provenance • Fit specs • Context actions</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- C1: Top Filled Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">C1 • Top Slot</span>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm font-semibold">Occupied</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Classic Linen Shirt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS">
+<div class="absolute inset-x-0 bottom-0 p-space-sm bg-gradient-to-t from-primary/90 via-primary/40 to-transparent flex items-center justify-between text-on-primary">
+<span class="font-label-sm">Northline Studio</span>
+<span class="font-label-sm uppercase tracking-widest text-secondary-fixed">EGP 1,850</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md text-on-surface">Classic Linen Shirt</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-[#EAE5D9]"></span>
+<span>Normandy Beige</span>
+<span>•</span>
+<span class="font-label-md px-1.5 py-0.5 rounded bg-surface-container text-on-surface">Size L</span>
+</div>
+<p class="font-body-sm text-on-surface-variant pt-1">Breathable washed French flax • Relaxed collar construction</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-space-xs">
+<button class="flex-1 py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm font-semibold transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- C2: Bottom Filled Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">C2 • Bottom Slot</span>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm font-semibold">Occupied</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Tailored Chino Trousers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY">
+<div class="absolute inset-x-0 bottom-0 p-space-sm bg-gradient-to-t from-primary/90 via-primary/40 to-transparent flex items-center justify-between text-on-primary">
+<span class="font-label-sm">District Menswear</span>
+<span class="font-label-sm uppercase tracking-widest text-secondary-fixed">EGP 2,400</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md text-on-surface">Tailored Chino Trousers</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-[#B89F82]"></span>
+<span>Camel Taupe</span>
+<span>•</span>
+<span class="font-label-md px-1.5 py-0.5 rounded bg-surface-container text-on-surface">Size 32</span>
+</div>
+<p class="font-body-sm text-on-surface-variant pt-1">Single pleat • Medium rise with subtle taper</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-space-xs">
+<button class="flex-1 py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm font-semibold transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- C3: Shoes Filled Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">C3 • Shoes Slot</span>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm font-semibold">Occupied</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Minimal Leather Sneakers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtB7x4-ocx4uv42yUtVSSp8HG6KpYcttHls2wvbAJ1_0cZzZ8Ok90LcO3Sbz3ZMQvXCfB0USBxmE8iDaAQxiGNwKS6d5-xHIHGyMwFJHiPwL5sEVKGeTTKakfWYNIgNWQUetnZxwNFQAIAtd1brE1Z_sT6j0M0nUvCJDT8elknKA8m_69mj9jDWReqmQnFQcJDYPZrrmSbK8WhWSQP0L8gSG4V2QiKOmMXeOWOzPI">
+<div class="absolute inset-x-0 bottom-0 p-space-sm bg-gradient-to-t from-primary/90 via-primary/40 to-transparent flex items-center justify-between text-on-primary">
+<span class="font-label-sm">Form &amp; Fabric</span>
+<span class="font-label-sm uppercase tracking-widest text-secondary-fixed">EGP 3,200</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md text-on-surface">Minimal Leather Sneakers</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-[#FFFFFF]"></span>
+<span>Chalk White</span>
+<span>•</span>
+<span class="font-label-md px-1.5 py-0.5 rounded bg-surface-container text-on-surface">Size 43</span>
+</div>
+<p class="font-body-sm text-on-surface-variant pt-1">Calfskin nappa • Italian Margom rubber sole</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-space-xs">
+<button class="flex-1 py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm font-semibold transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- C4: Accessories Filled Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">C4 • Accessories Slot</span>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm font-semibold">Occupied</span>
+</div>
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Leather Belt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC03fvhDqsNEOEUSvZrCEdD0BVt1RnZbUQmVbu6R8ZQ-_6NDGIlXVEUs-OSig8PObEU4jXizWi5bmbW9g3uMap7KStWL22cvxUA-33UK24DrU8bHPEGeC-zj2B32cw4npGRKQn6r6rcD66CQ5MsapFbB-pbvdBTmIeN8FHacbl6BzQML7VSuR8si4VY1pPr4j-uxj_5ssfrq-NC7c8Cps0h7ng62wObWVV_svxDBkk">
+<div class="absolute inset-x-0 bottom-0 p-space-sm bg-gradient-to-t from-primary/90 via-primary/40 to-transparent flex items-center justify-between text-on-primary">
+<span class="font-label-sm">Atelier No. 08</span>
+<span class="font-label-sm uppercase tracking-widest text-secondary-fixed">EGP 950</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md text-on-surface">Leather Belt</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-[#623B22]"></span>
+<span>Cognac Brown</span>
+<span>•</span>
+<span class="font-label-md px-1.5 py-0.5 rounded bg-surface-container text-on-surface">Size 95</span>
+</div>
+<p class="font-body-sm text-on-surface-variant pt-1">Vegetable-tanned harness hide • Brushed brass pin</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center gap-space-xs">
+<button class="flex-1 py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm font-semibold transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Replace
+          </button>
+<button class="px-space-sm py-space-xs rounded hover:bg-error-container text-on-surface-variant hover:text-error font-label-sm transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION D & E: ADD INTERACTION & ISOLATED REPLACE MODAL -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- SECTION D: ADD ITEM INTERACTION (Entry point & Drawer transition) -->
+<section class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between" id="section-add-flow">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section D</span>
+<span class="text-on-surface-variant font-label-sm">• Entry Point Transition</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">Active Focus</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-xs">Add Item Interaction • Shoes Slot</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Customer taps “+ Add Shoes”. Slot highlights into active target state while instantiating Task 05 selection context.</p>
+<!-- Visual Slot Pulsing State Preview -->
+<div class="p-space-md rounded-xl bg-surface-container-low mb-space-md relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-primary/5 pointer-events-none"></div>
+<div class="flex flex-col sm:flex-row items-center gap-space-md">
+<div class="w-full sm:w-44 aspect-[3/4] rounded-lg bg-surface-container-lowest shadow-md flex flex-col items-center justify-center p-space-sm text-center relative">
+<span class="absolute top-2 right-2 flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="material-symbols-outlined text-primary text-[36px] mb-2 animate-bounce">steps</span>
+<span class="font-label-md text-primary uppercase font-semibold">Target: Shoes</span>
+<span class="font-body-sm text-on-surface-variant text-[11px] mt-1">Listening for pick...</span>
+</div>
+<div class="flex-1 space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-primary text-on-primary font-label-sm">Handshake</span>
+<span class="font-label-md text-on-surface font-semibold">Opens Drawer Context</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">The layer engine tags the query intent as <code class="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[11px] text-primary">category=footwear</code>. Product Selection Drawer slides in with filtered footwear catalog.</p>
+<div class="p-space-sm rounded bg-surface-container-lowest mt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-sm text-on-surface font-semibold">Task 05 Bound</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm uppercase">Category: Shoes</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container rounded-lg flex items-center justify-between text-on-surface-variant font-label-sm">
+<span>Slot State: <strong class="text-primary font-semibold">PENDING_SELECTION</strong></span>
+<span>Target Timeout: None (Manual Dismiss)</span>
+</div>
+</section>
+<!-- SECTION E: REPLACE ITEM INTERACTION (Independent Confirmation Component) -->
+<section class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between" id="section-replace">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section E</span>
+<span class="text-on-surface-variant font-label-sm">• Atomic Transaction</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm font-semibold">Isolated Scope</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-xs">Replace Item Interaction</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Confirmation dialog guaranteeing that substituting an individual piece never wipes or corrupts surrounding garments.</p>
+<!-- Replace Dialog Modal Simulation Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">Confirmation Dialog</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">close</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Replace Classic Linen Shirt?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Choose another item for the Top slot. Your other outfit items (Bottom, Shoes, Accessories) will remain completely untouched.</p>
+<!-- Current -> Next Transition Wireframe -->
+<div class="flex items-center justify-center gap-space-md p-space-md bg-surface-container-lowest rounded-lg mb-space-md">
+<!-- Current Item Mini -->
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-16 rounded overflow-hidden bg-surface-container">
+<img alt="Current Shirt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS">
+</div>
+<div class="text-left">
+<div class="font-label-sm text-on-surface-variant uppercase">Current</div>
+<div class="font-label-md text-on-surface font-semibold truncate max-w-[100px]">Linen Shirt</div>
+</div>
+</div>
+<!-- Flow Arrow -->
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+<!-- Future Item Placeholder -->
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-16 rounded bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">add_photo_alternate</span>
+</div>
+<div class="text-left">
+<div class="font-label-sm text-on-surface-variant uppercase">New Choice</div>
+<div class="font-label-md text-primary font-semibold">Select from Drawer</div>
+</div>
+</div>
+</div>
+<!-- Dialog CTAs -->
+<div class="flex flex-col sm:flex-row items-center gap-space-xs">
+<button class="w-full sm:flex-1 py-space-sm rounded-lg bg-primary text-on-primary font-label-md font-semibold hover:bg-primary-container transition-colors">
+              Choose Another Item
+            </button>
+<button class="w-full sm:w-auto px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-label-md hover:bg-surface-container-high transition-colors">
+              Keep Current Item
+            </button>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-xs rounded bg-surface-container text-center">
+<span class="font-label-sm text-on-surface-variant">• Scoped Replacement Guarantee: Slot replacement is strictly isolated. •</span>
+</div>
+</section>
+</div>
+<!-- SECTION F: REMOVE ITEM INTERACTION (Confirmation & Feedback Flow) -->
+<section class="mb-space-xl p-space-lg bg-surface-container rounded-xl" id="section-remove">
+<div class="flex items-baseline justify-between mb-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section F</span>
+<span class="text-on-surface-variant font-label-sm">• Deletion State Machine</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Remove Item Interaction (Confirmation &amp; Undo Flow)</h2>
+</div>
+<span class="font-body-sm text-on-surface-variant">3-Step Non-Destructive Progression</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- F1: Confirmation Modal Dialog -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">State F1 • Safety Prompt</span>
+<span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm">Intent Guard</span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low mb-space-md">
+<div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Remove This Item?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">This item will be removed from your outfit. Your other selected items will remain intact.</p>
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 py-space-xs rounded bg-error text-on-error font-label-sm font-semibold hover:opacity-90 transition-opacity">
+                Remove Item
+              </button>
+<button class="px-space-md py-space-xs rounded bg-surface-container text-on-surface font-label-sm hover:bg-surface-container-high transition-colors">
+                Keep Item
+              </button>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[12px]">Prevents accidental clearing of carefully discovered menswear pieces.</p>
+</div>
+<!-- F2: Inline Toast with Undo -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">State F2 • Transient Feedback</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">TTL: 6000ms</span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low mb-space-md space-y-space-md">
+<p class="font-body-sm text-on-surface-variant">Immediate non-modal toast surfaces at the base of the canvas with an active state restore capability:</p>
+<!-- Toast Component UI -->
+<div class="p-space-sm rounded-lg bg-primary text-on-primary shadow-xl flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">check_circle</span>
+<span class="font-body-sm text-[13px] truncate">Classic Linen Shirt removed.</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest/15 hover:bg-surface-container-lowest/25 text-secondary-fixed font-label-sm uppercase tracking-wider transition-colors">
+                Undo
+              </button>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[12px]">Undo restores item without re-fetching inventory or resetting filters.</p>
+</div>
+<!-- F3: Reset Slot State (Empty Top) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">State F3 • Post-Removal</span>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">Seamless Reset</span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low mb-space-md flex flex-col items-center justify-center text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-space-xs text-primary">
+<span class="material-symbols-outlined text-[24px]">checkroom</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-0.5">Top Slot Vacated</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Bottom, Shoes, &amp; Accessories remain pinned.</p>
+<span class="px-space-sm py-1 rounded bg-primary-container text-on-primary font-label-sm">+ Add Top</span>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[12px]">Zero layout shift occurs; the other three slots retain their absolute indices.</p>
+</div>
+</div>
+</section>
+<!-- SECTION G & H: PARTIALLY COMPLETED VS COMPLETED OUTFIT ENSEMBLE -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- SECTION G: PARTIALLY COMPLETED OUTFIT -->
+<section class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between" id="section-partial-vs-full">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section G</span>
+<span class="text-on-surface-variant font-label-sm">• Permissive State</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm font-semibold">2 of 4 Filled</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-xs">Partially Completed Outfit</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">FitFind allows outfit curation to exist at any depth. A look with only Top + Bottom is completely valid for lookbook sharing.</p>
+<!-- Progress Indicator -->
+<div class="p-space-sm rounded-lg bg-surface-container-low mb-space-md flex items-center justify-between">
+<div class="space-y-1">
+<div class="font-label-sm text-primary uppercase font-semibold">Layer Coverage Status</div>
+<div class="font-body-sm text-on-surface">2 of 4 Layers Selected • Outfit preview available with any active layers</div>
+</div>
+<div class="w-12 h-12 flex items-center justify-center font-label-lg font-bold text-primary">50%</div>
+</div>
+<!-- Coexistence 4-slot Mini Bar -->
+<div class="grid grid-cols-4 gap-space-xs mb-space-md">
+<!-- Mini Top: Filled -->
+<div class="p-space-xs rounded bg-surface-container-low flex flex-col items-center">
+<div class="w-full aspect-square rounded overflow-hidden mb-1">
+<img alt="Top" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS">
+</div>
+<span class="font-label-sm uppercase text-[10px] text-on-surface truncate">Top: Linen</span>
+</div>
+<!-- Mini Bottom: Filled -->
+<div class="p-space-xs rounded bg-surface-container-low flex flex-col items-center">
+<div class="w-full aspect-square rounded overflow-hidden mb-1">
+<img alt="Bottom" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY">
+</div>
+<span class="font-label-sm uppercase text-[10px] text-on-surface truncate">Bottom: Chino</span>
+</div>
+<!-- Mini Shoes: Empty -->
+<div class="p-space-xs rounded bg-surface-container-low flex flex-col items-center justify-center border-dashed border-2 border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mb-1">add</span>
+<span class="font-label-sm uppercase text-[10px] text-on-surface-variant truncate">Shoes</span>
+</div>
+<!-- Mini Accs: Empty -->
+<div class="p-space-xs rounded bg-surface-container-low flex flex-col items-center justify-center border-dashed border-2 border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mb-1">add</span>
+<span class="font-label-sm uppercase text-[10px] text-on-surface-variant truncate">Accs</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg text-on-surface-variant font-body-sm text-[12px]">
+        Rule: System never prompts mandatory completion warnings; partially built fits are first-class entities.
+      </div>
+</section>
+<!-- SECTION H: COMPLETED OUTFIT (Curated 4-Layer Ensemble) -->
+<section class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between" id="section-completed">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section H</span>
+<span class="text-on-surface-variant font-label-sm">• Editorial Synthesis</span>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm font-semibold">4 of 4 Complete</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-xs">Curated Ensemble Architecture</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">Synchronized multi-brand menswear ensemble linking discrete independent boutiques without a centralized warehouse.</p>
+<!-- Cohesive Ensemble Showcase Box -->
+<div class="p-space-md rounded-xl bg-surface-container mb-space-md">
+<div class="flex items-center justify-between mb-space-sm pb-space-xs">
+<div class="font-title-md text-title-md text-on-surface">The Cairo Summer Atelier Ensemble</div>
+<span class="font-label-lg text-primary font-bold">EGP 8,400</span>
+</div>
+<div class="grid grid-cols-4 gap-space-sm mb-space-md">
+<div class="aspect-[3/4] rounded-lg overflow-hidden bg-surface-container-lowest">
+<img alt="Shirt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS">
+</div>
+<div class="aspect-[3/4] rounded-lg overflow-hidden bg-surface-container-lowest">
+<img alt="Pants" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY">
+</div>
+<div class="aspect-[3/4] rounded-lg overflow-hidden bg-surface-container-lowest">
+<img alt="Shoes" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtB7x4-ocx4uv42yUtVSSp8HG6KpYcttHls2wvbAJ1_0cZzZ8Ok90LcO3Sbz3ZMQvXCfB0USBxmE8iDaAQxiGNwKS6d5-xHIHGyMwFJHiPwL5sEVKGeTTKakfWYNIgNWQUetnZxwNFQAIAtd1brE1Z_sT6j0M0nUvCJDT8elknKA8m_69mj9jDWReqmQnFQcJDYPZrrmSbK8WhWSQP0L8gSG4V2QiKOmMXeOWOzPI">
+</div>
+<div class="aspect-[3/4] rounded-lg overflow-hidden bg-surface-container-lowest">
+<img alt="Belt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC03fvhDqsNEOEUSvZrCEdD0BVt1RnZbUQmVbu6R8ZQ-_6NDGIlXVEUs-OSig8PObEU4jXizWi5bmbW9g3uMap7KStWL22cvxUA-33UK24DrU8bHPEGeC-zj2B32cw4npGRKQn6r6rcD66CQ5MsapFbB-pbvdBTmIeN8FHacbl6BzQML7VSuR8si4VY1pPr4j-uxj_5ssfrq-NC7c8Cps0h7ng62wObWVV_svxDBkk">
+</div>
+</div>
+<!-- Retailer Attribution Pills -->
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm">Northline (Zamalek)</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm">District (Maadi)</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm">Form &amp; Fabric (New Cairo)</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm">Atelier 08 (Alexandria)</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg text-on-surface-variant font-body-sm text-[12px] flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">storefront</span>
+<span>Independent Multi-Store Items • No unified cart checkout implied. Customer visits each merchant.</span>
+</div>
+</section>
+</div>
+<!-- SECTION I: OUTFIT LAYER EDGE STATES (Side by Side Cards) -->
+<section class="mb-space-xl" id="section-edge-cases">
+<div class="flex items-baseline justify-between mb-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm uppercase tracking-widest text-primary font-semibold">Section I</span>
+<span class="text-on-surface-variant font-label-sm">• Fault Tolerance &amp; Guardrails</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Outfit Layer Edge States (I1 – I4)</h2>
+</div>
+<span class="font-body-sm text-on-surface-variant">Boundary validation &amp; stock sync anomalies</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- I1: Removing the Only Item -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">State I1</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">Drop to 0/4</span>
+</div>
+<div class="h-40 rounded-lg bg-surface-container-low flex flex-col items-center justify-center p-space-sm text-center mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[32px] mb-1">dashboard_customize</span>
+<span class="font-title-md text-title-md text-on-surface">Pristine Canvas</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Zero state achieved safely</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Removing the Only Item</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">When 1 remaining piece is removed, collection resets gracefully to empty baseline without crash, null exception, or page reload.</p>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm">
+          Status: <strong class="text-secondary font-semibold">Passes 0-bounds test</strong>
+</div>
+</div>
+<!-- I2: Isolated Slot Replacement -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">State I2</span>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">State Isolation</span>
+</div>
+<div class="h-40 rounded-lg bg-surface-container-low p-space-sm flex items-center justify-around mb-space-sm">
+<div class="text-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">lock</span>
+<div class="font-label-sm text-on-surface-variant uppercase mt-1">3 Pinned</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">swap_horiz</span>
+<div class="text-center">
+<span class="material-symbols-outlined text-primary text-[24px]">sync</span>
+<div class="font-label-sm text-primary uppercase mt-1">1 Mutating</div>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Isolated Slot Mutation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Replacing Shoes slot executes atomic update. Top, Bottom, and Accessories maintain invariant state and exact size choices.</p>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm">
+          Guaranteed: <strong class="text-secondary font-semibold">No Side Effects</strong>
+</div>
+</div>
+<!-- I3: Same Category Already Occupied -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">State I3</span>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm">Disambiguation</span>
+</div>
+<div class="h-40 rounded-lg bg-surface-container-low p-space-sm flex flex-col items-center justify-center text-center mb-space-sm">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-error text-[20px]">block</span>
+<span class="font-title-md text-title-md text-on-surface">No Layer Stacking</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2nd Top prompts replacement modal</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Duplicate Category Add</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Browsing catalogue and choosing a second shirt triggers replacement confirmation instead of silently pushing duplicates into array.</p>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm">
+          Handler: <strong class="text-primary font-semibold">Intercept • Replace</strong>
+</div>
+</div>
+<!-- I4: Product No Longer Available Warning -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<span class="font-label-sm uppercase tracking-wider text-primary font-semibold">State I4</span>
+<span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm font-semibold">Stock Depleted</span>
+</div>
+<div class="relative h-40 rounded-lg overflow-hidden bg-surface-container mb-space-sm">
+<img alt="Trousers Out of Stock" class="w-full h-full object-cover filter grayscale contrast-75" src="https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY">
+<div class="absolute inset-0 bg-primary/40 backdrop-blur-[1px] flex flex-col items-center justify-center p-2 text-center text-on-primary">
+<span class="material-symbols-outlined text-[24px] mb-1">warning</span>
+<span class="font-label-sm font-bold uppercase tracking-wider">Stock Depleted</span>
+<span class="font-body-sm text-[11px]">District Menswear</span>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Inventory Depletion</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Item remains visible in customer’s lookbook; never auto-deleted. Banner instructs: “Keep in look or choose alternative.”</p>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm">
+          UX Policy: <strong class="text-on-surface font-semibold">Non-Destructive Alert</strong>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE PLAYGROUND / VERIFICATION CONTROLS -->
+<section class="mb-space-xl p-space-lg bg-surface-container-low rounded-xl shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Interactive Sandbox Controller</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live toggle to inspect responsive slot dimensions, token compliance, and atomic state transitions.</p>
+</div>
+<div class="flex items-center gap-space-xs" id="sandbox-controls">
+<button class="px-space-md py-space-xs rounded bg-primary text-on-primary font-label-sm transition-all shadow-sm" id="btn-filled" onclick="setSandboxState(&#39;all-filled&#39;)">
+          Simulate 4/4 Filled
+        </button>
+<button class="px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm transition-all" id="btn-empty" onclick="setSandboxState(&#39;all-empty&#39;)">
+          Simulate 0/4 Vacant
+        </button>
+<button class="px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm transition-all" id="btn-partial" onclick="setSandboxState(&#39;partial&#39;)">
+          Simulate 2/4 Partial
+        </button>
+</div>
+</div>
+<!-- Live Sandbox Display Area -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl transition-all duration-300" id="sandbox-viewport">
+<div class="flex items-center justify-between mb-space-md pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-md text-on-surface uppercase font-semibold" id="sandbox-status-text">Sandbox Viewport • 4/4 Full Layer Ensemble</span>
+</div>
+<span class="font-label-sm text-on-surface-variant">Tokens: Primary #422047 | Mint #8BE0C3 | Cream #FEF9F1</span>
+</div>
+<!-- Interactive 4-slot Dynamic Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter" id="sandbox-grid">
+<!-- Live Slot 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low transition-all" id="slot-top">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<span class="font-label-sm uppercase font-semibold text-primary">01 • Top</span>
+<span class="font-label-sm text-secondary font-semibold" id="slot-top-badge">Active</span>
+</div>
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-xs relative" id="slot-top-container">
+<img alt="Live Top" class="w-full h-full object-cover" id="slot-top-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS">
+</div>
+<div class="font-title-md text-title-md truncate text-on-surface" id="slot-top-title">Linen Shirt</div>
+<div class="font-body-sm text-on-surface-variant truncate" id="slot-top-seller">Northline Studio</div>
+</div>
+<!-- Live Slot 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low transition-all" id="slot-bottom">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<span class="font-label-sm uppercase font-semibold text-primary">02 • Bottom</span>
+<span class="font-label-sm text-secondary font-semibold" id="slot-bottom-badge">Active</span>
+</div>
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-xs relative" id="slot-bottom-container">
+<img alt="Live Bottom" class="w-full h-full object-cover" id="slot-bottom-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBua5O9E9f6I0W_shw0P6Io0zCBUN6eKHG5MFCsqnZAXKsilJ11GYt2bqzQbrRQ416tYhkMsJ5MwLWb6Vtk7H-gehr2fCVVBw7vvrHd-7C18FjhXxq-4vQTTaEv9w0LSu-Kjhec0zmg8JEl6G23wElFUKqACWfZiGVireCbZBDUmnspV3YkbEs-rhxQke73dnckokDcbpxqXPZINCDh0ECow9KABEYn0mjGiwIWhgY">
+</div>
+<div class="font-title-md text-title-md truncate text-on-surface" id="slot-bottom-title">Chino Trousers</div>
+<div class="font-body-sm text-on-surface-variant truncate" id="slot-bottom-seller">District Menswear</div>
+</div>
+<!-- Live Slot 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low transition-all" id="slot-shoes">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<span class="font-label-sm uppercase font-semibold text-primary">03 • Shoes</span>
+<span class="font-label-sm text-secondary font-semibold" id="slot-shoes-badge">Active</span>
+</div>
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-xs relative" id="slot-shoes-container">
+<img alt="Live Shoes" class="w-full h-full object-cover" id="slot-shoes-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtB7x4-ocx4uv42yUtVSSp8HG6KpYcttHls2wvbAJ1_0cZzZ8Ok90LcO3Sbz3ZMQvXCfB0USBxmE8iDaAQxiGNwKS6d5-xHIHGyMwFJHiPwL5sEVKGeTTKakfWYNIgNWQUetnZxwNFQAIAtd1brE1Z_sT6j0M0nUvCJDT8elknKA8m_69mj9jDWReqmQnFQcJDYPZrrmSbK8WhWSQP0L8gSG4V2QiKOmMXeOWOzPI">
+</div>
+<div class="font-title-md text-title-md truncate text-on-surface" id="slot-shoes-title">Leather Sneakers</div>
+<div class="font-body-sm text-on-surface-variant truncate" id="slot-shoes-seller">Form &amp; Fabric</div>
+</div>
+<!-- Live Slot 4 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low transition-all" id="slot-accs">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<span class="font-label-sm uppercase font-semibold text-primary">04 • Accessories</span>
+<span class="font-label-sm text-secondary font-semibold" id="slot-accs-badge">Active</span>
+</div>
+<div class="aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-xs relative" id="slot-accs-container">
+<img alt="Live Accessories" class="w-full h-full object-cover" id="slot-accs-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC03fvhDqsNEOEUSvZrCEdD0BVt1RnZbUQmVbu6R8ZQ-_6NDGIlXVEUs-OSig8PObEU4jXizWi5bmbW9g3uMap7KStWL22cvxUA-33UK24DrU8bHPEGeC-zj2B32cw4npGRKQn6r6rcD66CQ5MsapFbB-pbvdBTmIeN8FHacbl6BzQML7VSuR8si4VY1pPr4j-uxj_5ssfrq-NC7c8Cps0h7ng62wObWVV_svxDBkk">
+</div>
+<div class="font-title-md text-title-md truncate text-on-surface" id="slot-accs-title">Cognac Belt</div>
+<div class="font-body-sm text-on-surface-variant truncate" id="slot-accs-seller">Atelier No. 08</div>
+</div>
+</div>
+</div>
+</section>
+<!-- In-Page Vanilla JavaScript for the Sandbox Interactive Demonstration -->
+<script>
+    function setSandboxState(state) {
+      const btnFilled = document.getElementById('btn-filled');
+      const btnEmpty = document.getElementById('btn-empty');
+      const btnPartial = document.getElementById('btn-partial');
+      const statusText = document.getElementById('sandbox-status-text');
+
+      const buttons = [btnFilled, btnEmpty, btnPartial];
+      buttons.forEach(b => {
+        b.className = "px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm transition-all";
+      });
+
+      const topImg = document.getElementById('slot-top-img');
+      const bottomImg = document.getElementById('slot-bottom-img');
+      const shoesImg = document.getElementById('slot-shoes-img');
+      const accsImg = document.getElementById('slot-accs-img');
+
+      const topTitle = document.getElementById('slot-top-title');
+      const bottomTitle = document.getElementById('slot-bottom-title');
+      const shoesTitle = document.getElementById('slot-shoes-title');
+      const accsTitle = document.getElementById('slot-accs-title');
+
+      const topSeller = document.getElementById('slot-top-seller');
+      const bottomSeller = document.getElementById('slot-bottom-seller');
+      const shoesSeller = document.getElementById('slot-shoes-seller');
+      const accsSeller = document.getElementById('slot-accs-seller');
+
+      const topBadge = document.getElementById('slot-top-badge');
+      const bottomBadge = document.getElementById('slot-bottom-badge');
+      const shoesBadge = document.getElementById('slot-shoes-badge');
+      const accsBadge = document.getElementById('slot-accs-badge');
+
+      if (state === 'all-filled') {
+        btnFilled.className = "px-space-md py-space-xs rounded bg-primary text-on-primary font-label-sm transition-all shadow-sm";
+        statusText.innerText = "Sandbox Viewport • 4/4 Full Layer Ensemble";
+
+        topImg.style.display = "block";
+        bottomImg.style.display = "block";
+        shoesImg.style.display = "block";
+        accsImg.style.display = "block";
+
+        topTitle.innerText = "Linen Shirt";
+        bottomTitle.innerText = "Chino Trousers";
+        shoesTitle.innerText = "Leather Sneakers";
+        accsTitle.innerText = "Cognac Belt";
+
+        topSeller.innerText = "Northline Studio";
+        bottomSeller.innerText = "District Menswear";
+        shoesSeller.innerText = "Form & Fabric";
+        accsSeller.innerText = "Atelier No. 08";
+
+        topBadge.innerText = "Active";
+        bottomBadge.innerText = "Active";
+        shoesBadge.innerText = "Active";
+        accsBadge.innerText = "Active";
+        [topBadge, bottomBadge, shoesBadge, accsBadge].forEach(b => b.className = "font-label-sm text-secondary font-semibold");
+      } 
+      else if (state === 'all-empty') {
+        btnEmpty.className = "px-space-md py-space-xs rounded bg-primary text-on-primary font-label-sm transition-all shadow-sm";
+        statusText.innerText = "Sandbox Viewport • 0/4 Vacant (Pristine Initial State)";
+
+        topImg.style.display = "none";
+        bottomImg.style.display = "none";
+        shoesImg.style.display = "none";
+        accsImg.style.display = "none";
+
+        topTitle.innerText = "+ Add Top";
+        bottomTitle.innerText = "+ Add Bottom";
+        shoesTitle.innerText = "+ Add Shoes";
+        accsTitle.innerText = "+ Add Accs";
+
+        topSeller.innerText = "No Item Bound";
+        bottomSeller.innerText = "No Item Bound";
+        shoesSeller.innerText = "No Item Bound";
+        accsSeller.innerText = "No Item Bound";
+
+        topBadge.innerText = "Vacant";
+        bottomBadge.innerText = "Vacant";
+        shoesBadge.innerText = "Vacant";
+        accsBadge.innerText = "Vacant";
+        [topBadge, bottomBadge, shoesBadge, accsBadge].forEach(b => b.className = "font-label-sm text-on-surface-variant");
+      } 
+      else if (state === 'partial') {
+        btnPartial.className = "px-space-md py-space-xs rounded bg-primary text-on-primary font-label-sm transition-all shadow-sm";
+        statusText.innerText = "Sandbox Viewport • 2/4 Coexistence (Top & Bottom Pinned)";
+
+        topImg.style.display = "block";
+        bottomImg.style.display = "block";
+        shoesImg.style.display = "none";
+        accsImg.style.display = "none";
+
+        topTitle.innerText = "Linen Shirt";
+        bottomTitle.innerText = "Chino Trousers";
+        shoesTitle.innerText = "+ Add Shoes";
+        accsTitle.innerText = "+ Add Accs";
+
+        topSeller.innerText = "Northline Studio";
+        bottomSeller.innerText = "District Menswear";
+        shoesSeller.innerText = "No Item Bound";
+        accsSeller.innerText = "No Item Bound";
+
+        topBadge.innerText = "Active";
+        bottomBadge.innerText = "Active";
+        shoesBadge.innerText = "Vacant";
+        accsBadge.innerText = "Vacant";
+
+        topBadge.className = "font-label-sm text-secondary font-semibold";
+        bottomBadge.className = "font-label-sm text-secondary font-semibold";
+        shoesBadge.className = "font-label-sm text-on-surface-variant";
+        accsBadge.className = "font-label-sm text-on-surface-variant";
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl py-space-lg"><div class="max-w-[1440px] mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-label-md font-semibold text-primary uppercase tracking-wider">FitFind Design System</span><span class="text-on-surface-variant font-body-sm">• Component Specification Board SCR-06 (Outfit Layer Slots)</span></div><div class="flex items-center gap-space-lg"><span class="text-on-surface-variant font-body-sm">Desktop 1440px Reference Grid</span><span class="text-on-surface-variant font-label-sm uppercase tracking-wider">Curated Menswear Architecture</span></div></div></footer></body></html>

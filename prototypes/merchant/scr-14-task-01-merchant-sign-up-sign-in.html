@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-error-container":"#93000a","surface-container-highest":"#e7e2da","surface-container-lowest":"#ffffff","tertiary-fixed":"#daeaa4","outline-variant":"#d0c3cc","on-secondary-container":"#0a7058","tertiary-container":"#263100","on-tertiary-fixed":"#171e00","surface-tint":"#78517b","on-primary":"#ffffff","on-tertiary-container":"#8c9b5d","outline":"#7e747d","surface-variant":"#e7e2da","tertiary-fixed-dim":"#becd8b","on-error":"#ffffff","on-primary-container":"#b286b4","on-tertiary":"#ffffff","primary-container":"#422047","background":"#fef9f1","surface-container-high":"#ece8e0","inverse-on-surface":"#f5f0e8","on-secondary-fixed":"#002118","on-tertiary-fixed-variant":"#3f4c17","primary-fixed-dim":"#e6b7e8","secondary-container":"#9bf0d3","primary":"#2b0a31","surface-bright":"#fef9f1","secondary-fixed-dim":"#82d7ba","on-surface-variant":"#4d444c","on-background":"#1d1c17","surface":"#fef9f1","error-container":"#ffdad6","tertiary":"#141b00","on-primary-fixed":"#2e0d34","surface-container-low":"#f8f3eb","secondary":"#006b54","on-secondary":"#ffffff","inverse-surface":"#32302b","on-surface":"#1d1c17","secondary-fixed":"#9ef3d5","surface-dim":"#ded9d2","on-primary-fixed-variant":"#5e3962","primary-fixed":"#ffd5ff","inverse-primary":"#e6b7e8","error":"#ba1a1a","surface-container":"#f2ede5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","space-xl":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","margin":"1.5rem","gutter":"1rem"},"fontFamily":{"title-md":["Manrope"],"display-lg":["Manrope"],"headline-lg-mobile":["Manrope"],"label-sm":["Manrope"],"headline-lg":["Manrope"],"body-lg":["Manrope"],"headline-md":["Manrope"],"display-lg-mobile":["Manrope"],"headline-sm":["Manrope"],"label-lg":["Manrope"],"body-sm":["Manrope"],"body-md":["Manrope"],"label-md":["Manrope"]},"fontSize":{"title-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-title-md text-title-md text-primary tracking-tight font-bold">FitFind</span><span class="font-label-sm text-label-sm uppercase bg-surface-container-high text-on-surface-variant px-space-sm py-space-xs rounded-lg tracking-wider">Merchant Network</span></div><nav class="hidden sm:flex items-center gap-space-lg" data-active-classes="text-primary font-bold"><a aria-current="page" class="transition-colors text-primary font-bold" data-path="merchant-login" href="#">Merchant Sign In</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="merchant-register" href="#">Apply for Access</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="portal-guidelines" href="#">Partnership Standards</a></nav><div class="flex items-center gap-space-md"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Marketplace</span></a><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCtkosvd7oindyBKRzJBFRPI0d7cfbKgWKfP_eh0CiMFFtXlWPIqHPGUDLUchxmizBEk63Ivbfn26ywOB0oWRxChHaPRjj8wgn_srFArpahNtOKvhz7rVvZTn6q_NzuZHXX9ytWVjyXqh19dsAW8wBUkF_keOvMAe85FtvNUxNJQ5D5FyYk7jzEbAjPKKbzEkxEJVjDBNseWaa61C9YqdEkjl_nLA8AXICOrJeilds"></div></div></header><main class="w-full pt-16 bg-background min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full">
+<!-- PROTOTYPE SIMULATION CONTROLLER (Sticky Sub-bar) -->
+<aside aria-label="Interactive Prototype Controller" class="w-full bg-surface-container-high px-6 py-2.5 z-40"><div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-on-surface"><div class="flex items-center gap-2"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant flex items-center gap-1.5 mr-1"><span class="material-symbols-outlined text-[15px] text-primary">tune</span>Registration Validation States:</span></div><div class="flex items-center gap-1.5 flex-wrap"><button class="px-2.5 py-1 text-label-sm font-label-sm rounded-md bg-primary text-on-primary transition-colors shadow-sm font-semibold" id="sim-state-clean" onclick="window.setValidationState(&#39;clean&#39;)" type="button">Default (Clean)</button><button class="px-2.5 py-1 text-label-sm font-label-sm rounded-md bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors shadow-sm" id="sim-state-empty-biz" onclick="window.setValidationState(&#39;empty-biz&#39;)" type="button">Empty Business Name</button><button class="px-2.5 py-1 text-label-sm font-label-sm rounded-md bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors shadow-sm" id="sim-state-empty-name" onclick="window.setValidationState(&#39;empty-name&#39;)" type="button">Empty Contact Name</button><button class="px-2.5 py-1 text-label-sm font-label-sm rounded-md bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors shadow-sm" id="sim-state-bad-email" onclick="window.setValidationState(&#39;bad-email&#39;)" type="button">Invalid Email</button><button class="px-2.5 py-1 text-label-sm font-label-sm rounded-md bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors shadow-sm" id="sim-state-mismatch" onclick="window.setValidationState(&#39;mismatch&#39;)" type="button">Password Mismatch</button><button class="px-2.5 py-1 text-label-sm font-label-sm rounded-md bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors shadow-sm" id="sim-state-no-terms" onclick="window.setValidationState(&#39;no-terms&#39;)" type="button">Terms Not Accepted</button><button class="px-2.5 py-1 text-label-sm font-label-sm rounded-md bg-secondary-container text-on-secondary-container hover:opacity-90 transition-opacity shadow-sm font-semibold" id="sim-state-valid" onclick="window.setValidationState(&#39;all-valid&#39;)" type="button">All Valid</button></div></div></aside>
+<!-- MAIN WORKSPACE PORTAL CONTAINER -->
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-8 lg:py-12">
+<!-- SUB-NAV BREADCRUMB BAR -->
+<div class="flex items-center justify-between mb-8 pb-3">
+<div class="flex items-center gap-3"><span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">PA-06 / SCR-14</span><span class="text-outline-variant font-light">/</span><span class="font-label-md text-label-md text-on-surface-variant">Task 03: Start Free Live Workspace — Registration Submission &amp; Validation States · Scope: MVP</span></div>
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+        Return to Marketplace Home (SCR-01)
+      </a>
+</div>
+<!-- SPLIT-SCREEN AUTHENTICATION FRAME -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+<!-- LEFT COLUMN: EDITORIAL ATELIER VALUE SHOWCASE (~48% Desktop / col-span-5 or 6) -->
+<div class="lg:col-span-5 xl:col-span-5 flex flex-col justify-between rounded-xl overflow-hidden bg-primary text-on-primary p-8 lg:p-10 relative shadow-xl min-h-[640px]">
+<!-- Background Boutique Photography Layer -->
+<div class="absolute inset-0 z-0 opacity-25 mix-blend-luminosity pointer-events-none bg-cover bg-center" data-alt="Editorial photograph of an exclusive high-end menswear boutique atelier. Custom warm travertine stone walls, polished brass clothing racks holding impeccably tailored linen shirts and wool suits, natural oak display table with folded garments and leather goods, warm minimalist interior lighting, serene luxury atmosphere without people." style="background-image: url(&#39;https://lh3.googleusercontent.com/aida-public/AB6AXuCu53uycP89ByK1Qw1DfGOq90hh70vmxqPd4fI3JmGTnPNWPNXj6sOUHzf2fIN2SFnaWY2cljDeXHpla8SxzHoUAJwekILNJidlWfxYtKhteK8dgoeNRgpz8loRdhF54wJldInsp6dtV_ATAwaHFuaG9LrB--wI0BpwJld89wsZdadDWG9P84fDIj9HXlrFvZk37YasV02afPnaAsBUV9lyGELzuWcrr_nkfGcLjQk&#39;)">
+</div>
+<!-- Warm Plum Gradient Veil for Legibility -->
+<div class="absolute inset-0 z-0 bg-gradient-to-b from-primary/95 via-primary-container/85 to-primary/95 pointer-events-none"></div>
+<!-- Upper Content Block -->
+<div class="relative z-10 space-y-6">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container uppercase tracking-wider font-semibold">
+              Atelier &amp; Boutique Portal
+            </span>
+<span class="text-label-sm font-label-sm text-on-primary-container font-mono">PA-06 · SCR-14</span>
+</div>
+<div class="space-y-3">
+<h1 class="font-headline-lg text-headline-lg text-surface-bright tracking-tight leading-tight">
+              Bring your boutique to FitFind.
+            </h1>
+<p class="font-body-md text-body-md text-surface-container-high leading-relaxed">
+              Connect your physical racks to style-conscious local shoppers. Manage in-store fitting reservations, regional courier deliveries, and cross-store catalogs from a single dedicated workspace.
+            </p>
+</div>
+<!-- Merchant Value Proposition Mosaic -->
+<div class="space-y-4 pt-2">
+<!-- Prop 1 -->
+<div class="flex items-start gap-3.5 p-3 rounded-lg bg-primary-container/60 shadow-sm backdrop-blur-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[22px] mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">
+                check_circle
+              </span>
+<div>
+<p class="font-title-md text-title-md text-surface-bright text-[15px] leading-snug">Zero Setup Fee</p>
+<p class="font-body-sm text-body-sm text-surface-container-high">
+                  Create a free merchant account and start curating your digital inventory with no upfront charges or platform subscriptions.
+                </p>
+</div>
+</div>
+<!-- Prop 2 -->
+<div class="flex items-start gap-3.5 p-3 rounded-lg bg-primary-container/60 shadow-sm backdrop-blur-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[22px] mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">
+                shield
+              </span>
+<div>
+<p class="font-title-md text-title-md text-surface-bright text-[15px] leading-snug">Controlled Storefront</p>
+<p class="font-body-sm text-body-sm text-surface-container-high">
+                  Account registration creates your private workspace; your public storefront remains draft until you choose to publish.
+                </p>
+</div>
+</div>
+<!-- Prop 3 -->
+<div class="flex items-start gap-3.5 p-3 rounded-lg bg-primary-container/60 shadow-sm backdrop-blur-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[22px] mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">
+                chat_bubble
+              </span>
+<div>
+<p class="font-title-md text-title-md text-surface-bright text-[15px] leading-snug">Direct Client Communication</p>
+<p class="font-body-sm text-body-sm text-surface-container-high">
+                  Coordinate bespoke fitting room holds and tailored garment queries directly with verified menswear patrons.
+                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Lower Atelier Endorsement Badge -->
+<div class="relative z-10 pt-8 mt-6">
+<div class="flex items-center gap-3 bg-surface-bright/10 p-3.5 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">
+              verified
+            </span>
+<div class="space-y-0.5">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed font-bold">Verified Merchant Guild</p>
+<p class="font-body-sm text-body-sm text-surface-container-high">
+                Trusted by 40+ leading independent tailoring houses across Cairo, Alexandria &amp; Tanta.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: DUAL AUTHENTICATION SURFACE (~52% Desktop / col-span-7) -->
+<div class="lg:col-span-7 xl:col-span-7 flex flex-col justify-start bg-surface-container-lowest rounded-xl p-8 lg:p-12 shadow-md relative">
+<!-- Contextual Persona Redirect Banner -->
+<div class="mb-6 flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">storefront</span>
+<p class="font-body-sm text-body-sm">
+<strong class="font-semibold text-primary">Merchant Workspace Access</strong> — For boutique proprietors, floor managers, and master tailors.
+            Looking for personal orders?
+            <a class="font-semibold text-primary underline underline-offset-2 hover:opacity-80 ml-1 inline-flex items-center gap-0.5" href="#">
+              Customer Sign-In (SCR-02) <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</a>
+</p>
+</div>
+<!-- TAB NAVIGATION (CMP-03 Adaptation) -->
+<div class="flex items-center gap-6 mb-8" role="tablist">
+<button aria-selected="false" class="relative pb-3 font-title-md text-title-md transition-colors text-on-surface-variant hover:text-on-surface" id="nav-tab-signin" role="tab">Merchant Sign In<span class="absolute bottom-0 left-0 w-full h-[3px] bg-transparent rounded-full transition-all" id="indicator-tab-signin"></span></button>
+<button aria-selected="true" class="relative pb-3 font-title-md text-title-md transition-colors text-primary font-bold" id="nav-tab-create" role="tab">Create Merchant Account<span class="absolute bottom-0 left-0 w-full h-[3px] bg-primary rounded-full transition-all" id="indicator-tab-create"></span></button>
+</div>
+<!-- SYSTEM NOTIFICATION AREA (Dyanmic State Feedback) -->
+<div class="hidden mb-6" id="auth-alert-container">
+<!-- Populated by JavaScript according to state -->
+</div>
+<!-- ============================================== -->
+<!-- VIEW A: SIGN IN FORM                           -->
+<!-- ============================================== -->
+<form class="flex flex-col space-y-5 hidden" id="form-merchant-signin" novalidate onsubmit="event.preventDefault(); window.triggerAuthProcess(&#39;signin&#39;);">
+<div class="space-y-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Merchant Sign In</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter your registered boutique credentials to access your merchant catalog.</p>
+</div>
+<!-- Email Field -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="signin-email">
+              Boutique Work Email <span class="text-error">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+<input class="w-full bg-surface-container-lowest rounded-lg pl-11 pr-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline-variant shadow-sm focus:outline-none focus:shadow-md transition-shadow" id="signin-email" placeholder="tailor@northlinestudio.com" required type="email">
+</div>
+<p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1" id="error-signin-email">
+<span class="material-symbols-outlined text-[15px]">error</span>
+<span>Please enter a valid boutique work email.</span>
+</p>
+</div>
+<!-- Password Field -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="block font-label-md text-label-md text-on-surface" for="signin-password">
+                Workspace Password <span class="text-error">*</span>
+</label>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#" id="link-forgot-pass">
+                Forgot password?
+              </a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
+<input class="w-full bg-surface-container-lowest rounded-lg pl-11 pr-11 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline-variant shadow-sm focus:outline-none focus:shadow-md transition-shadow" id="signin-password" placeholder="••••••••••••" required type="password">
+<button aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant hover:text-primary transition-colors p-1" onclick="window.togglePasswordVisibility(&#39;signin-password&#39;, this)" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1" id="error-signin-password">
+<span class="material-symbols-outlined text-[15px]">error</span>
+<span>Password is required to authenticate.</span>
+</p>
+</div>
+<!-- Remember Me Checkbox -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input checked class="w-4 h-4 rounded text-primary accent-primary bg-surface-container focus:ring-0" id="signin-remember" type="checkbox">
+<span class="font-body-md text-body-md text-on-surface-variant">Remember this workstation for 30 days</span>
+</label>
+</div>
+<!-- Submit CTA -->
+<button class="w-full py-3 px-6 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg tracking-wide hover:bg-primary-container transition-all shadow-md flex items-center justify-center gap-2 mt-2" id="btn-submit-signin" type="submit">
+<span class="hidden animate-spin rounded-full h-4 w-4 border-2 border-surface-bright border-t-transparent" id="spinner-signin"></span>
+<span id="text-signin">Sign In to Merchant Workspace</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Alternative switch prompt -->
+<div class="pt-3 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              New boutique owner?
+              <button class="font-semibold text-primary hover:underline ml-1" onclick="window.switchTab(&#39;create&#39;)" type="button">
+                Create a merchant account to get started.
+              </button>
+</p>
+</div>
+</form>
+<!-- ============================================== -->
+<!-- VIEW B: CREATE MERCHANT ACCOUNT                -->
+<!-- ============================================== -->
+<form class="flex flex-col space-y-6" id="form-merchant-create" novalidate onsubmit="event.preventDefault(); window.submitCreateForm();"><div class="space-y-1"><h2 class="font-headline-sm text-headline-sm text-on-surface">Create Merchant Account</h2><p class="font-body-md text-body-md text-on-surface-variant">Establish your complimentary atelier workspace. Storefront activation and catalogue sync follow registration.</p></div><div class="space-y-3 pt-1"><div class="border-b border-surface-container-high pb-2"><h3 class="font-title-md text-title-md text-primary font-bold">Section 1: Business Information</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Identify your physical menswear store or bespoke atelier on FitFind.</p></div><div class="space-y-1.5"><label class="block font-label-md text-label-md text-on-surface" for="create-business-name">Business Name <span class="text-error">*</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">storefront</span><input class="w-full bg-surface-container-lowest rounded-lg pl-11 pr-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline-variant shadow-sm focus:outline-none focus:shadow-md transition-shadow" id="create-business-name" placeholder="Northline Studio Atelier" required type="text" value></div><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="help-create-business">The trade or atelier name customers will recognize when browsing your storefront on FitFind.</p><p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1" id="error-create-business"><span class="material-symbols-outlined text-[15px]">error</span><span>Business Name is required.</span></p></div></div><div class="space-y-4 pt-1"><div class="border-b border-surface-container-high pb-2"><h3 class="font-title-md text-title-md text-primary font-bold">Section 2: Primary Contact</h3><p class="font-body-sm text-body-sm text-on-surface-variant">The person responsible for managing this atelier account.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="space-y-1.5"><label class="block font-label-md text-label-md text-on-surface" for="create-contact-name">Primary Contact Full Name <span class="text-error">*</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">person</span><input class="w-full bg-surface-container-lowest rounded-lg pl-11 pr-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline-variant shadow-sm focus:outline-none focus:shadow-md transition-shadow" id="create-contact-name" placeholder="Karim Mansour" required type="text" value></div><p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1" id="error-create-name"><span class="material-symbols-outlined text-[15px]">error</span><span>Primary Contact Full Name is required.</span></p></div><div class="space-y-1.5"><label class="block font-label-md text-label-md text-on-surface" for="create-contact-email">Primary Contact Email Address <span class="text-error">*</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span><input class="w-full bg-surface-container-lowest rounded-lg pl-11 pr-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline-variant shadow-sm focus:outline-none focus:shadow-md transition-shadow" id="create-contact-email" placeholder="k.mansour@northlinestudio.com" required type="email" value></div><p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1" id="error-create-email"><span class="material-symbols-outlined text-[15px]">error</span><span>Please enter a valid business email address (e.g. name@domain.com).</span></p></div></div></div><div class="space-y-3 pt-1"><div class="border-b border-surface-container-high pb-2"><h3 class="font-title-md text-title-md text-primary font-bold">Account Credentials</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Create a secure workspace password (min 8 characters).</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="space-y-1.5"><label class="block font-label-md text-label-md text-on-surface" for="create-password">Password <span class="text-error">*</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span><input class="w-full bg-surface-container-lowest rounded-lg pl-11 pr-11 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline-variant shadow-sm focus:outline-none focus:shadow-md transition-shadow" id="create-password" placeholder="••••••••••••" required type="password" value><button aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant hover:text-primary transition-colors p-1" onclick="window.togglePasswordVisibility(&#39;create-password&#39;, this)" type="button"><span class="material-symbols-outlined text-[20px]">visibility</span></button></div><p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1" id="error-create-password"><span class="material-symbols-outlined text-[15px]">error</span><span>Password must be at least 8 characters.</span></p></div><div class="space-y-1.5"><label class="block font-label-md text-label-md text-on-surface" for="create-confirm-password">Confirm Password <span class="text-error">*</span></label><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">lock</span><input class="w-full bg-surface-container-lowest rounded-lg pl-11 pr-11 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline-variant shadow-sm focus:outline-none focus:shadow-md transition-shadow" id="create-confirm-password" placeholder="••••••••••••" required type="password" value><button aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant hover:text-primary transition-colors p-1" onclick="window.togglePasswordVisibility(&#39;create-confirm-password&#39;, this)" type="button"><span class="material-symbols-outlined text-[20px]">visibility</span></button></div><p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1" id="error-create-confirm"><span class="material-symbols-outlined text-[15px]">error</span><span>Passwords do not match.</span></p></div></div></div><div class="pt-2"><label class="flex items-start gap-2.5 cursor-pointer"><input class="w-4 h-4 mt-1 rounded text-primary accent-primary bg-surface-container shrink-0" id="create-terms" type="checkbox"><div class="space-y-0.5"><span class="font-body-md text-body-md text-on-surface-variant leading-relaxed">I agree to FitFind&#39;s <a href="#" class="underline font-medium text-primary hover:text-primary-dark">Terms &amp; Conditions</a> and <a href="#" class="underline font-medium text-primary hover:text-primary-dark">Privacy Policy</a>.</span><p class="font-body-sm text-body-sm text-on-surface-variant">Registration establishes a private draft workspace. Your physical racks and storefront will remain unlisted until launch readiness.</p></div></label><p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1 mt-1.5" id="error-create-terms"><span class="material-symbols-outlined text-[15px]">error</span><span>You must accept the Terms &amp; Conditions and Privacy Policy to proceed.</span></p></div><div class="space-y-2 pt-2"><button class="w-full py-3.5 px-6 rounded-xl bg-primary-container text-on-primary font-bold font-label-lg text-label-lg tracking-wide hover:bg-primary transition-all shadow-md flex items-center justify-center gap-2" id="btn-submit-create" type="submit"><span class="hidden animate-spin rounded-full h-4 w-4 border-2 border-surface-bright border-t-transparent" id="spinner-create"></span><span id="text-create">Start Free Merchant Workspace →</span></button><p class="font-body-sm text-body-sm text-on-surface-variant text-center" id="subtext-create">Create your free merchant account and start setting up your boutique on FitFind.</p></div><div class="pt-2 text-center"><p class="font-body-sm text-body-sm text-on-surface-variant">Already registered?<button class="font-semibold text-primary hover:underline ml-1" onclick="window.switchTab(&#39;signin&#39;)" type="button">Sign in to your workspace.</button></p></div></form><div class="hidden flex-col items-center text-center p-8 bg-surface-container rounded-xl shadow-md border-2 border-surface-bright space-y-6" id="registration-success-card"><div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[36px]">storefront</span></div><div class="space-y-2 max-w-md"><span class="inline-flex items-center px-3 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container font-semibold uppercase tracking-wider">Workspace Initialized</span><h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Welcome to FitFind Merchant Guild</h2><p class="font-body-md text-body-md text-on-surface-variant">Your workspace is ready and private draft storefront is initialized (unpublished). You can curate collections, organize racks, and configure fitting hours before publishing.</p></div><div class="w-full max-w-sm bg-surface-container-lowest p-4 rounded-lg text-left shadow-xs space-y-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-[20px]">verified</span><span class="font-title-md text-title-md text-[14px] text-primary font-bold">Northline Studio Atelier</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Status: <strong class="text-on-secondary-container font-semibold">Private Draft (Unlisted)</strong> · Free Tier Activated</p></div><div class="w-full max-w-sm space-y-3 pt-2"><a class="w-full py-3.5 px-6 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg tracking-wide hover:bg-primary transition-all shadow-md flex items-center justify-center gap-2" href="#" id="btn-open-workspace"><span>Open Merchant Workspace →</span></a><button class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors underline" onclick="window.resetRegistration()" type="button">Return to registration form</button></div></div>
+</div>
+</section>
+<!-- ONBOARDING GUARANTEES & ARCHITECTURAL SAFEGUARDS (Tonal Bento Row) -->
+<section class="mt-12 pt-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Guarantee 1 -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm space-y-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[24px]">price_check</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Free Tier Registration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Zero recurring platform subscription or catalog maintenance fees to integrate your physical racks and real-time fitting room queue.
+          </p>
+</div>
+<!-- Guarantee 2 -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm space-y-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[24px]">visibility_off</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Draft Status Safeguard</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Registration establishes your private back-office. Garment SKUs, measurements, and pricing are never revealed to customer discovery until you confirm launch readiness.
+          </p>
+</div>
+<!-- Guarantee 3 -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm space-y-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[24px]">lock</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Role-Scoped Privacy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Proprietary sales volume, patron body profiles, and cross-store stock margins remain strictly isolated within your encrypted atelier namespace.
+          </p>
+</div>
+</div>
+</section>
+</div>
+<!-- CLIENT-SIDE SIMULATOR & INTERACTIVITY LOGIC -->
+<script>
+    (function () {
+      let currentTab = 'signin'; // 'signin' | 'create'
+      let currentState = 'default';
+
+      const tabSignInBtn = document.getElementById('nav-tab-signin');
+      const tabCreateBtn = document.getElementById('nav-tab-create');
+      const indSignIn = document.getElementById('indicator-tab-signin');
+      const indCreate = document.getElementById('indicator-tab-create');
+      const formSignIn = document.getElementById('form-merchant-signin');
+      const formCreate = document.getElementById('form-merchant-create');
+      const alertContainer = document.getElementById('auth-alert-container');
+
+      // Top Prototype Simulation buttons
+      const simTabSignIn = document.getElementById('sim-btn-tab-signin');
+      const simTabCreate = document.getElementById('sim-btn-tab-create');
+      const simDefault = document.getElementById('sim-btn-default');
+      const simValidation = document.getElementById('sim-btn-validation');
+      const simInvalidCreds = document.getElementById('sim-btn-invalid-creds');
+      const simLoading = document.getElementById('sim-btn-loading');
+      const simSuccess = document.getElementById('sim-btn-success');
+      const simReset = document.getElementById('sim-btn-reset');
+
+      window.switchTab = function (tab) {
+        currentTab = tab;
+        clearAlerts();
+        clearValidationErrors();
+
+        if (tab === 'signin') {
+          // Tab Styling
+          tabSignInBtn.classList.add('text-primary', 'font-bold');
+          tabSignInBtn.classList.remove('text-on-surface-variant');
+          indSignIn.classList.remove('bg-transparent');
+          indSignIn.classList.add('bg-primary');
+
+          tabCreateBtn.classList.remove('text-primary', 'font-bold');
+          tabCreateBtn.classList.add('text-on-surface-variant');
+          indCreate.classList.remove('bg-primary');
+          indCreate.classList.add('bg-transparent');
+
+          // Form visibility
+          formSignIn.classList.remove('hidden');
+          formSignIn.classList.add('flex');
+          formCreate.classList.add('hidden');
+          formCreate.classList.remove('flex');
+
+          // Prototype Bar Toggle
+          simTabSignIn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          simTabSignIn.classList.remove('text-on-surface-variant');
+          simTabCreate.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          simTabCreate.classList.add('text-on-surface-variant');
+        } else {
+          // Tab Styling
+          tabCreateBtn.classList.add('text-primary', 'font-bold');
+          tabCreateBtn.classList.remove('text-on-surface-variant');
+          indCreate.classList.remove('bg-transparent');
+          indCreate.classList.add('bg-primary');
+
+          tabSignInBtn.classList.remove('text-primary', 'font-bold');
+          tabSignInBtn.classList.add('text-on-surface-variant');
+          indSignIn.classList.remove('bg-primary');
+          indSignIn.classList.add('bg-transparent');
+
+          // Form visibility
+          formCreate.classList.remove('hidden');
+          formCreate.classList.add('flex');
+          formSignIn.classList.add('hidden');
+          formSignIn.classList.remove('flex');
+
+          // Prototype Bar Toggle
+          simTabCreate.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          simTabCreate.classList.remove('text-on-surface-variant');
+          simTabSignIn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          simTabSignIn.classList.add('text-on-surface-variant');
+        }
+      };
+
+      window.togglePasswordVisibility = function (inputId, btn) {
+        const input = document.getElementById(inputId);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+        }
+      };
+
+      function clearAlerts() {
+        alertContainer.classList.add('hidden');
+        alertContainer.innerHTML = '';
+      }
+
+      function clearValidationErrors() {
+        const errorMsgs = document.querySelectorAll('[id^="error-"]');
+        errorMsgs.forEach(el => el.classList.add('hidden'));
+
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(inp => {
+          inp.classList.remove('bg-error-container', 'text-on-error-container');
+        });
+      }
+
+      function showAlert(type, title, message) {
+        alertContainer.classList.remove('hidden');
+        if (type === 'error') {
+          alertContainer.innerHTML = `
+            <div class="p-4 rounded-lg bg-error-container text-on-error-container flex items-start gap-3 shadow-sm">
+              <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5">warning</span>
+              <div class="space-y-0.5">
+                <p class="font-title-md text-title-md text-[14px] font-bold">${title}</p>
+                <p class="font-body-sm text-body-sm leading-snug">${message}</p>
+              </div>
+            </div>`;
+        } else if (type === 'success') {
+          alertContainer.innerHTML = `
+            <div class="p-4 rounded-lg bg-secondary-container text-on-secondary-container flex items-start gap-3 shadow-sm">
+              <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5">check_circle</span>
+              <div class="space-y-0.5">
+                <p class="font-title-md text-title-md text-[14px] font-bold">${title}</p>
+                <p class="font-body-sm text-body-sm leading-snug">${message}</p>
+              </div>
+            </div>`;
+        }
+      }
+
+      function applyValidationErrors() {
+        clearAlerts();
+        if (currentTab === 'signin') {
+          document.getElementById('error-signin-email').classList.remove('hidden');
+          document.getElementById('error-signin-password').classList.remove('hidden');
+          showAlert('error', 'Incomplete Form Fields', 'Please complete all required credentials before authenticating.');
+        } else {
+          document.getElementById('error-create-business').classList.remove('hidden');
+          document.getElementById('error-create-name').classList.remove('hidden');
+          document.getElementById('error-create-email').classList.remove('hidden');
+          document.getElementById('error-create-password').classList.remove('hidden');
+          document.getElementById('error-create-confirm').classList.remove('hidden');
+          document.getElementById('error-create-terms').classList.remove('hidden');
+          showAlert('error', 'Missing Information', 'Please resolve all highlighted boutique information fields.');
+        }
+      }
+
+      function applyInvalidCredentials() {
+        if (currentTab !== 'signin') {
+          window.switchTab('signin');
+        }
+        clearValidationErrors();
+        showAlert(
+          'error',
+          'Authentication Mismatch',
+          'The boutique email or password you entered does not match our merchant guild records. Please review your credentials or initiate password recovery.'
+        );
+      }
+
+      function applyLoadingState(isLoading) {
+        const signinBtn = document.getElementById('btn-submit-signin');
+        const signinSpinner = document.getElementById('spinner-signin');
+        const signinText = document.getElementById('text-signin');
+
+        const createBtn = document.getElementById('btn-submit-create');
+        const createSpinner = document.getElementById('spinner-create');
+        const createText = document.getElementById('text-create');
+
+        if (isLoading) {
+          signinBtn.disabled = true;
+          signinBtn.classList.add('opacity-75');
+          signinSpinner.classList.remove('hidden');
+          signinText.textContent = 'Authenticating Workspace...';
+
+          createBtn.disabled = true;
+          createBtn.classList.add('opacity-75');
+          createSpinner.classList.remove('hidden');
+          createText.textContent = 'Establishing Draft Workspace...';
+        } else {
+          signinBtn.disabled = false;
+          signinBtn.classList.remove('opacity-75');
+          signinSpinner.classList.add('hidden');
+          signinText.textContent = 'Sign In to Merchant Workspace';
+
+          createBtn.disabled = false;
+          createBtn.classList.remove('opacity-75');
+          createSpinner.classList.add('hidden');
+          createText.textContent = 'Create Merchant Account';
+        }
+      }
+
+      function applySuccessState() {
+        clearValidationErrors();
+        applyLoadingState(false);
+        const destination = currentTab === 'signin' ? 'Merchant Workspace Dashboard (CMP-35)' : 'Storefront Verification Queue (SCR-15)';
+        showAlert(
+          'success',
+          'Merchant Session Verified',
+          `Handshake confirmed. Securely redirecting to ${destination}...`
+        );
+      }
+
+      window.triggerAuthProcess = function(action) {
+        applyLoadingState(true);
+        setTimeout(() => {
+          applyLoadingState(false);
+          applySuccessState();
+        }, 1200);
+      };
+
+      // Event Listeners for Nav Tabs
+      tabSignInBtn.addEventListener('click', () => window.switchTab('signin'));
+      tabCreateBtn.addEventListener('click', () => window.switchTab('create'));
+
+      // Prototype Simulation Triggers
+      simTabSignIn.addEventListener('click', () => window.switchTab('signin'));
+      simTabCreate.addEventListener('click', () => window.switchTab('create'));
+
+      simDefault.addEventListener('click', () => {
+        clearAlerts();
+        clearValidationErrors();
+        applyLoadingState(false);
+      });
+
+      simValidation.addEventListener('click', () => {
+        applyValidationErrors();
+      });
+
+      simInvalidCreds.addEventListener('click', () => {
+        applyInvalidCredentials();
+      });
+
+      simLoading.addEventListener('click', () => {
+        clearAlerts();
+        clearValidationErrors();
+        applyLoadingState(true);
+      });
+
+      simSuccess.addEventListener('click', () => {
+        applySuccessState();
+      });
+
+      simReset.addEventListener('click', () => {
+        window.switchTab('signin');
+        clearAlerts();
+        clearValidationErrors();
+        applyLoadingState(false);
+        document.getElementById('form-merchant-signin').reset();
+        document.getElementById('form-merchant-create').reset();
+      });
+    })();
+  </script>
+</div><footer class="w-full py-space-lg bg-transparent"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-space-md font-label-sm text-label-sm text-on-surface-variant"><p>© 2024 FitFind Merchant Network. Curated Menswear Collective.</p><div class="flex items-center gap-space-md"><a class="hover:text-primary transition-colors" href="#">Merchant Terms</a><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a><a class="hover:text-primary transition-colors" href="#">Boutique Concierge</a></div></div></footer></main>
+
+
+
+</body></html>

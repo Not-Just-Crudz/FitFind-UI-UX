@@ -1,0 +1,887 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>FitFind DS Showcase — SCR-06 Task 09</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#e6b7e8", "on-tertiary": "#ffffff", "primary-container": "#422047", "on-tertiary-fixed-variant": "#3f4c17", "tertiary-fixed-dim": "#becd8b", "on-primary": "#ffffff", "on-secondary": "#ffffff", "inverse-surface": "#32302b", "surface-container-highest": "#e7e2da", "tertiary-container": "#263100", "on-secondary-fixed-variant": "#00513f", "on-error": "#ffffff", "surface-container-high": "#ece8e0", "secondary-container": "#9bf0d3", "on-tertiary-container": "#8c9b5d", "on-background": "#1d1c17", "inverse-primary": "#e6b7e8", "background": "#fef9f1", "primary": "#2b0a31", "on-primary-fixed-variant": "#5e3962", "outline": "#7e747d", "tertiary": "#141b00", "error-container": "#ffdad6", "surface-bright": "#fef9f1", "primary-fixed": "#ffd5ff", "secondary": "#006b54", "on-primary-container": "#b286b4", "surface-container-low": "#f8f3eb", "tertiary-fixed": "#daeaa4", "on-surface": "#1d1c17", "outline-variant": "#d0c3cc", "inverse-on-surface": "#f5f0e8", "on-secondary-container": "#0a7058", "surface": "#fef9f1", "on-surface-variant": "#4d444c", "surface-variant": "#e7e2da", "surface-container": "#f2ede5", "on-tertiary-fixed": "#171e00", "surface-dim": "#ded9d2", "error": "#ba1a1a", "surface-tint": "#78517b", "on-secondary-fixed": "#002118", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#82d7ba", "secondary-fixed": "#9ef3d5", "on-primary-fixed": "#2e0d34" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1.5rem", "gutter": "1rem", "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xl": "2rem", "space-lg": "1.5rem" }, "fontFamily": { "body-md": ["Manrope"], "title-md": ["Manrope"], "label-sm": ["Manrope"], "display-lg": ["Manrope"], "label-md": ["Manrope"], "display-lg-mobile": ["Manrope"], "headline-lg": ["Manrope"], "body-lg": ["Manrope"], "headline-lg-mobile": ["Manrope"], "headline-md": ["Manrope"], "body-sm": ["Manrope"], "label-lg": ["Manrope"], "headline-sm": ["Manrope"] }, "fontSize": { "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "title-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-16 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-space-xs"><span class="px-space-sm py-space-xs rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-wider">FitFind DS</span><span class="font-label-md text-label-md text-outline">/</span><span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">SCR-06 Task 09: Save Outfit Modal</span></div><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Ready for Review</span></div></div><div class="flex items-center gap-space-lg"><nav class="hidden md:flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-high" data-active-classes="bg-primary-container text-on-primary text-on-primary font-label-md"><a aria-current="page" class="px-space-md py-space-xs rounded-lg transition-all bg-primary-container text-on-primary text-on-primary font-label-md" data-path="modal-sandbox" href="#">Interactive Sandbox</a><a class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all" data-path="interaction-states" href="#">State Matrix</a><a class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all" data-path="spec-tokens" href="#">Tokens &amp; Props</a><a class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all" data-path="handoff-guide" href="#">Handoff Guide</a></nav><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-16 bg-background min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full">
+<!-- Spec Master Header & Metadata Breadcrumb -->
+<section class="w-full px-margin py-space-xl bg-surface-container-low">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="px-space-sm py-space-xs rounded bg-primary-container text-on-primary font-label-sm text-label-sm tracking-wider uppercase">SCR-06 Task 09</span>
+<span class="text-outline font-label-md">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">FitFind Menswear Design System</span>
+<span class="text-outline font-label-md">•</span>
+<span class="px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+            Spec v2.4 Compliant
+          </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-md py-space-xs rounded-full bg-surface text-on-surface-variant font-label-md text-label-md shadow-sm">Autonomous Multi-Store Architecture</span>
+<span class="px-space-md py-space-xs rounded-full bg-surface text-on-surface-variant font-label-md text-label-md shadow-sm">Non-Transactional (No Cart/Hold)</span>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="max-w-4xl">
+<p class="font-label-sm text-label-sm text-on-primary-container font-semibold uppercase tracking-widest mb-space-xs">Interactive Modal Architecture</p>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Save Outfit Modal &amp; Telemetry Matrix</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-sm max-w-3xl">
+            A standalone modal framework orchestrating outfit persistence across sovereign boutique inventories. Enforces strict transactional decoupling: looks are cataloged into customer lookbooks without auto-purchasing, fitting-room reservations, or rack hold guarantees.
+          </p>
+</div>
+<!-- Metric / Context Quick-Pills -->
+<div class="flex items-center gap-space-md bg-surface p-space-md rounded-xl shadow-sm self-start lg:self-auto">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Sovereign Boutiques</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">4 Ateliers</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Payload Type</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">UUID Manifest</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Max Name</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">50 Chars</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Sandbox Controller -->
+<section class="w-full px-margin py-space-xl bg-background">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">Live Interactive State Switcher</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">State Simulation Sandbox</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+          Switch tabs below to inspect how the modal behaves across async lifecycles, user inputs, error states, and unauthenticated traps.
+        </p>
+</div>
+<!-- State Tab Controls -->
+<div class="flex items-center gap-space-xs p-1.5 rounded-xl bg-surface-container-high overflow-x-auto">
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all bg-primary-container text-on-primary shadow-sm whitespace-nowrap" id="btn-state-default" onclick="switchSandboxState(&#39;default&#39;)">
+          Default (A)
+        </button>
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="btn-state-focus" onclick="switchSandboxState(&#39;focus&#39;)">
+          Input Focus (B2)
+        </button>
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="btn-state-empty" onclick="switchSandboxState(&#39;empty&#39;)">
+          Empty Validation (B4)
+        </button>
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="btn-state-saving" onclick="switchSandboxState(&#39;saving&#39;)">
+          Saving Async (C)
+        </button>
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="btn-state-success" onclick="switchSandboxState(&#39;success&#39;)">
+          Success Celebration (D)
+        </button>
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="btn-state-failed" onclick="switchSandboxState(&#39;failed&#39;)">
+          Save Failed (E1)
+        </button>
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="btn-state-guest" onclick="switchSandboxState(&#39;guest&#39;)">
+          Guest Intercept (E3)
+        </button>
+<button class="state-tab-btn px-space-md py-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="btn-state-discard" onclick="switchSandboxState(&#39;discard&#39;)">
+          Discard Safeguard (F2)
+        </button>
+</div>
+<!-- Live Interactive Sandbox Stage -->
+<div class="relative w-full min-h-[660px] rounded-2xl bg-surface-container-low p-space-md md:p-space-xl flex items-center justify-center overflow-hidden shadow-inner">
+<!-- Background Mock Grid indicating Sandbox Environment -->
+<div class="absolute inset-0 opacity-40 pointer-events-none flex flex-col justify-between p-8">
+<div class="flex justify-between text-outline-variant font-label-sm text-[10px] tracking-widest uppercase">
+<span>FITFIND SANDBOX VIEWPORT: 1440 × 900</span>
+<span>MODAL SCOPE: SCR-06_T09</span>
+</div>
+<div class="flex justify-between text-outline-variant font-label-sm text-[10px] tracking-widest uppercase">
+<span>SURFACE: WARM CREAM BASE (#FEF9F1)</span>
+<span>SCRIM: RGBA(43,10,49, 0.40) + BLUR(8PX)</span>
+</div>
+</div>
+<!-- Backdrop Scrim Simulator -->
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-md"></div>
+<!-- Active State Sandbox Container -->
+<div class="relative z-10 w-full max-w-[540px] transition-all duration-300" id="sandbox-modal-container">
+<!-- STATE A: DEFAULT STATE -->
+<div class="state-view flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-default">
+<!-- Modal Header -->
+<div class="flex items-start justify-between gap-space-md mb-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">SCR-06 Ensemble Persistence</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Save Your Outfit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Give your curated look a title to easily locate it in your private Lookbook.</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-all" onclick="switchSandboxState(&#39;discard&#39;)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Ensemble 4-Item Horizontal Strip -->
+<div class="p-space-sm bg-surface-container-low rounded-xl mb-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="font-semibold text-primary">Ensemble Manifest</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm">4 Items • 4 Sovereign Ateliers</span>
+</div>
+<div class="grid grid-cols-4 gap-2 pt-1">
+<!-- Item 1: Linen Shirt -->
+<div class="flex flex-col gap-1">
+<div class="w-full aspect-square rounded-lg bg-surface-container overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Minimalist tailored classic linen mens shirt in off-white ivory fabric neatly laid flat on smooth warm surface, soft studio lighting, sharp fashion product detail, no people." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ07JEE4QziNTYvozRpfPq09yDr3o-BLUQyBM6T1wPlL1729yV4GiSKDvNMwBghWmu8Rfrzhv84k2AFlHh32JjyFSqGvtFTSLQO_ytW-SB0l4CdPCxSWbS-Yg7TR4atMu6xeC-Wfwb0_TkeX-i0NOrO96AJ-2oQQ5TRazIU2oqfWOmhWjhh72NPPnrQBeAhXkm2Q3Nxc3FZ3I_cu-z6LavPYb-XdN6GXQEmBS2Ssk">
+</div>
+<span class="font-label-sm text-[10px] text-primary truncate font-semibold leading-tight">Linen Shirt</span>
+<span class="font-body-sm text-[9px] text-on-surface-variant truncate">Northline</span>
+</div>
+<!-- Item 2: Chino Trousers -->
+<div class="flex flex-col gap-1">
+<div class="w-full aspect-square rounded-lg bg-surface-container overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Tailored mens stone chino trousers perfectly folded showing premium weave texture on warm neutral surface, high end menswear editorial product photography, product only." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMqSLNRycxFfG6GhV-nxFpCJllaUvk3unzH-IBFXve3Yl2GakKnk48-WSCwj-uZ_koACNByUfHTra0dOYMnX841Bil4-BCs_9aMAzq2RD58x27NwdWU9-VsVVVPY7AtEEDzr60JbcKx04xKgGvcSxwpuxQ9yW-wvNvz1LhRPHM6rE5L2LYXse92Y0qQhGcHj0bxvQeUQUckVQA0NdNCchMiuXkr3RzlImGZ2Bnfwg">
+</div>
+<span class="font-label-sm text-[10px] text-primary truncate font-semibold leading-tight">Chino Pants</span>
+<span class="font-body-sm text-[9px] text-on-surface-variant truncate">Urban Thread</span>
+</div>
+<!-- Item 3: Leather Sneakers (DATA_IMAGE 13) -->
+<div class="flex flex-col gap-1">
+<div class="w-full aspect-square rounded-lg bg-surface-container overflow-hidden relative shadow-sm">
+<img alt="White leather sneakers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCrH1V2hoenT7mj6AHna0gU9zPlysNQHZ16Rv_uvnJtFbmPllLVs7HtnqWbvB_pUucluxBnK4vO7UEXb-5U5___IZ7n0FkG3e2Z-YTlVQeQpvBuZ3Od331InSPcktO_kTk53WMJzhC4_dcfqmErpicuEoESDTKiB8reB5rY8tj5oo-I3S-LUNyG2590z5Pcy0GbM2jRI8YDX09IZB1qD4KnTfH6gvWVIB-OGqDK3MOk">
+</div>
+<span class="font-label-sm text-[10px] text-primary truncate font-semibold leading-tight">Leather Sneaker</span>
+<span class="font-body-sm text-[9px] text-on-surface-variant truncate">Form &amp; Fabric</span>
+</div>
+<!-- Item 4: Leather Belt (DATA_IMAGE 12) -->
+<div class="flex flex-col gap-1">
+<div class="w-full aspect-square rounded-lg bg-surface-container overflow-hidden relative shadow-sm">
+<img alt="Cognac dress belt" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD-0IVbEWwK4QrORrkgB78FI_qoddW_G_7t9ecDUHCQnUfTL4LuU3r1RRLczguZ0gJUIDtP6ExvyCsJrYetFEmnMSuXAJfVt618Bn8k6FVzTU2yoRzkKI_aksTt3szSq-u5P8WiatDtHWXplNWUtkkEGBjn__EVWPTbHShtuOxvpppX1rXjBbVXjFKaa8tk3mJB65bOdGiYXdGjwr5YwE7GPQCw8EXCTDPPtKBbPTYx">
+</div>
+<span class="font-label-sm text-[10px] text-primary truncate font-semibold leading-tight">Cognac Belt</span>
+<span class="font-body-sm text-[9px] text-on-surface-variant truncate">Gentleman&#39;s</span>
+</div>
+</div>
+</div>
+<!-- Form Controls -->
+<div class="flex flex-col gap-space-md">
+<!-- Field 1: Name -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Outfit Name <span class="text-error">*</span></label>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="char-counter-default">21 / 50</span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none transition-all placeholder:text-outline" id="input-outfit-name" maxlength="50" oninput="handleNameInput(this)" type="text" value="Everyday Smart Casual">
+<button class="absolute right-3 text-outline hover:text-on-surface flex items-center" onclick="clearOutfitName()" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Letters, numbers, spaces, and hyphens permitted.</p>
+</div>
+<!-- Field 2: Notes -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Look Notes <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+<textarea class="w-full px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none resize-none placeholder:text-outline" placeholder="e.g., Summer weekend dinner in Zamalek, casual business meetings..." rows="2"></textarea>
+</div>
+</div>
+<!-- Decentralized Legal Disclosure Pill -->
+<div class="mt-space-md p-space-sm rounded-xl bg-surface-container-high flex items-start gap-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                Saving stores this composition in your FitFind Lookbook. Sovereign boutique prices and rack availability remain dynamic and are <span class="font-semibold text-on-surface">not reserved or locked</span>.
+              </p>
+</div>
+<!-- Action CTAs -->
+<div class="mt-space-lg flex items-center justify-end gap-space-sm">
+<button class="px-space-lg py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-all" onclick="switchSandboxState(&#39;discard&#39;)">
+                Cancel
+              </button>
+<button class="px-space-xl py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-md hover:opacity-90 active:scale-98 transition-all flex items-center gap-space-xs" id="btn-save-primary" onclick="switchSandboxState(&#39;saving&#39;)">
+<span>Save Outfit</span>
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+</button>
+</div>
+</div>
+<!-- STATE B2: INPUT FOCUS STATE -->
+<div class="state-view hidden flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-focus">
+<div class="flex items-start justify-between gap-space-md mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Active Input Focus State (B2)</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Save Your Outfit</h3>
+</div>
+<span class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">2px Deep Plum Halo</span>
+</div>
+<!-- Focused Input Showcase -->
+<div class="flex flex-col gap-space-md my-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-primary font-bold">Outfit Name *</label>
+<span class="font-label-sm text-label-sm text-primary font-semibold">21 / 50</span>
+</div>
+<div class="relative flex items-center bg-surface-container-lowest rounded-lg shadow-md p-0.5">
+<input class="w-full px-space-md py-3 rounded-lg bg-surface-container-lowest text-primary font-body-md text-body-md font-semibold outline-none" type="text" value="Everyday Smart Casual">
+<div class="absolute right-3 flex items-center gap-1.5">
+<span class="w-2 h-4 bg-primary animate-pulse inline-block"></span>
+<button class="text-outline hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">cancel</span></button>
+</div>
+</div>
+<div class="flex items-center gap-1 text-primary font-label-sm text-label-sm mt-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Active edit state: Autocomplete &amp; suggestions enabled</span>
+</div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1 text-on-surface-variant mb-space-lg">
+<span class="font-label-sm text-label-sm font-semibold text-primary">Micro-Interaction Rule</span>
+<p class="font-body-sm text-body-sm">The 2px Deep Plum focus ring visually elevates the card while activating real-time regex sanitization. Cancel button remains safely accessible without triggering draft purge.</p>
+</div>
+<div class="flex justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md" onclick="switchSandboxState(&#39;default&#39;)">Return to Default</button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold" onclick="switchSandboxState(&#39;saving&#39;)">Proceed with Save</button>
+</div>
+</div>
+<!-- STATE B4: EMPTY VALIDATION STATE -->
+<div class="state-view hidden flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-empty">
+<div class="flex items-start justify-between gap-space-md mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">Validation Guardrail (B4)</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Outfit Name Required</h3>
+</div>
+<span class="px-space-sm py-1 rounded bg-error-container text-on-error-container font-label-sm text-[11px] font-bold">CTA Blocked</span>
+</div>
+<div class="flex flex-col gap-space-md my-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-error font-bold">Outfit Name *</label>
+<span class="font-label-sm text-label-sm text-error font-semibold">0 / 50</span>
+</div>
+<div class="relative flex items-center bg-error-container/20 rounded-lg p-0.5">
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md outline-none placeholder:text-outline" placeholder="Please enter an outfit title..." type="text">
+<span class="material-symbols-outlined text-error absolute right-3 text-[20px]">error</span>
+</div>
+<!-- Inline Error Callout -->
+<div class="p-space-sm rounded-lg bg-error-container text-on-error-container flex items-center gap-space-xs mt-1">
+<span class="material-symbols-outlined text-[18px] shrink-0">warning</span>
+<span class="font-label-md text-label-md font-semibold">Please enter an outfit name before saving. An outfit title is mandatory.</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm mb-space-lg">
+              Primary Save button enters a disabled state with reduced opacity (`opacity-40 pointer-events-none`) until valid non-whitespace text is input.
+            </div>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md" onclick="switchSandboxState(&#39;default&#39;)">Dismiss</button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold opacity-40 cursor-not-allowed" disabled>
+                Save Outfit
+              </button>
+</div>
+</div>
+<!-- STATE C: SAVING ASYNC STATE -->
+<div class="state-view hidden flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-saving">
+<div class="flex items-start justify-between gap-space-md mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Async Telemetry Active (C)</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Cataloging Ensemble...</h3>
+</div>
+<span class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">Locking State</span>
+</div>
+<div class="py-space-xl flex flex-col items-center justify-center text-center gap-space-md">
+<!-- Radar Pulse Ring -->
+<div class="relative w-20 h-20 flex items-center justify-center">
+<span class="absolute inset-0 rounded-full bg-secondary-container animate-ping opacity-40"></span>
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-on-primary text-[28px] animate-spin">sync</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 max-w-sm">
+<h4 class="font-title-md text-title-md text-primary font-bold">Syncing Lookbook Metadata</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Writing 4 product UUID references across Northline, Urban Thread, Form &amp; Fabric, and Gentleman&#39;s Edit sovereign schemas.</p>
+</div>
+<!-- Progress Bar Track -->
+<div class="w-full max-w-xs bg-surface-container-high rounded-full h-1.5 overflow-hidden mt-space-sm">
+<div class="bg-secondary h-full rounded-full w-2/3 animate-pulse"></div>
+</div>
+</div>
+<!-- Locked Control CTAs -->
+<div class="mt-space-md flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md opacity-50 cursor-not-allowed" disabled>
+                Cancel
+              </button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-2" onclick="switchSandboxState(&#39;success&#39;)">
+<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span>
+<span>Saving your outfit...</span>
+</button>
+</div>
+</div>
+<!-- STATE D: SUCCESS CELEBRATION -->
+<div class="state-view hidden flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-success">
+<!-- Big Centered Celebration Graphic -->
+<div class="flex flex-col items-center text-center pt-space-sm pb-space-md">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-space-sm shadow-md">
+<span class="material-symbols-outlined text-on-secondary-container text-[36px]">check_circle</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Persistence Verified</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold mt-1">Outfit Saved!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-sm">
+                Your outfit <span class="font-semibold text-on-surface">“Everyday Smart Casual”</span> has been successfully added to your private Lookbook.
+              </p>
+</div>
+<!-- Saved Ensemble Summary Chip -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-sm my-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="flex -space-x-2">
+<div class="w-9 h-9 rounded-full bg-surface overflow-hidden shadow-sm">
+<img alt="Shoe thumb" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCrH1V2hoenT7mj6AHna0gU9zPlysNQHZ16Rv_uvnJtFbmPllLVs7HtnqWbvB_pUucluxBnK4vO7UEXb-5U5___IZ7n0FkG3e2Z-YTlVQeQpvBuZ3Od331InSPcktO_kTk53WMJzhC4_dcfqmErpicuEoESDTKiB8reB5rY8tj5oo-I3S-LUNyG2590z5Pcy0GbM2jRI8YDX09IZB1qD4KnTfH6gvWVIB-OGqDK3MOk">
+</div>
+<div class="w-9 h-9 rounded-full bg-surface overflow-hidden shadow-sm">
+<img alt="Belt thumb" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD-0IVbEWwK4QrORrkgB78FI_qoddW_G_7t9ecDUHCQnUfTL4LuU3r1RRLczguZ0gJUIDtP6ExvyCsJrYetFEmnMSuXAJfVt618Bn8k6FVzTU2yoRzkKI_aksTt3szSq-u5P8WiatDtHWXplNWUtkkEGBjn__EVWPTbHShtuOxvpppX1rXjBbVXjFKaa8tk3mJB65bOdGiYXdGjwr5YwE7GPQCw8EXCTDPPtKBbPTYx">
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-primary">Everyday Smart Casual</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">4 garments cataloged</span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-bold">Lookbook #409</span>
+</div>
+<!-- Crucial Inventory Disclaimer -->
+<div class="p-space-sm rounded-xl bg-surface-container-high flex items-start gap-space-sm text-on-surface-variant my-space-sm">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-[12px] leading-snug">
+<span class="font-semibold text-on-surface">Store Hold Notice:</span> Items in this outfit are not reserved. To secure items for fitting room try-ons, request physical holds directly on individual atelier store pages.
+              </p>
+</div>
+<!-- Dual Action Navigation -->
+<div class="mt-space-lg flex flex-col sm:flex-row items-center justify-end gap-space-sm">
+<button class="w-full sm:w-auto px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-all" onclick="switchSandboxState(&#39;default&#39;)">
+                Close &amp; Keep Exploring
+              </button>
+<button class="w-full sm:w-auto px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2" onclick="alert(&#39;Navigating to FitFind User Lookbook (Mock)&#39;)">
+<span>View Saved Outfits</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STATE E1: SAVE OPERATION FAILED -->
+<div class="state-view hidden flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-failed">
+<div class="flex items-start justify-between gap-space-md mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">Fault Recovery State (E1)</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Save Outfit</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface" onclick="switchSandboxState(&#39;default&#39;)">✕</button>
+</div>
+<!-- Error Banner -->
+<div class="p-space-md rounded-xl bg-error-container text-on-error-container flex items-start gap-space-sm mb-space-md">
+<span class="material-symbols-outlined text-error text-[22px] shrink-0">error</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">We couldn&#39;t save your outfit right now</span>
+<p class="font-body-sm text-body-sm mt-0.5">Your entered outfit name and notes have been securely preserved in browser memory. No data was lost.</p>
+</div>
+</div>
+<!-- Preserved Form Input -->
+<div class="flex flex-col gap-space-sm mb-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Outfit Name *</label>
+<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md outline-none" readonly type="text" value="Everyday Smart Casual">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Look Notes</label>
+<textarea class="w-full px-space-md py-2 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md outline-none resize-none" readonly rows="2">Summer weekend dinner in Zamalek, casual business meetings...</textarea>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md" onclick="switchSandboxState(&#39;default&#39;)">Cancel</button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-2" onclick="switchSandboxState(&#39;saving&#39;)">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Try Again</span>
+</button>
+</div>
+</div>
+<!-- STATE E3: GUEST AUTHENTICATION INTERCEPT -->
+<div class="state-view hidden flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-guest">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center mb-space-sm shadow-md">
+<span class="material-symbols-outlined text-[26px]">lock_person</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Protected Action Safeguard (E3)</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold mt-1">Sign In to Save Your Outfit</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+              Create a complimentary FitFind account or authenticate to sync your curated menswear ensembles across all your devices.
+            </p>
+<!-- Reassurance Container -->
+<div class="my-space-md p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">cached</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Unsaved draft cached in session</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                  Your assembled outfit <span class="font-semibold text-on-surface">“Everyday Smart Casual”</span> with 4 atelier items will be automatically written to your Lookbook the moment authentication completes.
+                </p>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm mt-space-sm">
+<button class="w-full py-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2" onclick="switchSandboxState(&#39;success&#39;)">
+<span>Sign In or Create Account</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-all" onclick="switchSandboxState(&#39;default&#39;)">
+                Continue Browsing as Guest
+              </button>
+</div>
+</div>
+<!-- STATE F2: DISCARD SAFEGUARD CONFIRMATION -->
+<div class="state-view hidden flex flex-col w-full bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl" id="state-panel-discard">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[24px]">delete_sweep</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-error font-bold">Unsaved Changes Safeguard (F2)</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold mt-1">Discard Changes?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+              You have entered a custom outfit name (<span class="font-semibold text-on-surface">“Alexandria Coastal Linen Ensemble”</span>) that hasn&#39;t been saved yet.
+            </p>
+<div class="my-space-md p-space-sm rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant">
+              Are you sure you want to discard your modifications? This will dismiss the modal and leave the outfit on the canvas unsaved.
+            </div>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold" onclick="switchSandboxState(&#39;default&#39;)">
+                Keep Editing
+              </button>
+<button class="px-space-lg py-2.5 rounded-lg bg-error text-on-error font-label-md text-label-md font-bold shadow-sm hover:opacity-90" onclick="switchSandboxState(&#39;default&#39;)">
+                Discard Changes
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION B: COMPONENT STATE MATRIX (B1 to B6) -->
+<section class="w-full px-margin py-space-xl bg-surface-container-low">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Section B • Input Field Taxonomy</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">Input Interaction Matrix (B1–B6)</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs max-w-2xl">
+            Exhaustive visual validation states for the outfit name input element, illustrating micro-interactions, validation triggers, character counter adaptations, and button eligibility.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">tune</span>
+<span>Regex: ^[a-zA-Z0-9\s\-]{1,50}$</span>
+</div>
+</div>
+<!-- 6-State Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- B1: Default Filled State -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">B1: Default Suggested</span>
+<span class="font-label-sm text-secondary font-semibold">Valid</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Default System Suggestion</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Auto-populated with smart heuristic look title based on first item style tag.</p>
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex justify-between font-label-sm text-on-surface-variant">
+<span>Outfit Name *</span>
+<span>21 / 50</span>
+</div>
+<div class="px-space-md py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md flex items-center justify-between">
+<span>Everyday Smart Casual</span>
+<span class="material-symbols-outlined text-outline text-[18px]">cancel</span>
+</div>
+</div>
+<div class="mt-auto pt-space-sm flex justify-between items-center text-[12px] text-on-surface-variant">
+<span>CTA State:</span>
+<span class="px-space-sm py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">Save Enabled</span>
+</div>
+</div>
+<!-- B2: Input Focus State -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-bold">B2: Focus Halo</span>
+<span class="font-label-sm text-primary font-semibold">Active Caret</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Focus &amp; Text Highlight</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">User clicks or tabs into field. Deep Plum visual indicator with caret blinking.</p>
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex justify-between font-label-sm text-primary font-bold">
+<span>Outfit Name *</span>
+<span>21 / 50</span>
+</div>
+<div class="px-space-md py-2.5 rounded-lg bg-surface-container-lowest shadow-inner text-primary font-body-md font-semibold flex items-center justify-between">
+<span>Everyday Smart Casual</span>
+<span class="w-1.5 h-4 bg-primary animate-pulse inline-block"></span>
+</div>
+</div>
+<div class="mt-auto pt-space-sm flex justify-between items-center text-[12px] text-on-surface-variant">
+<span>CTA State:</span>
+<span class="px-space-sm py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">Save Enabled</span>
+</div>
+</div>
+<!-- B3: Name Edited State -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">B3: User Modified</span>
+<span class="font-label-sm text-secondary font-semibold">Draft Active</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Custom Look Title</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Customer replaces default suggestion with personalized occasion descriptor.</p>
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex justify-between font-label-sm text-on-surface-variant">
+<span>Outfit Name *</span>
+<span class="font-semibold text-primary">36 / 50</span>
+</div>
+<div class="px-space-md py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md flex items-center justify-between">
+<span class="truncate">Alexandria Coastal Linen Ensemble</span>
+<span class="material-symbols-outlined text-outline text-[18px]">cancel</span>
+</div>
+</div>
+<div class="mt-auto pt-space-sm flex justify-between items-center text-[12px] text-on-surface-variant">
+<span>CTA State:</span>
+<span class="px-space-sm py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">Save Enabled</span>
+</div>
+</div>
+<!-- B4: Empty Name Validation State -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">B4: Empty Error</span>
+<span class="font-label-sm text-error font-semibold">Blocked</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Mandatory Field Guard</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Field cleared by customer. Error text appears with warning icon.</p>
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex justify-between font-label-sm text-error font-bold">
+<span>Outfit Name *</span>
+<span>0 / 50</span>
+</div>
+<div class="px-space-md py-2.5 rounded-lg bg-error-container/20 text-on-surface font-body-md flex items-center justify-between">
+<span class="text-outline italic">Enter outfit title...</span>
+<span class="material-symbols-outlined text-error text-[18px]">error</span>
+</div>
+<span class="font-label-sm text-[11px] text-error font-medium">An outfit name is required to save.</span>
+</div>
+<div class="mt-auto pt-space-sm flex justify-between items-center text-[12px] text-on-surface-variant">
+<span>CTA State:</span>
+<span class="px-space-sm py-0.5 rounded bg-surface-container-highest text-outline font-semibold">Save Disabled (40%)</span>
+</div>
+</div>
+<!-- B5: Invalid Input / Special Characters -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">B5: Regex Rejection</span>
+<span class="font-label-sm text-error font-semibold">Invalid Char</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Sanitization Guardrail</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Unpermitted characters (&lt;&gt;{}$@#) rejected to maintain database hygiene.</p>
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex justify-between font-label-sm text-error font-bold">
+<span>Outfit Name *</span>
+<span>24 / 50</span>
+</div>
+<div class="px-space-md py-2.5 rounded-lg bg-error-container/20 text-on-surface font-body-md flex items-center justify-between">
+<span class="text-on-surface">Summer Fit &lt;VIP-Promo&gt;</span>
+<span class="material-symbols-outlined text-error text-[18px]">report_problem</span>
+</div>
+<span class="font-label-sm text-[11px] text-error font-medium">Only letters, numbers, spaces, and hyphens allowed.</span>
+</div>
+<div class="mt-auto pt-space-sm flex justify-between items-center text-[12px] text-on-surface-variant">
+<span>CTA State:</span>
+<span class="px-space-sm py-0.5 rounded bg-surface-container-highest text-outline font-semibold">Save Disabled</span>
+</div>
+</div>
+<!-- B6: Maximum Length / 50 Chars -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">B6: Length Ceiling</span>
+<span class="font-label-sm text-on-primary-container font-semibold">Capacity Met</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">50-Character Truncation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Counter shifts to amber notification. Text gracefully wraps with zero overflow.</p>
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex justify-between font-label-sm text-on-surface-variant font-bold">
+<span>Outfit Name *</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed text-[10px]">50 / 50 (MAX)</span>
+</div>
+<div class="px-space-md py-2 rounded-lg bg-surface-container-low text-on-surface font-body-sm leading-tight flex items-center justify-between">
+<span class="truncate">Mediterranean Coastline Sunset Dinner Linen Suit-Set</span>
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 ml-1">done_all</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Character limit reached. Keystrokes suppressed.</span>
+</div>
+<div class="mt-auto pt-space-sm flex justify-between items-center text-[12px] text-on-surface-variant">
+<span>CTA State:</span>
+<span class="px-space-sm py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">Save Enabled</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION C & D: TELEMETRY & CELEBRATION COMPARISON -->
+<section class="w-full px-margin py-space-xl bg-background">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Sections C &amp; D • Lifecycle Stages</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">Async Pipeline &amp; Success Anatomy</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Telemetry Flow Card -->
+<div class="flex flex-col p-space-xl rounded-2xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-label-md">C</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Async Save Telemetry Architecture</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+            When the user triggers <span class="font-semibold text-on-surface">“Save Outfit”</span>, the client initiates an asynchronous atomic batch request. To preserve multi-tenant resilience, the UI implements strict anti-race locks:
+          </p>
+<!-- Stepwise Telemetry Tracker -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-[12px] shrink-0 mt-0.5">1</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-primary">UI Input Freeze &amp; Debounce</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cancel button and input fields become inert. Spinner activates inside primary CTA to prevent duplicate submission payloads.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-[12px] shrink-0 mt-0.5">2</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-primary">Cross-Boutique Manifest Assembly</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4 item UUIDs tagged with sovereign boutique IDs (Northline Studio, Urban Thread, Form &amp; Fabric, Atelier No. 08) are serialized.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-[12px] shrink-0 mt-0.5">3</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-primary">Session Token Lookbook Write</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Payload lands in user&#39;s encrypted Lookbook collection. If response exceeds 2500ms, retry fallback queue activates automatically.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Success & Decoupling Disclosure Card -->
+<div class="flex flex-col p-space-xl rounded-2xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-label-md">D</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Saved Success &amp; Business Rules</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Upon successful API write, the modal shifts to celebratory resolution with two unambiguous business disclosures:
+          </p>
+<!-- Distinction Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm mb-space-md">
+<div class="p-space-md rounded-xl bg-surface flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-label-md text-label-md font-bold">What is Saved</span>
+</div>
+<ul class="font-body-sm text-body-sm text-on-surface-variant list-disc list-inside space-y-1 mt-1">
+<li>Garment composition layout</li>
+<li>Atelier metadata &amp; photo links</li>
+<li>Customer look title &amp; notes</li>
+<li>Creation timestamp snapshot</li>
+</ul>
+</div>
+<div class="p-space-md rounded-xl bg-surface flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span class="font-label-md text-label-md font-bold">What is NOT Done</span>
+</div>
+<ul class="font-body-sm text-body-sm text-on-surface-variant list-disc list-inside space-y-1 mt-1">
+<li>No physical inventory hold</li>
+<li>No fitting room booking</li>
+<li>No boutique price-lock guarantee</li>
+<li>No shopping cart item placement</li>
+</ul>
+</div>
+</div>
+<!-- Direct Link Reference -->
+<div class="p-space-md rounded-xl bg-secondary-container/30 text-on-secondary-container flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span class="font-label-md text-label-md font-bold">Fitting room holds managed separately in SCR-04 Task 05</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION E & F: EXCEPTION HANDLING & SAFEGUARDS -->
+<section class="w-full px-margin py-space-xl bg-surface-container-low">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">Sections E &amp; F • Resilience Architecture</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">Failure Recovery &amp; Discard Safeguards</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+          System safeguards preventing data loss during network disruptions, unauthorized guest saves, and accidental backdrop clicks.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- E1/E2 Resilience Card -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-error-container text-on-error-container flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[22px]">wifi_off</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-bold">E1 &amp; E2 • Network Faults</span>
+<h4 class="font-title-md text-title-md text-primary font-bold mt-1">Non-Destructive Retry Queue</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+            If boutique aggregation endpoints experience latency timeouts or drop connection, user draft data is cached to <code class="font-mono text-[11px] bg-surface-container px-1 rounded">sessionStorage</code>. The modal displays an actionable “Try Again” button without wiping notes.
+          </p>
+<div class="mt-space-md pt-space-sm border-t border-surface-container-high flex items-center justify-between text-on-surface-variant font-label-sm text-[11px]">
+<span>Payload Preservation:</span>
+<span class="text-secondary font-bold">100% Zero-Loss</span>
+</div>
+</div>
+<!-- E3 Guest Intercept Card -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[22px]">person_pin</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">E3 • Guest Intercept</span>
+<h4 class="font-title-md text-title-md text-primary font-bold mt-1">Deferred Auth Continuity</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+            Unauthenticated users are greeted with high-reassurance messaging informing them that their composed ensemble is held in suspense. Post-login, the callback redirects seamlessly with a completed save toast.
+          </p>
+<div class="mt-space-md pt-space-sm border-t border-surface-container-high flex items-center justify-between text-on-surface-variant font-label-sm text-[11px]">
+<span>Auth Handshake:</span>
+<span class="text-primary font-bold">OAuth 2.0 PKCE</span>
+</div>
+</div>
+<!-- F1/F2 Discard Safeguard Card -->
+<div class="flex flex-col p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high text-primary flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[22px]">security</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">F1 &amp; F2 • Discard Safeguards</span>
+<h4 class="font-title-md text-title-md text-primary font-bold mt-1">Scoped Modal Boundary</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+            If a customer edits the outfit name and clicks the backdrop or “✕”, a subordinate confirmation prompt opens. Confined strictly to Save Modal state; the underlying SCR-06 Task 06 canvas is preserved untouched.
+          </p>
+<div class="mt-space-md pt-space-sm border-t border-surface-container-high flex items-center justify-between text-on-surface-variant font-label-sm text-[11px]">
+<span>Backdrop Escape Trap:</span>
+<span class="text-primary font-bold">Protected</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION G: ARCHITECTURAL BOUNDARY & TOKEN MATRIX -->
+<section class="w-full px-margin py-space-xl bg-background">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Section G • System Architecture</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">Scope Decoupling &amp; Token Reference</h2>
+</div>
+<!-- Scope Comparison Table -->
+<div class="w-full overflow-x-auto rounded-2xl bg-surface shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-primary font-label-md text-label-md">
+<th class="p-space-md">Module Dimension</th>
+<th class="p-space-md">SCR-06 Task 09 (Save Modal)</th>
+<th class="p-space-md">SCR-06 Task 10 (Share Drawer)</th>
+<th class="p-space-md">SCR-04 Task 05 (Store Holds)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface-variant">
+<tr>
+<td class="p-space-md font-semibold text-on-surface">Primary Purpose</td>
+<td class="p-space-md text-primary font-semibold">Catalog ensemble into private Lookbook</td>
+<td class="p-space-md">Generate read-only URL / Social card</td>
+<td class="p-space-md">Reserve physical boutique rack pieces</td>
+</tr>
+<tr>
+<td class="p-space-md font-semibold text-on-surface">Inventory Commitment</td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold text-[11px]">None (Zero Hold)</span></td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold text-[11px]">None (Public View)</span></td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-bold text-[11px]">24hr In-Store Reservation</span></td>
+</tr>
+<tr>
+<td class="p-space-md font-semibold text-on-surface">Price Stability</td>
+<td class="p-space-md">Dynamic (Snapshots live boutique rates)</td>
+<td class="p-space-md">Dynamic (Live query at load)</td>
+<td class="p-space-md">Locked for duration of hold ticket</td>
+</tr>
+<tr>
+<td class="p-space-md font-semibold text-on-surface">State Boundary</td>
+<td class="p-space-md">Isolated overlay; dismiss leaves canvas intact</td>
+<td class="p-space-md">Right slide-over drawer</td>
+<td class="p-space-md">Direct store dispatch workflow</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Token Spec Badges -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md pt-space-sm">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Deep Plum</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">#422047</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Primary actions, titles, rings</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mint Accent</span>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">#8BE0C3</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Success badges, validation verify</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Warm Cream Base</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#FEF9F1</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Base canvas &amp; surface tokens</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Font Family</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Manrope</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Variable weights 400, 600, 700</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Sandbox JavaScript Engine -->
+<script>
+    function switchSandboxState(stateKey) {
+      // 1. Hide all views
+      const panels = document.querySelectorAll('.state-view');
+      panels.forEach(p => p.classList.add('hidden'));
+
+      // 2. Reset tab button active styles
+      const buttons = document.querySelectorAll('.state-tab-btn');
+      buttons.forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+
+      // 3. Activate target panel
+      const targetPanel = document.getElementById('state-panel-' + stateKey);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // 4. Highlight active button
+      const targetBtn = document.getElementById('btn-state-' + stateKey);
+      if (targetBtn) {
+        targetBtn.classList.remove('text-on-surface-variant');
+        targetBtn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      }
+    }
+
+    function handleNameInput(inputElement) {
+      const length = inputElement.value.length;
+      const counter = document.getElementById('char-counter-default');
+      const saveBtn = document.getElementById('btn-save-primary');
+      if (counter) {
+        counter.textContent = length + ' / 50';
+      }
+      if (saveBtn) {
+        if (length === 0) {
+          saveBtn.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+          saveBtn.classList.remove('opacity-40', 'pointer-events-none');
+        }
+      }
+    }
+
+    function clearOutfitName() {
+      const input = document.getElementById('input-outfit-name');
+      if (input) {
+        input.value = '';
+        handleNameInput(input);
+        input.focus();
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(41,33,43,0.03)]"><div class="w-full px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">FitFind Design System</span><span class="text-outline-variant">•</span><span class="font-body-sm text-body-sm text-on-surface-variant">v1.4 Spec Board</span></div><div class="font-body-sm text-body-sm text-on-surface-variant">Curated Multi-Store Menswear Engineering Sandbox</div></div></footer></body></html>

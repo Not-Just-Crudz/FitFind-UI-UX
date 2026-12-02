@@ -1,0 +1,876 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-error-container":"#93000a","surface-container-highest":"#e7e2da","surface-container-lowest":"#ffffff","tertiary-fixed":"#daeaa4","outline-variant":"#d0c3cc","on-secondary-container":"#0a7058","tertiary-container":"#263100","on-tertiary-fixed":"#171e00","surface-tint":"#78517b","on-primary":"#ffffff","on-tertiary-container":"#8c9b5d","outline":"#7e747d","surface-variant":"#e7e2da","tertiary-fixed-dim":"#becd8b","on-error":"#ffffff","on-primary-container":"#b286b4","on-tertiary":"#ffffff","primary-container":"#422047","background":"#fef9f1","surface-container-high":"#ece8e0","inverse-on-surface":"#f5f0e8","on-secondary-fixed":"#002118","on-tertiary-fixed-variant":"#3f4c17","primary-fixed-dim":"#e6b7e8","secondary-container":"#9bf0d3","primary":"#2b0a31","surface-bright":"#fef9f1","secondary-fixed-dim":"#82d7ba","on-surface-variant":"#4d444c","on-background":"#1d1c17","surface":"#fef9f1","error-container":"#ffdad6","tertiary":"#141b00","on-primary-fixed":"#2e0d34","surface-container-low":"#f8f3eb","secondary":"#006b54","on-secondary":"#ffffff","inverse-surface":"#32302b","on-surface":"#1d1c17","secondary-fixed":"#9ef3d5","surface-dim":"#ded9d2","on-primary-fixed-variant":"#5e3962","primary-fixed":"#ffd5ff","inverse-primary":"#e6b7e8","error":"#ba1a1a","surface-container":"#f2ede5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","space-xl":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","margin":"1.5rem","gutter":"1rem"},"fontFamily":{"title-md":["Manrope"],"display-lg":["Manrope"],"headline-lg-mobile":["Manrope"],"label-sm":["Manrope"],"headline-lg":["Manrope"],"body-lg":["Manrope"],"headline-md":["Manrope"],"display-lg-mobile":["Manrope"],"headline-sm":["Manrope"],"label-lg":["Manrope"],"body-sm":["Manrope"],"body-md":["Manrope"],"label-md":["Manrope"]},"fontSize":{"title-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-title-md text-title-md text-primary tracking-tight font-bold">FitFind</span><span class="font-label-sm text-label-sm uppercase bg-surface-container-high text-on-surface-variant px-space-sm py-space-xs rounded-lg tracking-wider">Merchant Network</span></div><nav class="hidden sm:flex items-center gap-space-lg" data-active-classes="text-primary font-bold"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="merchant-login" href="#" id="header-nav-signin" onclick="event.preventDefault(); window.switchTab(&#39;signin&#39;);">Merchant Sign In</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="merchant-register" href="#" id="header-nav-create" onclick="event.preventDefault(); window.switchTab(&#39;create&#39;);">Apply for Access</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="portal-guidelines" href="#">Partnership Standards</a></nav><div class="flex items-center gap-space-md"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Marketplace</span></a><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCtkosvd7oindyBKRzJBFRPI0d7cfbKgWKfP_eh0CiMFFtXlWPIqHPGUDLUchxmizBEk63Ivbfn26ywOB0oWRxChHaPRjj8wgn_srFArpahNtOKvhz7rVvZTn6q_NzuZHXX9ytWVjyXqh19dsAW8wBUkF_keOvMAe85FtvNUxNJQ5D5FyYk7jzEbAjPKKbzEkxEJVjDBNseWaa61C9YqdEkjl_nLA8AXICOrJeilds"></div></div></header><main class="w-full pt-16 bg-background min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Controller & Global State Sync Script -->
+<script>
+    window.setBoardView = function(viewId) {
+      const views = ['matrix', 'canonical', 'workspace', 'edges'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        const tab = document.getElementById('tab-' + v);
+        if (el) {
+          if (v === viewId) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+        if (tab) {
+          if (v === viewId) {
+            tab.className = 'font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-all duration-200 bg-primary text-on-primary shadow-sm';
+          } else {
+            tab.className = 'font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container';
+          }
+        }
+      });
+      // smooth scroll to top of view area
+      const target = document.getElementById('viewport-anchor');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    window.simulateRetry = function(btn) {
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span> Provisioning...';
+      btn.classList.add('opacity-75', 'cursor-wait');
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check_circle</span> Workspace Allocated';
+        btn.classList.remove('cursor-wait');
+        setTimeout(() => {
+          window.setBoardView('canonical');
+        }, 600);
+      }, 1200);
+    };
+
+    window.simulateChecklistToggle = function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isDone = el.getAttribute('data-done') === 'true';
+      const icon = el.querySelector('.status-icon');
+      const badge = el.querySelector('.status-badge');
+      
+      if (!isDone) {
+        el.setAttribute('data-done', 'true');
+        el.classList.add('bg-surface-container-high/60');
+        if (icon) {
+          icon.innerHTML = 'check_circle';
+          icon.classList.remove('text-on-surface-variant');
+          icon.classList.add('text-secondary');
+        }
+        if (badge) {
+          badge.textContent = '1/1 Ready';
+          badge.className = 'status-badge font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-sm py-0.5 rounded-full font-semibold';
+        }
+      } else {
+        el.setAttribute('data-done', 'false');
+        el.classList.remove('bg-surface-container-high/60');
+        if (icon) {
+          icon.innerHTML = 'radio_button_unchecked';
+          icon.classList.add('text-on-surface-variant');
+          icon.classList.remove('text-secondary');
+        }
+        if (badge) {
+          badge.textContent = '0/1 Required';
+          badge.className = 'status-badge font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full';
+        }
+      }
+      // Recompute total
+      const totalItems = document.querySelectorAll('.checklist-row');
+      const doneItems = document.querySelectorAll('.checklist-row[data-done="true"]');
+      const pct = Math.round((doneItems.length / totalItems.length) * 100);
+      const bar = document.getElementById('workspace-progress-bar');
+      const text = document.getElementById('workspace-progress-text');
+      const count = document.getElementById('workspace-progress-count');
+      if (bar) bar.style.width = pct + '%';
+      if (text) text.textContent = pct + '% Complete';
+      if (count) count.textContent = doneItems.length + ' of ' + totalItems.length + ' Milestones completed';
+    };
+  </script>
+<!-- Technical Spec Top Navigation & Mode Switcher -->
+<div class="w-full bg-surface-container-low" id="viewport-anchor">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-lg flex flex-col md:flex-row md:items-center md:justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-2.5 h-8 bg-primary rounded-full"></div>
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-secondary font-bold">SCR-14 · Task 03</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">MVP Scope Lifecycle</span>
+</div>
+<h1 class="font-title-md text-title-md text-primary font-bold tracking-tight">Post-Registration Lifecycle &amp; Workspace First Entry</h1>
+</div>
+</div>
+<!-- State Navigation Tabs -->
+<div class="flex items-center gap-1.5 p-1 bg-surface-container rounded-xl overflow-x-auto self-start md:self-auto">
+<button class="font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-all duration-200 bg-primary text-on-primary shadow-sm" id="tab-matrix" onclick="window.setBoardView(&#39;matrix&#39;)">
+          All States Overview
+        </button>
+<button class="font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container" id="tab-canonical" onclick="window.setBoardView(&#39;canonical&#39;)">
+          1. Registration Success Screen
+        </button>
+<button class="font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container" id="tab-workspace" onclick="window.setBoardView(&#39;workspace&#39;)">
+          2. Workspace First Entry
+        </button>
+<button class="font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container" id="tab-edges" onclick="window.setBoardView(&#39;edges&#39;)">
+          3. Submitting &amp; Edge States
+        </button>
+</div>
+</div>
+</div>
+<!-- VIEW 1: MATRIX (ALL STATES OVERVIEW) -->
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-space-xl flex flex-col gap-space-xl" id="view-matrix">
+<!-- Editorial Introduction & Context Banner -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<div class="lg:col-span-8 flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Operational Post-Submit Flow
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Zero-risk unpublished sandbox</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">
+          From Application Submission to Confident Atelier Curation
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          When an independent menswear boutique finishes registration, they are immediately transitioned into a private draft environment. No storefront items leak to public discovery until physical fit parameters and boutique racks are explicitly published by the proprietor.
+        </p>
+</div>
+<div class="lg:col-span-4 bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Active Atelier Entity</span>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded-full bg-surface-container-highest text-primary font-semibold">Boutique ID: FF-9481</span>
+</div>
+<p class="font-title-md text-title-md text-primary font-bold">Northline Studio Atelier</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Karim Mansour (Primary Proprietor)</p>
+<div class="pt-space-xs mt-space-xs flex items-center justify-between font-label-sm text-label-sm text-secondary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+            Workspace Identity Reserved
+          </span>
+<span class="font-label-sm text-label-sm bg-surface text-primary px-space-sm py-0.5 rounded">0% Public Risk</span>
+</div>
+</div>
+</div>
+<!-- State Matrix Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Canonical Success Preview Card (Col 7) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between gap-space-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-secondary/10 via-secondary-container/20 to-transparent rounded-bl-full pointer-events-none"></div>
+<div class="flex flex-col gap-space-md relative z-10">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-semibold">
+              Primary Screen · Canonical Success Destination
+            </span>
+<button class="font-label-sm text-label-sm text-primary hover:text-secondary font-bold flex items-center gap-1" onclick="window.setBoardView(&#39;canonical&#39;)">
+              Inspect Full View <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[32px]">check_circle</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary font-bold">Welcome to FitFind!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Your merchant workspace for <span class="font-semibold text-on-surface">Northline Studio Atelier</span> has been provisioned and locked in draft isolation.
+            </p>
+</div>
+<!-- Strict Draft Rule Callout -->
+<div class="bg-surface-container p-space-md rounded-lg flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[22px] mt-0.5">lock_clock</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-on-surface">Storefront Status: Unpublished (Draft Mode)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Your physical racks and bespoke collections are private. Configure fittings, measurements, and catalog pricing before toggling to live marketplace search.
+              </p>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md pt-space-md">
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-space-md rounded-lg transition-colors flex items-center justify-center gap-space-sm shadow-md" onclick="window.setBoardView(&#39;workspace&#39;)">
+<span>Open Merchant Workspace</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<a class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md px-space-md py-space-md rounded-lg transition-colors flex items-center justify-center gap-space-xs" href="#">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>Download Atelier Quickstart Guide</span>
+</a>
+</div>
+</div>
+<!-- First-Entry Snapshot Card (Col 5) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant font-semibold">
+              Post-Click Destination
+            </span>
+<button class="font-label-sm text-label-sm text-primary hover:text-secondary font-bold flex items-center gap-1" onclick="window.setBoardView(&#39;workspace&#39;)">
+              View First-Entry <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Micro Workspace Canvas Preview -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                Northline Studio (Unpublished)
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Karim Mansour (Owner)</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded shadow-xs flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="font-bold text-primary">Onboarding Milestones</span>
+<span class="text-secondary font-bold">0% Complete</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-0 rounded-full transition-all duration-300"></div>
+</div>
+</div>
+<!-- Mini Checklist -->
+<div class="space-y-1.5 pt-1">
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">store</span>
+                  1. Boutique Details &amp; Address
+                </span>
+<span class="text-on-surface-variant">0/1</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">checkroom</span>
+                  2. Curate Initial Garment Rack
+                </span>
+<span class="text-on-surface-variant">0/1</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span>
+                  3. Fitting Room Appointments
+                </span>
+<span class="text-on-surface-variant">0/1</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm pt-space-xs text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+            Zero Platform Fees in Setup
+          </span>
+<span class="text-outline">Private Sandbox</span>
+</div>
+</div>
+</div>
+<!-- Transient & Edge States Summary Row -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Edge Scenarios</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">Resilience, Duplicate Protection &amp; Hand-off Mechanics</h3>
+</div>
+<button class="font-label-md text-label-md text-primary hover:text-secondary font-bold flex items-center gap-1" onclick="window.setBoardView(&#39;edges&#39;)">
+          Explore Interactive Edge States <span class="material-symbols-outlined text-[18px]">east</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- State 1: Submitting -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-secondary">Transient State</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">sync</span>
+</div>
+<p class="font-title-md text-title-md text-primary font-bold">Submitting &amp; Cryptographic Lock</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              When user presses &#34;Start Free Merchant Workspace&#34;, the UI immediately disarms double-taps, generates a idempotency token, and streams provisioning progress.
+            </p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center gap-space-sm">
+<span class="w-3 h-3 border-2 border-primary border-t-transparent rounded-full animate-spin"></span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Allocating database shard...</span>
+</div>
+</div>
+<!-- State 2: Network Timeout / Graceful Recovery -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-error">Failover State</span>
+<span class="material-symbols-outlined text-error text-[20px]">cloud_off</span>
+</div>
+<p class="font-title-md text-title-md text-primary font-bold">Non-Destructive Failover</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              If an uplink connection drops, client-side data is completely cached. The merchant sees clear human language with a zero-loss 1-click retry.
+            </p>
+</div>
+<button class="w-full text-left font-label-sm text-label-sm text-error bg-error-container/30 px-space-sm py-1.5 rounded flex items-center justify-between font-semibold" onclick="window.setBoardView(&#39;edges&#39;)">
+<span>Simulate Network Timeout</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<!-- State 3: Existing Boutique Conflict -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary">Identity Conflict</span>
+<span class="material-symbols-outlined text-primary text-[20px]">account_box</span>
+</div>
+<p class="font-title-md text-title-md text-primary font-bold">Existing Account Routed to Sign-in</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Prevents duplicate merchant workspaces when a partner or staff attempts to re-register an atelier with an already authenticated email address.
+            </p>
+</div>
+<button class="w-full text-left font-label-sm text-label-sm text-primary bg-surface-container-high px-space-sm py-1.5 rounded flex items-center justify-between font-semibold" onclick="window.setBoardView(&#39;edges&#39;)">
+<span>View Collision Dialog</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW 2: FULL REGISTRATION SUCCESS SCREEN (THE CANONICAL POST-SUBMIT HERO) -->
+<div class="hidden w-full max-w-7xl mx-auto px-6 lg:px-12 py-space-xl flex flex-col gap-space-xl" id="view-canonical">
+<!-- Breadcrumb & State Context -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary flex items-center gap-1" onclick="window.setBoardView(&#39;matrix&#39;)">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          Back to Overview Matrix
+        </button>
+<span class="text-outline-variant">/</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">State 01 · Canonical Success Destination</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-sm py-0.5 rounded-full font-semibold">
+        Immediate Post-Submit View
+      </span>
+</div>
+<!-- Editorial Success Showcase Card (Split Atelier Design) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+<!-- Left Column: Atmospheric Menswear Atelier Visual -->
+<div class="lg:col-span-5 relative flex flex-col justify-between p-space-xl text-on-primary bg-primary overflow-hidden">
+<!-- Visual Background Image -->
+<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity" data-alt="Sophisticated interior of a luxury bespoke menswear boutique atelier with tailored wool suits, polished oak wood fixtures, minimalist warm brass hangers, and soft morning architectural sunlight across Italian fabric swatches in deep plum and warm cream tones." style="background-image: url(&#39;https://lh3.googleusercontent.com/aida-public/AB6AXuCEhKc4VG9d8edBURyuKm-WBJbR93iJiSDMegWlLrRuV2URj_BQlyjEn0JJ-V_IPny9YtqlcnwTulFTasMk4Fhs9_D6R4cBBRfOoNbiMQtrsqVIANqicppZw_woeZJCFUMVO7ay0ibZlLq2D7DQ8uFnkt8dL1js-dsvorXRlU_AZYYVQKRYGLQmwCjtP79LYhfRIFptfAAKWA7SXhe49Z1Nyb-8i8R6bCwpZN8pvoI&#39;)"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent"></div>
+<!-- Top atelier credential indicator -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-secondary-fixed font-bold">FitFind Merchant Guild</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary-container">Secure Verification Token #8839-AT</span>
+</div>
+<!-- Bottom atelier summary metadata -->
+<div class="relative z-10 flex flex-col gap-space-md pt-24">
+<div class="w-12 h-1 bg-secondary-fixed rounded-full"></div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider font-semibold">Verified Provisioning</span>
+<h4 class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary mt-1">Northline Studio Atelier</h4>
+<p class="font-body-md text-body-md text-on-primary-container mt-1">Independent Tailoring &amp; Contemporary Menswear</p>
+</div>
+<div class="bg-primary-container/80 backdrop-blur-md p-space-md rounded-lg flex flex-col gap-space-xs font-body-sm text-body-sm text-on-primary-container">
+<div class="flex items-center justify-between">
+<span class="text-surface-variant font-label-sm text-label-sm">Primary Administrator</span>
+<span class="text-on-primary font-semibold">Karim Mansour</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-surface-variant font-label-sm text-label-sm">Administrative Channel</span>
+<span class="text-on-primary truncate max-w-[200px]">k.mansour@northlinestudio.com</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-surface-variant font-label-sm text-label-sm">Security Isolation Level</span>
+<span class="text-secondary-fixed font-semibold">Private Draft Partition</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Success Protocol Content & CTAs -->
+<div class="lg:col-span-7 p-space-xl lg:p-12 flex flex-col justify-between gap-space-xl bg-surface-container-lowest">
+<div class="flex flex-col gap-space-lg">
+<!-- Success Icon & Badges -->
+<div class="flex items-center justify-between">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase bg-surface-container-high text-primary font-bold px-space-sm py-1 rounded">
+                Merchant Node: Ready
+              </span>
+<span class="font-label-sm text-label-sm uppercase bg-secondary-container text-on-secondary-container font-bold px-space-sm py-1 rounded">
+                Zero Fees Active
+              </span>
+</div>
+</div>
+<!-- Headline & Welcoming Copy -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-secondary font-bold uppercase tracking-wider">Merchant Network Onboarding</span>
+<h2 class="font-display-lg text-display-lg text-primary font-bold tracking-tight">
+              Welcome to FitFind!
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+              Your boutique merchant account has been initialized successfully. We have prepared your private workspace partition so you can stage inventory with complete privacy.
+            </p>
+</div>
+<!-- Primary Architecture Callout: Storefront Draft Rule -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex items-start gap-space-md shadow-xs">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">visibility_off</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-primary font-bold">Storefront Status: Unpublished (Draft Mode)</span>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Your garments, fitting room hours, and studio locations will remain <strong>completely invisible</strong> to the public FitFind marketplace search. You maintain full control to review sizing guides, calibrate rack photos, and verify local courier pickup windows before publishing.
+              </p>
+</div>
+</div>
+<!-- Fast Verification Indicators -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="p-space-md bg-surface-container-lowest rounded-lg flex items-center gap-space-sm shadow-xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Owner Authenticated</span>
+<span class="font-label-md text-label-md text-primary font-bold">Karim Mansour</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-lg flex items-center gap-space-sm shadow-xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">savings</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Subscription Tier</span>
+<span class="font-label-md text-label-md text-primary font-bold">Free Atelier Tier ($0/mo)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Matrix -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md pt-space-lg">
+<button class="bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md px-space-xl py-space-md rounded-lg transition-all duration-200 flex items-center justify-center gap-space-sm shadow-md hover:shadow-lg" onclick="window.setBoardView(&#39;workspace&#39;)">
+<span>Open Merchant Workspace</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<a class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg px-space-lg py-space-md rounded-lg transition-colors flex items-center justify-center gap-space-xs text-center" href="#">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+<span>Download Atelier Guild Guide (PDF)</span>
+</a>
+</div>
+</div>
+</div>
+<!-- What Happens Next 3-Step Sequence -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Step 01</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Curate Your First Rack</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Upload adult menswear lookbooks, jackets, raw denim, or bespoke suiting with exact chest, shoulder, and hem measurements.
+        </p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Step 02</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Set Fitting Room Protocol</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Define how shoppers can reserve garments for 24-hour holds or in-person private fitting appointments at your studio.
+        </p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Step 03</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Manual Public Release</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          When satisfied with your staging rack, click &#34;Publish Storefront&#34; to appear in FitFind&#39;s curated menswear search engine.
+        </p>
+</div>
+</div>
+</div>
+<!-- VIEW 3: WORKSPACE FIRST ENTRY PREVIEW -->
+<div class="hidden w-full max-w-7xl mx-auto px-6 lg:px-12 py-space-xl flex flex-col gap-space-xl" id="view-workspace">
+<!-- State Navigation Banner -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary flex items-center gap-1" onclick="window.setBoardView(&#39;canonical&#39;)">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          Back to Success Screen
+        </button>
+<span class="text-outline-variant">/</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">State 02 · Post-Click Workspace Canvas</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-space-sm py-0.5 rounded-full font-semibold">
+        Interactive Onboarding Simulation
+      </span>
+</div>
+<!-- The Workspace Frame (First Run Canvas) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col">
+<!-- Top Merchant Shell Header Bar -->
+<div class="bg-surface-container-low px-6 lg:px-8 py-space-md flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-label-lg">
+            NS
+          </div>
+<div>
+<div class="flex items-center gap-space-sm">
+<h3 class="font-title-md text-title-md text-primary font-bold">Northline Studio Atelier</h3>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                Unpublished (Private Draft)
+              </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Atelier Workspace ID: #FF-9481 • Paris 3e Arr.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="hidden sm:flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-primary font-bold">Karim Mansour</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Proprietor / Administrator</span>
+</div>
+<button class="bg-surface-container-highest hover:bg-outline-variant text-on-surface-variant font-label-sm text-label-sm px-space-sm py-1.5 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+<span>Settings</span>
+</button>
+</div>
+</div>
+<!-- Main Workspace Onboarding Body -->
+<div class="p-6 lg:p-12 flex flex-col gap-space-xl">
+<!-- Welcome Jumbotron Banner -->
+<div class="bg-surface-container-low p-space-xl rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg relative overflow-hidden">
+<div class="flex flex-col gap-space-xs max-w-2xl relative z-10">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Welcome Karim</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">
+              Let&#39;s prepare Northline Studio for discerning clients.
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Complete these four baseline milestones to calibrate your boutique profile, upload initial physical racks, and configure in-person fitting reservations before opening to public marketplace search.
+            </p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-xs shrink-0 flex flex-col gap-space-xs lg:w-72">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Store Readiness</span>
+<span class="font-label-sm text-label-sm font-bold text-secondary" id="workspace-progress-text">0% Complete</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-0 transition-all duration-500" id="workspace-progress-bar"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="workspace-progress-count">0 of 4 Milestones completed</span>
+</div>
+</div>
+<!-- Milestones Interactive Checklist -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-primary font-bold">Essential Atelier Milestones</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Click any card to simulate progress</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Milestone 1 -->
+<div class="checklist-row cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md group" data-done="false" id="check-1" onclick="window.simulateChecklistToggle(&#39;check-1&#39;)">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined status-icon text-on-surface-variant text-[24px] mt-0.5 group-hover:text-primary transition-colors">radio_button_unchecked</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold group-hover:text-secondary transition-colors">1. Atelier Profile &amp; Studio Location</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Set boutique address, public bio, neighborhood identifier, and physical fitting room capacity.
+                    </p>
+</div>
+</div>
+<span class="status-badge font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full">0/1 Required</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm text-primary font-semibold">
+<span>Configure Profile</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="checklist-row cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md group" data-done="false" id="check-2" onclick="window.simulateChecklistToggle(&#39;check-2&#39;)">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined status-icon text-on-surface-variant text-[24px] mt-0.5 group-hover:text-primary transition-colors">radio_button_unchecked</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold group-hover:text-secondary transition-colors">2. Curate Initial Garment Rack</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Add at least 3 curated menswear pieces with high-res editorial photography and fit parameters.
+                    </p>
+</div>
+</div>
+<span class="status-badge font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full">0/1 Required</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm text-primary font-semibold">
+<span>Upload First Garment</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Milestone 3 -->
+<div class="checklist-row cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md group" data-done="false" id="check-3" onclick="window.simulateChecklistToggle(&#39;check-3&#39;)">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined status-icon text-on-surface-variant text-[24px] mt-0.5 group-hover:text-primary transition-colors">radio_button_unchecked</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold group-hover:text-secondary transition-colors">3. Configure Fitting Room &amp; Hold Windows</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Determine how long clients can hold high-demand pieces before appointment release (default: 24h).
+                    </p>
+</div>
+</div>
+<span class="status-badge font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full">0/1 Required</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm text-primary font-semibold">
+<span>Set Fitting Schedule</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Milestone 4 -->
+<div class="checklist-row cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md group" data-done="false" id="check-4" onclick="window.simulateChecklistToggle(&#39;check-4&#39;)">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined status-icon text-on-surface-variant text-[24px] mt-0.5 group-hover:text-primary transition-colors">radio_button_unchecked</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold group-hover:text-secondary transition-colors">4. Connect Merchant Courier &amp; Packaging</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Link local bike courier or insured DHL shipping for remote bespoke fulfillment orders.
+                    </p>
+</div>
+</div>
+<span class="status-badge font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full">0/1 Optional</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm text-primary font-semibold">
+<span>Configure Dispatch</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Publishing Trigger Safeguard Banner -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[28px]">lock_reset</span>
+<div>
+<p class="font-label-lg text-label-lg text-primary font-bold">Storefront Remains Offline Until You Decide</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The &#34;Publish Storefront&#34; toggle requires at least 3 completed milestones above.</p>
+</div>
+</div>
+<button class="opacity-50 cursor-not-allowed bg-primary text-on-primary font-label-md text-label-md px-space-lg py-space-sm rounded-lg flex items-center gap-space-xs" disabled>
+<span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+<span>Publish Storefront</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW 4: TRANSIENT, SUBMITTING & RESILIENCE STATES -->
+<div class="hidden w-full max-w-7xl mx-auto px-6 lg:px-12 py-space-xl flex flex-col gap-space-xl" id="view-edges">
+<!-- Breadcrumb -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary flex items-center gap-1" onclick="window.setBoardView(&#39;matrix&#39;)">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          Back to Overview Matrix
+        </button>
+<span class="text-outline-variant">/</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">State 03 · Resilience &amp; Fault Mitigation</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-space-sm py-0.5 rounded-full font-semibold">
+        Network Failure &amp; Identity Collision
+      </span>
+</div>
+<!-- Edge Scenarios 3-Column Interactive Sandbox -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Card A: Submitting State & Button Lock -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md flex flex-col justify-between gap-space-lg relative">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-secondary">Scenario A</span>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-sm py-0.5 rounded-full font-semibold">Active Dispatch</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Submitting &amp; Cryptographic Lock</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Shown the instant the merchant clicks the CTA. Prevents duplicate charges or duplicate workspace allocations.
+            </p>
+</div>
+<!-- Component Simulation -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Form Fields:</span>
+<span class="text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Locked
+              </span>
+</div>
+<!-- Simulated Button In Flight -->
+<button class="w-full bg-primary/80 text-on-primary font-label-lg text-label-lg px-space-md py-space-md rounded-lg flex items-center justify-center gap-space-sm cursor-wait shadow-sm" disabled>
+<span class="w-4 h-4 border-2 border-secondary-fixed border-t-transparent rounded-full animate-spin"></span>
+<span>Creating Your Workspace...</span>
+</button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center leading-snug">
+              Cryptographically reserving your atelier workspace and private draft database...
+            </p>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container rounded-md font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">shield</span>
+<span>Idempotency Key: FF-IDMP-2025-9981</span>
+</div>
+</div>
+<!-- Card B: Network Timeout / Resilience -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md flex flex-col justify-between gap-space-lg relative">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-error">Scenario B</span>
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-space-sm py-0.5 rounded-full font-semibold">Resilience Triggered</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Network Timeout Recovery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Zero jargon. If an uplink is interrupted, form state is cached in local session memory without data loss.
+            </p>
+</div>
+<!-- Alert Modal Component Simulation -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">wifi_off</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-primary">Registration Interrupted</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+                  We encountered a temporary network timeout while establishing your atelier database. Your entered business details and credentials have been safely preserved.
+                </p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-space-sm rounded-lg transition-colors flex items-center justify-center gap-space-xs shadow-sm" onclick="window.simulateRetry(this)">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Retry Workspace Creation</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm py-space-xs rounded-lg transition-colors text-center" onclick="window.setBoardView(&#39;canonical&#39;)">
+                Return to Edit Registration
+              </button>
+</div>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container rounded-md font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">memory</span>
+<span>Preserved Payload: 100% in Memory</span>
+</div>
+</div>
+<!-- Card C: Existing Account Detected -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md flex flex-col justify-between gap-space-lg relative">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-primary">Scenario C</span>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-space-sm py-0.5 rounded-full font-semibold">Account Collision</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Existing Account Routed</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Catches duplicate registrations gracefully and provides a direct route into the existing atelier.
+            </p>
+</div>
+<!-- Collision Notice Simulation -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Email Already Registered</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono truncate max-w-[200px]">k.mansour@northlinestudio.com</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+                  An atelier account with this email address already exists. If you own or manage this boutique, please sign in.
+                </p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-space-sm rounded-lg transition-colors flex items-center justify-center gap-space-xs shadow-sm" onclick="window.switchTab(&#39;signin&#39;)">
+<span>Sign In to Workspace Instead</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary text-center py-space-xs underline" href="#">
+                Reset Workspace Password
+              </a>
+</div>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container rounded-md font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+<span>Zero Credential Leakage</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 4: ARCHITECTURAL BUSINESS RULES & COMPLIANCE LEDGER -->
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-space-xl">
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">gavel</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">FitFind Merchant Architecture &amp; Lifecycle Ledger</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">FitFind Standard 2025 · MVP Gate SCR-14</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Rule 1 -->
+<div class="flex flex-col gap-1 p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold text-secondary">01.</span>
+<span class="font-label-md text-label-md font-bold text-primary">Free Merchant Registration</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Zero subscription fee or upfront listing deposit is demanded. Independent boutiques join without credit card barriers.
+          </p>
+</div>
+<!-- Rule 2 -->
+<div class="flex flex-col gap-1 p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold text-secondary">02.</span>
+<span class="font-label-md text-label-md font-bold text-primary">Immediate Workspace Access</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Boutique owners instantly enter their private back-office. No multi-day manual approval queue blocks initial catalog creation.
+          </p>
+</div>
+<!-- Rule 3 -->
+<div class="flex flex-col gap-1 p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold text-secondary">03.</span>
+<span class="font-label-md text-label-md font-bold text-primary">Unpublished by Default</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Strict draft isolation protects brand reputation. No incomplete racks, placeholder photos, or rough sizing reach public shoppers.
+          </p>
+</div>
+<!-- Rule 4 -->
+<div class="flex flex-col gap-1 p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold text-secondary">04.</span>
+<span class="font-label-md text-label-md font-bold text-primary">Deliberate Publication Trigger</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Marketplace indexing requires conscious owner affirmation via the &#34;Publish Storefront&#34; toggle after milestones are verified.
+          </p>
+</div>
+<!-- Rule 5 -->
+<div class="flex flex-col gap-1 p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold text-secondary">05.</span>
+<span class="font-label-md text-label-md font-bold text-primary">Non-Destructive Failover</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Network glitches or slow connections automatically retain client payload so the merchant never re-types boutique addresses.
+          </p>
+</div>
+<!-- Rule 6 -->
+<div class="flex flex-col gap-1 p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold text-secondary">06.</span>
+<span class="font-label-md text-label-md font-bold text-primary">Role-Scoped Data Privacy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Proprietor accounts are isolated with cryptographically separated database roles from standard consumer shopper profiles.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Global Footer Note -->
+<footer class="w-full bg-surface-container-low py-space-lg text-center text-on-surface-variant font-label-sm text-label-sm">
+    FitFind Menswear Marketplace Platform • SCR-14 Post-Registration Workflow Specification • Confidential Guild Architecture
+  </footer>
+</div></main>
+</body></html>

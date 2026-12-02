@@ -1,0 +1,910 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed-dim":"#82d7ba","on-secondary-fixed":"#002118","on-error":"#ffffff","tertiary-fixed":"#daeaa4","primary":"#2b0a31","on-tertiary-fixed":"#171e00","primary-fixed-dim":"#e6b7e8","on-secondary-fixed-variant":"#00513f","tertiary-fixed-dim":"#becd8b","secondary-container":"#9bf0d3","on-background":"#1d1c17","surface-container-highest":"#e7e2da","primary-container":"#422047","surface-container":"#f2ede5","error-container":"#ffdad6","surface-dim":"#ded9d2","on-secondary":"#ffffff","inverse-on-surface":"#f5f0e8","surface-tint":"#78517b","outline-variant":"#d0c3cc","on-tertiary-container":"#8c9b5d","on-surface-variant":"#4d444c","error":"#ba1a1a","secondary-fixed":"#9ef3d5","surface-container-lowest":"#ffffff","on-surface":"#1d1c17","on-secondary-container":"#0a7058","inverse-primary":"#e6b7e8","background":"#fef9f1","secondary":"#006b54","on-tertiary-fixed-variant":"#3f4c17","primary-fixed":"#ffd5ff","inverse-surface":"#32302b","outline":"#7e747d","tertiary":"#141b00","surface-bright":"#fef9f1","on-error-container":"#93000a","on-primary-container":"#b286b4","on-primary-fixed":"#2e0d34","on-primary-fixed-variant":"#5e3962","tertiary-container":"#263100","surface-container-high":"#ece8e0","surface-variant":"#e7e2da","on-primary":"#ffffff","on-tertiary":"#ffffff","surface-container-low":"#f8f3eb","surface":"#fef9f1"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1rem","margin":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem"},fontFamily:{"headline-lg":["Manrope"],"headline-lg-mobile":["Manrope"],"body-md":["Manrope"],"label-lg":["Manrope"],"label-sm":["Manrope"],"display-lg":["Manrope"],"body-lg":["Manrope"],"title-md":["Manrope"],"headline-sm":["Manrope"],"body-sm":["Manrope"],"headline-md":["Manrope"],"display-lg-mobile":["Manrope"],"label-md":["Manrope"]},fontSize:{"headline-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.025em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.005em",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm focus:outline-none" data-path="overview" href="#"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Engineering</span></a><span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Task 10: Modal Suite</span></div><nav class="hidden md:flex items-center gap-space-xs bg-surface-container-low p-space-xs rounded-xl" data-active-classes="bg-primary-container text-on-primary font-label-md text-label-md rounded-lg"><a class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="overview" href="#">Overview</a><a class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="modals-and-sheets" href="#">Modals &amp; Sheets</a><a class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="interaction-states" href="#">Interaction States</a><a class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="specifications" href="#">Specifications</a></nav><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-sm py-1 rounded"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Spec Active</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(1024px-4rem)]" data-stitch-vh="min-h-[calc(1024px-4rem)]===min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<!-- Top Spec Meta & Roadmap Notice Bar -->
+<section class="w-full bg-surface-container-high/60 backdrop-blur-md px-margin py-space-sm border-b-0">
+<div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+          Future Roadmap // Spec v2.4
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">CMP-08 Product Comparison Matrix</span>
+<span class="hidden md:inline text-outline-variant">•</span>
+<span class="hidden md:inline font-label-sm text-label-sm text-on-surface-variant">SCR-05 Desktop Canvas (1440px)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">storefront</span>
+<span>Decentralized Boutique Inventory Engine</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Active Simulation</span>
+</div>
+</div>
+</section>
+<!-- Editorial Page Title & Interactive Control Center -->
+<section class="w-full px-margin pt-space-lg pb-space-md">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-md">
+<!-- Breadcrumb & Direct Utility -->
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Marketplace / Curated Tops</span>
+</a>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-1 px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm transition-colors" id="btnShareComparison">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Share Comparison Link</span>
+</button>
+<button class="inline-flex items-center gap-1 px-space-md py-1.5 rounded-lg text-error hover:bg-error-container/40 font-label-sm text-label-sm transition-colors" id="btnClearAll">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+<span>Reset Matrix</span>
+</button>
+</div>
+</div>
+<!-- Editorial Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pb-space-sm">
+<div class="max-w-3xl space-y-2">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">
+<span>Tailoring Diagnostics</span>
+<span>/</span>
+<span>Sovereign Atelier Audit</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg tracking-tight text-primary font-semibold">Compare Products</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl leading-relaxed">
+            Examine silhouette architecture, fabric weights, collar cuts, and local boutique reserve availability side by side. Designed for precise tailoring alignment before in-store fitting.
+          </p>
+</div>
+<!-- Simulation State Switcher Bar -->
+<div class="bg-surface-container-low p-1.5 rounded-xl flex flex-wrap items-center gap-1 shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2 hidden sm:inline">Simulate View:</span>
+<button class="sim-btn px-space-sm py-1 rounded-lg text-label-sm font-label-sm bg-primary text-on-primary transition-all shadow-sm" data-sim="4">4 Items (Full)</button>
+<button class="sim-btn px-space-sm py-1 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-sim="3">3 Items</button>
+<button class="sim-btn px-space-sm py-1 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-sim="2">2 Items</button>
+<button class="sim-btn px-space-sm py-1 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-sim="1">1 Item (Guardrail)</button>
+<div class="h-4 w-px bg-outline-variant mx-1"></div>
+<label class="flex items-center gap-1.5 px-2 py-1 cursor-pointer select-none">
+<input class="w-3.5 h-3.5 accent-primary rounded" id="toggleDiff" type="checkbox">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Highlight Differences</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Taxonomy Banner (Section D & E Explained) -->
+<section class="w-full px-margin mb-space-sm">
+<div class="max-w-[1440px] mx-auto bg-surface-container-low rounded-xl p-space-md grid grid-cols-1 md:grid-cols-3 gap-space-md items-center">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Taxonomy Standard</span>
+<span class="font-title-md text-title-md text-primary">FitFind Match Index</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm bg-surface rounded-lg p-space-sm shadow-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shrink-0">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+          Exact Match
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Identical block proportions, shoulder drop, collar stance, and sizing tolerances.</p>
+</div>
+<div class="flex items-start gap-space-sm bg-surface rounded-lg p-space-sm shadow-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shrink-0">
+<span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+          Similar Alternative
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Adjacent layering weight, elevated fiber grade, or complementary boxy profile.</p>
+</div>
+</div>
+</section>
+<!-- Notification Toast Container -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300" id="toastNotification">
+<div class="bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-xl shadow-xl flex items-center gap-space-md">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">check_circle</span>
+<span class="font-body-md text-body-md" id="toastMessage">Product removed from matrix</span>
+<button class="font-label-md text-label-md text-secondary-fixed hover:underline font-bold" id="toastUndoBtn">Undo</button>
+<button class="text-inverse-on-surface/60 hover:text-inverse-on-surface" id="toastCloseBtn">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Guardrail State Warning (Shown only when count < 2) -->
+<section class="hidden w-full px-margin py-space-xl" id="guardrailView">
+<div class="max-w-[1440px] mx-auto bg-surface-container-low rounded-2xl p-space-xl text-center flex flex-col items-center justify-center space-y-space-md shadow-sm">
+<div class="w-16 h-16 rounded-full bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px]">balance</span>
+</div>
+<div class="max-w-md space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-primary">At Least 2 Products Required</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          You currently have only 1 item selected in your comparison matrix. FitFind requires a baseline pair to evaluate drape, silhouette, and sovereign boutique inventory.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="px-space-lg py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all shadow-md" id="btnRestoreFull">
+          Restore Comparison (4 Items)
+        </button>
+<a class="px-space-lg py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-all" href="#">
+          Browse Menswear Catalog
+        </a>
+</div>
+</div>
+</section>
+<!-- MAIN COMPARISON VIEW CANVAS -->
+<section class="w-full px-margin pb-space-xl" id="comparisonMatrixCanvas">
+<div class="max-w-[1440px] mx-auto">
+<!-- STICKY PRODUCT HEADER ROW (Section B) -->
+<div class="sticky top-16 z-30 bg-surface/95 backdrop-blur-md pt-2 pb-space-sm shadow-[0_8px_20px_rgba(41,33,43,0.04)] rounded-xl transition-all">
+<div class="grid grid-cols-12 gap-space-sm items-stretch">
+<!-- Column 0: Matrix Summary & Meta Column (Width anchored) -->
+<div class="col-span-12 xl:col-span-3 flex flex-col justify-between p-space-md bg-surface-container-low rounded-xl">
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">Active Selection</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary" id="activeCountDisplay">4 of 4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Garments Pinpoint Audited</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                Items stay anchored as you inspect dimensional cuts, mill certificates, and boutique fitting holds.
+              </p>
+</div>
+<div class="pt-space-md flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Boutique Regions:</span>
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Tanta</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Zamalek</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Maadi</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Alexandria</span>
+</div>
+</div>
+</div>
+<!-- Product Columns Container (Flex dynamic grid for remaining 9 columns) -->
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm" id="productCardHeaderRow">
+<!-- PRODUCT CARD 1 (Baseline Anchor) -->
+<div class="product-col flex flex-col bg-surface-container-lowest rounded-xl p-space-sm shadow-sm relative group" id="card-col-1">
+<button class="btn-remove-col absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-surface/80 hover:bg-error hover:text-on-error flex items-center justify-center text-on-surface-variant transition-colors shadow-sm" data-remove="1" title="Remove Classic Linen Shirt">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<div class="w-full aspect-[3/4] rounded-lg overflow-hidden relative mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Classic relaxed linen shirt in warm ecru cream fabric hanging on a dark walnut hanger against a warm travertine limestone wall, architectural editorial menswear lighting, muted warm aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzY7skDy6xiy1STjoUeVQaiQERsks8Gkn2yEsHFjHmZlRrDoGlzs2iY8_Q0s8jrULqU92Ogn0ZbqUz2PHFmUo4kI3WmnwxR9mvMVkgtMmOL4oi91BFhr0e3JscYFwaRGln1ddmXsV6F5FG78lblSBtl_emj-sLIU8OfAc8MqBrgJXbUtT4lbQQyBzDWcapzl2PWzEUnltPUvP9pr_1ZKSYZXOy2Npacwpq0eCvnFs">
+<div class="absolute bottom-2 left-2">
+<span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold tracking-wide shadow-sm">
+                      Baseline Anchor
+                    </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between space-y-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold block">Northline Studio</span>
+<h3 class="font-title-md text-title-md text-primary font-semibold leading-tight">Classic Relaxed Linen Shirt</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Tanta Downtown Sovereign Branch</span>
+</div>
+<div>
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 850</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Ready Today
+                      </span>
+</div>
+<div class="pt-space-xs grid grid-cols-2 gap-1">
+<a class="text-center py-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-90 transition-opacity" href="#">View PDP</a>
+<a class="text-center py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors" href="#">Hold Rack</a>
+</div>
+</div>
+</div>
+</div>
+<!-- PRODUCT CARD 2 (Exact Match) -->
+<div class="product-col flex flex-col bg-surface-container-lowest rounded-xl p-space-sm shadow-sm relative group" id="card-col-2">
+<button class="btn-remove-col absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-surface/80 hover:bg-error hover:text-on-error flex items-center justify-center text-on-surface-variant transition-colors shadow-sm" data-remove="2" title="Remove Oxford Cotton Shirt">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<div class="w-full aspect-[3/4] rounded-lg overflow-hidden relative mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Neatly folded washed sage green oxford cotton shirt resting on a natural white oak retail counter in an artisan boutique setting, soft morning daylight, refined menswear still life." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpo3iIWFXrgfkZ9ZtL6Q352uSfXiTHPjZRDVWKVo1_tpIGsfuOGexKobqAbj1Q11V_7foh3GpOghI6lgKsIQTPmCDYkynPbiSnczT0Xr0zeo4yTzyLpL6RvmhLBha7wF7K0KDeQqImawgXxWlJNEKeFI8EbiDWAV2s2FDofreETkTaDHalQCc8BEGepauTrS2tVD6-gEybOf5Jd6TJKUdjUOFUHVWKcDkMiWKiyWU">
+<div class="absolute bottom-2 left-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold tracking-wide shadow-sm">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+                      Exact Match (Cut)
+                    </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between space-y-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold block">District Menswear</span>
+<h3 class="font-title-md text-title-md text-primary font-semibold leading-tight">Washed Sage Oxford Shirt</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Zamalek Island Flagship</span>
+</div>
+<div>
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 1,100</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> In Stock
+                      </span>
+</div>
+<div class="pt-space-xs grid grid-cols-2 gap-1">
+<a class="text-center py-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-90 transition-opacity" href="#">View PDP</a>
+<a class="text-center py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors" href="#">Hold Rack</a>
+</div>
+</div>
+</div>
+</div>
+<!-- PRODUCT CARD 3 (Similar Alternative) -->
+<div class="product-col flex flex-col bg-surface-container-lowest rounded-xl p-space-sm shadow-sm relative group" id="card-col-3">
+<button class="btn-remove-col absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-surface/80 hover:bg-error hover:text-on-error flex items-center justify-center text-on-surface-variant transition-colors shadow-sm" data-remove="3" title="Remove Structured Overshirt">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<div class="w-full aspect-[3/4] rounded-lg overflow-hidden relative mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Deep navy blue heavy cotton structured overshirt hanging against a minimalist warm plaster wall with a brass hook, architectural clean tailoring presentation for men." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_I1TVaW4tZkt8CPsi4tZsjvrmvaI6gRRJulQsmNG_YHKIH5f7ojEQ78rNmryXXcF4fbTasV2Fi_2jv1GTc2PzwxuSmzkdh343h7s7vSlYM9e4d62Irz8AgoxYziGoAHYFdMNhos4vJNkRJbBcLRzuH9AMVM92H9Ct7fHVeFnwBiTrm91bhqM1u0vEP7lyOOSkSnMaHJ2r6Zlazdf6EtvW9W19nR9zoa28FDP9PPc">
+<div class="absolute bottom-2 left-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold tracking-wide shadow-sm">
+<span class="material-symbols-outlined text-[12px]">layers</span>
+                      Layering Alt
+                    </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between space-y-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold block">Form &amp; Fabric</span>
+<h3 class="font-title-md text-title-md text-primary font-semibold leading-tight">Navy Structured Overshirt</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Maadi Degla Sovereign Space</span>
+</div>
+<div>
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 1,450</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-error-container font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> 2 Left
+                      </span>
+</div>
+<div class="pt-space-xs grid grid-cols-2 gap-1">
+<a class="text-center py-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-90 transition-opacity" href="#">View PDP</a>
+<a class="text-center py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors" href="#">Hold Rack</a>
+</div>
+</div>
+</div>
+</div>
+<!-- PRODUCT CARD 4 (Outerwear Contrast) -->
+<div class="product-col flex flex-col bg-surface-container-lowest rounded-xl p-space-sm shadow-sm relative group" id="card-col-4">
+<button class="btn-remove-col absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-surface/80 hover:bg-error hover:text-on-error flex items-center justify-center text-on-surface-variant transition-colors shadow-sm" data-remove="4" title="Remove Tailored Wool Overcoat">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<div class="w-full aspect-[3/4] rounded-lg overflow-hidden relative mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Charcoal brown textured virgin wool tailored overcoat on a brass rail hanger against a warm sand tone textured plaster wall in an upscale boutique atelier." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHMbuT1N-p902bEqfTK-4oJriSyqYc8PgOuYkmDNerBLboBPreYplaASa5CTpdyJDK3GmP518w-BY1tPWdRUMjAGgOph88iOqW24T7k-Am13WUELey-yiqK0IAmOHQ-GkKiH3TCW5TsPuf0jLg_hX3KfPninKAMg0tUxJLC6HOstUzyuluVSFHfd3M_enAtxMZ3F2Ex3q1DQtyxhXqGxWpwUFPUvfcCImw2ztJydQ">
+<div class="absolute bottom-2 left-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold tracking-wide shadow-sm">
+<span class="material-symbols-outlined text-[12px]">ac_unit</span>
+                      Outerwear Alt
+                    </span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between space-y-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold block">Atelier No. 08</span>
+<h3 class="font-title-md text-title-md text-primary font-semibold leading-tight">Tailored Wool Overcoat</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Alexandria Waterfront Studio</span>
+</div>
+<div>
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 3,850</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Atelier Hold
+                      </span>
+</div>
+<div class="pt-space-xs grid grid-cols-2 gap-1">
+<a class="text-center py-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-90 transition-opacity" href="#">View PDP</a>
+<a class="text-center py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors" href="#">Hold Rack</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ATTRIBUTE COMPARISON TABLE MATRIX (CMP-08) -->
+<div class="mt-space-md space-y-space-md">
+<!-- ================= GROUP 1: ESSENTIAL SPECIFICATIONS ================= -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="bg-surface-container px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">architecture</span>
+<h2 class="font-title-md text-title-md text-primary font-semibold">1. Tailoring &amp; Silhouette Architecture</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Specifications Group A</span>
+</div>
+<div class="divide-y-0">
+<!-- Row: Silhouette & Category -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md hover:bg-surface-container-low/40 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Garment Silhouette</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Intended drape and cut tier</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 font-body-md text-body-md text-on-surface font-medium">Button-down Leisure Shirt</div>
+<div class="item-cell-2 font-body-md text-body-md text-on-surface font-medium">Button-down Workwear Oxford</div>
+<div class="item-cell-3 font-body-md text-body-md text-on-surface font-medium">Heavy Structured Overshirt</div>
+<div class="item-cell-4 font-body-md text-body-md text-on-surface font-medium">Tailored Trench / Overcoat</div>
+</div>
+</div>
+</div>
+<!-- Row: Primary Material & Origin -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Fabric &amp; Weave Grade</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fiber source &amp; yarn construction</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1">
+<span class="font-label-md text-label-md text-primary block font-semibold">100% Normandy Flax Linen</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Slub-spun open airy weave</span>
+</div>
+<div class="item-cell-2">
+<span class="font-label-md text-label-md text-primary block font-semibold">100% Egyptian Giza Cotton</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Basketweave 2-ply Oxford</span>
+</div>
+<div class="item-cell-3">
+<span class="font-label-md text-label-md text-primary block font-semibold">100% Ring-Spun Cotton Twill</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dense 3/1 diagonal twill</span>
+</div>
+<div class="item-cell-4">
+<span class="font-label-md text-label-md text-primary block font-semibold">100% Virgin Wool Herringbone</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Brushed double-face thermal</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row: Fabric Weight & Density -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md hover:bg-surface-container-low/40 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Fabric Weight &amp; Feel</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Grams per square meter (GSM)</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 space-y-1">
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">140 GSM (Lightweight)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maximum breathability in humid warm climates.</p>
+</div>
+<div class="item-cell-2 space-y-1">
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">210 GSM (Midweight)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Substantial four-season drape with crisp collar.</p>
+</div>
+<div class="item-cell-3 space-y-1">
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">340 GSM (Heavy Twill)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Shields against light breeze; layering piece.</p>
+</div>
+<div class="item-cell-4 space-y-1">
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">480 GSM (Heavy Overcoat)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Thermal structural protection with clean lines.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Row: Cut & Proportion Block -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Cut &amp; Fitting Tolerance</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Chest drop &amp; torso allowance</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1">
+<span class="font-body-md text-body-md text-on-surface font-semibold">Relaxed Mediterranean</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+6cm chest ease over standard block.</p>
+</div>
+<div class="item-cell-2">
+<span class="font-body-md text-body-md text-on-surface font-semibold">Contemporary Regular</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+3cm chest ease (matches baseline drop).</p>
+</div>
+<div class="item-cell-3">
+<span class="font-body-md text-body-md text-on-surface font-semibold">Boxy Utility Stance</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Squared shoulders with drop-armhole.</p>
+</div>
+<div class="item-cell-4">
+<span class="font-body-md text-body-md text-on-surface font-semibold">Tailored Structured Form</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Canvas chest interlining; structured waist.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= GROUP 2: CRAFTSMANSHIP & MEASUREMENTS ================= -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="bg-surface-container px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">straighten</span>
+<h2 class="font-title-md text-title-md text-primary font-semibold">2. Craftsmanship Details &amp; Collar Mechanics</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Specifications Group B</span>
+</div>
+<div class="divide-y-0">
+<!-- Row: Collar & Neck Line -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md hover:bg-surface-container-low/40 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Collar &amp; Lapel Geometry</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Interlining and closure points</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 font-body-md text-body-md text-on-surface">Unlined Camp / Soft Spread Collar</div>
+<div class="item-cell-2 font-body-md text-body-md text-on-surface">Subtle Roll Button-Down (Fused)</div>
+<div class="item-cell-3 font-body-md text-body-md text-on-surface">Chore Point Collar with Throat Latch</div>
+<div class="item-cell-4 font-body-md text-body-md text-on-surface">High Notch Lapel (9cm Width)</div>
+</div>
+</div>
+</div>
+<!-- Row: Hem & Tucking Intent -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Hem Finish &amp; Wearing Intent</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Intended tuck / untucked styling</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 font-body-md text-body-md text-on-surface">Gentle Scallop Hem (Untucked)</div>
+<div class="item-cell-2 font-body-md text-body-md text-on-surface">Curved Tail Hem (Tuck or Untuck)</div>
+<div class="item-cell-3 font-body-md text-body-md text-on-surface">Straight Box Hem with Side Vents</div>
+<div class="item-cell-4 font-body-md text-body-md text-on-surface">Clean Long Drop (Knee Length Vent)</div>
+</div>
+</div>
+</div>
+<!-- Row: Button Hardware -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md hover:bg-surface-container-low/40 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Button Hardware</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fasteners &amp; Atelier accents</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 font-body-md text-body-md text-on-surface">Carved River Shell Buttons</div>
+<div class="item-cell-2 font-body-md text-body-md text-on-surface">Matte Troca Shell Fasteners</div>
+<div class="item-cell-3 font-body-md text-body-md text-on-surface">Burnished Horn Ring Buttons</div>
+<div class="item-cell-4 font-body-md text-body-md text-on-surface">Heavyweight Natural Buffalo Horn</div>
+</div>
+</div>
+</div>
+<!-- Row: Care Protocol (Identical in some rows to test difference filter) -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors" data-diff="false">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Washing Instructions</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Recommended care protocol</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 font-body-md text-body-md text-on-surface">Cold gentle cycle, hang dry</div>
+<div class="item-cell-2 font-body-md text-body-md text-on-surface">Cold gentle cycle, hang dry</div>
+<div class="item-cell-3 font-body-md text-body-md text-on-surface">Cold gentle cycle, hang dry</div>
+<div class="item-cell-4 font-body-md text-body-md text-on-surface">Specialized Dry Clean Only</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= GROUP 3: BOUTIQUE PROVENANCE & FULFILLMENT ================= -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="bg-surface-container px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">store</span>
+<h2 class="font-title-md text-title-md text-primary font-semibold">3. Sovereign Boutique Provenance &amp; Rack Holds</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Specifications Group C</span>
+</div>
+<div class="divide-y-0">
+<!-- Row: Sovereign Boutique Partner -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md hover:bg-surface-container-low/40 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Boutique &amp; Location</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sovereign stock holding house</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1">
+<span class="font-label-md text-label-md text-primary font-bold block">Northline Studio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tanta Downtown Hub</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-secondary font-semibold">Verified Partner</span>
+</div>
+<div class="item-cell-2">
+<span class="font-label-md text-label-md text-primary font-bold block">District Menswear</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Zamalek 26th July St.</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-secondary font-semibold">Verified Partner</span>
+</div>
+<div class="item-cell-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Form &amp; Fabric</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Maadi Road 9 Atelier</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-secondary font-semibold">Independent Curator</span>
+</div>
+<div class="item-cell-4">
+<span class="font-label-md text-label-md text-primary font-bold block">Atelier No. 08</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fouad Street Studio</span>
+<span class="inline-block mt-1 font-label-sm text-label-sm text-secondary font-semibold">Bespoke Workshop</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row: Price Comparison Analysis -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Retail Price Point</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Direct sovereign store pricing</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold block">EGP 850</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lowest in comparison</span>
+</div>
+<div class="item-cell-2">
+<span class="font-headline-sm text-headline-sm text-primary font-bold block">EGP 1,100</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+EGP 250 vs baseline</span>
+</div>
+<div class="item-cell-3">
+<span class="font-headline-sm text-headline-sm text-primary font-bold block">EGP 1,450</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+EGP 600 vs baseline</span>
+</div>
+<div class="item-cell-4">
+<span class="font-headline-sm text-headline-sm text-primary font-bold block">EGP 3,850</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Investment Outerwear</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row: Size Availability on Hand -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md hover:bg-surface-container-low/40 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Instant Rack Sizes</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Real-time boutique inventory</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">S</span>
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold">M</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">L</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">XL</span>
+</div>
+<div class="item-cell-2 flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant line-through font-label-sm text-label-sm opacity-50">S</span>
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold">M</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">L</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant line-through font-label-sm text-label-sm opacity-50">XL</span>
+</div>
+<div class="item-cell-3 flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">S</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">M</span>
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold">L (1 Left)</span>
+</div>
+<div class="item-cell-4 flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">48 EU</span>
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold">50 EU</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">52 EU</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row: Fitting Room Hold Status -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors" data-diff="true">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Try-On Hold Service</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Guaranteed rack reservation</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1 space-y-1">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">check</span> Free 2-Hour Hold
+                    </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Immediate notification to concierge.</p>
+</div>
+<div class="item-cell-2 space-y-1">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">check</span> Same-Day Hold
+                    </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Held until 9:00 PM closing.</p>
+</div>
+<div class="item-cell-3 space-y-1">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant font-semibold">
+<span class="material-symbols-outlined text-[14px]">call</span> Phone Confirmation
+                    </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Requires boutique direct call.</p>
+</div>
+<div class="item-cell-4 space-y-1">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Fitting Consultation
+                    </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Master tailor appointment recommended.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Row: Final Action Trigger -->
+<div class="matrix-row grid grid-cols-12 gap-space-sm p-space-md hover:bg-surface-container-low/40 transition-colors">
+<div class="col-span-12 xl:col-span-3">
+<span class="font-label-md text-label-md text-primary font-bold block">Next Step</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Engage with boutique item</span>
+</div>
+<div class="col-span-12 xl:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="item-cell-1">
+<button class="w-full py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all shadow-sm">Reserve at Tanta</button>
+</div>
+<div class="item-cell-2">
+<button class="w-full py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all shadow-sm">Reserve at Zamalek</button>
+</div>
+<div class="item-cell-3">
+<button class="w-full py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all shadow-sm">Reserve at Maadi</button>
+</div>
+<div class="item-cell-4">
+<button class="w-full py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all shadow-sm">Book Atelier Visit</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION F: INTERACTION STATES MATRIX BENCHMARK -->
+<section class="mt-space-xl pt-space-lg bg-surface-container-low rounded-2xl p-space-lg space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">
+<span>Engineering Specification</span>
+<span>•</span>
+<span>Section F State Engine</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold">CMP-08 Responsive Column Reflow Matrix</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fluid 12-Column Responsive Distribution</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="bg-surface rounded-xl p-space-md space-y-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-bold">State F1: 4 Products</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Full capacity. 260px fixed spec descriptor + 4 equidistant columns. Ideal for broad multi-boutique sweeps.</p>
+</div>
+<div class="bg-surface rounded-xl p-space-md space-y-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-bold">State F2: 3 Products</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Clean 3-column proportional expansion. Increased horizontal breathing room for fabric texture specs.</p>
+</div>
+<div class="bg-surface rounded-xl p-space-md space-y-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-bold">State F3: 2 Products</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Head-to-head comparison format. Deep analysis mode between baseline anchor and nearest challenger.</p>
+</div>
+<div class="bg-surface rounded-xl p-space-md space-y-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-error font-bold">State F4: 1 Product Guardrail</span>
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Empty comparator interception. Halts table rendering, triggering discovery CTA to restore pair baseline.</p>
+</div>
+</div>
+</section>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    let activeProducts = [1, 2, 3, 4];
+    let lastRemovedProduct = null;
+    let toastTimeout = null;
+
+    const matrixCanvas = document.getElementById('comparisonMatrixCanvas');
+    const guardrailView = document.getElementById('guardrailView');
+    const productHeaderRow = document.getElementById('productCardHeaderRow');
+    const countDisplay = document.getElementById('activeCountDisplay');
+    const toast = document.getElementById('toastNotification');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastUndoBtn = document.getElementById('toastUndoBtn');
+    const toastCloseBtn = document.getElementById('toastCloseBtn');
+    const toggleDiff = document.getElementById('toggleDiff');
+    const simButtons = document.querySelectorAll('.sim-btn');
+    const btnRestoreFull = document.getElementById('btnRestoreFull');
+    const btnClearAll = document.getElementById('btnClearAll');
+    const btnShareComparison = document.getElementById('btnShareComparison');
+
+    const productNames = {
+      1: 'Classic Relaxed Linen Shirt',
+      2: 'Washed Sage Oxford Shirt',
+      3: 'Navy Structured Overshirt',
+      4: 'Tailored Wool Overcoat'
+    };
+
+    function updateGridDisplay() {
+      const count = activeProducts.length;
+
+      // Update count badge
+      if (countDisplay) {
+        countDisplay.textContent = count + ' of 4';
+      }
+
+      // Check Guardrail
+      if (count < 2) {
+        matrixCanvas.classList.add('hidden');
+        guardrailView.classList.remove('hidden');
+        return;
+      } else {
+        matrixCanvas.classList.remove('hidden');
+        guardrailView.classList.add('hidden');
+      }
+
+      // Adjust grid columns in the header and matrix rows
+      let gridClass = 'grid-cols-1 sm:grid-cols-2 md:grid-cols-4';
+      if (count === 3) {
+        gridClass = 'grid-cols-1 sm:grid-cols-3 md:grid-cols-3';
+      } else if (count === 2) {
+        gridClass = 'grid-cols-1 sm:grid-cols-2 md:grid-cols-2';
+      }
+
+      // Update Header Row class
+      if (productHeaderRow) {
+        productHeaderRow.className = 'grid gap-space-sm ' + gridClass;
+      }
+
+      // Update all matrix row product containers
+      document.querySelectorAll('.matrix-row').forEach(row => {
+        const productContainer = row.querySelector('.col-span-12.xl\\:col-span-9 > div');
+        if (productContainer) {
+          productContainer.className = 'grid gap-space-sm ' + gridClass;
+        }
+      });
+
+      // Show/Hide specific item columns
+      for (let i = 1; i <= 4; i++) {
+        const cardCol = document.getElementById('card-col-' + i);
+        const cellItems = document.querySelectorAll('.item-cell-' + i);
+
+        if (activeProducts.includes(i)) {
+          if (cardCol) cardCol.classList.remove('hidden');
+          cellItems.forEach(el => el.classList.remove('hidden'));
+        } else {
+          if (cardCol) cardCol.classList.add('hidden');
+          cellItems.forEach(el => el.classList.add('hidden'));
+        }
+      }
+
+      // Update Simulator buttons visual state
+      simButtons.forEach(btn => {
+        const simVal = parseInt(btn.getAttribute('data-sim'), 10);
+        if (simVal === count) {
+          btn.className = 'sim-btn px-space-sm py-1 rounded-lg text-label-sm font-label-sm bg-primary text-on-primary transition-all shadow-sm';
+        } else {
+          btn.className = 'sim-btn px-space-sm py-1 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-all';
+        }
+      });
+    }
+
+    function showToast(msg, allowUndo) {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastMessage.textContent = msg;
+      if (allowUndo) {
+        toastUndoBtn.classList.remove('hidden');
+      } else {
+        toastUndoBtn.classList.add('hidden');
+      }
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      toastTimeout = setTimeout(() => {
+        hideToast();
+      }, 5000);
+    }
+
+    function hideToast() {
+      toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    function removeItem(id) {
+      if (activeProducts.includes(id)) {
+        activeProducts = activeProducts.filter(item => item !== id);
+        lastRemovedProduct = id;
+        updateGridDisplay();
+        showToast('"' + productNames[id] + '" removed from comparison', true);
+      }
+    }
+
+    function restoreItem(id) {
+      if (!activeProducts.includes(id)) {
+        activeProducts.push(id);
+        activeProducts.sort();
+        lastRemovedProduct = null;
+        updateGridDisplay();
+        showToast('"' + productNames[id] + '" restored to matrix', false);
+      }
+    }
+
+    // Attach Remove Button Listeners
+    document.querySelectorAll('.btn-remove-col').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = parseInt(this.getAttribute('data-remove'), 10);
+        removeItem(id);
+      });
+    });
+
+    // Undo Click
+    toastUndoBtn.addEventListener('click', function() {
+      if (lastRemovedProduct) {
+        restoreItem(lastRemovedProduct);
+        hideToast();
+      }
+    });
+
+    toastCloseBtn.addEventListener('click', hideToast);
+
+    // Simulation switcher controls
+    simButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const val = parseInt(this.getAttribute('data-sim'), 10);
+        if (val === 4) activeProducts = [1, 2, 3, 4];
+        if (val === 3) activeProducts = [1, 2, 3];
+        if (val === 2) activeProducts = [1, 2];
+        if (val === 1) activeProducts = [1];
+        updateGridDisplay();
+      });
+    });
+
+    // Restore full button from guardrail
+    if (btnRestoreFull) {
+      btnRestoreFull.addEventListener('click', function() {
+        activeProducts = [1, 2, 3, 4];
+        updateGridDisplay();
+        showToast('All 4 boutique products restored', false);
+      });
+    }
+
+    // Clear All button
+    if (btnClearAll) {
+      btnClearAll.addEventListener('click', function() {
+        activeProducts = [1, 2, 3, 4];
+        if (toggleDiff) toggleDiff.checked = false;
+        document.querySelectorAll('.matrix-row').forEach(row => {
+          row.classList.remove('bg-secondary-container/20');
+        });
+        updateGridDisplay();
+        showToast('Comparison matrix reset to default benchmark', false);
+      });
+    }
+
+    // Share link simulator
+    if (btnShareComparison) {
+      btnShareComparison.addEventListener('click', function() {
+        showToast('Shareable link copied: fitfind.com/compare?items=1,2,3,4', false);
+      });
+    }
+
+    // Toggle Differences Highlight
+    if (toggleDiff) {
+      toggleDiff.addEventListener('change', function() {
+        const checked = this.checked;
+        document.querySelectorAll('.matrix-row').forEach(row => {
+          const isDiff = row.getAttribute('data-diff') === 'true';
+          if (checked && isDiff) {
+            row.classList.add('bg-secondary-container/25');
+          } else {
+            row.classList.remove('bg-secondary-container/25');
+          }
+        });
+        if (checked) {
+          showToast('Highlighting divergent tailor measurements', false);
+        }
+      });
+    }
+
+    // Initial run
+    updateGridDisplay();
+  })();
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(41,33,43,0.02)]"><div class="max-w-[1440px] mx-auto px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant"><span class="font-label-md text-label-md font-semibold text-primary">FitFind Multi-Store Menswear</span><span>•</span><span>Task 10 Modal Engineering Workspace</span></div><div class="flex items-center gap-space-lg font-label-sm text-label-sm text-on-surface-variant"><span class="hover:text-on-surface transition-colors">Design System v2.4</span><span class="hover:text-on-surface transition-colors">1440px Responsive Canvas</span><span class="hover:text-on-surface transition-colors">Verified Fits Engine</span></div></div></footer></body></html>

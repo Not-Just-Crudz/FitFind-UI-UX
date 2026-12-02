@@ -1,0 +1,717 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#8c9b5d","surface-container":"#f2ede5","on-surface":"#1d1c17","on-secondary":"#ffffff","on-primary-fixed":"#2e0d34","surface":"#fef9f1","inverse-primary":"#e6b7e8","surface-container-high":"#ece8e0","tertiary-container":"#263100","secondary-container":"#9bf0d3","primary-fixed-dim":"#e6b7e8","primary-container":"#422047","primary-fixed":"#ffd5ff","surface-bright":"#fef9f1","tertiary-fixed-dim":"#becd8b","secondary":"#006b54","tertiary":"#141b00","inverse-on-surface":"#f5f0e8","on-error":"#ffffff","on-primary":"#ffffff","outline":"#7e747d","surface-container-low":"#f8f3eb","on-secondary-fixed":"#002118","tertiary-fixed":"#daeaa4","secondary-fixed-dim":"#82d7ba","on-secondary-container":"#0a7058","inverse-surface":"#32302b","background":"#fef9f1","on-error-container":"#93000a","surface-container-lowest":"#ffffff","surface-tint":"#78517b","on-primary-fixed-variant":"#5e3962","outline-variant":"#d0c3cc","secondary-fixed":"#9ef3d5","primary":"#2b0a31","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#3f4c17","error":"#ba1a1a","on-tertiary-fixed":"#171e00","on-background":"#1d1c17","on-primary-container":"#b286b4","surface-container-highest":"#e7e2da","on-secondary-fixed-variant":"#00513f","error-container":"#ffdad6","surface-variant":"#e7e2da","on-surface-variant":"#4d444c","surface-dim":"#ded9d2"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem","gutter":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","space-md":"1rem","margin":"1.5rem"},fontFamily:{"title-md":["Manrope"],"headline-sm":["Manrope"],"body-md":["Manrope"],"display-lg":["Manrope"],"label-lg":["Manrope"],"display-lg-mobile":["Manrope"],"headline-md":["Manrope"],"body-lg":["Manrope"],"label-sm":["Manrope"],"body-sm":["Manrope"],"label-md":["Manrope"],"headline-lg-mobile":["Manrope"],"headline-lg":["Manrope"]},fontSize:{"title-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-space-md lg:px-space-xl flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" href="#"><span class="font-headline-sm text-headline-sm tracking-tight text-primary uppercase">FitFind</span><span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Spec Review</span></a><div class="hidden xl:block h-4 w-px bg-outline-variant/30"></div><span class="hidden xl:inline-block font-label-md text-label-md text-on-surface-variant">SCR-01 Marketplace Home Interface States</span></div><nav class="hidden md:flex items-center gap-space-xs p-1 rounded-lg bg-surface-container" data-active-classes="bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm"><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-path="overview-and-tokens" href="#">Overview &amp; Tokens</a><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-path="loading-skeletons" href="#">Loading Skeletons</a><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-path="empty-fallbacks" href="#">Empty Fallbacks</a><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-path="error-and-retry-banners" href="#">Error &amp; Retry Banners</a><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-path="interactive-matrix" href="#">Interactive Matrix</a></nav><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-1 rounded bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">verified</span><span>Verified Design</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive View State Controller -->
+<div class="w-full bg-surface-container-low py-space-sm shadow-sm sticky top-16 z-40">
+<div class="max-w-[1120px] mx-auto px-space-md lg:px-0 flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Live State Switcher:</span>
+<div class="flex items-center gap-1 bg-surface p-1 rounded-lg">
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-colors" id="btn-view-all" onclick="filterSections(&#39;all&#39;)">Complete Board</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="btn-view-skeletons" onclick="filterSections(&#39;skeletons&#39;)">01 Skeletons</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="btn-view-empty" onclick="filterSections(&#39;empty&#39;)">02 Fallbacks</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="btn-view-errors" onclick="filterSections(&#39;errors&#39;)">03 Error States</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" id="btn-view-matrix" onclick="filterSections(&#39;matrix&#39;)">04 Live Playground</button>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">memory</span>
+<span>Target: SCR-01 Home Screen Engine</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-mono">CMP-05 / CMP-06</span>
+</div>
+</div>
+</div>
+<!-- Main 1120px Centered Architectural Board -->
+<div class="w-full max-w-[1120px] mx-auto px-space-md lg:px-0 py-space-xl flex flex-col gap-space-xl">
+<!-- 00. META HEADER & SPEC BAR -->
+<header class="w-full flex flex-col gap-space-md relative">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm tracking-wider uppercase">COMPONENT SPECIFICATION • SCR-01 / STATES</span>
+<span class="px-space-sm py-1 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-sm text-label-sm">Token v1.4.2 Sync</span>
+</div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span>Viewport: 1440px Fixed Canvas</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Target Container: 1120px (12-Col)</span>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="max-w-2xl flex flex-col gap-space-xs">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Marketplace Home Interface States</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Production-grade resilient fallback architectures for CMP-05 Curated Product Grid and CMP-06 Boutique Spotlight in FitFind SCR-01 Marketplace Home. Built for zero-layout-shift and fault-isolated async hydrology.
+          </p>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Editorial Standard</span>
+<span class="font-title-md text-title-md text-primary">Menswear Atelier Curation</span>
+</div>
+<div class="h-8 w-px bg-surface-container-high"></div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fault Tolerance</span>
+<span class="font-title-md text-title-md text-secondary">Graceful Section Isolation</span>
+</div>
+</div>
+</div>
+<!-- Specification Status Ribbon -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<span class="font-label-md text-label-md text-primary">Surface Tiers: Cream Canvas (#FEF9F1) → Lowest (#FFFFFF)</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">palette</span>
+<span class="font-label-md text-label-md text-primary">Primary: Deep Plum (#422047)</span>
+</div>
+<div class="hidden md:flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">offline_bolt</span>
+<span class="font-label-md text-label-md text-secondary">Optimistic Hydration: Active</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">ARIA polite • non-blocking</span>
+</div>
+</div>
+</header>
+<!-- SECTION 01: LOADING SKELETONS -->
+<section class="flex flex-col gap-space-lg transition-all duration-300" id="section-skeletons">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-mono">01</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Skeleton Loading States</h2>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm">CLS = 0.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Non-blocking geometry placeholders matching exact CMP-05 product card ratios (3:4 aspect portrait) and CMP-06 boutique spotlight spans (16:9 banner). Utilizes bone-tier high-contrast pulsing on neutral surface containers.
+        </p>
+</div>
+<!-- Sub-Item A: CMP-05 Curated Product Grid Skeletons (4 Columns across 1120px) -->
+<div class="flex flex-col gap-space-md bg-surface-container-low p-space-lg rounded-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-primary">A. Curated Racks Product Grid (CMP-05 Spec)</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">4 Columns • 1120px Container</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Pulse Duration: 1.6s ease-in-out</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg w-full">
+<!-- Card Skeleton 1 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="relative w-full aspect-[3/4] rounded-lg bg-surface-container-high overflow-hidden animate-pulse mb-space-md flex flex-col justify-between p-space-sm">
+<div class="flex justify-between items-center w-full">
+<div class="h-5 w-16 bg-surface-container rounded-full"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container"></div>
+</div>
+<div class="h-4 w-28 bg-surface-container rounded"></div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="h-3 w-20 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-4 w-44 bg-surface-container-high rounded animate-pulse"></div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="h-4 w-16 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-3 w-24 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Card Skeleton 2 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="relative w-full aspect-[3/4] rounded-lg bg-surface-container-high overflow-hidden animate-pulse mb-space-md flex flex-col justify-between p-space-sm">
+<div class="flex justify-between items-center w-full">
+<div class="h-5 w-20 bg-surface-container rounded-full"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container"></div>
+</div>
+<div class="h-4 w-24 bg-surface-container rounded"></div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="h-3 w-24 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-4 w-40 bg-surface-container-high rounded animate-pulse"></div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="h-4 w-20 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-3 w-16 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Card Skeleton 3 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="relative w-full aspect-[3/4] rounded-lg bg-surface-container-high overflow-hidden animate-pulse mb-space-md flex flex-col justify-between p-space-sm">
+<div class="flex justify-between items-center w-full">
+<div class="h-5 w-14 bg-surface-container rounded-full"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container"></div>
+</div>
+<div class="h-4 w-32 bg-surface-container rounded"></div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="h-3 w-16 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-4 w-48 bg-surface-container-high rounded animate-pulse"></div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="h-4 w-16 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-3 w-28 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Card Skeleton 4 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="relative w-full aspect-[3/4] rounded-lg bg-surface-container-high overflow-hidden animate-pulse mb-space-md flex flex-col justify-between p-space-sm">
+<div class="flex justify-between items-center w-full">
+<div class="h-5 w-24 bg-surface-container rounded-full"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container"></div>
+</div>
+<div class="h-4 w-20 bg-surface-container rounded"></div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="h-3 w-28 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-4 w-36 bg-surface-container-high rounded animate-pulse"></div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="h-4 w-14 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-3 w-20 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sub-Item B: CMP-06 Boutique Spotlight Skeleton (2 Columns across 1120px) -->
+<div class="flex flex-col gap-space-md bg-surface-container-low p-space-lg rounded-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-primary">B. Featured Boutique Spaces Spotlight (CMP-06 Spec)</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">2 Columns • Wide Aspect</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dual-Tier Layout Spec</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg w-full">
+<!-- Boutique Skeleton 1 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm p-space-md gap-space-md">
+<div class="relative w-full aspect-[16/9] rounded-lg bg-surface-container-high overflow-hidden animate-pulse flex items-start justify-between p-space-md">
+<div class="h-6 w-32 bg-surface-container rounded-full"></div>
+<div class="h-6 w-20 bg-surface-container rounded-full"></div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="h-6 w-52 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-4 w-24 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-3.5 w-full bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-3.5 w-4/5 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="flex items-center justify-between pt-space-sm">
+<div class="h-4 w-40 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-8 w-28 bg-surface-container-high rounded-lg animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Boutique Skeleton 2 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm p-space-md gap-space-md">
+<div class="relative w-full aspect-[16/9] rounded-lg bg-surface-container-high overflow-hidden animate-pulse flex items-start justify-between p-space-md">
+<div class="h-6 w-28 bg-surface-container rounded-full"></div>
+<div class="h-6 w-24 bg-surface-container rounded-full"></div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="h-6 w-48 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-4 w-28 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-3.5 w-full bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-3.5 w-3/4 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="flex items-center justify-between pt-space-sm">
+<div class="h-4 w-36 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-8 w-28 bg-surface-container-high rounded-lg animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 02: EMPTY FALLBACKS -->
+<section class="flex flex-col gap-space-lg transition-all duration-300" id="section-empty">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-mono">02</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Empty State Fallbacks</h2>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Intent-Aware UX</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Carefully distinguished zero-data states preventing dead ends. Differentiates pristine zero-inventory category corridors from constrained multi-facet search queries.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Variant A: General Category Empty State -->
+<div class="flex flex-col items-center text-center p-space-xl bg-surface-container-lowest rounded-xl shadow-sm relative overflow-hidden">
+<div class="absolute top-4 left-4 px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+            Variant A: Pristine Corridor
+          </div>
+<!-- Bespoke Architectural Atelier SVG Graphic -->
+<div class="w-24 h-24 rounded-full bg-surface-container-low flex items-center justify-center my-space-lg relative">
+<svg class="w-12 h-12 text-primary" fill="none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 14C30.3431 14 29 15.3431 29 17C29 18.6569 30.3431 20 32 20C33.6569 20 35 21.3431 35 23C35 24.6569 33.6569 26 32 26" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M12 44L32 26L52 44" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M16 40.5V52C16 53.1046 16.8954 54 18 54H46C47.1046 54 48 53.1046 48 52V40.5" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M26 54V38C26 34.6863 28.6863 32 32 32C35.3137 32 38 34.6863 38 38V54" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">storefront</span>
+</div>
+</div>
+<div class="max-w-md flex flex-col items-center gap-space-xs mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">District Corridor 04</span>
+<h3 class="font-headline-md text-headline-md text-primary">Nothing here just yet.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Ateliers in this district have not published ready-to-wear pieces for this collection yet. Check back soon or explore neighboring ateliers.
+            </p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full sm:w-auto">
+<button class="w-full sm:w-auto px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:opacity-95 transition-opacity shadow-sm">
+              Explore All Collections
+            </button>
+<button class="w-full sm:w-auto px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors">
+              Browse All Boutiques
+            </button>
+</div>
+<div class="mt-space-lg pt-space-md w-full border-t border-surface-container-high flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Last catalog sweep: 14 mins ago</span>
+<span class="text-secondary font-medium">Automatic hourly re-index</span>
+</div>
+</div>
+<!-- Variant B: No Filter Results (Constrained Query) -->
+<div class="flex flex-col items-center text-center p-space-xl bg-surface-container-lowest rounded-xl shadow-sm relative overflow-hidden">
+<div class="absolute top-4 left-4 px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+            Variant B: Over-Constrained Query
+          </div>
+<!-- Bespoke Search Funnel / Garment Radar Graphic -->
+<div class="w-24 h-24 rounded-full bg-surface-container-low flex items-center justify-center my-space-lg relative">
+<svg class="w-12 h-12 text-primary" fill="none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="32" r="24" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.5"></circle>
+<path d="M22 24H42L34 34V44L30 42V34L22 24Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<circle class="text-secondary" cx="32" cy="32" fill="currentColor" r="4"></circle>
+</svg>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">tune</span>
+</div>
+</div>
+<div class="max-w-md flex flex-col items-center gap-space-xs mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Refinement Alert</span>
+<h3 class="font-headline-md text-headline-md text-primary">No garments match your filters</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              We couldn’t find tailored pieces matching your exact size, fabric, and district criteria. Try broadening your radius or resetting active tags.
+            </p>
+</div>
+<!-- Active Filter Pill Preview Strip -->
+<div class="flex flex-wrap items-center justify-center gap-space-xs mb-space-lg max-w-sm">
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+              Arts District <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+              Size: 42R Slim <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+              100% Raw Silk <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span>
+</span>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full sm:w-auto">
+<button class="w-full sm:w-auto px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:opacity-95 transition-opacity shadow-sm">
+              Clear All Filters
+            </button>
+<button class="w-full sm:w-auto px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+<span>Expand Radius to 15km</span>
+</button>
+</div>
+<div class="mt-space-lg pt-space-md w-full border-t border-surface-container-high flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Active query duration: 42ms</span>
+<span class="text-primary font-medium">3 Filters Applied</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: ERROR & RETRY BANNERS -->
+<section class="flex flex-col gap-space-lg transition-all duration-300" id="section-errors">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-mono">03</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Retry &amp; Section Error Banners</h2>
+<span class="px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Fault Contained</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Localized, non-blocking resilience patterns. Network timeouts or inventory POS synchronization drops only pause the specific target section, ensuring adjacent editorial showcases remain fully functional.
+        </p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Variant A: Default Idle Error Banner -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-l-4 border-error flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md max-w-2xl">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">sync_problem</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-xs">
+<h4 class="font-title-md text-title-md text-primary">Unable to load curated racks</h4>
+<span class="px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">POS Sync Timeout (504)</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                A temporary connection hiccup prevented syncing live menswear boutique inventory. Other marketplace zones and checkout remain completely operational.
+              </p>
+<div class="flex items-center gap-space-md mt-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span>Section: Curated Racks (CMP-05)</span>
+<span>•</span>
+<span>Endpoint: /api/v2/boutique-racks/feed</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full md:w-auto self-end md:self-center">
+<button class="w-full sm:w-auto px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs hover:opacity-90 transition-opacity" onclick="simulateRetry(this)">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Try Again</span>
+</button>
+<button class="w-full sm:w-auto px-space-md py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors">
+              Atelier Helpdesk
+            </button>
+</div>
+</div>
+<!-- Variant B: Active Reconnection In Progress -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-l-4 border-secondary flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md max-w-2xl">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px] animate-spin">autorenew</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-xs">
+<h4 class="font-title-md text-title-md text-primary">Re-establishing Atelier POS Connection</h4>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-mono">Attempt 2 of 3</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Performing exponential backoff handshake with downtown boutique terminal nodes. Verified garment inventory should hydrate shortly.
+                </p>
+<div class="flex items-center gap-space-md mt-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span>Backoff step: 1200ms</span>
+<span>•</span>
+<span>Socket: WSS://mesh.fitfind.atelier</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-center">
+<div class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center gap-space-xs opacity-75">
+<div class="w-3 h-3 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+<span>Syncing live rack data...</span>
+</div>
+</div>
+</div>
+<!-- Animated Progress Rail at bottom -->
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-2/3 animate-pulse"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 04: INTERACTIVE MATRIX & TESTING HARNESS -->
+<section class="flex flex-col gap-space-lg bg-surface-container-low p-space-lg rounded-xl" id="section-matrix">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-mono">04</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Interactive Component Harness</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Live interactive sandbox. Toggle between real-time data states to test responsive reflows, typography balance, and non-blocking layout integrity.
+          </p>
+</div>
+<div class="flex items-center gap-1 bg-surface p-1 rounded-lg">
+<button class="px-space-sm py-1.5 rounded font-label-sm text-label-sm bg-primary text-on-primary transition-colors" id="harness-btn-hydrated" onclick="setHarnessState(&#39;hydrated&#39;)">Hydrated</button>
+<button class="px-space-sm py-1.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" id="harness-btn-skeleton" onclick="setHarnessState(&#39;skeleton&#39;)">Skeleton</button>
+<button class="px-space-sm py-1.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" id="harness-btn-empty" onclick="setHarnessState(&#39;empty&#39;)">Empty</button>
+<button class="px-space-sm py-1.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" id="harness-btn-error" onclick="setHarnessState(&#39;error&#39;)">Error Banner</button>
+</div>
+</div>
+<!-- Live Demonstration Container -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm transition-all duration-300 min-h-[360px] flex flex-col justify-center" id="harness-viewport">
+<!-- 1. Hydrated Content State -->
+<div class="w-full flex flex-col gap-space-md" id="harness-hydrated">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container-high">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-primary">Curated Racks • Tailored Linen &amp; Wool Overcoats</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">4 Garments Ready</span>
+</div>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="#">View All in District →</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Hydrated Item 1 -->
+<div class="flex flex-col bg-surface rounded-lg p-space-sm shadow-sm hover:shadow-md transition-shadow group">
+<div class="relative w-full aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Refined Italian bespoke tailored navy wool men&#39;s trench coat photographed in high-contrast architectural natural daylight, editorial menswear studio presentation, deep plum shadows, minimal cream backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrI6srDFytd7lBrRgaNrlCIXYsnYrlFv6H2amIx5dqgyxfPplY-KG4DgO8vtvcqssvddUlwQgOv_IDyNUApWr7GE0-PLQxsoNlAvVZ7XN2uAUNfvQeu0hCJFjcBX0JxDIN46G6TjvMFU2uFio3d9kVRFnXfDMLhQhpgnbaI698XGO6piNJGm9IyvbwwjWIZmg1m6dFeVuj4lQqmWIHbKAI0eXkunv-vgq6W3RWP1g">
+<div class="absolute top-2 left-2 px-space-xs py-0.5 rounded bg-surface/90 text-primary font-label-sm text-label-sm">Bespoke Fit</div>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface/80 hover:bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Sartoria Milano • Brera</span>
+<span class="font-body-md text-body-md font-semibold text-primary truncate">Raw-Edge Double Breasted Overcoat</span>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-label-lg text-label-lg text-primary">$1,280</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">In Stock (42R, 44R)</span>
+</div>
+</div>
+</div>
+<!-- Hydrated Item 2 -->
+<div class="flex flex-col bg-surface rounded-lg p-space-sm shadow-sm hover:shadow-md transition-shadow group">
+<div class="relative w-full aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist men&#39;s charcoal tailored cashmere blazer draped on an architectural wooden stand in warm afternoon sunlight, tactile woven fabric texture, warm cream and dark charcoal tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL45-cGvGwWpgBtWQFS0m5q2XePWWOnpiJWbZnApR9hllwd6qCfGqzDSYr0xhOq6y66kUBBTvCgOuksGzpEo9UMpwAapRiuTDsQqSpsll7cJVuJmU9rSscVWaKPU68Gehaut-1GmljnlnOyPh5aW3R4emzJaxWhHovrm7XDqADlcsMYxbnIVZmvEjf_ZcGUzVxnX2h4ryB1UfMogNkgjsMUPXflw2S2wmKXUEBNic">
+<div class="absolute top-2 left-2 px-space-xs py-0.5 rounded bg-surface/90 text-primary font-label-sm text-label-sm">Made to Measure</div>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface/80 hover:bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Atelier Kenshi • Kyoto</span>
+<span class="font-body-md text-body-md font-semibold text-primary truncate">Washed Silk unstructured Smoking Jacket</span>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-label-lg text-label-lg text-primary">$890</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">1 Left in Boutique</span>
+</div>
+</div>
+</div>
+<!-- Hydrated Item 3 -->
+<div class="flex flex-col bg-surface rounded-lg p-space-sm shadow-sm hover:shadow-md transition-shadow group">
+<div class="relative w-full aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handsome adult male model wearing a structured dark plum wool blazer and pleated ecru trousers, editorial men&#39;s lookbook, natural soft shadow studio lighting, clean warm cream aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgBQcmLw7JK7SW50UyN6vhBi7P5FvwFvodGNNuXoBcQ91qThqaH_zHDjBCy_sp6nfiMxStMD1UysjBJ6UO9biGbaM8s8lgV--K7jh8gPXqiXKUQ9Vq1JTDwt_46PVyMCdupqt6wszjuEznJpnfqyLaWmMKO0Q47URtCzTpBDGER92VbElLrNSJwLh5bzi4UMscWzvPJ2Z0es7MUqvWgucSBKy2cOjoHX7DO06RSYo">
+<div class="absolute top-2 left-2 px-space-xs py-0.5 rounded bg-surface/90 text-primary font-label-sm text-label-sm">Archive Piece</div>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface/80 hover:bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Vanguard Guild • Mayfair</span>
+<span class="font-body-md text-body-md font-semibold text-primary truncate">Heavy Twill Officer Mac Coat</span>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-label-lg text-label-lg text-primary">$1,150</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">In Stock (40R)</span>
+</div>
+</div>
+</div>
+<!-- Hydrated Item 4 -->
+<div class="flex flex-col bg-surface rounded-lg p-space-sm shadow-sm hover:shadow-md transition-shadow group">
+<div class="relative w-full aspect-[3/4] rounded bg-surface-container overflow-hidden mb-space-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Detailed close-up menswear photograph of tailored midnight wool trousers with immaculate pleats and horn buttons, sitting on polished stone surface, warm editorial studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx2uPX48J0KtKOuZ3fr_HJiuBJBnSzVdbB_hPKl6RVvAF1FkXhBxDMioT582qIMPJHqJCf70mB4lVkc4vKSFm5cmXUEwjRHVsSwRe8UMzkhC1T2-1QPVwRwvzNRyMl1TjgopX7nK4NXXYXNwl2baQpw8Exvj5xXrb5a1itj8x0oMerWuOcXgzAvm3UyMlBb8kWqR40Q0FcCtIbTenXCkiww55Gqvfb5Mjnmj7pwV0">
+<div class="absolute top-2 left-2 px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Verified Fit</div>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface/80 hover:bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Rive Gauche Tailleurs • Paris</span>
+<span class="font-body-md text-body-md font-semibold text-primary truncate">Single-Pleat Flannel Dress Trousers</span>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-label-lg text-label-lg text-primary">$440</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Available (32, 34, 36)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Skeleton State (Hidden by default in test harness) -->
+<div class="hidden w-full flex-col gap-space-md" id="harness-skeleton">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container-high">
+<div class="h-5 w-64 bg-surface-container-high rounded animate-pulse"></div>
+<div class="h-4 w-28 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="flex flex-col bg-surface rounded-lg p-space-sm">
+<div class="w-full aspect-[3/4] rounded bg-surface-container-high animate-pulse mb-space-sm"></div>
+<div class="h-3 w-20 bg-surface-container-high rounded animate-pulse mb-1"></div>
+<div class="h-4 w-40 bg-surface-container-high rounded animate-pulse mb-2"></div>
+<div class="h-4 w-16 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="flex flex-col bg-surface rounded-lg p-space-sm">
+<div class="w-full aspect-[3/4] rounded bg-surface-container-high animate-pulse mb-space-sm"></div>
+<div class="h-3 w-24 bg-surface-container-high rounded animate-pulse mb-1"></div>
+<div class="h-4 w-36 bg-surface-container-high rounded animate-pulse mb-2"></div>
+<div class="h-4 w-20 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="flex flex-col bg-surface rounded-lg p-space-sm">
+<div class="w-full aspect-[3/4] rounded bg-surface-container-high animate-pulse mb-space-sm"></div>
+<div class="h-3 w-16 bg-surface-container-high rounded animate-pulse mb-1"></div>
+<div class="h-4 w-44 bg-surface-container-high rounded animate-pulse mb-2"></div>
+<div class="h-4 w-14 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+<div class="flex flex-col bg-surface rounded-lg p-space-sm">
+<div class="w-full aspect-[3/4] rounded bg-surface-container-high animate-pulse mb-space-sm"></div>
+<div class="h-3 w-28 bg-surface-container-high rounded animate-pulse mb-1"></div>
+<div class="h-4 w-32 bg-surface-container-high rounded animate-pulse mb-2"></div>
+<div class="h-4 w-24 bg-surface-container-high rounded animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- 3. Empty State in harness -->
+<div class="hidden w-full flex flex-col items-center justify-center py-space-xl text-center" id="harness-empty">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-space-md text-primary">
+<span class="material-symbols-outlined text-[28px]">search_off</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-1">No garments found for this curation</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-space-md">
+            The active atelier catalog has been temporarily rotated for the seasonal preview. Check other departments or reset filters.
+          </p>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md" onclick="setHarnessState(&#39;hydrated&#39;)">
+            Reset to Complete Racks
+          </button>
+</div>
+<!-- 4. Error State in harness -->
+<div class="hidden w-full" id="harness-error">
+<div class="p-space-lg rounded-xl bg-surface-container-low border-l-4 border-error flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary">Marketplace Rack Offline</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Could not complete live sync with local atelier cache.</span>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-space-xs" onclick="setHarnessState(&#39;hydrated&#39;)">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Force Live Sync</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 05. ARCHITECTURAL TOKENS & ARIA SPECIFICATIONS -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-primary">Engineering Spec &amp; Token Mapping Matrix</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">RFC-084 Specification Guide</span>
+</div>
+<div class="w-full overflow-x-auto bg-surface-container-lowest rounded-xl shadow-sm">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant uppercase border-b border-surface-container-high">
+<tr>
+<th class="py-space-sm px-space-md">State Pattern</th>
+<th class="py-space-sm px-space-md">Target Component</th>
+<th class="py-space-sm px-space-md">Trigger Conditions</th>
+<th class="py-space-sm px-space-md">Accessibility (ARIA)</th>
+<th class="py-space-sm px-space-md">Recovery Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<tr>
+<td class="py-space-sm px-space-md font-semibold text-primary">Skeleton Shimmer</td>
+<td class="py-space-sm px-space-md">CMP-05 Product Grid, CMP-06 Boutique</td>
+<td class="py-space-sm px-space-md">Async initial fetch, &gt; 120ms latency</td>
+<td class="py-space-sm px-space-md font-mono text-xs">aria-busy=&#34;true&#34; role=&#34;status&#34;</td>
+<td class="py-space-sm px-space-md">Optimistic replacement on resolve</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-md font-semibold text-primary">Category Empty</td>
+<td class="py-space-sm px-space-md">Section Corridor &amp; District Feed</td>
+<td class="py-space-sm px-space-md">Data length === 0, no filters active</td>
+<td class="py-space-sm px-space-md font-mono text-xs">role=&#34;region&#34; aria-label=&#34;Empty State&#34;</td>
+<td class="py-space-sm px-space-md">Route to sibling collections</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-md font-semibold text-primary">Filter Zero-Result</td>
+<td class="py-space-sm px-space-md">Filtered Grid Overlay</td>
+<td class="py-space-sm px-space-md">Filtered set === 0, activeFacets &gt; 0</td>
+<td class="py-space-sm px-space-md font-mono text-xs">aria-live=&#34;polite&#34;</td>
+<td class="py-space-sm px-space-md">Clear pills or expand radius step</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-md font-semibold text-primary">Fault Banner</td>
+<td class="py-space-sm px-space-md">In-Section Fault Enclosure</td>
+<td class="py-space-sm px-space-md">HTTP 502/503/504 or network abort</td>
+<td class="py-space-sm px-space-md font-mono text-xs">role=&#34;alert&#34; aria-live=&#34;assertive&#34;</td>
+<td class="py-space-sm px-space-md">Localized retry with backoff factor</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Inline Script for Interactive Sandbox & Switchers -->
+<script>
+    function setHarnessState(state) {
+      const states = ['hydrated', 'skeleton', 'empty', 'error'];
+      states.forEach(s => {
+        const el = document.getElementById('harness-' + s);
+        const btn = document.getElementById('harness-btn-' + s);
+        if (el) {
+          if (s === state) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        }
+        if (btn) {
+          if (s === state) {
+            btn.className = "px-space-sm py-1.5 rounded font-label-sm text-label-sm bg-primary text-on-primary transition-colors";
+          } else {
+            btn.className = "px-space-sm py-1.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors";
+          }
+        }
+      });
+    }
+
+    function filterSections(section) {
+      const allSections = [
+        { id: 'section-skeletons', btn: 'btn-view-skeletons' },
+        { id: 'section-empty', btn: 'btn-view-empty' },
+        { id: 'section-errors', btn: 'btn-view-errors' },
+        { id: 'section-matrix', btn: 'btn-view-matrix' }
+      ];
+
+      const allBtn = document.getElementById('btn-view-all');
+
+      if (section === 'all') {
+        allSections.forEach(item => {
+          const el = document.getElementById(item.id);
+          const btn = document.getElementById(item.btn);
+          if (el) el.classList.remove('hidden');
+          if (btn) btn.className = "px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors";
+        });
+        if (allBtn) allBtn.className = "px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-colors";
+      } else {
+        if (allBtn) allBtn.className = "px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors";
+        allSections.forEach(item => {
+          const el = document.getElementById(item.id);
+          const btn = document.getElementById(item.btn);
+          const targetId = 'section-' + section;
+          if (item.id === targetId) {
+            if (el) el.classList.remove('hidden');
+            if (btn) btn.className = "px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm transition-colors";
+          } else {
+            if (el) el.classList.add('hidden');
+            if (btn) btn.className = "px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors";
+          }
+        });
+      }
+    }
+
+    function simulateRetry(buttonEl) {
+      const originalContent = buttonEl.innerHTML;
+      buttonEl.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>Reconnecting...</span>';
+      buttonEl.disabled = true;
+      buttonEl.classList.add('opacity-75');
+
+      setTimeout(() => {
+        buttonEl.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span><span>Connected</span>';
+        buttonEl.classList.remove('opacity-75');
+        buttonEl.classList.add('bg-secondary');
+        setTimeout(() => {
+          buttonEl.innerHTML = originalContent;
+          buttonEl.disabled = false;
+          buttonEl.classList.remove('bg-secondary');
+        }, 1800);
+      }, 1500);
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-xl"><div class="max-w-[1440px] mx-auto px-space-md lg:px-space-xl flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex flex-col items-center md:items-start gap-space-xs"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary">FitFind</span><span class="font-label-sm text-label-sm text-on-surface-variant">— Design System Board</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Component blueprint &amp; multi-state UI harness for SCR-01 Marketplace Home.</p></div><div class="flex items-center gap-space-lg font-label-md text-label-md text-on-surface-variant"><span>Figma Token Sync: v1.4.2</span><span>Status: Specification Ready</span></div></div></footer></body></html>

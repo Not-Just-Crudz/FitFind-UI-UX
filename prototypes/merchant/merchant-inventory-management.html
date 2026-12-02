@@ -1,0 +1,1359 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — Merchant Inventory Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            4 Physical Branches
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT (CMP-35) -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: MERCHANT INVENTORY MANAGEMENT -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1360px] mx-auto space-y-5">
+
+        <!-- PAGE HEADER -->
+        <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-cream-border">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-plum-tint text-plum border border-plum-border text-[10px] font-bold uppercase tracking-wider">Inventory Operations</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-charcoal-muted border border-cream-border text-[10px] font-semibold">Illustrative Prototype Data</span>
+            </div>
+            <h1 class="font-display text-2xl lg:text-3xl font-bold text-plum tracking-tight">Merchant Inventory Management</h1>
+            <p class="text-xs lg:text-sm text-charcoal-muted">Monitor variant-level stock across branches, distinguish On-Hand vs. Reserved vs. Available quantities, and track all movements.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="btn-transfer-stock" type="button" onclick="openTransferModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-plum-tint text-plum border border-plum-border text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+              <span>Transfer Stock</span>
+            </button>
+            <button id="btn-adjust-stock" type="button" onclick="openAdjustmentModal()" class="px-4 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">tune</span>
+              <span>Record Adjustment</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- INTERNAL TABS + SCR-23 PERMISSION ROLE & UI STATE BAR -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <nav class="inline-flex flex-wrap items-center p-1 rounded-xl bg-white border border-cream-border shadow-xs" aria-label="Inventory Management Tabs">
+            <button type="button" onclick="switchTab(&#39;overview&#39;)" id="tab-overview" class="px-4 py-2 rounded-lg text-xs font-bold bg-plum text-white flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">analytics</span>
+              <span>Inventory Overview</span>
+            </button>
+            <button type="button" onclick="switchTab(&#39;branches&#39;)" id="tab-branches" class="px-4 py-2 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">storefront</span>
+              <span>Stock by Branch</span>
+            </button>
+            <button type="button" onclick="switchTab(&#39;adjustments&#39;)" id="tab-adjustments" class="px-4 py-2 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">edit_note</span>
+              <span>Stock Adjustments</span>
+            </button>
+            <button type="button" onclick="switchTab(&#39;movements&#39;)" id="tab-movements" class="px-4 py-2 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">history</span>
+              <span>Movement History</span>
+            </button>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- SCR-23 Permission Simulator -->
+            <div class="inline-flex items-center gap-1.5 bg-white border border-cream-border rounded-xl px-2.5 py-1.5 text-[11px]">
+              <span class="material-symbols-outlined text-[15px] text-plum">shield_person</span>
+              <label for="perm-role-sim" class="font-bold text-charcoal-muted">SCR-23 Role:</label>
+              <select id="perm-role-sim" onchange="onPermissionModeChange()" class="border-0 bg-transparent py-0 pl-1 pr-6 text-[11px] font-bold text-plum focus:ring-0 outline-none cursor-pointer">
+                <option value="full">Store Owner / Inventory Mgr (Full)</option>
+                <option value="view_only">Sales Assistant (View Inventory Only)</option>
+              </select>
+            </div>
+
+            <!-- UI State Switcher -->
+            <div class="inline-flex items-center gap-1.5 bg-white border border-cream-border rounded-xl px-2.5 py-1.5 text-[11px]">
+              <label for="ui-state-sim" class="font-bold text-charcoal-muted">Demo State:</label>
+              <select id="ui-state-sim" onchange="onUiStateChange()" class="border-0 bg-transparent py-0 pl-1 pr-6 text-[11px] font-bold text-charcoal focus:ring-0 outline-none cursor-pointer">
+                <option value="normal">Active Inventory</option>
+                <option value="loading">Loading State</option>
+                <option value="empty-inventory">No Inventory Records</option>
+                <option value="empty-branches">No Branches Configured</option>
+                <option value="permission-denied">Permission Denied</option>
+                <option value="failed">Failed Operation</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- GLOBAL FEEDBACK TOAST -->
+        <div id="global-toast" class="hidden rounded-xl bg-mint-soft border border-mint-container px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-mint-dark">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            <span id="global-toast-text">Inventory updated.</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;global-toast&#39;).classList.add(&#39;hidden&#39;)" class="text-mint-dark hover:text-charcoal cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+
+        <!-- SPECIAL UI STATES OVERLAY PANEL (LOADING / EMPTY / DENIED / FAILED) -->
+        <section id="special-state-panel" class="hidden bg-white rounded-2xl border border-cream-border p-10 text-center shadow-xs"></section>
+
+        <!-- MAIN WORKSPACE STAGE -->
+        <div id="inventory-main-stage" class="space-y-5">
+
+          <!-- ============ TAB 01: INVENTORY OVERVIEW ============ -->
+          <section id="panel-overview" class="space-y-5">
+            <!-- A. Compact 4-KPI Summary -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div class="bg-white rounded-xl border border-cream-border px-4 py-3.5 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-charcoal-muted block">Total Stock Units</span>
+                  <span id="kpi-total-units" class="text-xl font-extrabold text-charcoal tabular-nums">342</span>
+                  <span class="text-[10px] text-charcoal-muted block">On-hand across 4 branches</span>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-plum-tint text-plum flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">inventory_2</span></div>
+              </div>
+              <div class="bg-white rounded-xl border border-cream-border px-4 py-3.5 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-charcoal-muted block">In-Stock Variants</span>
+                  <span id="kpi-instock-vars" class="text-xl font-extrabold text-mint-dark tabular-nums">9</span>
+                  <span class="text-[10px] text-charcoal-muted block">Above configured threshold</span>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-mint-soft text-mint-dark flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">check_circle</span></div>
+              </div>
+              <div class="bg-white rounded-xl border border-cream-border px-4 py-3.5 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-charcoal-muted block">Low Stock Variants</span>
+                  <span id="kpi-low-vars" class="text-xl font-extrabold text-amber-800 tabular-nums">3</span>
+                  <span id="kpi-threshold-note" class="text-[10px] text-charcoal-muted block">Threshold: ≤ 5 available</span>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">warning</span></div>
+              </div>
+              <div class="bg-white rounded-xl border border-cream-border px-4 py-3.5 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-charcoal-muted block">Out-of-Stock Variants</span>
+                  <span id="kpi-oos-vars" class="text-xl font-extrabold text-red-700 tabular-nums">2</span>
+                  <span class="text-[10px] text-charcoal-muted block">0 available units</span>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-red-50 text-red-700 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">error</span></div>
+              </div>
+            </div>
+
+            <!-- B. Inventory Health Visualization (3 Charts) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Donut Chart -->
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-cream-border p-4 shadow-xs space-y-3">
+                <div>
+                  <h2 class="text-sm font-extrabold text-charcoal">Inventory Status Distribution</h2>
+                  <p class="text-[11px] text-charcoal-muted">Variant-branch records (n = 14)</p>
+                </div>
+                <div id="chart-donut-wrap" class="flex items-center gap-4 pt-1"></div>
+              </div>
+
+              <!-- Stock Distribution by Branch -->
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-cream-border p-4 shadow-xs space-y-3">
+                <div>
+                  <h2 class="text-sm font-extrabold text-charcoal">Stock Distribution by Branch</h2>
+                  <p class="text-[11px] text-charcoal-muted">Total On-Hand units per location</p>
+                </div>
+                <div id="chart-branch-bars" class="space-y-2.5 pt-1"></div>
+              </div>
+
+              <!-- Inventory Movement Trend -->
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-cream-border p-4 shadow-xs space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-charcoal">Inventory Movement Trend</h2>
+                    <p class="text-[11px] text-charcoal-muted">Incoming vs. Outgoing units (6 wks)</p>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-[10px] font-semibold">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-mint-dark"></span>In</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-plum"></span>Out</span>
+                  </div>
+                </div>
+                <div id="chart-movement-trend"></div>
+              </div>
+            </div>
+
+            <!-- C. Actionable Inventory Alerts + Configurable Threshold -->
+            <div class="bg-white rounded-2xl border border-cream-border p-4 shadow-xs space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cream-border pb-3">
+                <div>
+                  <h2 class="text-sm font-extrabold text-charcoal">Actionable Inventory Alerts</h2>
+                  <p class="text-[11px] text-charcoal-muted">Low stock, out-of-stock, repeated stockouts, and slow-moving items.</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <label for="low-stock-threshold-select" class="text-[11px] font-bold text-charcoal-muted">Low-Stock Threshold:</label>
+                  <select id="low-stock-threshold-select" onchange="onThresholdChange()" class="rounded-lg border border-cream-border bg-cream-light pl-2.5 pr-7 py-1 text-[11px] font-bold text-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                    <option value="5" selected>5 units (Configured)</option>
+                    <option value="10">10 units (Configured)</option>
+                    <option value="none">Not Configured</option>
+                  </select>
+                </div>
+              </div>
+              <div id="inventory-alerts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+
+            <!-- D. Searchable, Filterable, Sortable Inventory Table -->
+            <div class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+              <div class="p-4 border-b border-cream-border bg-cream-light/50 flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-1 min-w-[200px]">
+                  <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+                  <input id="inv-search-input" type="text" oninput="renderInventoryTable()" placeholder="Search product, SKU, or variant..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-white border border-cream-border focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                </div>
+                <select id="inv-branch-filter" onchange="renderInventoryTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                  <option value="all">All Branches</option>
+                  <option value="Tanta — El Bahr St">Tanta — El Bahr St</option>
+                  <option value="Cairo — Zamalek">Cairo — Zamalek</option>
+                  <option value="New Cairo — Point 90">New Cairo — Point 90</option>
+                  <option value="Alexandria — Sporting">Alexandria — Sporting</option>
+                </select>
+                <select id="inv-cat-filter" onchange="renderInventoryTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                  <option value="all">All Categories</option>
+                  <option value="Shirts">Shirts</option>
+                  <option value="Outerwear">Outerwear</option>
+                  <option value="Trousers">Trousers</option>
+                </select>
+                <select id="inv-status-filter" onchange="renderInventoryTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                  <option value="all">All Stock Statuses</option>
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+                <select id="inv-sort-select" onchange="renderInventoryTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                  <option value="qty-asc">Sort: Available (Low → High)</option>
+                  <option value="qty-desc">Sort: Available (High → Low)</option>
+                  <option value="name-asc">Sort: Product Name (A–Z)</option>
+                  <option value="updated">Sort: Last Updated</option>
+                </select>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-cream-border bg-cream-light/40 text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">
+                      <th class="py-3 pl-4 pr-2">Product</th>
+                      <th class="py-3 px-2">SKU</th>
+                      <th class="py-3 px-2">Variant</th>
+                      <th class="py-3 px-2">Branch</th>
+                      <th class="py-3 px-2">Avail.</th>
+                      <th class="py-3 px-2">Res.</th>
+                      <th class="py-3 px-2">On-Hand</th>
+                      <th class="py-3 px-2">Status</th>
+                      <th class="py-3 px-2">Updated</th>
+                      <th class="py-3 pl-2 pr-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-table-body" class="divide-y divide-cream-border text-xs tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TAB 02: STOCK BY BRANCH ============ -->
+          <section id="panel-branches" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-cream-border p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label for="branch-tab-selector" class="text-xs font-bold text-charcoal">Branch View:</label>
+                <select id="branch-tab-selector" onchange="renderBranchTab()" class="rounded-xl border border-cream-border bg-cream-light pl-3 pr-8 py-2 text-xs font-bold text-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                  <option value="all">All Branches (Grouped)</option>
+                  <option value="compare">Compare Tanta vs. Cairo Zamalek</option>
+                  <option value="Tanta — El Bahr St">Tanta — El Bahr St</option>
+                  <option value="Cairo — Zamalek">Cairo — Zamalek</option>
+                  <option value="New Cairo — Point 90">New Cairo — Point 90</option>
+                  <option value="Alexandria — Sporting">Alexandria — Sporting</option>
+                </select>
+              </div>
+              <button type="button" onclick="openTransferModal()" class="px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer self-start sm:self-auto">
+                <span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+                <span>New Branch Transfer</span>
+              </button>
+            </div>
+
+            <!-- Branch Comparison Cards -->
+            <div id="branch-comparison-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+            <!-- Branch Stock Table -->
+            <div class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+              <div class="px-4 py-3 border-b border-cream-border bg-cream-light/50 flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-charcoal">Variant Stock by Physical Branch</h2>
+                <span class="text-[11px] text-charcoal-muted">Available = On-Hand − Reserved</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-cream-border bg-cream-light/40 text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                      <th class="py-3 px-4">Branch</th>
+                      <th class="py-3 px-4">Product</th>
+                      <th class="py-3 px-4">SKU</th>
+                      <th class="py-3 px-4">Color / Size</th>
+                      <th class="py-3 px-4">On-Hand</th>
+                      <th class="py-3 px-4">Reserved</th>
+                      <th class="py-3 px-4">Available</th>
+                      <th class="py-3 px-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="branch-stock-tbody" class="divide-y divide-cream-border text-xs tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TAB 03: STOCK ADJUSTMENTS ============ -->
+          <section id="panel-adjustments" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-cream-border p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-extrabold text-charcoal">Immutable Stock Adjustment History</h2>
+                <p class="text-[11px] text-charcoal-muted">Every manual increase, decrease, damage, or return adjustment is permanently logged. Past records cannot be overwritten.</p>
+              </div>
+              <button type="button" onclick="openAdjustmentModal()" class="px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+                <span>Record Adjustment</span>
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-cream-border bg-cream-light/40 text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                      <th class="py-3 px-4">Product &amp; Variant</th>
+                      <th class="py-3 px-4">Branch</th>
+                      <th class="py-3 px-4">Adjustment Type</th>
+                      <th class="py-3 px-4">Qty Changed</th>
+                      <th class="py-3 px-4">Previous → New</th>
+                      <th class="py-3 px-4">Reason</th>
+                      <th class="py-3 px-4">Performed By</th>
+                      <th class="py-3 px-4">Date &amp; Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adjustments-tbody" class="divide-y divide-cream-border text-xs tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TAB 04: MOVEMENT HISTORY (READ-ONLY) ============ -->
+          <section id="panel-movements" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-cream-border shadow-xs overflow-hidden">
+              <div class="p-4 border-b border-cream-border bg-cream-light/50 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                  <div class="relative flex-1 min-w-[180px]">
+                    <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+                    <input id="mov-search-input" type="text" oninput="renderMovementTable()" placeholder="Search product name, SKU, or ref..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-white border border-cream-border focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                  </div>
+                  <select id="mov-branch-filter" onchange="renderMovementTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                    <option value="all">All Branches</option>
+                    <option value="Tanta — El Bahr St">Tanta — El Bahr St</option>
+                    <option value="Cairo — Zamalek">Cairo — Zamalek</option>
+                    <option value="New Cairo — Point 90">New Cairo — Point 90</option>
+                    <option value="Alexandria — Sporting">Alexandria — Sporting</option>
+                  </select>
+                  <select id="mov-type-filter" onchange="renderMovementTable()" class="rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 text-xs font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+                    <option value="all">All Movement Types</option>
+                    <option value="Purchase / Stock Received">Purchase / Stock Received</option>
+                    <option value="Stock Transfer In">Stock Transfer In</option>
+                    <option value="Stock Transfer Out">Stock Transfer Out</option>
+                    <option value="Reservation Allocation">Reservation Allocation</option>
+                    <option value="Reservation Release">Reservation Release</option>
+                    <option value="Delivery Allocation">Delivery Allocation</option>
+                    <option value="Manual Adjustment">Manual Adjustment</option>
+                    <option value="Damaged / Lost Stock">Damaged / Lost Stock</option>
+                  </select>
+                </div>
+                <span class="text-[11px] text-charcoal-muted flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span>Read-only ledger • Click row for details</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-cream-border bg-cream-light/40 text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                      <th class="py-3 px-4">Date &amp; Time</th>
+                      <th class="py-3 px-4">Product</th>
+                      <th class="py-3 px-4">SKU</th>
+                      <th class="py-3 px-4">Variant</th>
+                      <th class="py-3 px-4">Branch</th>
+                      <th class="py-3 px-4">Movement Type</th>
+                      <th class="py-3 px-4">Change</th>
+                      <th class="py-3 px-4">Prev → New</th>
+                      <th class="py-3 px-4">Reference</th>
+                      <th class="py-3 px-4">Staff</th>
+                    </tr>
+                  </thead>
+                  <tbody id="movements-tbody" class="divide-y divide-cream-border text-xs tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ STOCK TRANSFER MODAL ============ -->
+  <div id="transfer-modal-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-cream-border shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-cream-border flex items-start justify-between bg-cream-light/50">
+        <div>
+          <h2 class="font-display text-lg font-bold text-plum">Transfer Stock Between Branches</h2>
+          <p class="text-xs text-charcoal-muted">Logs an outgoing movement from source and incoming movement to destination.</p>
+        </div>
+        <button type="button" onclick="closeTransferModal()" class="text-charcoal-muted hover:text-charcoal cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div id="transfer-error-banner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-red-800 font-semibold"></div>
+        <div>
+          <label for="tr-item" class="block font-bold text-charcoal mb-1">Source Product, Variant &amp; Branch</label>
+          <select id="tr-item" onchange="updateTransferPreview()" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="tr-dest" class="block font-bold text-charcoal mb-1">Destination Branch</label>
+            <select id="tr-dest" onchange="updateTransferPreview()" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none">
+              <option value="Tanta — El Bahr St">Tanta — El Bahr St</option>
+              <option value="Cairo — Zamalek">Cairo — Zamalek</option>
+              <option value="New Cairo — Point 90">New Cairo — Point 90</option>
+              <option value="Alexandria — Sporting">Alexandria — Sporting</option>
+            </select>
+          </div>
+          <div>
+            <label for="tr-qty" class="block font-bold text-charcoal mb-1">Transfer Quantity</label>
+            <input id="tr-qty" type="number" min="1" value="5" oninput="updateTransferPreview()" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-3 py-2 font-bold text-charcoal tabular-nums focus-visible:ring-2 focus-visible:ring-plum outline-none">
+          </div>
+        </div>
+        <div id="tr-preview-box" class="p-3.5 rounded-xl bg-cream-light border border-cream-border grid grid-cols-3 gap-2 text-center tabular-nums"></div>
+        <div>
+          <label for="tr-notes" class="block font-bold text-charcoal mb-1">Notes (Optional)</label>
+          <input id="tr-notes" type="text" placeholder="e.g. Weekend fitting demand rebalance" class="w-full rounded-xl border border-cream-border bg-white px-3 py-2 text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none">
+        </div>
+        <label class="flex items-center gap-2 font-semibold text-charcoal cursor-pointer">
+          <input id="tr-confirm-cb" type="checkbox" class="rounded text-plum focus:ring-plum">
+          <span>I confirm this inter-branch transfer (not a purchase or sale).</span>
+        </label>
+      </div>
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/50 flex justify-end gap-2">
+        <button type="button" onclick="closeTransferModal()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Cancel</button>
+        <button type="button" onclick="submitTransfer()" class="px-5 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold cursor-pointer">Confirm Transfer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STOCK ADJUSTMENT MODAL ============ -->
+  <div id="adjust-modal-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-cream-border shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-cream-border flex items-start justify-between bg-cream-light/50">
+        <div>
+          <h2 class="font-display text-lg font-bold text-plum">Record Stock Adjustment</h2>
+          <p class="text-xs text-charcoal-muted">Adjustments create an immutable audit entry in Movement History.</p>
+        </div>
+        <button type="button" onclick="closeAdjustmentModal()" class="text-charcoal-muted hover:text-charcoal cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div id="adj-error-banner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-red-800 font-semibold"></div>
+        <div>
+          <label for="adj-item" class="block font-bold text-charcoal mb-1">Product, Variant &amp; Branch</label>
+          <select id="adj-item" onchange="updateAdjustPreview()" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="adj-type" class="block font-bold text-charcoal mb-1">Adjustment Type</label>
+            <select id="adj-type" onchange="updateAdjustPreview()" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-8 py-2 font-semibold text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none">
+              <option value="Stock Increase">Stock Increase (+)</option>
+              <option value="Stock Decrease">Stock Decrease (−)</option>
+              <option value="Damaged Items">Damaged Items (−)</option>
+              <option value="Lost Items">Lost Items (−)</option>
+              <option value="Inventory Correction">Inventory Correction (+)</option>
+              <option value="Returned Items">Returned Items (+)</option>
+              <option value="Other">Other (−)</option>
+            </select>
+          </div>
+          <div>
+            <label for="adj-qty" class="block font-bold text-charcoal mb-1">Quantity</label>
+            <input id="adj-qty" type="number" min="1" value="3" oninput="updateAdjustPreview()" class="w-full rounded-xl border border-cream-border bg-white pl-3 pr-3 py-2 font-bold text-charcoal tabular-nums focus-visible:ring-2 focus-visible:ring-plum outline-none">
+          </div>
+        </div>
+        <div id="adj-preview-box" class="p-3.5 rounded-xl bg-cream-light border border-cream-border flex items-center justify-between tabular-nums"></div>
+        <div>
+          <label for="adj-reason" class="block font-bold text-charcoal mb-1">Reason <span class="text-red-700">*</span></label>
+          <input id="adj-reason" type="text" placeholder="e.g. Cycle count reconciliation" class="w-full rounded-xl border border-cream-border bg-white px-3 py-2 text-charcoal focus-visible:ring-2 focus-visible:ring-plum outline-none">
+        </div>
+        <label class="flex items-center gap-2 font-semibold text-charcoal cursor-pointer">
+          <input id="adj-confirm-cb" type="checkbox" class="rounded text-plum focus:ring-plum">
+          <span>I confirm the selected branch, variant, and resulting stock quantity.</span>
+        </label>
+      </div>
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/50 flex justify-end gap-2">
+        <button type="button" onclick="closeAdjustmentModal()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Cancel</button>
+        <button type="button" onclick="submitAdjustment()" class="px-5 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold cursor-pointer">Save Adjustment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STOCK DETAILS / MOVEMENT DETAILS MODAL ============ -->
+  <div id="detail-modal-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-cream-border shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-cream-border flex items-center justify-between bg-cream-light/50">
+        <h3 id="detail-modal-title" class="font-display text-base font-bold text-plum">Details</h3>
+        <button type="button" onclick="document.getElementById(&#39;detail-modal-backdrop&#39;).classList.add(&#39;hidden&#39;)" class="text-charcoal-muted hover:text-charcoal cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div id="detail-modal-body" class="p-6 space-y-3 text-xs"></div>
+      <div class="px-6 py-3.5 border-t border-cream-border bg-cream-light/50 flex justify-end">
+        <button type="button" onclick="document.getElementById(&#39;detail-modal-backdrop&#39;).classList.add(&#39;hidden&#39;)" class="px-4 py-2 rounded-xl bg-plum text-white text-xs font-bold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="b1ed529b57f3f4a9===../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg|||45174a265a79e776===../../assets/c96ad18439cdc1f25908403a32f9a76c1dda51fd7767d44effd338ff175e47e9.jpg|||f078340d3d0caba2===../../assets/f7d53b51701968dfb6ee859740a229b1e3efe7e868f7183fba8db0b6ed37cd43.jpg|||05cb5a30fc27eadb===../../assets/e0f4845ff44f185286eb887543117d5ced2286abe792f3d25625095c612738d2.jpg">
+    const IMG_LINEN = 'https://lh3.googleusercontent.com/aida/ALJJyrAb0C1wrRMdoVHMmAT23rCgPmv-N2YpTQ3iKNUZSrx6LxKdF_2LfR7Nf7wCh1bge6HcRSQtKieJtZPSFF51H5ibU10aRglUIUvlS_V4W6gAsm7h3UPj5S3QnDiR6PbrJGvr6z6-7Lh1V7Y8sVt64JqsKM927ntdwEWaMHczKWgk17B36XaL9xrCLzGnjO8IcM9G2n5trV48oVh3RJwLo7SUeBeHM4GhsUGSmYJ0pZfaCj39AnA';
+    const IMG_TROUSER = 'https://lh3.googleusercontent.com/aida/ALJJyrCDpxZz6rKlSflgmIM-n0jempZxWsCyA4pLhXCiFrxkfdbuG27CiM_VYDRvTIZSFXkJjlilX2MXkTFriZwymOy71f6cxlO2hHStuOZCTds_0gGxqX4yhTrgjP5Hzlf_72tpeurptBcAJxcaPxC1sJsCsJppSlgaYg2NPXVZu8wvQnviJrAteeq3i24nd-nrVujno_G6cuZ_K6juEnjcIbCSwoRB6FRzmSJfqq-5-18iJBL9DQ';
+    const IMG_OVERSHIRT = 'https://lh3.googleusercontent.com/aida/ALJJyrBO-CTT6JLtxNowcF3sP199rxaBOosoirfv4xrLcuZo54MSa-JO4oY12O8DmaX9PMDVc34nvtDcAyu0K5OumdFNTyuVGEBYKtCAseQ7U2FakgWLqphKbfLW9dNQO1OPdfGm0WcBuQPWsvRyZtEaIF4zO1HxuknY7if4_vRq87y4NcedS5w38mf1j8-B8mzKHUBC3_vVXvqbHeF1tXwxwxFHxVPF6FCFeRm4Bbx7A279UlRni3Y';
+    const IMG_OXFORD = 'https://lh3.googleusercontent.com/aida/ALJJyrCygsnsqvUfYUAHNP6RExKGWrDDaVr6JrfzP5IVaaHhLJOtP08TIjHtIEcmafPonApQVpwDhxa9yCi3Bz8YDtg7uSef_31sit4be1eGEuBqwL-C6kzdSM50RmJHPWCZvFW66zTMxc3QHWD9wJdNWbWRBzRvLXLgpZLPnQJEBcy8wqmrvGMayQ-VAYI3bDYcnU-3IoZQidsJACJozKxEQA7zLWPdfLPSUrnyTwl0p2XjMNz1HQ';
+
+    let lowStockThreshold = 5; // configurable: 5, 10, or null
+    let permissionMode = 'full'; // 'full' | 'view_only'
+
+    let inventoryRecords = [
+      { id: 'i1', product: 'Relaxed Ecru Linen Shirt', cat: 'Shirts', sku: 'FF-SH-101-M', color: 'Ecru', size: 'M', branch: 'Tanta — El Bahr St', onHand: 28, reserved: 4, updated: 'Today, 09:15', img: IMG_LINEN },
+      { id: 'i2', product: 'Relaxed Ecru Linen Shirt', cat: 'Shirts', sku: 'FF-SH-101-L', color: 'Ecru', size: 'L', branch: 'Tanta — El Bahr St', onHand: 6, reserved: 3, updated: 'Today, 08:40', img: IMG_LINEN },
+      { id: 'i3', product: 'Relaxed Ecru Linen Shirt', cat: 'Shirts', sku: 'FF-SH-101-L', color: 'Ecru', size: 'L', branch: 'New Cairo — Point 90', onHand: 34, reserved: 2, updated: 'Yesterday', img: IMG_LINEN },
+      { id: 'i4', product: 'Structured Navy Twill Overshirt', cat: 'Outerwear', sku: 'FF-OW-204-M', color: 'Navy', size: 'M', branch: 'Cairo — Zamalek', onHand: 18, reserved: 2, updated: 'Today, 10:02', img: IMG_OVERSHIRT },
+      { id: 'i5', product: 'Structured Navy Twill Overshirt', cat: 'Outerwear', sku: 'FF-OW-204-XL', color: 'Navy', size: 'XL', branch: 'Tanta — El Bahr St', onHand: 2, reserved: 2, updated: 'Today, 09:50', img: IMG_OVERSHIRT },
+      { id: 'i6', product: 'Pleated Camel Wool Trousers', cat: 'Trousers', sku: 'FF-TR-308-32', color: 'Camel', size: '32', branch: 'Cairo — Zamalek', onHand: 42, reserved: 3, updated: '2 days ago', img: IMG_TROUSER },
+      { id: 'i7', product: 'Pleated Camel Wool Trousers', cat: 'Trousers', sku: 'FF-TR-308-34', color: 'Camel', size: '34', branch: 'Alexandria — Sporting', onHand: 5, reserved: 1, updated: 'Yesterday', img: IMG_TROUSER },
+      { id: 'i8', product: 'Washed Sage Oxford Shirt', cat: 'Shirts', sku: 'FF-SH-118-L', color: 'Sage', size: 'L', branch: 'Alexandria — Sporting', onHand: 0, reserved: 0, updated: '3 days ago', img: IMG_OXFORD },
+      { id: 'i9', product: 'Washed Sage Oxford Shirt', cat: 'Shirts', sku: 'FF-SH-118-M', color: 'Sage', size: 'M', branch: 'New Cairo — Point 90', onHand: 49, reserved: 1, updated: 'Today, 07:30', img: IMG_OXFORD },
+      { id: 'i10', product: 'Relaxed Ecru Linen Shirt', cat: 'Shirts', sku: 'FF-SH-101-S', color: 'Ecru', size: 'S', branch: 'Cairo — Zamalek', onHand: 38, reserved: 2, updated: 'Yesterday', img: IMG_LINEN },
+      { id: 'i11', product: 'Structured Navy Twill Overshirt', cat: 'Outerwear', sku: 'FF-OW-204-L', color: 'Navy', size: 'L', branch: 'New Cairo — Point 90', onHand: 52, reserved: 4, updated: '2 days ago', img: IMG_OVERSHIRT },
+      { id: 'i12', product: 'Pleated Camel Wool Trousers', cat: 'Trousers', sku: 'FF-TR-308-30', color: 'Camel', size: '30', branch: 'Tanta — El Bahr St', onHand: 4, reserved: 1, updated: 'Today, 09:00', img: IMG_TROUSER },
+      { id: 'i13', product: 'Washed Sage Oxford Shirt', cat: 'Shirts', sku: 'FF-SH-118-S', color: 'Sage', size: 'S', branch: 'Cairo — Zamalek', onHand: 36, reserved: 1, updated: '3 days ago', img: IMG_OXFORD },
+      { id: 'i14', product: 'Structured Navy Twill Overshirt', cat: 'Outerwear', sku: 'FF-OW-204-S', color: 'Navy', size: 'S', branch: 'Alexandria — Sporting', onHand: 28, reserved: 0, updated: '4 days ago', img: IMG_OVERSHIRT }
+    ];
+
+    let adjustments = [
+      { id: 'adj1', product: 'Relaxed Ecru Linen Shirt', variant: 'Ecru / M', branch: 'Tanta — El Bahr St', type: 'Stock Increase', change: '+12', prev: 16, next: 28, reason: 'Supplier shipment received', staff: 'Omar Abdelrahman', time: 'Today, 09:15 AM' },
+      { id: 'adj2', product: 'Pleated Camel Wool Trousers', variant: 'Camel / 34', branch: 'Alexandria — Sporting', type: 'Damaged Items', change: '-2', prev: 7, next: 5, reason: 'Seam defect found during inspection', staff: 'Salma Mansour', time: 'Yesterday, 04:12 PM' },
+      { id: 'adj3', product: 'Washed Sage Oxford Shirt', variant: 'Sage / L', branch: 'Alexandria — Sporting', type: 'Inventory Correction', change: '-1', prev: 1, next: 0, reason: 'Physical cycle count variance', staff: 'Omar Abdelrahman', time: '3 days ago' }
+    ];
+
+    let movements = [
+      { id: 'm1', time: 'Today, 09:50 AM', product: 'Structured Navy Twill Overshirt', sku: 'FF-OW-204-XL', variant: 'Navy / XL', branch: 'Tanta — El Bahr St', type: 'Reservation Allocation', change: '-2', prev: 2, next: 0, ref: 'Hold #FF-4092', staff: 'Salma Mansour', notes: 'Allocated for in-store fitting hold (not a sale)' },
+      { id: 'm2', time: 'Today, 09:15 AM', product: 'Relaxed Ecru Linen Shirt', sku: 'FF-SH-101-M', variant: 'Ecru / M', branch: 'Tanta — El Bahr St', type: 'Purchase / Stock Received', change: '+12', prev: 16, next: 28, ref: 'PO-2026-114', staff: 'Omar Abdelrahman', notes: 'Supplier delivery verified at Tanta flagship' },
+      { id: 'm3', time: 'Yesterday, 04:12 PM', product: 'Pleated Camel Wool Trousers', sku: 'FF-TR-308-34', variant: 'Camel / 34', branch: 'Alexandria — Sporting', type: 'Damaged / Lost Stock', change: '-2', prev: 7, next: 5, ref: 'ADJ-882', staff: 'Salma Mansour', notes: 'Seam defect removed from sellable stock' },
+      { id: 'm4', time: '2 days ago', product: 'Structured Navy Twill Overshirt', sku: 'FF-OW-204-L', variant: 'Navy / L', branch: 'New Cairo — Point 90', type: 'Stock Transfer In', change: '+10', prev: 42, next: 52, ref: 'TR-309', staff: 'Julian Drake', notes: 'Rebalanced from Cairo Zamalek' },
+      { id: 'm5', time: '2 days ago', product: 'Structured Navy Twill Overshirt', sku: 'FF-OW-204-L', variant: 'Navy / L', branch: 'Cairo — Zamalek', type: 'Stock Transfer Out', change: '-10', prev: 28, next: 18, ref: 'TR-309', staff: 'Julian Drake', notes: 'Sent to New Cairo Point 90' },
+      { id: 'm6', time: '3 days ago', product: 'Washed Sage Oxford Shirt', sku: 'FF-SH-118-M', variant: 'Sage / M', branch: 'New Cairo — Point 90', type: 'Delivery Allocation', change: '-1', prev: 50, next: 49, ref: 'DL-2084', staff: 'Nourhan El-Sayed', notes: 'Allocated for dispatched delivery order' }
+    ];
+
+    function getAvailable(rec) {
+      return Math.max(0, rec.onHand - rec.reserved);
+    }
+
+    function getStatus(rec) {
+      const avail = getAvailable(rec);
+      if (avail === 0) return 'Out of Stock';
+      if (lowStockThreshold !== null && avail <= lowStockThreshold) return 'Low Stock';
+      return 'In Stock';
+    }
+
+    function showToast(msg) {
+      document.getElementById('global-toast-text').textContent = msg;
+      document.getElementById('global-toast').classList.remove('hidden');
+    }
+
+    function switchTab(tab) {
+      ['overview', 'branches', 'adjustments', 'movements'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-plum text-white flex items-center gap-1.5 cursor-pointer';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal flex items-center gap-1.5 cursor-pointer';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function onPermissionModeChange() {
+      permissionMode = document.getElementById('perm-role-sim').value;
+      const disabled = permissionMode === 'view_only';
+      ['btn-transfer-stock', 'btn-adjust-stock'].forEach(id => {
+        const el = document.getElementById(id);
+        el.disabled = disabled;
+        el.classList.toggle('opacity-40', disabled);
+        el.classList.toggle('cursor-not-allowed', disabled);
+      });
+      renderInventoryTable();
+      if (disabled) showToast('View-Only permission active: Stock Adjustments & Transfers are disabled.');
+    }
+
+    function onUiStateChange() {
+      const val = document.getElementById('ui-state-sim').value;
+      const special = document.getElementById('special-state-panel');
+      const stage = document.getElementById('inventory-main-stage');
+      if (val === 'normal') {
+        special.classList.add('hidden');
+        stage.classList.remove('hidden');
+        return;
+      }
+      stage.classList.add('hidden');
+      special.classList.remove('hidden');
+      const configs = {
+        'loading': { icon: 'hourglass_top', title: 'Loading Branch Inventory...', desc: 'Fetching variant-level stock counts and movement ledger.' },
+        'empty-inventory': { icon: 'inventory_2', title: 'No Inventory Records Yet', desc: 'Products exist in your catalog, but no branch stock quantities have been recorded yet.' },
+        'empty-branches': { icon: 'storefront', title: 'No Physical Branches Configured', desc: 'Configure at least one physical branch in Store Operations before tracking branch-level stock.' },
+        'permission-denied': { icon: 'lock', title: 'Permission Denied', desc: 'Your assigned SCR-23 role does not include View Inventory or Update Stock permissions.' },
+        'failed': { icon: 'error_outline', title: 'Unable to Load Inventory Data', desc: 'A temporary connection issue prevented loading stock levels. Please retry.' }
+      };
+      const c = configs[val];
+      special.innerHTML = `
+        <div class="max-w-md mx-auto space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-plum-tint text-plum border border-plum-border flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[26px]">${c.icon}</span>
+          </div>
+          <h2 class="font-display text-xl font-bold text-charcoal">${c.title}</h2>
+          <p class="text-xs text-charcoal-muted">${c.desc}</p>
+          <button type="button" onclick="document.getElementById('ui-state-sim').value='normal'; onUiStateChange();" class="px-4 py-2 rounded-xl bg-plum text-white text-xs font-bold cursor-pointer">Return to Active Inventory</button>
+        </div>
+      `;
+    }
+
+    function onThresholdChange() {
+      const v = document.getElementById('low-stock-threshold-select').value;
+      lowStockThreshold = v === 'none' ? null : parseInt(v, 10);
+      renderAll();
+    }
+
+    function renderKPIsAndCharts() {
+      const totalUnits = inventoryRecords.reduce((s, r) => s + r.onHand, 0);
+      const inStock = inventoryRecords.filter(r => getStatus(r) === 'In Stock').length;
+      const lowStock = inventoryRecords.filter(r => getStatus(r) === 'Low Stock').length;
+      const oos = inventoryRecords.filter(r => getStatus(r) === 'Out of Stock').length;
+
+      document.getElementById('kpi-total-units').textContent = totalUnits;
+      document.getElementById('kpi-instock-vars').textContent = inStock;
+      document.getElementById('kpi-low-vars').textContent = lowStockThreshold === null ? '—' : lowStock;
+      document.getElementById('kpi-threshold-note').textContent = lowStockThreshold === null ? 'Requires threshold config' : `Threshold: ≤ ${lowStockThreshold} available`;
+      document.getElementById('kpi-oos-vars').textContent = oos;
+      document.getElementById('sidebar-low-badge').textContent = lowStockThreshold === null ? 'Config' : `${lowStock} Low`;
+
+      // Donut SVG
+      const total = inventoryRecords.length || 1;
+      const pIn = (inStock / total) * 100;
+      const pLow = (lowStock / total) * 100;
+      const pOos = (oos / total) * 100;
+      const r = 36, c = 2 * Math.PI * r;
+      const dIn = (pIn / 100) * c, dLow = (pLow / 100) * c, dOos = (pOos / 100) * c;
+
+      document.getElementById('chart-donut-wrap').innerHTML = `
+        <svg viewBox="0 0 100 100" class="w-28 h-28 shrink-0">
+          <circle cx="50" cy="50" r="${r}" fill="none" stroke="#E6DFD4" stroke-width="12" />
+          <circle cx="50" cy="50" r="${r}" fill="none" stroke="#006B54" stroke-width="12" stroke-dasharray="${dIn} ${c}" transform="rotate(-90 50 50)" />
+          <circle cx="50" cy="50" r="${r}" fill="none" stroke="#D97706" stroke-width="12" stroke-dasharray="${dLow} ${c}" stroke-dashoffset="${-dIn}" transform="rotate(-90 50 50)" />
+          <circle cx="50" cy="50" r="${r}" fill="none" stroke="#B91C1C" stroke-width="12" stroke-dasharray="${dOos} ${c}" stroke-dashoffset="${-(dIn + dLow)}" transform="rotate(-90 50 50)" />
+          <text x="50" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#29212B">${total}</text>
+        </svg>
+        <div class="space-y-1.5 text-xs flex-1">
+          <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mint-dark"></span>In Stock</span><strong class="tabular-nums">${inStock}</strong></div>
+          <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>Low Stock</span><strong class="tabular-nums">${lowStock}</strong></div>
+          <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-700"></span>Out of Stock</span><strong class="tabular-nums">${oos}</strong></div>
+        </div>
+      `;
+
+      // Branch Horizontal Bars
+      const branches = ['Tanta — El Bahr St', 'Cairo — Zamalek', 'New Cairo — Point 90', 'Alexandria — Sporting'];
+      const branchTotals = branches.map(b => ({ name: b, units: inventoryRecords.filter(x => x.branch === b).reduce((s, x) => s + x.onHand, 0) }));
+      const maxB = Math.max(...branchTotals.map(b => b.units), 1);
+      document.getElementById('chart-branch-bars').innerHTML = branchTotals.map(b => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px]"><span class="font-bold text-charcoal">${b.name}</span><span class="font-mono text-charcoal-muted tabular-nums">${b.units} units</span></div>
+          <div class="w-full h-2 rounded-full bg-cream overflow-hidden"><div class="h-full rounded-full bg-plum" style="width:${(b.units / maxB) * 100}%"></div></div>
+        </div>
+      `).join('');
+
+      // Movement Trend SVG
+      const wks = [
+        { l: 'W1', inU: 42, outU: 28 }, { l: 'W2', inU: 35, outU: 31 }, { l: 'W3', inU: 58, outU: 36 },
+        { l: 'W4', inU: 24, outU: 41 }, { l: 'W5', inU: 48, outU: 34 }, { l: 'W6', inU: 62, outU: 39 }
+      ];
+      document.getElementById('chart-movement-trend').innerHTML = `
+        <svg viewBox="0 0 260 115" class="w-full h-auto">
+          ${wks.map((w, i) => {
+            const x = 14 + i * 41;
+            const hIn = (w.inU / 70) * 80;
+            const hOut = (w.outU / 70) * 80;
+            return `
+              <rect x="${x}" y="${90 - hIn}" width="12" height="${hIn}" rx="3" fill="#006B54"></rect>
+              <rect x="${x + 14}" y="${90 - hOut}" width="12" height="${hOut}" rx="3" fill="#422047"></rect>
+              <text x="${x + 13}" y="106" text-anchor="middle" font-size="9" font-weight="600" fill="#5F5762">${w.l}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+
+      // Alerts
+      const alertsGrid = document.getElementById('inventory-alerts-grid');
+      if (lowStockThreshold === null) {
+        alertsGrid.innerHTML = `
+          <div class="md:col-span-2 lg:col-span-4 p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2 text-amber-900">
+              <span class="material-symbols-outlined text-[18px]">tune</span>
+              <span><strong>Low-stock alerts require configuration.</strong> Select a threshold above to enable automated low-stock flagging.</span>
+            </div>
+            <button type="button" onclick="document.getElementById('low-stock-threshold-select').value='5'; onThresholdChange();" class="px-3 py-1.5 rounded-lg bg-plum text-white font-bold cursor-pointer">Enable (5 units)</button>
+          </div>
+        `;
+      } else {
+        const alertItems = inventoryRecords.filter(r => getStatus(r) !== 'In Stock').slice(0, 4);
+        alertsGrid.innerHTML = alertItems.map(a => {
+          const st = getStatus(a);
+          return `
+            <div class="p-3.5 rounded-xl bg-cream-light border border-cream-border flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${st === 'Out of Stock' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'}">${st} • ${getAvailable(a)} avail</span>
+                <div class="text-xs font-extrabold text-charcoal pt-0.5">${a.product}</div>
+                <div class="text-[11px] text-charcoal-muted">${a.color} / ${a.size} • ${a.branch}</div>
+              </div>
+              <button type="button" onclick="openStockDetail('${a.id}')" class="text-[11px] font-bold text-plum hover:underline text-left cursor-pointer">Inspect Record →</button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderInventoryTable() {
+      const q = (document.getElementById('inv-search-input').value || '').trim().toLowerCase();
+      const br = document.getElementById('inv-branch-filter').value;
+      const cat = document.getElementById('inv-cat-filter').value;
+      const st = document.getElementById('inv-status-filter').value;
+      const sort = document.getElementById('inv-sort-select').value;
+
+      let rows = inventoryRecords.filter(r => {
+        const mQ = !q || r.product.toLowerCase().includes(q) || r.sku.toLowerCase().includes(q) || r.color.toLowerCase().includes(q) || r.size.toLowerCase().includes(q);
+        const mBr = br === 'all' || r.branch === br;
+        const mCat = cat === 'all' || r.cat === cat;
+        const mSt = st === 'all' || getStatus(r) === st;
+        return mQ && mBr && mCat && mSt;
+      });
+
+      if (sort === 'qty-asc') rows.sort((a, b) => getAvailable(a) - getAvailable(b));
+      if (sort === 'qty-desc') rows.sort((a, b) => getAvailable(b) - getAvailable(a));
+      if (sort === 'name-asc') rows.sort((a, b) => a.product.localeCompare(b.product));
+
+      const tbody = document.getElementById('inventory-table-body');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 px-4 text-center text-xs text-charcoal-muted">No inventory records match your search or filters.</td></tr>`;
+        return;
+      }
+
+      const viewOnly = permissionMode === 'view_only';
+      tbody.innerHTML = rows.map(r => {
+        const avail = getAvailable(r);
+        const status = getStatus(r);
+        const badge = status === 'In Stock'
+          ? '<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[10px] font-bold">In Stock</span>'
+          : status === 'Low Stock'
+            ? '<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">Low Stock</span>'
+            : '<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold">Out of Stock</span>';
+        return `
+          <tr class="hover:bg-cream-light/60 transition-colors">
+            <td class="py-3 pl-4 pr-2">
+              <div class="flex items-center gap-2">
+                <img src="${r.img}" alt="${r.product}" class="w-8 h-8 rounded-lg object-cover border border-cream-border shrink-0" />
+                <span class="font-bold text-charcoal leading-tight">${r.product}</span>
+              </div>
+            </td>
+            <td class="py-3 px-2 font-mono text-[10px] text-charcoal-muted whitespace-nowrap">${r.sku}</td>
+            <td class="py-3 px-2 text-charcoal whitespace-nowrap">${r.color} / ${r.size}</td>
+            <td class="py-3 px-2 text-charcoal-muted">${r.branch}</td>
+            <td class="py-3 px-2 font-extrabold text-plum">${avail}</td>
+            <td class="py-3 px-2 text-charcoal-muted">${r.reserved}</td>
+            <td class="py-3 px-2 font-bold text-charcoal">${r.onHand}</td>
+            <td class="py-3 px-2">${badge}</td>
+            <td class="py-3 px-2 text-charcoal-muted whitespace-nowrap">${r.updated}</td>
+            <td class="py-3 pl-2 pr-4 text-right space-x-1 whitespace-nowrap">
+              <button type="button" onclick="openStockDetail('${r.id}')" class="px-2 py-1 rounded-lg bg-white border border-cream-border hover:border-plum text-[10px] font-bold text-charcoal cursor-pointer">Details</button>
+              <button type="button" ${viewOnly ? 'disabled' : ''} onclick="openAdjustmentModal('${r.id}')" class="px-2 py-1 rounded-lg bg-white border border-cream-border text-[10px] font-bold text-plum ${viewOnly ? 'opacity-40 cursor-not-allowed' : 'hover:bg-plum-tint cursor-pointer'}">Adjust</button>
+              <button type="button" onclick="switchTab('movements')" class="px-2 py-1 rounded-lg bg-white border border-cream-border hover:border-plum text-[10px] font-semibold text-charcoal-muted cursor-pointer">History</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBranchTab() {
+      const sel = document.getElementById('branch-tab-selector').value;
+      const branches = ['Tanta — El Bahr St', 'Cairo — Zamalek', 'New Cairo — Point 90', 'Alexandria — Sporting'];
+      const activeBranches = sel === 'all' ? branches : sel === 'compare' ? ['Tanta — El Bahr St', 'Cairo — Zamalek'] : [sel];
+
+      document.getElementById('branch-comparison-grid').innerHTML = activeBranches.map(b => {
+        const items = inventoryRecords.filter(r => r.branch === b);
+        const units = items.reduce((s, r) => s + r.onHand, 0);
+        const low = items.filter(r => getStatus(r) === 'Low Stock').length;
+        const oos = items.filter(r => getStatus(r) === 'Out of Stock').length;
+        return `
+          <div class="bg-white rounded-2xl border border-cream-border p-4 shadow-xs space-y-2">
+            <div class="text-xs font-extrabold text-plum">${b}</div>
+            <div class="text-2xl font-extrabold text-charcoal tabular-nums">${units} <span class="text-[11px] font-medium text-charcoal-muted">on-hand</span></div>
+            <div class="flex items-center gap-3 text-[11px] font-bold tabular-nums">
+              <span class="text-amber-800">${low} Low</span>
+              <span class="text-red-700">${oos} Out of Stock</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rows = inventoryRecords.filter(r => activeBranches.includes(r.branch));
+      document.getElementById('branch-stock-tbody').innerHTML = rows.map(r => {
+        const avail = getAvailable(r);
+        const st = getStatus(r);
+        return `
+          <tr class="hover:bg-cream-light/50">
+            <td class="py-3 px-4 font-bold text-plum">${r.branch}</td>
+            <td class="py-3 px-4 font-bold text-charcoal">${r.product}</td>
+            <td class="py-3 px-4 font-mono text-[11px] text-charcoal-muted">${r.sku}</td>
+            <td class="py-3 px-4">${r.color} / ${r.size}</td>
+            <td class="py-3 px-4 font-bold">${r.onHand}</td>
+            <td class="py-3 px-4 text-charcoal-muted">${r.reserved}</td>
+            <td class="py-3 px-4 font-extrabold text-mint-dark">${avail}</td>
+            <td class="py-3 px-4">${st}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAdjustmentsTable() {
+      document.getElementById('adjustments-tbody').innerHTML = adjustments.map(a => `
+        <tr class="hover:bg-cream-light/50">
+          <td class="py-3 px-4"><strong class="text-charcoal">${a.product}</strong><div class="text-[11px] text-charcoal-muted">${a.variant}</div></td>
+          <td class="py-3 px-4 text-charcoal-muted">${a.branch}</td>
+          <td class="py-3 px-4 font-semibold text-plum">${a.type}</td>
+          <td class="py-3 px-4 font-extrabold ${a.change.startsWith('+') ? 'text-mint-dark' : 'text-red-700'}">${a.change}</td>
+          <td class="py-3 px-4 font-mono">${a.prev} → ${a.next}</td>
+          <td class="py-3 px-4 text-charcoal-muted">${a.reason}</td>
+          <td class="py-3 px-4 text-charcoal">${a.staff}</td>
+          <td class="py-3 px-4 text-charcoal-muted">${a.time}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMovementTable() {
+      const q = (document.getElementById('mov-search-input').value || '').trim().toLowerCase();
+      const br = document.getElementById('mov-branch-filter').value;
+      const tp = document.getElementById('mov-type-filter').value;
+      const rows = movements.filter(m => {
+        const mQ = !q || m.product.toLowerCase().includes(q) || m.sku.toLowerCase().includes(q) || m.ref.toLowerCase().includes(q);
+        const mBr = br === 'all' || m.branch === br;
+        const mTp = tp === 'all' || m.type === tp;
+        return mQ && mBr && mTp;
+      });
+      const tbody = document.getElementById('movements-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 px-4 text-center text-xs text-charcoal-muted">No movement history records match your filters.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(m => `
+        <tr onclick="openMovementDetail('${m.id}')" class="hover:bg-cream-light/60 cursor-pointer transition-colors">
+          <td class="py-3 px-4 text-charcoal-muted">${m.time}</td>
+          <td class="py-3 px-4 font-bold text-charcoal">${m.product}</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-charcoal-muted">${m.sku}</td>
+          <td class="py-3 px-4">${m.variant}</td>
+          <td class="py-3 px-4 text-charcoal-muted">${m.branch}</td>
+          <td class="py-3 px-4 font-semibold text-plum">${m.type}</td>
+          <td class="py-3 px-4 font-extrabold ${m.change.startsWith('+') ? 'text-mint-dark' : 'text-red-700'}">${m.change}</td>
+          <td class="py-3 px-4 font-mono">${m.prev} → ${m.next}</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-charcoal-muted">${m.ref}</td>
+          <td class="py-3 px-4 text-charcoal">${m.staff}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openStockDetail(id) {
+      const r = inventoryRecords.find(x => x.id === id);
+      document.getElementById('detail-modal-title').textContent = `${r.product} (${r.color} / ${r.size})`;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="grid grid-cols-3 gap-3 text-center tabular-nums">
+          <div class="p-3 rounded-xl bg-cream-light border border-cream-border"><span class="text-[10px] font-bold uppercase text-charcoal-muted block">On-Hand</span><strong class="text-lg text-charcoal">${r.onHand}</strong></div>
+          <div class="p-3 rounded-xl bg-cream-light border border-cream-border"><span class="text-[10px] font-bold uppercase text-charcoal-muted block">Reserved</span><strong class="text-lg text-amber-800">${r.reserved}</strong></div>
+          <div class="p-3 rounded-xl bg-mint-soft border border-mint-container"><span class="text-[10px] font-bold uppercase text-mint-dark block">Available</span><strong class="text-lg text-mint-dark">${getAvailable(r)}</strong></div>
+        </div>
+        <div class="p-3 rounded-xl bg-cream-light border border-cream-border space-y-1">
+          <div><strong>Branch:</strong> ${r.branch}</div>
+          <div><strong>SKU:</strong> <span class="font-mono">${r.sku}</span></div>
+          <div><strong>Formula:</strong> Available = On-Hand (${r.onHand}) − Reserved (${r.reserved}). Reservations do not count as confirmed sales.</div>
+        </div>
+      `;
+      document.getElementById('detail-modal-backdrop').classList.remove('hidden');
+    }
+
+    function openMovementDetail(id) {
+      const m = movements.find(x => x.id === id);
+      document.getElementById('detail-modal-title').textContent = `Movement ${m.ref} (Read-Only)`;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="p-3 rounded-xl bg-cream-light border border-cream-border space-y-1">
+          <div><strong>Type:</strong> ${m.type}</div>
+          <div><strong>Product &amp; Variant:</strong> ${m.product} (${m.variant})</div>
+          <div><strong>Branch:</strong> ${m.branch}</div>
+          <div><strong>Quantity Change:</strong> ${m.change} (${m.prev} → ${m.next})</div>
+          <div><strong>Performed By:</strong> ${m.staff} • ${m.time}</div>
+          <div><strong>Notes:</strong> ${m.notes}</div>
+        </div>
+      `;
+      document.getElementById('detail-modal-backdrop').classList.remove('hidden');
+    }
+
+    function openTransferModal() {
+      if (permissionMode === 'view_only') return;
+      document.getElementById('transfer-error-banner').classList.add('hidden');
+      document.getElementById('tr-confirm-cb').checked = false;
+      document.getElementById('tr-item').innerHTML = inventoryRecords.filter(r => getAvailable(r) > 0).map(r => `<option value="${r.id}">${r.product} (${r.color}/${r.size}) — ${r.branch} [${getAvailable(r)} avail]</option>`).join('');
+      updateTransferPreview();
+      document.getElementById('transfer-modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeTransferModal() {
+      document.getElementById('transfer-modal-backdrop').classList.add('hidden');
+    }
+
+    function updateTransferPreview() {
+      const r = inventoryRecords.find(x => x.id === document.getElementById('tr-item').value);
+      const qty = parseInt(document.getElementById('tr-qty').value || '0', 10);
+      const avail = getAvailable(r);
+      document.getElementById('tr-preview-box').innerHTML = `
+        <div><span class="text-[10px] text-charcoal-muted block">Source Avail.</span><strong class="text-sm">${avail}</strong></div>
+        <div><span class="text-[10px] text-charcoal-muted block">Transferring</span><strong class="text-sm text-plum">${qty}</strong></div>
+        <div><span class="text-[10px] text-charcoal-muted block">Remaining</span><strong class="text-sm ${avail - qty < 0 ? 'text-red-700' : 'text-mint-dark'}">${avail - qty}</strong></div>
+      `;
+    }
+
+    function submitTransfer() {
+      const err = document.getElementById('transfer-error-banner');
+      err.classList.add('hidden');
+      const r = inventoryRecords.find(x => x.id === document.getElementById('tr-item').value);
+      const dest = document.getElementById('tr-dest').value;
+      const qty = parseInt(document.getElementById('tr-qty').value || '0', 10);
+      const avail = getAvailable(r);
+
+      if (dest === r.branch) { err.textContent = 'Source and destination branches must be different.'; err.classList.remove('hidden'); return; }
+      if (qty <= 0) { err.textContent = 'Transfer quantity must be greater than zero.'; err.classList.remove('hidden'); return; }
+      if (qty > avail) { err.textContent = `Insufficient quantity for transfer. Only ${avail} available at ${r.branch}.`; err.classList.remove('hidden'); return; }
+      if (!document.getElementById('tr-confirm-cb').checked) { err.textContent = 'Please confirm the transfer before submitting.'; err.classList.remove('hidden'); return; }
+
+      const prevSrc = r.onHand;
+      r.onHand -= qty;
+      r.updated = 'Just now';
+      let destRec = inventoryRecords.find(x => x.sku === r.sku && x.branch === dest);
+      const prevDest = destRec ? destRec.onHand : 0;
+      if (destRec) { destRec.onHand += qty; destRec.updated = 'Just now'; }
+      else { inventoryRecords.push({ ...r, id: 'i' + Date.now(), branch: dest, onHand: qty, reserved: 0, updated: 'Just now' }); }
+
+      const ref = 'TR-' + Math.floor(400 + Math.random() * 500);
+      movements.unshift(
+        { id: 'm' + Date.now() + 'a', time: 'Just now', product: r.product, sku: r.sku, variant: `${r.color} / ${r.size}`, branch: dest, type: 'Stock Transfer In', change: `+${qty}`, prev: prevDest, next: prevDest + qty, ref, staff: 'Julian Drake', notes: document.getElementById('tr-notes').value || 'Inter-branch transfer' },
+        { id: 'm' + Date.now() + 'b', time: 'Just now', product: r.product, sku: r.sku, variant: `${r.color} / ${r.size}`, branch: r.branch, type: 'Stock Transfer Out', change: `-${qty}`, prev: prevSrc, next: r.onHand, ref, staff: 'Julian Drake', notes: document.getElementById('tr-notes').value || 'Inter-branch transfer' }
+      );
+      closeTransferModal();
+      renderAll();
+      showToast(`Transferred ${qty} units of ${r.product} from ${r.branch} to ${dest} (${ref}).`);
+    }
+
+    function openAdjustmentModal(itemId = null) {
+      if (permissionMode === 'view_only') return;
+      document.getElementById('adj-error-banner').classList.add('hidden');
+      document.getElementById('adj-confirm-cb').checked = false;
+      document.getElementById('adj-reason').value = '';
+      const sel = document.getElementById('adj-item');
+      sel.innerHTML = inventoryRecords.map(r => `<option value="${r.id}">${r.product} (${r.color}/${r.size}) — ${r.branch}</option>`).join('');
+      if (itemId) sel.value = itemId;
+      updateAdjustPreview();
+      document.getElementById('adjust-modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeAdjustmentModal() {
+      document.getElementById('adjust-modal-backdrop').classList.add('hidden');
+    }
+
+    function updateAdjustPreview() {
+      const r = inventoryRecords.find(x => x.id === document.getElementById('adj-item').value);
+      const type = document.getElementById('adj-type').value;
+      const qty = parseInt(document.getElementById('adj-qty').value || '0', 10);
+      const isAdd = type === 'Stock Increase' || type === 'Inventory Correction' || type === 'Returned Items';
+      const next = isAdd ? r.onHand + qty : r.onHand - qty;
+      document.getElementById('adj-preview-box').innerHTML = `
+        <span>Current On-Hand: <strong>${r.onHand}</strong> (${getAvailable(r)} avail)</span>
+        <span>Resulting On-Hand: <strong class="${next < r.reserved ? 'text-red-700' : 'text-mint-dark'}">${next}</strong></span>
+      `;
+    }
+
+    function submitAdjustment() {
+      const err = document.getElementById('adj-error-banner');
+      err.classList.add('hidden');
+      const r = inventoryRecords.find(x => x.id === document.getElementById('adj-item').value);
+      const type = document.getElementById('adj-type').value;
+      const qty = parseInt(document.getElementById('adj-qty').value || '0', 10);
+      const reason = document.getElementById('adj-reason').value.trim();
+      const isAdd = type === 'Stock Increase' || type === 'Inventory Correction' || type === 'Returned Items';
+
+      if (qty <= 0) { err.textContent = 'Quantity must be greater than zero.'; err.classList.remove('hidden'); return; }
+      if (!isAdd && qty > getAvailable(r)) { err.textContent = `Invalid stock adjustment: decrease cannot exceed ${getAvailable(r)} available units.`; err.classList.remove('hidden'); return; }
+      if (!reason) { err.textContent = 'Every stock adjustment requires a reason.'; err.classList.remove('hidden'); return; }
+      if (!document.getElementById('adj-confirm-cb').checked) { err.textContent = 'Please confirm the branch, variant, and resulting quantity.'; err.classList.remove('hidden'); return; }
+
+      const prev = r.onHand;
+      r.onHand = isAdd ? prev + qty : prev - qty;
+      r.updated = 'Just now';
+      const changeStr = isAdd ? `+${qty}` : `-${qty}`;
+      adjustments.unshift({ id: 'adj' + Date.now(), product: r.product, variant: `${r.color} / ${r.size}`, branch: r.branch, type, change: changeStr, prev, next: r.onHand, reason, staff: 'Julian Drake', time: 'Just now' });
+      movements.unshift({ id: 'm' + Date.now(), time: 'Just now', product: r.product, sku: r.sku, variant: `${r.color} / ${r.size}`, branch: r.branch, type: 'Manual Adjustment', change: changeStr, prev, next: r.onHand, ref: 'ADJ-' + Math.floor(100 + Math.random() * 899), staff: 'Julian Drake', notes: `${type}: ${reason}` });
+      closeAdjustmentModal();
+      renderAll();
+      showToast(`Stock adjustment recorded for ${r.product} (${changeStr}).`);
+    }
+
+    function renderAll() {
+      renderKPIsAndCharts();
+      renderInventoryTable();
+      renderBranchTab();
+      renderAdjustmentsTable();
+      renderMovementTable();
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>

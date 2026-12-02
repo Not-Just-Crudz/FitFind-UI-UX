@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>FitFind — Customer Authentication</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Alexandria:wght@300;400;600&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#422047",
+            "primary-dark": "#2b0a31",
+            "primary-container": "#422047",
+            "on-primary": "#ffffff",
+            "surface": "#fef9f1",
+            "surface-warm": "#f7f2ea",
+            "surface-dim": "#ded9d2",
+            "surface-container": "#f2ede5",
+            "surface-container-low": "#f8f3eb",
+            "surface-container-high": "#ece8e0",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#29212b",
+            "on-surface-variant": "#635865",
+            "secondary": "#006b54",
+            "secondary-container": "#8be0c3",
+            "on-secondary-container": "#00382b",
+            "mint-accent": "#8be0c3",
+            "outline-variant": "#e4ddd6",
+            "outline": "#7e747d"
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #fef9f1;
+        color: #29212b;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .rtl-support[dir="rtl"] {
+      font-family: 'Alexandria', 'Manrope', sans-serif;
+    }
+    .tab-transition {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased min-h-[1024px] flex flex-col justify-between selection:bg-primary-container selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Header / Navigation Bar -->
+<header class="w-full border-b border-[#ece5da] bg-[#fef9f1]/90 backdrop-blur-md sticky top-0 z-40 transition-colors">
+<div class="max-w-[1440px] mx-auto px-8 lg:px-14 h-20 flex items-center justify-between">
+<!-- Brand Logo -->
+<a class="group flex items-center gap-3" href="#">
+<span class="font-cormorant text-2xl lg:text-3xl tracking-[0.2em] uppercase font-semibold text-primary transition-opacity group-hover:opacity-85">
+          FitFind
+        </span>
+<span class="hidden md:inline-block text-[11px] uppercase tracking-[0.25em] text-on-surface-variant/70 border-l border-[#dec9d9] pl-3 py-0.5">
+          Atelier Menswear
+        </span>
+</a>
+<!-- Right Actions: Language Switcher & Return to Marketplace -->
+<div class="flex items-center gap-6 md:gap-8">
+<!-- Interactive Language Switcher (EN / العربية) -->
+<button class="flex items-center gap-1.5 text-xs tracking-wider uppercase font-medium text-on-surface-variant hover:text-primary transition-colors py-1.5 px-3 rounded-full hover:bg-surface-container border border-transparent hover:border-[#e2dacd]" id="langToggleBtn" onclick="toggleLanguage()">
+<span class="material-symbols-outlined text-[17px]">language</span>
+<span id="langLabel">العربية</span>
+</button>
+<div class="h-4 w-[1px] bg-[#e6ddd2]"></div>
+<!-- Return to Marketplace Link -->
+<a class="group flex items-center gap-2 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-0.5" id="returnArrow">arrow_back</span>
+<span id="returnText">Return to Marketplace</span>
+</a>
+</div>
+</div>
+</header>
+<!-- Main Content Area: Split Editorial & Authentication Frame -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-8 lg:py-12 flex items-center justify-center"><div class="flex flex-col w-full">
+<!-- Primary OTP Authentication Master Stage -->
+<div class="w-full flex justify-center items-center py-4 lg:py-6">
+<div class="w-full max-w-6xl bg-surface-container-lowest rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[680px]">
+<!-- Left Editorial Visual Panel (5 Cols) -->
+<div class="lg:col-span-5 relative bg-primary-container text-on-primary flex flex-col justify-between p-8 sm:p-10 lg:p-12 overflow-hidden">
+<!-- Integrated Background Editorial Imagery with Layered Gradient -->
+<div class="absolute inset-0 z-0">
+<img alt="Editorial menswear photography" class="w-full h-full object-cover object-center opacity-45 mix-blend-luminosity scale-105 transition-transform duration-1000 ease-out hover:scale-100" src="https://lh3.googleusercontent.com/aida/ALJJyrCo5-I_ixeSIYC3kGMQYnvfBFMkyJUqb5oex0nxtUJIgkb3Xy_ilbMPtZLg5bvJW1Q9lLr30nEY27GAfAQBI35VqEQpoHT4RUPHbBAGvXCXe5BmH-rWwevHz74obwAG1R5MzzXCOSRUh8LoKKLeOCMzAwLjLXSnrgo5lp0a0MahsazX_TJ9zpQV6v4lKCFiFJfoPHtHRB5jAOpFqHa2fx3I8lIGPkOLgO7z5tI4F83-">
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-transparent to-primary/40"></div>
+</div>
+<!-- Panel Top Metadata -->
+<div class="relative z-10 flex items-center justify-between gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest/15 backdrop-blur-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">Local Boutique Network</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-surface-dim/80">AW 2025</span>
+</div>
+<!-- Panel Body Editorial Copy -->
+<div class="relative z-10 space-y-4 my-auto pt-16 pb-12">
+<span class="font-label-md text-label-md uppercase tracking-[0.25em] text-secondary-container block">Authentication Protocol</span>
+<h2 class="font-display-lg text-display-lg text-surface leading-tight font-serif italic font-normal">
+            One more step.
+          </h2>
+<p class="font-body-lg text-body-lg text-surface-variant font-light max-w-sm leading-relaxed">
+            Verify your phone number to connect directly with independent ateliers, secure garment reservations, and confirm private fitting appointments.
+          </p>
+</div>
+<!-- Panel Footer Security Note -->
+<div class="relative z-10 pt-6 bg-surface-container-lowest/10 backdrop-blur-md -mx-8 -mb-8 sm:-mx-10 sm:-mb-10 lg:-mx-12 lg:-mb-12 p-8 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container text-xl mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-surface font-medium">Boutique Guarantee</p>
+<p class="font-body-sm text-body-sm text-surface-variant/90 leading-snug">
+              Verified mobile numbers ensure immediate boutique SMS hold notifications and priority concierge styling access.
+            </p>
+</div>
+</div>
+</div>
+<!-- Right Verification Content Panel (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-8 sm:p-12 lg:p-14 flex flex-col justify-between">
+<!-- Step Navigation Header -->
+<div class="flex items-center justify-between pb-6">
+<a class="group inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span class="font-label-md text-label-md">Back to Account Creation</span>
+</a>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Step 2 of 2</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 hidden sm:inline">• Account Security</span>
+</div>
+</div>
+<!-- Header Titles -->
+<div class="space-y-3 pt-2">
+<h1 class="font-headline-lg text-headline-lg font-serif text-on-surface tracking-tight font-normal">
+            Verify your phone number
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">
+            We have dispatched a 6-digit verification security code via SMS to your personal mobile device.
+          </p>
+<!-- Contact Phone Bar -->
+<div class="inline-flex flex-wrap items-center gap-3 py-2 px-3.5 rounded-xl bg-surface-container-low mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-secondary">phone_iphone</span>
+<span class="font-label-lg text-label-lg text-on-surface font-mono tracking-wider" id="displayedPhone">+20 10 •••• 4821</span>
+</div>
+<button class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-4 font-semibold transition-colors" onclick="promptChangePhone()">
+              Change number
+            </button>
+</div>
+</div>
+<!-- Interactive OTP Form -->
+<form class="space-y-6 pt-6" id="mainOtpForm" onsubmit="event.preventDefault(); simulateVerify();">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface uppercase tracking-wider block">
+              Enter 6-Digit SMS Security Code
+            </label>
+<!-- OTP Input Matrix -->
+<div class="flex items-center gap-2.5 sm:gap-3.5" id="otpContainer">
+<input autofocus class="otp-cell w-12 sm:w-14 h-14 sm:h-16 text-center font-headline-md text-headline-md font-mono bg-surface-container-low text-on-surface rounded-xl focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" inputmode="numeric" maxlength="1" type="text" value="4">
+<input class="otp-cell w-12 sm:w-14 h-14 sm:h-16 text-center font-headline-md text-headline-md font-mono bg-surface-container-low text-on-surface rounded-xl focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" inputmode="numeric" maxlength="1" type="text" value="8">
+<input class="otp-cell w-12 sm:w-14 h-14 sm:h-16 text-center font-headline-md text-headline-md font-mono bg-surface-container-low text-on-surface rounded-xl focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" inputmode="numeric" maxlength="1" type="text" value="2">
+<input class="otp-cell w-12 sm:w-14 h-14 sm:h-16 text-center font-headline-md text-headline-md font-mono bg-surface-container text-on-surface rounded-xl focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm shadow-primary/20" inputmode="numeric" maxlength="1" type="text" value>
+<input class="otp-cell w-12 sm:w-14 h-14 sm:h-16 text-center font-headline-md text-headline-md font-mono bg-surface-container-low text-on-surface rounded-xl focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" inputmode="numeric" maxlength="1" type="text" value>
+<input class="otp-cell w-12 sm:w-14 h-14 sm:h-16 text-center font-headline-md text-headline-md font-mono bg-surface-container-low text-on-surface rounded-xl focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" inputmode="numeric" maxlength="1" type="text" value>
+</div>
+<div class="flex items-center justify-between pt-1">
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">dialpad</span>
+                Numeric characters only
+              </p>
+<span class="font-label-sm text-label-sm text-secondary font-medium hidden" id="validationFeedback">Checking code validity...</span>
+</div>
+</div>
+<!-- Resend Timer & Channels -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-xl">schedule</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface" id="timerLabel">Resend code in <span class="font-mono text-primary font-bold" id="countdownText">00:30</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Didn&#39;t receive an SMS yet?</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md opacity-50 cursor-not-allowed transition-all" disabled id="resendBtn" onclick="handleResend()" type="button">
+                Resend SMS
+              </button>
+<button class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm underline underline-offset-4 transition-colors" onclick="switchChannelVoice()" type="button">
+                Call Me Instead
+              </button>
+</div>
+</div>
+<!-- Primary Submit CTA -->
+<div class="space-y-3 pt-2">
+<button class="w-full h-14 rounded-xl bg-primary hover:bg-primary-dark text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-[0.99]" id="submitOtpBtn" type="submit">
+<span id="btnMainText">Verify Phone Number</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center gap-2">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span>Receive code via WhatsApp</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</form>
+<!-- Trust Badges & Help Footnote -->
+<div class="pt-6 mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-on-surface-variant">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-secondary text-base">lock</span>
+<span>256-bit encrypted verification. Confidential atelier records.</span>
+</div>
+<a class="font-label-sm text-label-sm hover:text-primary underline underline-offset-2 transition-colors" href="#">
+            Contact Concierge Support
+          </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Design System / UX State Multi-State Showcase Strip -->
+<div class="w-full max-w-6xl mx-auto mt-12 mb-6">
+<div class="flex items-center justify-between pb-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Design Specifications &amp; Flow States</span>
+<h3 class="font-title-md text-title-md text-on-surface font-serif">Verification Scenario States</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SCR-02 • Task 04 Production Reference</span>
+</div>
+<!-- 5 Realistic Scenario Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+<!-- State 1: Default Empty -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant uppercase">State 1</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DEFAULT_IDLE</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">Empty Initial Entry</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">First cell automatically focused with soft plum halo. Clean 6-digit slot grid awaiting entry.</p>
+<div class="flex items-center gap-2 pt-2">
+<div class="w-8 h-10 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-center font-mono font-bold text-primary">|</div>
+<div class="w-8 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-mono text-on-surface-variant/40">·</div>
+<div class="w-8 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-mono text-on-surface-variant/40">·</div>
+<div class="w-8 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-mono text-on-surface-variant/40">·</div>
+<div class="w-8 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-mono text-on-surface-variant/40">·</div>
+<div class="w-8 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-mono text-on-surface-variant/40">·</div>
+</div>
+</div>
+<div class="pt-4 flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-surface-dim"></span>
+<span>Awaiting user keystroke</span>
+</div>
+</div>
+<!-- State 2: Invalid Error Code -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container font-label-sm text-label-sm text-on-error-container uppercase">State 2</span>
+<span class="font-label-sm text-label-sm text-error font-mono">ERROR_INVALID</span>
+</div>
+<p class="font-label-md text-label-md text-error">Invalid Security Code</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Code mismatch error display with remaining attempt tracker and subtle shake feedback.</p>
+<div class="flex items-center gap-2 pt-2">
+<div class="w-8 h-10 rounded-lg bg-error-container/30 flex items-center justify-center font-mono font-bold text-error">9</div>
+<div class="w-8 h-10 rounded-lg bg-error-container/30 flex items-center justify-center font-mono font-bold text-error">1</div>
+<div class="w-8 h-10 rounded-lg bg-error-container/30 flex items-center justify-center font-mono font-bold text-error">0</div>
+<div class="w-8 h-10 rounded-lg bg-error-container/30 flex items-center justify-center font-mono font-bold text-error">4</div>
+<div class="w-8 h-10 rounded-lg bg-error-container/30 flex items-center justify-center font-mono font-bold text-error">2</div>
+<div class="w-8 h-10 rounded-lg bg-error-container/30 flex items-center justify-center font-mono font-bold text-error">8</div>
+</div>
+</div>
+<div class="pt-4 flex items-center gap-1.5 text-error font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span>Incorrect code. 2 attempts remaining.</span>
+</div>
+</div>
+<!-- State 3: Expired Timer -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant uppercase">State 3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">TIMER_EXPIRED</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">Verification Code Expired</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">30-second window elapsed. &#34;Resend Code via SMS&#34; CTA shifts from disabled to active primary state.</p>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Timer: 00:00</span>
+<span class="px-2.5 py-1 rounded-md bg-primary text-on-primary font-label-sm text-label-sm font-semibold">Resend Now</span>
+</div>
+</div>
+<div class="pt-4 flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-primary">replay</span>
+<span>Instant generation of fresh OTP token</span>
+</div>
+</div>
+<!-- State 4: Verification Success -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container font-label-sm text-label-sm text-on-secondary-container uppercase">State 4</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">AUTH_CONFIRMED</span>
+</div>
+<p class="font-label-md text-label-md text-secondary">Phone Verified Successfully</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Immediate confirmation badge and automated transition to boutique personal styling onboarding.</p>
+<div class="p-3 rounded-xl bg-secondary-container/30 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-secondary-container font-semibold">Security Confirmed</p>
+<p class="font-body-sm text-body-sm text-secondary">Redirecting in 2s...</p>
+</div>
+</div>
+</div>
+<div class="pt-4 flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm">flight_takeoff</span>
+<span>Direct handoff to Atelier Marketplace</span>
+</div>
+</div>
+<!-- State 5: Arabic RTL Typographic Reference (2-Cols wide on LG) -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-2" dir="rtl">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant uppercase">مرجع اللغة العربية</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">AR_RTL_LAYOUT</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<p class="font-headline-sm text-headline-sm font-arabic font-semibold text-on-surface">تحقق من رقم الهاتف</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">تم إرسال رمز الأمان المكون من 6 أرقام عبر رسالة قصيرة SMS إلى هاتفك المحمول.</p>
+</div>
+<div class="px-3 py-1 rounded-lg bg-surface-container-low font-mono text-xs text-on-surface self-start sm:self-auto" dir="ltr">
+              +20 10 •••• 4821
+            </div>
+</div>
+<!-- RTL Digit cell ordering -->
+<div class="flex items-center gap-3 pt-2" dir="ltr">
+<div class="w-10 h-12 rounded-lg bg-surface-container-low text-center font-mono font-bold text-on-surface flex items-center justify-center">4</div>
+<div class="w-10 h-12 rounded-lg bg-surface-container-low text-center font-mono font-bold text-on-surface flex items-center justify-center">8</div>
+<div class="w-10 h-12 rounded-lg bg-surface-container-low text-center font-mono font-bold text-on-surface flex items-center justify-center">2</div>
+<div class="w-10 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center font-mono font-bold text-primary">|</div>
+<div class="w-10 h-12 rounded-lg bg-surface-container-low flex items-center justify-center font-mono text-on-surface-variant/40">·</div>
+<div class="w-10 h-12 rounded-lg bg-surface-container-low flex items-center justify-center font-mono text-on-surface-variant/40">·</div>
+</div>
+</div>
+<div class="pt-4 flex flex-wrap items-center justify-between gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-arabic">إعادة إرسال الرمز خلال <strong class="font-mono text-primary font-bold">00:30</strong> ثانية</span>
+<span class="font-arabic text-secondary">حماية مشفرة 256-بت • خصوصية كاملة</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Client-side Script for OTP Input Behavior & Countdown -->
+<script>
+    (function initOTPExperience() {
+      const inputs = document.querySelectorAll('#otpContainer .otp-cell');
+      const resendBtn = document.getElementById('resendBtn');
+      const countdownText = document.getElementById('countdownText');
+      const feedback = document.getElementById('validationFeedback');
+      const submitBtn = document.getElementById('submitOtpBtn');
+      const btnMainText = document.getElementById('btnMainText');
+      let timeLeft = 30;
+      let timerInterval = null;
+
+      // Handle keyboard flow through cells
+      inputs.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/[^0-9]/g, '');
+          e.target.value = val;
+          if (val && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+          checkAllFilled();
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && index > 0) {
+            inputs[index - 1].focus();
+          }
+        });
+
+        input.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim();
+          if (/^\d+$/.test(pasteData)) {
+            pasteData.split('').slice(0, inputs.length).forEach((char, i) => {
+              inputs[i].value = char;
+            });
+            const nextIdx = Math.min(pasteData.length, inputs.length - 1);
+            inputs[nextIdx].focus();
+            checkAllFilled();
+          }
+        });
+      });
+
+      function checkAllFilled() {
+        const fullCode = Array.from(inputs).map(i => i.value).join('');
+        if (fullCode.length === 6) {
+          feedback.classList.remove('hidden');
+          feedback.innerText = 'All digits ready. Press verify to continue.';
+          submitBtn.classList.add('ring-2', 'ring-secondary-container');
+        } else {
+          feedback.classList.add('hidden');
+          submitBtn.classList.remove('ring-2', 'ring-secondary-container');
+        }
+      }
+
+      // Countdown loop
+      function startCountdown() {
+        clearInterval(timerInterval);
+        timeLeft = 30;
+        resendBtn.disabled = true;
+        resendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        resendBtn.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-dark');
+
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          const formatted = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+          countdownText.innerText = '00:' + formatted;
+
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            countdownText.innerText = '00:00';
+            resendBtn.disabled = false;
+            resendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            resendBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-dark');
+            resendBtn.innerText = 'Resend Code via SMS';
+          }
+        }, 1000);
+      }
+
+      window.handleResend = function() {
+        if (timeLeft <= 0) {
+          alert('A fresh 6-digit verification code has been dispatched to your mobile number.');
+          inputs.forEach(i => i.value = '');
+          inputs[0].focus();
+          startCountdown();
+        }
+      };
+
+      window.switchChannelVoice = function() {
+        alert('FitFind automated concierge voice system is calling +20 10 •••• 4821 with your audio code.');
+      };
+
+      window.promptChangePhone = function() {
+        const newNumber = prompt('Enter corrected mobile phone number including country code:', '+20 10 1234 5678');
+        if (newNumber) {
+          document.getElementById('displayedPhone').innerText = newNumber;
+          startCountdown();
+        }
+      };
+
+      window.simulateVerify = function() {
+        const fullCode = Array.from(inputs).map(i => i.value).join('');
+        if (fullCode.length < 6) {
+          alert('Please enter the full 6-digit verification code.');
+          return;
+        }
+
+        btnMainText.innerText = 'Verifying with Atelier Security...';
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+          submitBtn.classList.remove('bg-primary');
+          submitBtn.classList.add('bg-secondary');
+          btnMainText.innerText = 'Phone Verified • Entering Marketplace...';
+          setTimeout(() => {
+            alert('Verification complete! Redirecting to FitFind Curated Menswear lookbooks.');
+            submitBtn.disabled = false;
+            submitBtn.classList.add('bg-primary');
+            submitBtn.classList.remove('bg-secondary');
+            btnMainText.innerText = 'Verify Phone Number';
+          }, 1200);
+        }, 1000);
+      };
+
+      startCountdown();
+    })();
+  </script>
+</div></main>
+<!-- Luxury E-Commerce Minimal Footer -->
+<footer class="w-full border-t border-[#eee7dc] bg-[#f7f2ea]/70 py-7 mt-8">
+<div class="max-w-[1440px] mx-auto px-8 lg:px-14 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-cormorant font-semibold tracking-wider text-primary text-base">FitFind</span>
+<span>— © 2025 FitFind Inc. Curated Menswear Marketplace. All rights reserved.</span>
+</div>
+<div class="flex items-center gap-6"><a class="hover:text-primary transition-colors" href="#">Concierge &amp; Fitting Support</a><span class="text-[#d8cfc3]">•</span><a class="hover:text-primary transition-colors" href="#">Privacy &amp; Terms</a><span class="text-[#d8cfc3]">•</span><a class="hover:text-primary transition-colors" href="#">Boutique Partner Inquiries</a></div>
+</div>
+</footer>
+<!-- Interactive JavaScript for Tab Switching, Language Toggle (RTL Arabic), and Password Field Visibility -->
+<script>
+    let currentTab = 'signin';
+    let isRTL = false;
+
+    const copy = {
+      en: {
+        langBtn: 'العربية',
+        returnText: 'Return to Marketplace',
+        editorialTag: 'Curated Independent Ateliers',
+        editorialQuote: '“Menswear tailored with quiet permanence. Reserve in-store, try before you acquire.”',
+        editorialSub: 'Complimentary personal styling appointments across our accredited European & Mediterranean boutique network.',
+        authTitleSignIn: 'Welcome to FitFind',
+        authSubSignIn: 'Enter your atelier credentials to view reserved fittings, wardrobe acquisitions, and curated drops.',
+        authTitleCreate: 'Join FitFind Atelier',
+        authSubCreate: 'Create your private member account to book bespoke fitting sessions and reserve limited silhouettes.',
+        tabSignIn: 'Sign In',
+        tabCreate: 'Create Account',
+        labelEmail: 'Email Address',
+        labelPassword: 'Password',
+        forgotPass: 'Forgot Password?',
+        rememberMe: 'Remember this workstation for 30 days',
+        btnSignIn: 'Sign In to Account',
+        labelName: 'Full Name',
+        labelPhone: 'Phone Number',
+        phoneHelper: 'Required for private salon appointments & courier verification.',
+        labelCreatePass: 'Create Secure Password',
+        btnCreate: 'Create Private Client Account',
+        orText: 'or',
+        guestText: 'Continue Browsing as Guest',
+        badgeSecurity: '256-bit Encrypted Reservation',
+        badgeAtelier: 'Verified Ateliers Only'
+      },
+      ar: {
+        langBtn: 'English',
+        returnText: 'العودة إلى المتجر',
+        editorialTag: 'دور أزياء مستقلة منتقاة',
+        editorialQuote: '«أناقة رجالية مصممة بدقة خالدة. احجز في المتجر وجرب قبل الشراء.»',
+        editorialSub: 'جلسات استشارة وتنسيق أزياء خاصة ومجانية عبر شبكتنا المعتمدة من متاجر الخياطة الراقية.',
+        authTitleSignIn: 'مرحبًا بك في فت فايند',
+        authSubSignIn: 'سجّل الدخول للوصول إلى حجوزات القياس الخاصة بك ومجموعات الأزياء الحصرية.',
+        authTitleCreate: 'انضم إلى فت فايند أتيليه',
+        authSubCreate: 'أنشئ حسابك الخاص لحجز مواعيد القياس الحصرية في البوتيكات المعتمدة.',
+        tabSignIn: 'تسجيل الدخول',
+        tabCreate: 'إنشاء حساب',
+        labelEmail: 'البريد الإلكتروني',
+        labelPassword: 'كلمة المرور',
+        forgotPass: 'نسيت كلمة المرور؟',
+        rememberMe: 'تذكر تسجيل دخولي لمدة 30 يومًا',
+        btnSignIn: 'تسجيل الدخول إلى الحساب',
+        labelName: 'الاسم الكامل',
+        labelPhone: 'رقم الهاتف',
+        phoneHelper: 'مطلوب لحجوزات غرف القياس الخاصة وتأكيد المواعيد.',
+        labelCreatePass: 'كلمة المرور الآمنة',
+        btnCreate: 'إنشاء حساب العضوية الخاصة',
+        orText: 'أو',
+        guestText: 'متابعة التصفح كزائر',
+        badgeSecurity: 'حجوزات مشفرة وآمنة تماماً',
+        badgeAtelier: 'دور أزياء معتمدة فقط'
+      }
+    };
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabCreate = document.getElementById('tabCreate');
+      const signInForm = document.getElementById('signInForm');
+      const createAccountForm = document.getElementById('createAccountForm');
+      const authTitle = document.getElementById('authTitle');
+      const authSubtitle = document.getElementById('authSubtitle');
+      const lang = isRTL ? 'ar' : 'en';
+
+      if (tab === 'signin') {
+        tabSignIn.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center bg-primary text-on-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        tabCreate.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center text-on-surface-variant hover:text-primary hover:bg-[#ede6dc]/60 focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        
+        signInForm.classList.remove('hidden');
+        signInForm.classList.add('flex');
+        createAccountForm.classList.remove('flex');
+        createAccountForm.classList.add('hidden');
+
+        authTitle.innerText = copy[lang].authTitleSignIn;
+        authSubtitle.innerText = copy[lang].authSubSignIn;
+      } else {
+        tabCreate.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center bg-primary text-on-primary shadow-sm focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        tabSignIn.className = 'tab-transition flex-1 py-3 px-4 rounded-lg text-sm font-semibold tracking-wide text-center text-on-surface-variant hover:text-primary hover:bg-[#ede6dc]/60 focus:outline-none focus:ring-2 focus:ring-mint-accent/80';
+        
+        createAccountForm.classList.remove('hidden');
+        createAccountForm.classList.add('flex');
+        signInForm.classList.remove('flex');
+        signInForm.classList.add('hidden');
+
+        authTitle.innerText = copy[lang].authTitleCreate;
+        authSubtitle.innerText = copy[lang].authSubCreate;
+      }
+    }
+
+    function toggleLanguage() {
+      isRTL = !isRTL;
+      const html = document.documentElement;
+      const lang = isRTL ? 'ar' : 'en';
+
+      if (isRTL) {
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+        document.body.classList.add('rtl-support');
+      } else {
+        html.setAttribute('dir', 'ltr');
+        html.setAttribute('lang', 'en');
+        document.body.classList.remove('rtl-support');
+      }
+
+      document.getElementById('langLabel').innerText = copy[lang].langBtn;
+      document.getElementById('returnText').innerText = copy[lang].returnText;
+      document.getElementById('editorialTag').innerText = copy[lang].editorialTag;
+      document.getElementById('editorialQuote').innerText = copy[lang].editorialQuote;
+      document.getElementById('editorialSub').innerText = copy[lang].editorialSub;
+      document.getElementById('tabSignIn').innerText = copy[lang].tabSignIn;
+      document.getElementById('tabCreate').innerText = copy[lang].tabCreate;
+      document.getElementById('labelSigninEmail').innerText = copy[lang].labelEmail;
+      document.getElementById('labelSigninPass').innerText = copy[lang].labelPassword;
+      document.getElementById('forgotPassLink').innerText = copy[lang].forgotPass;
+      document.getElementById('labelRemember').innerText = copy[lang].rememberMe;
+      document.getElementById('btnTextSignIn').innerText = copy[lang].btnSignIn;
+      document.getElementById('labelCreateName').innerText = copy[lang].labelName;
+      document.getElementById('labelCreateEmail').innerText = copy[lang].labelEmail;
+      document.getElementById('labelCreatePhone').innerText = copy[lang].labelPhone;
+      document.getElementById('phoneHelper').innerText = copy[lang].phoneHelper;
+      document.getElementById('labelCreatePass').innerText = copy[lang].labelCreatePass;
+      document.getElementById('btnTextCreate').innerText = copy[lang].btnCreate;
+      document.getElementById('guestOrText').innerText = copy[lang].orText;
+      document.getElementById('guestLinkText').innerText = copy[lang].guestText;
+      document.getElementById('badgeSecurity').innerText = copy[lang].badgeSecurity;
+      document.getElementById('badgeAtelier').innerText = copy[lang].badgeAtelier;
+
+      // Update heading for active tab
+      const authTitle = document.getElementById('authTitle');
+      const authSubtitle = document.getElementById('authSubtitle');
+      if (currentTab === 'signin') {
+        authTitle.innerText = copy[lang].authTitleSignIn;
+        authSubtitle.innerText = copy[lang].authSubSignIn;
+      } else {
+        authTitle.innerText = copy[lang].authTitleCreate;
+        authSubtitle.innerText = copy[lang].authSubCreate;
+      }
+
+      // Flip arrows for RTL
+      const returnArrow = document.getElementById('returnArrow');
+      const guestArrow = document.getElementById('guestArrow');
+      const btnIconSignIn = document.getElementById('btnIconSignIn');
+      const btnIconCreate = document.getElementById('btnIconCreate');
+
+      if (isRTL) {
+        returnArrow.innerText = 'arrow_forward';
+        guestArrow.innerText = 'west';
+        btnIconSignIn.innerText = 'arrow_back';
+        btnIconCreate.innerText = 'arrow_back';
+      } else {
+        returnArrow.innerText = 'arrow_back';
+        guestArrow.innerText = 'east';
+        btnIconSignIn.innerText = 'arrow_forward';
+        btnIconCreate.innerText = 'arrow_forward';
+      }
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerText = 'visibility';
+      } else {
+        input.type = 'password';
+        icon.innerText = 'visibility_off';
+      }
+    }
+  </script>
+</body></html>

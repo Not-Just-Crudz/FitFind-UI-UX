@@ -1,0 +1,1441 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-20 — Product Create / Edit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            <span>3 Active Branches</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: PRODUCT CREATE / EDIT -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1180px] mx-auto space-y-5 pb-10">
+
+        <!-- Breadcrumb + Mode Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <nav class="flex items-center gap-1.5 text-xs text-charcoal-muted">
+            <a href="#" class="hover:text-plum transition-colors">Workspace</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="#" class="hover:text-plum transition-colors">Catalog</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="#" class="hover:text-plum transition-colors">Products</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span id="breadcrumb-current" class="font-semibold text-plum">Edit Product</span>
+          </nav>
+
+          <!-- Mode Switcher (Create vs Edit Mode in Same Screen) -->
+          <div class="inline-flex items-center p-1 rounded-lg bg-white border border-cream-border">
+            <button type="button" id="mode-create-btn" onclick="switchMode(&#39;create&#39;)" class="px-3 py-1 rounded-md text-[11px] font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer">
+              Create Mode (Empty)
+            </button>
+            <button type="button" id="mode-edit-btn" onclick="switchMode(&#39;edit&#39;)" class="px-3 py-1 rounded-md text-[11px] font-bold bg-plum text-white shadow-xs transition cursor-pointer">
+              Edit Mode (Sample)
+            </button>
+          </div>
+        </div>
+
+        <!-- PAGE HEADER -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 id="page-title" class="text-2xl font-extrabold text-charcoal tracking-tight">Edit Product</h1>
+              <span id="header-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                <span id="header-status-text">Draft</span>
+              </span>
+              <span id="unsaved-indicator" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-plum-tint border border-plum-border text-[11px] font-semibold text-plum whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-plum"></span>
+                <span>Unsaved changes</span>
+              </span>
+            </div>
+            <p class="text-sm text-charcoal-muted text-pretty">
+              Create a product listing and manage its variants, pricing, and availability across your branches.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" onclick="saveDraft()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-cream-border hover:border-plum-border text-xs font-bold text-charcoal hover:text-plum transition cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]">save</span>
+              <span>Save Draft</span>
+            </button>
+            <button type="button" onclick="attemptPublish()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]">public</span>
+              <span>Publish Product</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- GLOBAL VALIDATION ERROR BANNER (Hidden by default) -->
+        <div id="validation-banner" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-red-700 text-[20px] mt-0.5">error</span>
+            <div class="space-y-1">
+              <h3 class="text-xs font-extrabold text-red-900">Please fix the required product details before publishing</h3>
+              <ul id="validation-list" class="text-xs text-red-800 list-disc list-inside space-y-0.5"></ul>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;validation-banner&#39;).classList.add(&#39;hidden&#39;)" class="text-red-700 hover:text-red-900 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <!-- SECTION A — BASIC PRODUCT INFORMATION -->
+        <section class="bg-white rounded-xl border border-cream-border shadow-xs p-5 lg:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-cream-border pb-3.5">
+            <div>
+              <h2 class="text-base font-extrabold text-charcoal">Product Information</h2>
+              <p class="text-xs text-charcoal-muted mt-0.5">Core listing details shared across FitFind Marketplace and your Storefront.</p>
+            </div>
+            <span class="text-[11px] font-semibold text-charcoal-muted">* Required fields</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Product Name -->
+            <div class="lg:col-span-2 space-y-1.5">
+              <label for="prod-name" class="block text-xs font-bold text-charcoal">
+                Product Name <span class="text-red-600">*</span>
+              </label>
+              <input id="prod-name" type="text" oninput="markDirty(); clearFieldError(&#39;prod-name&#39;)" placeholder="e.g., Classic Relaxed Linen Shirt" class="w-full px-3.5 py-2 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted outline-none transition">
+              <p id="err-prod-name" class="hidden text-[11px] font-semibold text-red-700">Product name is required.</p>
+            </div>
+
+            <!-- Product Description -->
+            <div class="lg:col-span-2 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="prod-desc" class="block text-xs font-bold text-charcoal">Product Description</label>
+                <span id="desc-char-count" class="text-[11px] text-charcoal-muted tabular-nums">0 / 1,000 characters</span>
+              </div>
+              <textarea id="prod-desc" rows="3" maxlength="1000" oninput="updateCharCount(); markDirty()" placeholder="Describe the fit, silhouette, fabric feel, and styling notes for customers..." class="w-full px-3.5 py-2 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted outline-none transition resize-y"></textarea>
+            </div>
+
+            <!-- Audience -->
+            <div class="space-y-1.5">
+              <label for="prod-audience" class="block text-xs font-bold text-charcoal">
+                Audience <span class="text-red-600">*</span>
+              </label>
+              <select id="prod-audience" onchange="markDirty(); clearFieldError(&#39;prod-audience&#39;)" class="w-full pl-3.5 pr-8 py-2 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal outline-none transition cursor-pointer">
+                <option value>Select audience...</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Unisex">Unisex</option>
+                <option value="Kids">Kids</option>
+              </select>
+              <p id="err-prod-audience" class="hidden text-[11px] font-semibold text-red-700">Please select a target audience.</p>
+            </div>
+
+            <!-- Category -->
+            <div class="space-y-1.5">
+              <label for="prod-category" class="block text-xs font-bold text-charcoal">
+                Category <span class="text-red-600">*</span>
+              </label>
+              <select id="prod-category" onchange="markDirty(); clearFieldError(&#39;prod-category&#39;)" class="w-full pl-3.5 pr-8 py-2 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal outline-none transition cursor-pointer">
+                <option value>Select FitFind category...</option>
+                <option value="Shirts">Shirts</option>
+                <option value="Outerwear">Outerwear</option>
+                <option value="Trousers">Trousers</option>
+                <option value="Knitwear">Knitwear</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+              <p id="err-prod-category" class="hidden text-[11px] font-semibold text-red-700">Please select a product category.</p>
+            </div>
+
+            <!-- Brand -->
+            <div class="space-y-1.5">
+              <label for="prod-brand" class="block text-xs font-bold text-charcoal">Brand <span class="text-charcoal-muted font-normal">(Optional)</span></label>
+              <input id="prod-brand" type="text" oninput="markDirty()" placeholder="e.g., Atelier No. 08" class="w-full px-3.5 py-2 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted outline-none transition">
+            </div>
+
+            <!-- Material / Fabric -->
+            <div class="space-y-1.5">
+              <label for="prod-material" class="block text-xs font-bold text-charcoal">Material / Fabric <span class="text-charcoal-muted font-normal">(Optional)</span></label>
+              <input id="prod-material" type="text" oninput="markDirty()" placeholder="e.g., 100% European Linen" class="w-full px-3.5 py-2 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted outline-none transition">
+            </div>
+
+            <!-- Care Instructions -->
+            <div class="lg:col-span-2 space-y-1.5">
+              <label for="prod-care" class="block text-xs font-bold text-charcoal">Care Instructions <span class="text-charcoal-muted font-normal">(Optional)</span></label>
+              <input id="prod-care" type="text" oninput="markDirty()" placeholder="e.g., Machine wash cold gentle cycle, hang dry, warm iron if needed." class="w-full px-3.5 py-2 text-xs rounded-lg bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted outline-none transition">
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION B — PRODUCT IMAGE GALLERY -->
+        <section class="bg-white rounded-xl border border-cream-border shadow-xs p-5 lg:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-border pb-3.5">
+            <div>
+              <h2 class="text-base font-extrabold text-charcoal">Product Images</h2>
+              <p class="text-xs text-charcoal-muted mt-0.5">Upload main and additional product angles. Recommended 3:4 portrait ratio (JPG, PNG, WebP up to 5MB).</p>
+            </div>
+            <!-- Interactive Gallery State Preview Controls -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="simulateGalleryUpload()" class="px-2.5 py-1 rounded-md bg-cream border border-cream-border text-[11px] font-semibold text-charcoal hover:border-plum-border hover:text-plum transition cursor-pointer">
+                + Upload Image
+              </button>
+              <button type="button" onclick="showGalleryError(&#39;validation&#39;)" class="px-2.5 py-1 rounded-md bg-cream border border-cream-border text-[11px] font-semibold text-charcoal-muted hover:text-red-700 transition cursor-pointer">
+                Test Format Error
+              </button>
+              <button type="button" onclick="showGalleryError(&#39;failed&#39;)" class="px-2.5 py-1 rounded-md bg-cream border border-cream-border text-[11px] font-semibold text-charcoal-muted hover:text-red-700 transition cursor-pointer">
+                Test Upload Failure
+              </button>
+            </div>
+          </div>
+
+          <!-- Uploading Progress Banner -->
+          <div id="gallery-uploading" class="hidden p-3.5 rounded-xl bg-plum-tint border border-plum-border flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-1">
+              <span class="material-symbols-outlined text-plum text-[20px] animate-spin">progress_activity</span>
+              <div class="flex-1 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold text-plum">
+                  <span>Uploading product-detail-angle.jpg...</span>
+                  <span id="upload-pct" class="tabular-nums">65%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white overflow-hidden">
+                  <div id="upload-bar" class="h-full bg-plum rounded-full transition-all duration-300" style="width: 65%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Validation / Upload Failure Banner -->
+          <div id="gallery-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2.5 text-red-800">
+              <span class="material-symbols-outlined text-red-700 text-[18px]">error</span>
+              <span id="gallery-error-msg" class="font-semibold">Unsupported file format. Please upload JPG, PNG, or WebP under 5MB.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="gallery-retry-btn" onclick="simulateGalleryUpload()" class="hidden px-2.5 py-1 rounded-md bg-white border border-red-200 text-red-800 font-bold hover:bg-red-100 cursor-pointer">
+                Retry Upload
+              </button>
+              <button type="button" onclick="document.getElementById(&#39;gallery-error&#39;).classList.add(&#39;hidden&#39;)" class="text-red-700 hover:text-red-900 cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">close</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty Gallery Dropzone (Shown when no images) -->
+          <div id="gallery-empty" class="hidden border-2 border-dashed border-cream-muted rounded-xl bg-cream-light/60 p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-plum-tint text-plum flex items-center justify-center mx-auto">
+              <span class="material-symbols-outlined text-[26px]">add_photo_alternate</span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-charcoal">Upload your main product image and gallery angles</p>
+              <p class="text-xs text-charcoal-muted mt-0.5">Drag and drop images here, or browse from your device</p>
+            </div>
+            <button type="button" onclick="simulateGalleryUpload()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-dark transition cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">upload</span>
+              <span>Upload Product Images</span>
+            </button>
+          </div>
+
+          <!-- Uploaded Images Grid -->
+          <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- SECTION C — PRODUCT VARIANTS MATRIX -->
+        <section class="bg-white rounded-xl border border-cream-border shadow-xs p-5 lg:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-border pb-3.5">
+            <div>
+              <h2 class="text-base font-extrabold text-charcoal">Variants &amp; Options</h2>
+              <p class="text-xs text-charcoal-muted mt-0.5">Define the available product variations and assign a unique SKU to each variant.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-charcoal border border-cream-border">
+              <span class="material-symbols-outlined text-[15px] text-plum">account_tree</span>
+              <span>All variants belong to this single parent product</span>
+            </span>
+          </div>
+
+          <!-- Attribute Configurator: Sizes & Colors -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 bg-cream-light rounded-xl border border-cream-border p-4">
+            <!-- Sizes -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-charcoal">Sizes</label>
+                <span class="text-[11px] text-charcoal-muted">Add or remove available sizes</span>
+              </div>
+              <div id="size-chips" class="flex flex-wrap items-center gap-1.5"></div>
+              <div class="flex items-center gap-2">
+                <input id="new-size-input" type="text" placeholder="Add size (e.g., XXL)" class="flex-1 px-3 py-1.5 text-xs rounded-lg bg-white border border-cream-border focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                <button type="button" onclick="addSizeOption()" class="px-3 py-1.5 rounded-lg bg-white border border-cream-border hover:border-plum text-xs font-bold text-plum transition cursor-pointer">
+                  + Add
+                </button>
+              </div>
+            </div>
+
+            <!-- Colors -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-charcoal">Colors</label>
+                <span class="text-[11px] text-charcoal-muted">Add or remove colorways</span>
+              </div>
+              <div id="color-chips" class="flex flex-wrap items-center gap-1.5"></div>
+              <div class="flex items-center gap-2">
+                <input id="new-color-input" type="text" placeholder="Add color (e.g., Olive)" class="flex-1 px-3 py-1.5 text-xs rounded-lg bg-white border border-cream-border focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                <button type="button" onclick="addColorOption()" class="px-3 py-1.5 rounded-lg bg-white border border-cream-border hover:border-plum text-xs font-bold text-plum transition cursor-pointer">
+                  + Add
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-cream-border">
+              <span id="variant-combo-summary" class="text-xs text-charcoal-muted">12 combinations configured</span>
+              <button type="button" onclick="generateVariantMatrix()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-dark transition cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">auto_awesome_mosaic</span>
+                <span>Generate Combinations</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Variants Table -->
+          <div id="variants-empty" class="hidden py-8 text-center border border-dashed border-cream-muted rounded-xl text-xs text-charcoal-muted">
+            Add at least one Size or Color above and click <strong class="text-charcoal">Generate Combinations</strong> to create product variants.
+          </div>
+
+          <div id="variants-table-wrap" class="overflow-x-auto custom-scroll border border-cream-border rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-cream-light border-b border-cream-border text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                  <th class="py-2.5 pl-4 pr-2">Variant</th>
+                  <th class="py-2.5 px-2">Size</th>
+                  <th class="py-2.5 px-2">Color</th>
+                  <th class="py-2.5 px-2">Unique SKU <span class="text-red-600">*</span></th>
+                  <th class="py-2.5 px-2">Image</th>
+                  <th class="py-2.5 px-2">Status</th>
+                  <th class="py-2.5 pl-2 pr-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="variants-table-body" class="divide-y divide-cream-border text-xs">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION D — BRANCH STOCK & PRICING MATRIX -->
+        <section class="bg-white rounded-xl border border-cream-border shadow-xs p-5 lg:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-border pb-3.5">
+            <div>
+              <h2 class="text-base font-extrabold text-charcoal">Branch Inventory &amp; Pricing</h2>
+              <p class="text-xs text-charcoal-muted mt-0.5">Manage the availability and selling price of each product variant independently across your physical branches.</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-mint-soft border border-mint/40 text-[11px] font-semibold text-mint-dark">
+              <span class="material-symbols-outlined text-[15px]">store</span>
+              <span>3 Physical Branches Connected</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-cream-light border border-cream-border flex items-start gap-2.5 text-xs text-charcoal-muted">
+            <span class="material-symbols-outlined text-plum text-[17px] mt-0.5">info</span>
+            <span>Each branch tracks its own stock quantity and selling price (EGP) for the same parent product. Editing stock or price at one branch will never overwrite another branch.</span>
+          </div>
+
+          <!-- Branch Selector Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex flex-wrap items-center p-1 rounded-lg bg-cream/70 border border-cream-border gap-1">
+              <button type="button" data-branch-tab="tanta" onclick="selectBranchTab(&#39;tanta&#39;)" class="branch-tab px-3 py-1.5 rounded-md text-xs font-bold bg-white text-plum shadow-xs transition cursor-pointer">
+                Tanta Downtown
+              </button>
+              <button type="button" data-branch-tab="cairo" onclick="selectBranchTab(&#39;cairo&#39;)" class="branch-tab px-3 py-1.5 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer">
+                Cairo Nasr City
+              </button>
+              <button type="button" data-branch-tab="alex" onclick="selectBranchTab(&#39;alex&#39;)" class="branch-tab px-3 py-1.5 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer">
+                Alexandria Sporting
+              </button>
+              <button type="button" data-branch-tab="all" onclick="selectBranchTab(&#39;all&#39;)" class="branch-tab px-3 py-1.5 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer">
+                All Branches
+              </button>
+            </div>
+            <span id="branch-summary-badge" class="text-xs font-semibold text-charcoal-muted tabular-nums"></span>
+          </div>
+
+          <!-- Branch Stock & Pricing Tables -->
+          <div id="branch-matrices-container" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- SECTION E — PRODUCT PUBLICATION -->
+        <section class="bg-white rounded-xl border border-cream-border shadow-xs p-5 lg:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-border pb-3.5">
+            <div>
+              <h2 class="text-base font-extrabold text-charcoal">Product Publication</h2>
+              <p class="text-xs text-charcoal-muted mt-0.5">Control whether this product is visible to customers across FitFind.</p>
+            </div>
+            <span id="pub-section-badge" class="inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+              Current State: Draft
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div id="pub-card-draft" class="p-4 rounded-xl border-2 border-plum bg-plum-tint/30 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-charcoal flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  Draft
+                </span>
+                <span id="pub-draft-active" class="text-[10px] font-bold uppercase tracking-wider text-plum">Active</span>
+              </div>
+              <p class="text-xs text-charcoal-muted leading-relaxed">
+                The product is saved in the merchant workspace but is not publicly visible.
+              </p>
+            </div>
+
+            <div id="pub-card-published" class="p-4 rounded-xl border border-cream-border bg-cream-light/60 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-charcoal flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-mint-dark"></span>
+                  Published
+                </span>
+                <span id="pub-published-active" class="hidden text-[10px] font-bold uppercase tracking-wider text-mint-dark">Active</span>
+              </div>
+              <p class="text-xs text-charcoal-muted leading-relaxed">
+                The product is eligible to appear in the appropriate FitFind customer-facing experiences, subject to its availability and existing visibility rules.
+              </p>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-charcoal-muted flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[15px] text-charcoal-muted">policy</span>
+            <span>Publication status is independent of branch stock availability—an out-of-stock product is not automatically moved to Draft.</span>
+          </p>
+        </section>
+
+        <!-- SECTION F — SAVE & PUBLISH ACTION BAR -->
+        <section class="bg-white rounded-xl border border-cream-border shadow-xs px-5 py-4 flex flex-wrap items-center justify-between gap-3 sticky bottom-4 z-30">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="openDiscardModal()" class="px-3.5 py-2 rounded-lg border border-cream-border bg-white text-xs font-semibold text-charcoal-muted hover:text-red-700 hover:border-red-200 transition cursor-pointer">
+              Discard Changes
+            </button>
+            <span id="footer-save-status" class="text-xs text-charcoal-muted hidden sm:inline">All changes synced</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="saveDraft()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cream hover:bg-cream-border/60 border border-cream-border text-xs font-bold text-charcoal transition cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]">save</span>
+              <span>Save Draft</span>
+            </button>
+            <button type="button" onclick="attemptPublish()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]">public</span>
+              <span>Publish Product</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- PUBLISH CONFIRMATION MODAL -->
+  <div id="publish-confirm-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-cream-border shadow-xl w-full max-w-md overflow-hidden">
+      <div class="p-5 space-y-3">
+        <div class="w-11 h-11 rounded-xl bg-mint-soft text-mint-dark flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">public</span>
+        </div>
+        <h3 class="text-base font-extrabold text-charcoal">Publish product to FitFind?</h3>
+        <p id="publish-modal-text" class="text-xs text-charcoal-muted leading-relaxed">
+          Your product will become eligible to appear across FitFind Marketplace, your Atelier No. 08 Storefront, and linked Collections.
+        </p>
+      </div>
+      <div class="px-5 py-3.5 border-t border-cream-border bg-cream-light flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeModal(&#39;publish-confirm-modal&#39;)" class="px-3.5 py-2 rounded-lg border border-cream-border bg-white text-xs font-semibold text-charcoal hover:bg-cream transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmPublish()" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-dark transition cursor-pointer">
+          Confirm &amp; Publish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCARD UNSAVED CHANGES CONFIRMATION MODAL -->
+  <div id="discard-confirm-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-cream-border shadow-xl w-full max-w-md overflow-hidden">
+      <div class="p-5 space-y-3">
+        <div class="w-11 h-11 rounded-xl bg-red-50 text-red-700 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">warning</span>
+        </div>
+        <h3 class="text-base font-extrabold text-charcoal">Discard unsaved changes?</h3>
+        <p class="text-xs text-charcoal-muted leading-relaxed">
+          Any edits made to product details, variants, or branch stock since your last save will be lost.
+        </p>
+      </div>
+      <div class="px-5 py-3.5 border-t border-cream-border bg-cream-light flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeModal(&#39;discard-confirm-modal&#39;)" class="px-3.5 py-2 rounded-lg border border-cream-border bg-white text-xs font-semibold text-charcoal hover:bg-cream transition cursor-pointer">
+          Keep Editing
+        </button>
+        <button type="button" onclick="confirmDiscard()" class="px-4 py-2 rounded-lg bg-red-700 text-white text-xs font-bold hover:bg-red-800 transition cursor-pointer">
+          Discard Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-charcoal text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs font-medium">
+    <span class="material-symbols-outlined text-mint text-[18px]">check_circle</span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script data-stitch-original-script="af39424b558645c8===../../assets/157eb21c48461669ba6035421a79200ad239c78f3884ef237169a1f0a74b411d.jpg|||4aa5822595527456===../../assets/7814e723c5d3f1fa519d1ac5e4e01109ac8c196dac28119afa12525641825ecd.jpg|||0b575ddf31c1e8fb===../../assets/e06e71f8498e453a479dcefe8f38531f11d008a2fb3b9e9ffb9b6666bd8f0ea2.jpg|||acb7cff49f15a1d9===../../assets/9d088bbc96fda058544c29a03adb9290be63e6407f63b50fe3a137c52a0ab326.jpg">
+    const SAMPLE_IMAGES = [
+      { id: 'img1', name: 'linen-shirt-front.jpg', src: 'https://lh3.googleusercontent.com/aida/ALJJyrCCTYwbuZlFB4DXIymRGH3ZX-owAurujMpD5n3VFQkPJQRfA7w8DkoraFVEKAzVG2wngC1EIcRyEulgjnDOBd5jCLMVDbkc-vg01jBppttjCNvZmCcSM_Cs5pxTUlM_1sVsM76jbN1QC7AQc1qIOup46cSlssaJA6A7Iz6-gJCX0YhcIoY6IH6yMLg8D_W1D8LumtDd6_XwEwpRRDFDXU02f16eqydUxLmXUWX7rmrRVfJtzFk', isMain: true },
+      { id: 'img2', name: 'linen-shirt-editorial.jpg', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAkCfaHzEUvPxR9vgYEyh80i-nlXJUVttH0LJGoXlAgFALuA7pZfi5MCRczjd3z-GlJOl2zmVehP6iugqkBIHsdm1nm1aC2yINVOLydOlA-ewtipDuc_7fADcb6qmwcqCE2qzZPF9MY9YwvTDOghB0-QfvJJBJHpbeVZi6munm-W_gwGE6beW9Lm9eEAIv7ofP1WP8JO-dr9uoOeLCHJdwtopVrEzSm7eN_lrTGs9fAaeZ8WhY', isMain: false },
+      { id: 'img3', name: 'linen-fabric-macro.jpg', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAuLX_CvLXgM2H_QH4zNd-WCT5FqKkUdd4DNIyaINNkBnUezhZNqS03jrgPeCz2xqw0q8bWrHkWIpwEdvKCXuldvEnJZDlSZykgD0D8ZSz0YoE6fUDMeU7MWfzj12ZxTIIDty9sm-DaJsFVC8ANxfgZPmvj8YCnWtgWxKPKKLRi-8wnaN3EQeWfC3Ev3UhjP0r6REkaA1CghQ2zHb2OmM1arLDlunI0TBLoj_yLK5N_BvYuPBM', isMain: false },
+      { id: 'img4', name: 'linen-cuff-detail.jpg', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAJx1zHXpm36xzLstysY_MG_NBLSmU7OlvMjfFss8KJ3zc1B3gM4abZOoMSZj_aNWzT0uC3irM6fzdB52-InFKmuwJBo7uTLh-ybKgJyIgAJSYx0KVT-pHmtUkTilpujkGvKIBNfjefONThgCkqzGdwgic72K4Ht2ygP8sGEC6jqcguec6AAIKJzv9mRW8qCpeXFWsfm35sKn83D9xUq_2LlQ1H9AL8ARiKtm671NgGyXV9D7Y', isMain: false }
+    ];
+
+    const BRANCHES = [
+      { id: 'tanta', name: 'Tanta Downtown', city: 'Tanta' },
+      { id: 'cairo', name: 'Cairo Nasr City', city: 'Cairo' },
+      { id: 'alex', name: 'Alexandria Sporting', city: 'Alexandria' }
+    ];
+
+    const COLOR_SWATCHES = {
+      Beige: '#DFD3C3',
+      White: '#FFFFFF',
+      Navy: '#1E293B',
+      Olive: '#6B705C',
+      Black: '#18181B'
+    };
+
+    let editorMode = 'edit';
+    let publicationStatus = 'Draft';
+    let isDirty = false;
+    let activeBranchTab = 'tanta';
+    let galleryImages = [];
+    let sizeOptions = [];
+    let colorOptions = [];
+    let variants = [];
+    let branchInventory = {}; // { branchId: { variantId: { qty, price } } }
+    let toastTimer = null;
+
+    function initSampleEditData() {
+      document.getElementById('prod-name').value = 'Classic Relaxed Linen Shirt';
+      document.getElementById('prod-desc').value = 'Cut for an effortless relaxed silhouette from breathable 100% European flax linen. Features a soft spread collar, mother-of-pearl buttons, and a curved hem suited for both tucked and untucked wear.';
+      document.getElementById('prod-audience').value = 'Men';
+      document.getElementById('prod-category').value = 'Shirts';
+      document.getElementById('prod-brand').value = 'Atelier No. 08';
+      document.getElementById('prod-material').value = '100% European Flax Linen';
+      document.getElementById('prod-care').value = 'Machine wash cold gentle cycle, hang dry in shade, warm steam iron.';
+
+      galleryImages = JSON.parse(JSON.stringify(SAMPLE_IMAGES));
+      sizeOptions = ['S', 'M', 'L', 'XL'];
+      colorOptions = ['Beige', 'White', 'Navy'];
+      buildVariantsFromOptions(true);
+
+      publicationStatus = 'Draft';
+      isDirty = false;
+      updateCharCount();
+      renderAll();
+    }
+
+    function initEmptyCreateData() {
+      document.getElementById('prod-name').value = '';
+      document.getElementById('prod-desc').value = '';
+      document.getElementById('prod-audience').value = '';
+      document.getElementById('prod-category').value = '';
+      document.getElementById('prod-brand').value = '';
+      document.getElementById('prod-material').value = '';
+      document.getElementById('prod-care').value = '';
+
+      galleryImages = [];
+      sizeOptions = [];
+      colorOptions = [];
+      variants = [];
+      branchInventory = { tanta: {}, cairo: {}, alex: {} };
+
+      publicationStatus = 'Draft';
+      isDirty = false;
+      updateCharCount();
+      renderAll();
+    }
+
+    function switchMode(mode) {
+      editorMode = mode;
+      document.getElementById('page-title').textContent = mode === 'create' ? 'Add Product' : 'Edit Product';
+      document.getElementById('breadcrumb-current').textContent = mode === 'create' ? 'Add Product' : 'Edit Product';
+
+      document.getElementById('mode-create-btn').className = mode === 'create'
+        ? 'px-3 py-1 rounded-md text-[11px] font-bold bg-plum text-white shadow-xs transition cursor-pointer'
+        : 'px-3 py-1 rounded-md text-[11px] font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer';
+      document.getElementById('mode-edit-btn').className = mode === 'edit'
+        ? 'px-3 py-1 rounded-md text-[11px] font-bold bg-plum text-white shadow-xs transition cursor-pointer'
+        : 'px-3 py-1 rounded-md text-[11px] font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer';
+
+      document.getElementById('validation-banner').classList.add('hidden');
+      if (mode === 'create') initEmptyCreateData();
+      else initSampleEditData();
+    }
+
+    function buildVariantsFromOptions(useSampleStock = false) {
+      const newVariants = [];
+      const sizes = sizeOptions.length ? sizeOptions : ['One Size'];
+      const colors = colorOptions.length ? colorOptions : ['Default'];
+
+      if (sizeOptions.length === 0 && colorOptions.length === 0) {
+        variants = [];
+        branchInventory = { tanta: {}, cairo: {}, alex: {} };
+        return;
+      }
+
+      colors.forEach((col, cIdx) => {
+        sizes.forEach((sz, sIdx) => {
+          const id = `${col.toLowerCase()}-${sz.toLowerCase()}`;
+          const colCode = col.slice(0, 3).toUpperCase();
+          const sku = `AT08-LIN-${colCode}-${sz.toUpperCase()}`;
+          const img = galleryImages[cIdx % Math.max(1, galleryImages.length)]?.src || SAMPLE_IMAGES[0].src;
+          newVariants.push({
+            id,
+            label: `${col} / ${sz}`,
+            size: sz,
+            color: col,
+            sku,
+            image: img,
+            active: !(col === 'Navy' && sz === 'XL') // demonstrate 1 excluded combo in sample
+          });
+        });
+      });
+
+      variants = newVariants;
+
+      BRANCHES.forEach(b => {
+        if (!branchInventory[b.id]) branchInventory[b.id] = {};
+        variants.forEach((v, idx) => {
+          if (useSampleStock || !branchInventory[b.id][v.id]) {
+            let qty = 6;
+            let price = 950;
+            if (b.id === 'tanta') {
+              qty = v.id === 'beige-m' ? 8 : (idx % 4 === 0 ? 10 : 5);
+              price = 950;
+            } else if (b.id === 'cairo') {
+              qty = v.id === 'beige-m' ? 3 : (idx % 3 === 0 ? 2 : 7);
+              price = 990;
+            } else {
+              qty = v.id === 'beige-m' ? 0 : (idx % 5 === 0 ? 0 : 4);
+              price = 950;
+            }
+            branchInventory[b.id][v.id] = { qty, price };
+          }
+        });
+      });
+    }
+
+    function markDirty() {
+      isDirty = true;
+      document.getElementById('unsaved-indicator').classList.remove('hidden');
+      document.getElementById('footer-save-status').textContent = 'Unsaved changes';
+    }
+
+    function clearFieldError(id) {
+      document.getElementById('err-' + id)?.classList.add('hidden');
+      document.getElementById(id)?.classList.remove('border-red-400');
+    }
+
+    function updateCharCount() {
+      const len = document.getElementById('prod-desc').value.length;
+      document.getElementById('desc-char-count').textContent = `${len} / 1,000 characters`;
+    }
+
+    function renderGallery() {
+      const emptyEl = document.getElementById('gallery-empty');
+      const gridEl = document.getElementById('gallery-grid');
+
+      if (galleryImages.length === 0) {
+        emptyEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      gridEl.innerHTML = galleryImages.map((img, idx) => `
+        <div class="rounded-xl border ${img.isMain ? 'border-plum ring-2 ring-plum/15' : 'border-cream-border'} bg-cream-light overflow-hidden flex flex-col">
+          <div class="relative aspect-[3/4] bg-cream">
+            <img src="${img.src}" alt="${img.name}" class="w-full h-full object-cover" />
+            ${img.isMain ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-plum text-white text-[10px] font-bold shadow-xs">Main Image</span>` : ''}
+          </div>
+          <div class="p-2.5 space-y-2 bg-white border-t border-cream-border">
+            <p class="text-[11px] font-semibold text-charcoal truncate">${img.name}</p>
+            <div class="flex items-center justify-between gap-1">
+              ${!img.isMain
+                ? `<button type="button" onclick="setMainImage('${img.id}')" class="text-[10px] font-bold text-plum hover:underline cursor-pointer">Set Main</button>`
+                : `<span class="text-[10px] font-bold text-mint-dark">Primary</span>`}
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="moveImage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1 rounded hover:bg-cream text-charcoal-muted disabled:opacity-30 cursor-pointer" title="Move Left">
+                  <span class="material-symbols-outlined text-[14px]">chevron_left</span>
+                </button>
+                <button type="button" onclick="moveImage(${idx}, 1)" ${idx === galleryImages.length - 1 ? 'disabled' : ''} class="p-1 rounded hover:bg-cream text-charcoal-muted disabled:opacity-30 cursor-pointer" title="Move Right">
+                  <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                </button>
+                <button type="button" onclick="removeImage('${img.id}')" class="p-1 rounded hover:bg-red-50 text-red-700 cursor-pointer" title="Remove Image">
+                  <span class="material-symbols-outlined text-[14px]">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setMainImage(id) {
+      galleryImages.forEach(img => img.isMain = (img.id === id));
+      markDirty();
+      renderGallery();
+      showToast('Updated main product image.');
+    }
+
+    function moveImage(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= galleryImages.length) return;
+      const temp = galleryImages[index];
+      galleryImages[index] = galleryImages[target];
+      galleryImages[target] = temp;
+      markDirty();
+      renderGallery();
+    }
+
+    function removeImage(id) {
+      galleryImages = galleryImages.filter(img => img.id !== id);
+      if (galleryImages.length > 0 && !galleryImages.some(i => i.isMain)) {
+        galleryImages[0].isMain = true;
+      }
+      markDirty();
+      renderGallery();
+    }
+
+    function simulateGalleryUpload() {
+      document.getElementById('gallery-error').classList.add('hidden');
+      const uploading = document.getElementById('gallery-uploading');
+      uploading.classList.remove('hidden');
+      setTimeout(() => {
+        uploading.classList.add('hidden');
+        const nextIdx = galleryImages.length % SAMPLE_IMAGES.length;
+        const base = SAMPLE_IMAGES[nextIdx];
+        galleryImages.push({
+          id: 'img-' + Date.now(),
+          name: `product-angle-${galleryImages.length + 1}.jpg`,
+          src: base.src,
+          isMain: galleryImages.length === 0
+        });
+        markDirty();
+        renderGallery();
+        showToast('Product image uploaded.');
+      }, 600);
+    }
+
+    function showGalleryError(type) {
+      const err = document.getElementById('gallery-error');
+      const msg = document.getElementById('gallery-error-msg');
+      const retry = document.getElementById('gallery-retry-btn');
+      err.classList.remove('hidden');
+      if (type === 'validation') {
+        msg.textContent = 'Unsupported file format (.gif). Please upload JPG, PNG, or WebP under 5MB.';
+        retry.classList.add('hidden');
+      } else {
+        msg.textContent = 'Upload failed due to a temporary network interruption.';
+        retry.classList.remove('hidden');
+      }
+    }
+
+    function renderOptionChips() {
+      document.getElementById('size-chips').innerHTML = sizeOptions.map(sz => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal">
+          <span>${sz}</span>
+          <button type="button" onclick="removeSizeOption('${sz}')" class="text-charcoal-muted hover:text-red-700 cursor-pointer">
+            <span class="material-symbols-outlined text-[14px]">close</span>
+          </button>
+        </span>
+      `).join('');
+
+      document.getElementById('color-chips').innerHTML = colorOptions.map(col => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal">
+          <span class="w-2.5 h-2.5 rounded-full border border-cream-border" style="background-color: ${COLOR_SWATCHES[col] || '#8B7E84'}"></span>
+          <span>${col}</span>
+          <button type="button" onclick="removeColorOption('${col}')" class="text-charcoal-muted hover:text-red-700 cursor-pointer">
+            <span class="material-symbols-outlined text-[14px]">close</span>
+          </button>
+        </span>
+      `).join('');
+
+      const activeCount = variants.filter(v => v.active).length;
+      document.getElementById('variant-combo-summary').textContent =
+        `${variants.length} total combinations (${activeCount} active)`;
+    }
+
+    function addSizeOption() {
+      const input = document.getElementById('new-size-input');
+      const val = input.value.trim();
+      if (!val || sizeOptions.includes(val)) return;
+      sizeOptions.push(val);
+      input.value = '';
+      markDirty();
+      renderOptionChips();
+    }
+
+    function removeSizeOption(sz) {
+      sizeOptions = sizeOptions.filter(s => s !== sz);
+      markDirty();
+      renderOptionChips();
+    }
+
+    function addColorOption() {
+      const input = document.getElementById('new-color-input');
+      const val = input.value.trim();
+      if (!val || colorOptions.includes(val)) return;
+      colorOptions.push(val);
+      input.value = '';
+      markDirty();
+      renderOptionChips();
+    }
+
+    function removeColorOption(col) {
+      colorOptions = colorOptions.filter(c => c !== col);
+      markDirty();
+      renderOptionChips();
+    }
+
+    function generateVariantMatrix() {
+      buildVariantsFromOptions(false);
+      markDirty();
+      renderOptionChips();
+      renderVariantsTable();
+      renderBranchMatrices();
+      showToast('Generated product variant combinations.');
+    }
+
+    function renderVariantsTable() {
+      const empty = document.getElementById('variants-empty');
+      const wrap = document.getElementById('variants-table-wrap');
+      const tbody = document.getElementById('variants-table-body');
+
+      if (variants.length === 0) {
+        empty.classList.remove('hidden');
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      wrap.classList.remove('hidden');
+
+      tbody.innerHTML = variants.map(v => `
+        <tr class="${v.active ? 'bg-white' : 'bg-cream-light/80'} hover:bg-cream-light/80 transition-colors">
+          <td class="py-2.5 pl-4 pr-2 font-bold ${v.active ? 'text-charcoal' : 'text-charcoal-muted line-through'} whitespace-nowrap">${v.label}</td>
+          <td class="py-2.5 px-2 text-charcoal whitespace-nowrap">${v.size}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full border border-cream-border" style="background-color: ${COLOR_SWATCHES[v.color] || '#8B7E84'}"></span>
+              <span>${v.color}</span>
+            </span>
+          </td>
+          <td class="py-2.5 px-2">
+            <input type="text" value="${v.sku}" onchange="updateVariantSku('${v.id}', this.value)" aria-label="SKU for ${v.label}" class="w-40 px-2.5 py-1 text-[11px] font-mono rounded-md bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+          </td>
+          <td class="py-2.5 px-2">
+            <img src="${v.image}" alt="${v.label}" class="w-8 h-8 rounded-md object-cover border border-cream-border" />
+          </td>
+          <td class="py-2.5 px-2">
+            ${v.active
+              ? `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-bold bg-mint-soft text-mint-dark border border-mint/40">Active</span>`
+              : `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream text-charcoal border border-cream-border">Excluded</span>`}
+          </td>
+          <td class="py-2.5 pl-2 pr-4 text-right whitespace-nowrap">
+            <button type="button" onclick="toggleVariantActive('${v.id}')" class="text-[11px] font-bold ${v.active ? 'text-charcoal-muted hover:text-red-700' : 'text-plum hover:underline'} cursor-pointer">
+              ${v.active ? 'Exclude' : 'Include'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateVariantSku(id, val) {
+      const v = variants.find(item => item.id === id);
+      if (v) {
+        v.sku = val.trim();
+        markDirty();
+      }
+    }
+
+    function toggleVariantActive(id) {
+      const v = variants.find(item => item.id === id);
+      if (!v) return;
+      v.active = !v.active;
+      markDirty();
+      renderOptionChips();
+      renderVariantsTable();
+      renderBranchMatrices();
+    }
+
+    function selectBranchTab(branchId) {
+      activeBranchTab = branchId;
+      document.querySelectorAll('.branch-tab').forEach(btn => {
+        const isSelected = btn.dataset.branchTab === branchId;
+        btn.className = isSelected
+          ? 'branch-tab px-3 py-1.5 rounded-md text-xs font-bold bg-white text-plum shadow-xs transition cursor-pointer'
+          : 'branch-tab px-3 py-1.5 rounded-md text-xs font-semibold text-charcoal-muted hover:text-charcoal transition cursor-pointer';
+      });
+      renderBranchMatrices();
+    }
+
+    function getStockBadge(qty) {
+      if (qty <= 0) {
+        return `<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200">Out of Stock</span>`;
+      }
+      if (qty <= 3) {
+        return `<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Low Stock</span>`;
+      }
+      return `<span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-mint-soft text-mint-dark border border-mint/40">In Stock</span>`;
+    }
+
+    function renderBranchMatrices() {
+      const container = document.getElementById('branch-matrices-container');
+      const activeVariants = variants.filter(v => v.active);
+
+      if (activeVariants.length === 0) {
+        container.innerHTML = `<div class="py-8 text-center border border-dashed border-cream-muted rounded-xl text-xs text-charcoal-muted">Generate active product variants above to configure branch stock and selling prices.</div>`;
+        document.getElementById('branch-summary-badge').textContent = '0 active variants';
+        return;
+      }
+
+      const targetBranches = activeBranchTab === 'all'
+        ? BRANCHES
+        : BRANCHES.filter(b => b.id === activeBranchTab);
+
+      document.getElementById('branch-summary-badge').textContent =
+        `${activeVariants.length} active variants × ${targetBranches.length} ${targetBranches.length === 1 ? 'branch' : 'branches'}`;
+
+      container.innerHTML = targetBranches.map(branch => {
+        const rows = activeVariants.slice(0, 6).map(v => {
+          const cell = branchInventory[branch.id]?.[v.id] || { qty: 0, price: 950 };
+          return `
+            <tr class="hover:bg-cream-light/60 transition-colors">
+              <td class="py-2.5 pl-4 pr-2 font-bold text-charcoal whitespace-nowrap">${v.label}</td>
+              <td class="py-2.5 px-2 font-mono text-[11px] text-charcoal-muted whitespace-nowrap">${v.sku}</td>
+              <td class="py-2.5 px-2 text-xs font-medium text-charcoal whitespace-nowrap">${branch.name}</td>
+              <td class="py-2.5 px-2">
+                <input type="number" min="0" value="${cell.qty}" onchange="updateBranchCell('${branch.id}', '${v.id}', 'qty', this.value)" aria-label="Quantity for ${v.label} at ${branch.name}" class="w-24 px-2.5 py-1 text-xs font-bold tabular-nums rounded-md bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+              </td>
+              <td class="py-2.5 px-2">
+                <div class="relative w-28">
+                  <span class="absolute left-2.5 top-1.5 text-[11px] font-semibold text-charcoal-muted">EGP</span>
+                  <input type="number" min="0" value="${cell.price}" onchange="updateBranchCell('${branch.id}', '${v.id}', 'price', this.value)" aria-label="Price for ${v.label} at ${branch.name}" class="w-full pl-10 pr-2 py-1 text-xs font-bold tabular-nums rounded-md bg-cream-light border border-cream-border focus:bg-white focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none" />
+                </div>
+              </td>
+              <td class="py-2.5 pl-2 pr-4" id="status-${branch.id}-${v.id}">${getStockBadge(cell.qty)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="border border-cream-border rounded-xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-cream-light border-b border-cream-border flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-plum text-[17px]">storefront</span>
+                <span class="text-xs font-extrabold text-charcoal">${branch.name}</span>
+                <span class="text-[11px] text-charcoal-muted">• Independent Stock &amp; Pricing</span>
+              </div>
+              <span class="text-[11px] font-semibold text-charcoal-muted tabular-nums">${activeVariants.length} variants</span>
+            </div>
+            <div class="overflow-x-auto custom-scroll">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-white border-b border-cream-border text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                    <th class="py-2.5 pl-4 pr-2">Variant</th>
+                    <th class="py-2.5 px-2">SKU</th>
+                    <th class="py-2.5 px-2">Branch</th>
+                    <th class="py-2.5 px-2">Quantity</th>
+                    <th class="py-2.5 px-2">Selling Price</th>
+                    <th class="py-2.5 pl-2 pr-4">Availability Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-cream-border text-xs bg-white">
+                  ${rows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateBranchCell(branchId, variantId, field, rawVal) {
+      const val = Math.max(0, parseInt(rawVal || '0', 10));
+      if (!branchInventory[branchId]) branchInventory[branchId] = {};
+      if (!branchInventory[branchId][variantId]) branchInventory[branchId][variantId] = { qty: 0, price: 950 };
+      branchInventory[branchId][variantId][field] = val;
+
+      if (field === 'qty') {
+        const badgeEl = document.getElementById(`status-${branchId}-${variantId}`);
+        if (badgeEl) badgeEl.innerHTML = getStockBadge(val);
+      }
+      markDirty();
+    }
+
+    function renderPublicationState() {
+      const headerBadge = document.getElementById('header-status-badge');
+      const headerText = document.getElementById('header-status-text');
+      const pubBadge = document.getElementById('pub-section-badge');
+      const draftCard = document.getElementById('pub-card-draft');
+      const pubCard = document.getElementById('pub-card-published');
+      const draftActive = document.getElementById('pub-draft-active');
+      const pubActive = document.getElementById('pub-published-active');
+
+      if (publicationStatus === 'Published') {
+        headerBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-soft border border-mint/40 text-[11px] font-bold text-mint-dark whitespace-nowrap';
+        headerBadge.querySelector('span').className = 'w-1.5 h-1.5 rounded-full bg-mint-dark';
+        headerText.textContent = 'Published';
+
+        pubBadge.className = 'inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-mint-soft text-mint-dark border border-mint/40';
+        pubBadge.textContent = 'Current State: Published';
+
+        draftCard.className = 'p-4 rounded-xl border border-cream-border bg-cream-light/60 space-y-1.5';
+        pubCard.className = 'p-4 rounded-xl border-2 border-mint-dark bg-mint-soft/40 space-y-1.5';
+        draftActive.classList.add('hidden');
+        pubActive.classList.remove('hidden');
+      } else {
+        headerBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 whitespace-nowrap';
+        headerBadge.querySelector('span').className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+        headerText.textContent = 'Draft';
+
+        pubBadge.className = 'inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        pubBadge.textContent = 'Current State: Draft';
+
+        draftCard.className = 'p-4 rounded-xl border-2 border-plum bg-plum-tint/30 space-y-1.5';
+        pubCard.className = 'p-4 rounded-xl border border-cream-border bg-cream-light/60 space-y-1.5';
+        draftActive.classList.remove('hidden');
+        pubActive.classList.add('hidden');
+      }
+    }
+
+    function saveDraft() {
+      isDirty = false;
+      document.getElementById('unsaved-indicator').classList.add('hidden');
+      document.getElementById('footer-save-status').textContent = 'Draft saved just now';
+      document.getElementById('validation-banner').classList.add('hidden');
+      showToast('Product saved as Draft (not publicly visible).');
+    }
+
+    function attemptPublish() {
+      const errors = [];
+      const nameEl = document.getElementById('prod-name');
+      const audEl = document.getElementById('prod-audience');
+      const catEl = document.getElementById('prod-category');
+
+      if (!nameEl.value.trim()) {
+        errors.push('Product Name is required.');
+        document.getElementById('err-prod-name').classList.remove('hidden');
+        nameEl.classList.add('border-red-400');
+      }
+      if (!audEl.value) {
+        errors.push('Audience selection is required.');
+        document.getElementById('err-prod-audience').classList.remove('hidden');
+        audEl.classList.add('border-red-400');
+      }
+      if (!catEl.value) {
+        errors.push('Category selection is required.');
+        document.getElementById('err-prod-category').classList.remove('hidden');
+        catEl.classList.add('border-red-400');
+      }
+      if (variants.filter(v => v.active).length === 0) {
+        errors.push('At least one active product variant with a unique SKU is required.');
+      }
+
+      if (errors.length > 0) {
+        const list = document.getElementById('validation-list');
+        list.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+        document.getElementById('validation-banner').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      document.getElementById('validation-banner').classList.add('hidden');
+      document.getElementById('publish-modal-text').textContent =
+        `"${nameEl.value.trim()}" (${variants.filter(v => v.active).length} active variants) will be published across FitFind Marketplace and your Atelier No. 08 Storefront.`;
+      document.getElementById('publish-confirm-modal').classList.remove('hidden');
+    }
+
+    function confirmPublish() {
+      publicationStatus = 'Published';
+      isDirty = false;
+      document.getElementById('unsaved-indicator').classList.add('hidden');
+      document.getElementById('footer-save-status').textContent = 'Published just now';
+      closeModal('publish-confirm-modal');
+      renderPublicationState();
+      showToast('Product published to FitFind.');
+    }
+
+    function openDiscardModal() {
+      document.getElementById('discard-confirm-modal').classList.remove('hidden');
+    }
+
+    function confirmDiscard() {
+      closeModal('discard-confirm-modal');
+      switchMode(editorMode);
+      showToast('Unsaved changes discarded.');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function renderAll() {
+      renderGallery();
+      renderOptionChips();
+      renderVariantsTable();
+      renderBranchMatrices();
+      renderPublicationState();
+    }
+
+    initSampleEditData();
+  </script>
+
+
+</body></html>

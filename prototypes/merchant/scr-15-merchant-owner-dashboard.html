@@ -1,0 +1,1190 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-15 — Merchant Owner Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            <span>3 Active Branches</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum focus-visible:ring-2 focus-visible:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT (CMP-35) -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: ANALYTICS-DRIVEN OWNER DASHBOARD -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1360px] mx-auto space-y-6">
+
+        <!-- DASHBOARD HEADER -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl font-extrabold text-plum tracking-tight">Good morning, Julian</h1>
+              <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Storefront: Draft</span>
+              <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-cream-border text-charcoal-muted">Illustrative Prototype Data</span>
+            </div>
+            <p class="text-xs text-charcoal-muted mt-1">Atelier No. 08 · Wednesday, December 2, 2026 · Operational demand &amp; readiness overview</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label for="global-branch-select" class="text-xs font-bold text-charcoal-muted">Branch Scope:</label>
+              <select id="global-branch-select" onchange="onBranchChange(this.value)" class="pl-3 pr-8 py-2 text-xs font-bold rounded-lg bg-white border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none shadow-xs">
+                <option value="all">All Branches (3)</option>
+                <option value="zamalek">Zamalek Flagship</option>
+                <option value="maadi">Maadi Atelier</option>
+                <option value="newcairo">New Cairo Studio</option>
+              </select>
+            </div>
+
+            <a href="scr-17-merchant-storefront-builder.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-cream-border text-xs font-bold text-plum hover:bg-plum-tint hover:border-plum-border transition shadow-xs">
+              <span class="material-symbols-outlined text-[16px]">visibility</span>
+              <span>Preview Storefront</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- HORIZONTAL INTERNAL TAB NAVIGATION -->
+        <div class="border-b border-cream-border flex items-center gap-6 overflow-x-auto" role="tablist" aria-label="Dashboard Sections">
+          <button type="button" role="tab" id="dash-tab-overview" aria-selected="true" onclick="switchDashTab(&#39;overview&#39;)" class="pb-3 text-sm font-bold text-plum border-b-2 border-plum whitespace-nowrap transition-colors cursor-pointer">Overview</button>
+          <button type="button" role="tab" id="dash-tab-setup" aria-selected="false" onclick="switchDashTab(&#39;setup&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer">Setup &amp; Immediate Actions</button>
+          <button type="button" role="tab" id="dash-tab-activity" aria-selected="false" onclick="switchDashTab(&#39;activity&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer">Operational Activity</button>
+          <button type="button" role="tab" id="dash-tab-management" aria-selected="false" onclick="switchDashTab(&#39;management&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer">Store Management</button>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: OVERVIEW (VISUAL ANALYTICS + ACTIONABLE INSIGHTS)            -->
+        <!-- =================================================================== -->
+        <section id="dash-panel-overview" role="tabpanel" aria-labelledby="dash-tab-overview" class="space-y-6">
+
+          <!-- 1.A KPI SUMMARY (MAX 4 COMPACT CARDS, NO INVENTED % GROWTH) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+            <a href="scr-21-merchant-reservations-queue.html" class="bg-white rounded-xl border border-cream-border p-4 shadow-xs hover:border-plum-border transition flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-charcoal-muted">Reservation Requests</span>
+                <span class="material-symbols-outlined text-[18px] text-plum">styler</span>
+              </div>
+              <div class="mt-2.5 flex items-baseline justify-between">
+                <span id="kpi-res-total" class="text-2xl font-extrabold text-plum tabular-nums">20</span>
+                <span class="text-[11px] font-semibold text-charcoal-muted">5 pending decision</span>
+              </div>
+            </a>
+
+            <a href="scr-22-merchant-delivery-orders-queue.html" class="bg-white rounded-xl border border-cream-border p-4 shadow-xs hover:border-plum-border transition flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-charcoal-muted">Delivery Requests</span>
+                <span class="material-symbols-outlined text-[18px] text-mint-dark">local_shipping</span>
+              </div>
+              <div class="mt-2.5 flex items-baseline justify-between">
+                <span id="kpi-del-total" class="text-2xl font-extrabold text-charcoal tabular-nums">17</span>
+                <span class="text-[11px] font-semibold text-charcoal-muted">3 awaiting review</span>
+              </div>
+            </a>
+
+            <a href="scr-19-merchant-catalog-list.html" class="bg-white rounded-xl border border-cream-border p-4 shadow-xs hover:border-plum-border transition flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-charcoal-muted">Published Products</span>
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted">inventory_2</span>
+              </div>
+              <div class="mt-2.5 flex items-baseline justify-between">
+                <span class="text-2xl font-extrabold text-charcoal tabular-nums">6</span>
+                <span class="text-[11px] font-semibold text-charcoal-muted">of 8 unified catalog</span>
+              </div>
+            </a>
+
+            <a href="scr-18-physical-branches-management.html" class="bg-white rounded-xl border border-cream-border p-4 shadow-xs hover:border-plum-border transition flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-charcoal-muted">Active Branches</span>
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted">storefront</span>
+              </div>
+              <div class="mt-2.5 flex items-baseline justify-between">
+                <span class="text-2xl font-extrabold text-charcoal tabular-nums">3</span>
+                <span class="text-[11px] font-semibold text-mint-dark">All operational</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- 1.B + 1.C CHARTS ROW: TIME-SERIES LINE CHART + RESERVATION STATUS DONUT -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- B. RESERVATION & DELIVERY ACTIVITY CHART -->
+            <div class="lg:col-span-8 bg-white rounded-xl border border-cream-border p-5 shadow-xs flex flex-col justify-between space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">Reservation &amp; Delivery Activity</h2>
+                  <p class="text-[11px] text-charcoal-muted mt-0.5">Operational request volume over time (requests only, not sales or revenue)</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-3 text-[11px] font-bold">
+                    <span class="flex items-center gap-1.5 text-plum"><span class="w-2.5 h-2.5 rounded-full bg-plum"></span>Reservations</span>
+                    <span class="flex items-center gap-1.5 text-mint-dark"><span class="w-2.5 h-2.5 rounded-full bg-mint-dark"></span>Deliveries</span>
+                  </div>
+                  <select id="ov-range-select" onchange="renderOverviewCharts()" class="pl-2.5 pr-7 py-1 text-xs font-bold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                    <option value="7d">Last 7 Days</option>
+                    <option value="14d">Last 14 Days</option>
+                    <option value="30d">Last 30 Days</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- SVG Line Chart Container -->
+              <div class="relative w-full">
+                <div id="ov-line-chart" class="w-full"></div>
+                <div id="ov-line-tooltip" class="hidden pointer-events-none absolute z-10 bg-charcoal text-white text-[11px] rounded-lg px-2.5 py-1.5 shadow-md whitespace-nowrap"></div>
+              </div>
+            </div>
+
+            <!-- C. RESERVATION STATUS DISTRIBUTION (DONUT CHART) -->
+            <div class="lg:col-span-4 bg-white rounded-xl border border-cream-border p-5 shadow-xs flex flex-col justify-between space-y-4">
+              <div>
+                <h2 class="text-base font-extrabold text-charcoal">Reservation Status Distribution</h2>
+                <p class="text-[11px] text-charcoal-muted mt-0.5">In-store fitting requests by stage (separate from deliveries)</p>
+              </div>
+
+              <div class="flex items-center justify-center py-1">
+                <div id="ov-donut-chart" class="relative w-44 h-44 flex items-center justify-center"></div>
+              </div>
+
+              <div id="ov-donut-legend" class="space-y-1.5 text-xs pt-2 border-t border-cream-border"></div>
+            </div>
+          </div>
+
+          <!-- 1.D + 1.E ACTION REQUIRED + RECENT ACTIVITY -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                <h2 class="text-base font-extrabold text-charcoal">Action Required</h2>
+                <span id="ov-scope-badge" class="text-[11px] font-bold text-plum bg-plum-tint px-2.5 py-0.5 rounded-full">All Branches</span>
+              </div>
+              <div id="ov-action-list" class="divide-y divide-cream-border"></div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                <h2 class="text-base font-extrabold text-charcoal">Recent Activity</h2>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Sample Log</span>
+              </div>
+              <div class="divide-y divide-cream-border text-xs">
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-charcoal">Reservation request received (RES-2041)</p>
+                    <p class="text-[11px] text-charcoal-muted">Zamalek Flagship</p>
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted tabular-nums shrink-0">18m ago</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-charcoal">Reservation confirmed (RES-2038)</p>
+                    <p class="text-[11px] text-charcoal-muted">Maadi Atelier</p>
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted tabular-nums shrink-0">1h ago</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-charcoal">Delivery order accepted (DEL-4108)</p>
+                    <p class="text-[11px] text-charcoal-muted">Zamalek Flagship</p>
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted tabular-nums shrink-0">2h ago</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-charcoal">Stock updated (AT-OUT-014)</p>
+                    <p class="text-[11px] text-charcoal-muted">New Cairo Studio</p>
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted tabular-nums shrink-0">4h ago</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-charcoal">Store profile updated</p>
+                    <p class="text-[11px] text-charcoal-muted">Atelier No. 08</p>
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted tabular-nums shrink-0">Yesterday</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: SETUP & IMMEDIATE ACTIONS                                    -->
+        <!-- =================================================================== -->
+        <section id="dash-panel-setup" role="tabpanel" aria-labelledby="dash-tab-setup" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- A. STORE SETUP PROGRESS -->
+            <div class="lg:col-span-7 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-cream-border">
+                <div class="flex items-center gap-4">
+                  <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0" aria-label="67% Store Setup Complete">
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="#E6DFD4" stroke-width="6"></circle>
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="#422047" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="53.9" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+                    <text x="32" y="36" text-anchor="middle" class="fill-plum font-extrabold text-[13px]">67%</text>
+                  </svg>
+                  <div>
+                    <h2 class="text-base font-extrabold text-charcoal">Store Setup Progress</h2>
+                    <p class="text-xs text-charcoal-muted mt-0.5">4 of 6 foundational stages completed · Next: Publish Storefront</p>
+                  </div>
+                </div>
+                <a href="scr-17-merchant-storefront-builder.html" class="px-3.5 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs shrink-0">Publish Storefront</a>
+              </div>
+
+              <div class="divide-y divide-cream-border text-xs">
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-mint-dark">check_circle</span>
+                    <span class="font-bold text-charcoal">Complete Store Profile</span>
+                  </div>
+                  <a href="scr-17-merchant-storefront-builder.html" class="font-bold text-plum hover:underline">Edit →</a>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-mint-dark">check_circle</span>
+                    <span class="font-bold text-charcoal">Add Physical Branches (3 Active)</span>
+                  </div>
+                  <a href="scr-18-physical-branches-management.html" class="font-bold text-plum hover:underline">Manage →</a>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-mint-dark">check_circle</span>
+                    <span class="font-bold text-charcoal">Add Products to Catalog (8 Products)</span>
+                  </div>
+                  <a href="scr-19-merchant-catalog-list.html" class="font-bold text-plum hover:underline">View →</a>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-amber-700">pending</span>
+                    <span class="font-bold text-charcoal">Configure Branch Inventory</span>
+                  </div>
+                  <a href="scr-20-product-create-edit.html" class="font-bold text-plum hover:underline">Update →</a>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-mint-dark">check_circle</span>
+                    <span class="font-bold text-charcoal">Configure Fulfillment Options</span>
+                  </div>
+                  <a href="scr-18-physical-branches-management.html" class="font-bold text-plum hover:underline">Review →</a>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-charcoal-muted">radio_button_unchecked</span>
+                    <span class="font-bold text-charcoal">Review and Publish Storefront</span>
+                  </div>
+                  <a href="scr-17-merchant-storefront-builder.html" class="font-bold text-plum hover:underline">Open Builder →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- B & C: OPERATIONAL ATTENTION + VERIFIED STOCK ALERTS -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3">
+                <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                  <h2 class="text-base font-extrabold text-charcoal">Prioritized Operational Attention</h2>
+                  <span id="setup-scope-badge" class="text-[11px] font-bold text-plum">All Branches</span>
+                </div>
+                <div id="setup-attention-bars" class="space-y-3 text-xs"></div>
+              </div>
+
+              <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3">
+                <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                  <h2 class="text-base font-extrabold text-charcoal">Stock Alerts</h2>
+                  <a href="scr-20-product-create-edit.html" class="text-xs font-bold text-plum hover:underline">Manage Stock →</a>
+                </div>
+                <div id="setup-stock-alerts" class="space-y-3 text-xs"></div>
+                <p class="text-[11px] text-charcoal-muted pt-1 border-t border-cream-border">Low-stock threshold is not configured in Store Settings; showing verified out-of-stock counts only.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: OPERATIONAL ACTIVITY (MAIN ANALYTICS TAB)                    -->
+        <!-- =================================================================== -->
+        <section id="dash-panel-activity" role="tabpanel" aria-labelledby="dash-tab-activity" class="hidden space-y-6">
+          <!-- A. FULFILLMENT VOLUME OVER TIME (GROUPED BAR CHART) -->
+          <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-charcoal">Fulfillment Volume Over Time</h2>
+                <p class="text-[11px] text-charcoal-muted mt-0.5">Grouped comparison of operational request volumes (not completed sales)</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3 text-[11px] font-bold">
+                  <span class="flex items-center gap-1.5 text-plum"><span class="w-2.5 h-2.5 rounded-xs bg-plum"></span>Reservation Requests</span>
+                  <span class="flex items-center gap-1.5 text-mint-dark"><span class="w-2.5 h-2.5 rounded-xs bg-mint-dark"></span>Delivery Requests</span>
+                </div>
+                <select id="act-range-select" onchange="renderActivityCharts()" class="pl-2.5 pr-7 py-1 text-xs font-bold rounded-lg bg-cream-light border border-cream-border text-charcoal focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none">
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                  <option value="90d">Last 90 Days</option>
+                </select>
+              </div>
+            </div>
+            <div id="act-grouped-bar-chart" class="w-full"></div>
+          </div>
+
+          <!-- B & C: RESERVATION PIPELINE + DELIVERY PIPELINE (SEPARATE FUNNELS) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">Reservation Pipeline</h2>
+                  <p class="text-[11px] text-charcoal-muted">Stage distribution (completion ≠ confirmed purchase)</p>
+                </div>
+                <a href="scr-21-merchant-reservations-queue.html" class="text-xs font-bold text-plum hover:underline">View Queue →</a>
+              </div>
+              <div id="act-res-funnel" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">Delivery Pipeline</h2>
+                  <p class="text-[11px] text-charcoal-muted">Delivery-specific fulfillment stages</p>
+                </div>
+                <a href="scr-22-merchant-delivery-orders-queue.html" class="text-xs font-bold text-plum hover:underline">View Orders →</a>
+              </div>
+              <div id="act-del-funnel" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- D & E: INVENTORY HEALTH BY BRANCH + CATALOG DISTRIBUTION -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">Inventory Health by Branch</h2>
+                  <p class="text-[11px] text-charcoal-muted">Available stock units vs verified out-of-stock SKUs (low-stock threshold unconfigured)</p>
+                </div>
+                <a href="scr-20-product-create-edit.html" class="text-xs font-bold text-plum hover:underline">Manage Inventory →</a>
+              </div>
+              <div id="act-branch-inv-chart" class="space-y-3.5 text-xs"></div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">Catalog Distribution</h2>
+                  <p class="text-[11px] text-charcoal-muted">Store-wide unified catalog (8 products total)</p>
+                </div>
+                <a href="scr-19-merchant-catalog-list.html" class="text-xs font-bold text-plum hover:underline">Manage Catalog →</a>
+              </div>
+              <div class="flex items-center gap-6 pt-2">
+                <svg viewBox="0 0 120 120" class="w-32 h-32 shrink-0" aria-label="Catalog Distribution: 6 Published, 2 Draft">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#E6DFD4" stroke-width="14"></circle>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#006B54" stroke-width="14" stroke-dasharray="289.03" stroke-dashoffset="72.26" transform="rotate(-90 60 60)"></circle>
+                  <text x="60" y="57" text-anchor="middle" class="fill-charcoal font-extrabold text-[18px]">8</text>
+                  <text x="60" y="72" text-anchor="middle" class="fill-charcoal-muted font-bold text-[9px]">PRODUCTS</text>
+                </svg>
+                <div class="space-y-2.5 text-xs flex-1">
+                  <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 font-bold text-charcoal"><span class="w-2.5 h-2.5 rounded-full bg-mint-dark"></span>Published</span>
+                    <span class="font-extrabold text-charcoal tabular-nums">6 (75%)</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 font-bold text-charcoal-muted"><span class="w-2.5 h-2.5 rounded-full bg-cream-muted"></span>Draft</span>
+                    <span class="font-extrabold text-charcoal-muted tabular-nums">2 (25%)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: STORE MANAGEMENT                                             -->
+        <!-- =================================================================== -->
+        <section id="dash-panel-management" role="tabpanel" aria-labelledby="dash-tab-management" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- A. BRANCH COMPARISON (GROUPED HORIZONTAL BARS) -->
+            <div class="lg:col-span-7 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-cream-border">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">Branch Operational Comparison</h2>
+                  <p class="text-[11px] text-charcoal-muted">Comparing reservation volume, delivery volume, and stock units</p>
+                </div>
+                <a href="scr-18-physical-branches-management.html" class="text-xs font-bold text-plum hover:underline">Manage Branches →</a>
+              </div>
+              <div class="flex items-center gap-4 text-[11px] font-bold">
+                <span class="flex items-center gap-1.5 text-plum"><span class="w-2.5 h-2.5 rounded-xs bg-plum"></span>Reservations</span>
+                <span class="flex items-center gap-1.5 text-mint-dark"><span class="w-2.5 h-2.5 rounded-xs bg-mint-dark"></span>Deliveries</span>
+                <span class="flex items-center gap-1.5 text-charcoal-muted"><span class="w-2.5 h-2.5 rounded-xs bg-charcoal-muted"></span>Stock Units (÷5)</span>
+              </div>
+              <div id="mgmt-branch-compare" class="space-y-4 text-xs pt-1"></div>
+            </div>
+
+            <!-- B. STOREFRONT COMPLETION -->
+            <div class="lg:col-span-5 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-2.5 border-b border-cream-border">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">Storefront Completion</h2>
+                  <p class="text-[11px] text-charcoal-muted">5 of 6 readiness requirements met</p>
+                </div>
+                <span class="text-sm font-extrabold text-plum tabular-nums">83%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-cream overflow-hidden">
+                <div class="h-full bg-plum rounded-full" style="width: 83%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-xs pt-1">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-mint-dark">check_circle</span><span>Store Profile</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-mint-dark">check_circle</span><span>Brand Logo</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-mint-dark">check_circle</span><span>Cover Image</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-mint-dark">check_circle</span><span>Brand Colors</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-mint-dark">check_circle</span><span>6 Published Products</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-amber-700">pending</span><span>Status: Draft</span></div>
+              </div>
+              <div class="pt-2 flex gap-2">
+                <a href="scr-17-merchant-storefront-builder.html" class="px-3.5 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition">Edit &amp; Publish</a>
+                <a href="scr-17-merchant-storefront-builder.html" class="px-3.5 py-2 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum transition">Preview</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- C & D: CATALOG HEALTH + PLAN & BILLING -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-xl border border-cream-border p-5 shadow-xs space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-charcoal">Catalog Health</h2>
+                <span class="text-xs font-bold text-charcoal tabular-nums">8 Total Unified Products</span>
+              </div>
+              <div class="w-full h-4 rounded-lg bg-cream overflow-hidden flex">
+                <div class="bg-mint-dark h-full" style="width: 75%" title="Published: 6"></div>
+                <div class="bg-cream-muted h-full" style="width: 25%" title="Draft: 2"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-muted">
+                <span><strong class="text-mint-dark">6 Published (75%)</strong> · Live on marketplace &amp; storefront</span>
+                <span><strong class="text-charcoal">2 Drafts (25%)</strong> · Pending review</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-xl border border-cream-border p-5 shadow-xs flex items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-base font-extrabold text-charcoal">FitFind Free</h2>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-mint-soft text-mint-dark">Active</span>
+                </div>
+                <p class="text-xs text-charcoal-muted">No active charges · Upgrade options available</p>
+              </div>
+              <a href="scr-16-03-explore-plans.html" class="px-3.5 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shrink-0">Manage Plan</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const BRANCH_DATA = {
+      all: {
+        label: 'All Branches',
+        resTotal: 20, delTotal: 17, pendingRes: 5, pendingDel: 3, availChecks: 2, outOfStock: 1, stockUnits: 142,
+        series7d: { labels: ['Nov 26', 'Nov 27', 'Nov 28', 'Nov 29', 'Nov 30', 'Dec 01', 'Dec 02'], res: [2, 3, 2, 4, 3, 4, 2], del: [1, 2, 3, 2, 3, 3, 3] },
+        series14d: { labels: ['Nov 19', 'Nov 21', 'Nov 23', 'Nov 25', 'Nov 27', 'Nov 29', 'Dec 02'], res: [3, 4, 3, 5, 6, 4, 5], del: [2, 3, 2, 4, 3, 5, 4] },
+        series30d: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], res: [14, 18, 16, 20], del: [11, 13, 15, 17] },
+        resStatus: [
+          { label: 'Pending', count: 5, color: '#422047' },
+          { label: 'Confirmed', count: 4, color: '#5E3962' },
+          { label: 'Ready', count: 2, color: '#006B54' },
+          { label: 'Completed', count: 6, color: '#8BE0C3' },
+          { label: 'Closed', count: 3, color: '#D8D0C3' }
+        ],
+        delStatus: [
+          { label: 'Pending Review', count: 3 },
+          { label: 'Accepted', count: 2 },
+          { label: 'Preparing', count: 2 },
+          { label: 'Dispatched / In Transit', count: 3 },
+          { label: 'Delivered', count: 5 },
+          { label: 'Closed', count: 2 }
+        ]
+      },
+      zamalek: {
+        label: 'Zamalek Flagship',
+        resTotal: 11, delTotal: 10, pendingRes: 3, pendingDel: 2, availChecks: 1, outOfStock: 0, stockUnits: 64,
+        series7d: { labels: ['Nov 26', 'Nov 27', 'Nov 28', 'Nov 29', 'Nov 30', 'Dec 01', 'Dec 02'], res: [1, 2, 1, 2, 2, 2, 1], del: [1, 1, 2, 1, 2, 1, 2] },
+        series14d: { labels: ['Nov 19', 'Nov 21', 'Nov 23', 'Nov 25', 'Nov 27', 'Nov 29', 'Dec 02'], res: [2, 2, 2, 3, 3, 2, 3], del: [1, 2, 1, 2, 2, 3, 2] },
+        series30d: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], res: [8, 10, 9, 11], del: [6, 7, 9, 10] },
+        resStatus: [
+          { label: 'Pending', count: 3, color: '#422047' },
+          { label: 'Confirmed', count: 2, color: '#5E3962' },
+          { label: 'Ready', count: 1, color: '#006B54' },
+          { label: 'Completed', count: 4, color: '#8BE0C3' },
+          { label: 'Closed', count: 1, color: '#D8D0C3' }
+        ],
+        delStatus: [
+          { label: 'Pending Review', count: 2 },
+          { label: 'Accepted', count: 1 },
+          { label: 'Preparing', count: 1 },
+          { label: 'Dispatched / In Transit', count: 2 },
+          { label: 'Delivered', count: 3 },
+          { label: 'Closed', count: 1 }
+        ]
+      },
+      maadi: {
+        label: 'Maadi Atelier',
+        resTotal: 5, delTotal: 5, pendingRes: 1, pendingDel: 1, availChecks: 1, outOfStock: 1, stockUnits: 46,
+        series7d: { labels: ['Nov 26', 'Nov 27', 'Nov 28', 'Nov 29', 'Nov 30', 'Dec 01', 'Dec 02'], res: [1, 0, 1, 1, 0, 1, 1], del: [0, 1, 1, 0, 1, 1, 1] },
+        series14d: { labels: ['Nov 19', 'Nov 21', 'Nov 23', 'Nov 25', 'Nov 27', 'Nov 29', 'Dec 02'], res: [1, 1, 0, 1, 2, 1, 1], del: [1, 1, 1, 1, 0, 1, 1] },
+        series30d: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], res: [4, 5, 4, 5], del: [3, 4, 4, 5] },
+        resStatus: [
+          { label: 'Pending', count: 1, color: '#422047' },
+          { label: 'Confirmed', count: 1, color: '#5E3962' },
+          { label: 'Ready', count: 1, color: '#006B54' },
+          { label: 'Completed', count: 1, color: '#8BE0C3' },
+          { label: 'Closed', count: 1, color: '#D8D0C3' }
+        ],
+        delStatus: [
+          { label: 'Pending Review', count: 1 },
+          { label: 'Accepted', count: 1 },
+          { label: 'Preparing', count: 0 },
+          { label: 'Dispatched / In Transit', count: 1 },
+          { label: 'Delivered', count: 1 },
+          { label: 'Closed', count: 1 }
+        ]
+      },
+      newcairo: {
+        label: 'New Cairo Studio',
+        resTotal: 4, delTotal: 2, pendingRes: 1, pendingDel: 0, availChecks: 0, outOfStock: 0, stockUnits: 32,
+        series7d: { labels: ['Nov 26', 'Nov 27', 'Nov 28', 'Nov 29', 'Nov 30', 'Dec 01', 'Dec 02'], res: [0, 1, 0, 1, 1, 1, 0], del: [0, 0, 0, 1, 0, 1, 0] },
+        series14d: { labels: ['Nov 19', 'Nov 21', 'Nov 23', 'Nov 25', 'Nov 27', 'Nov 29', 'Dec 02'], res: [0, 1, 1, 1, 1, 1, 1], del: [0, 0, 0, 1, 1, 1, 1] },
+        series30d: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], res: [2, 3, 3, 4], del: [2, 2, 2, 2] },
+        resStatus: [
+          { label: 'Pending', count: 1, color: '#422047' },
+          { label: 'Confirmed', count: 1, color: '#5E3962' },
+          { label: 'Ready', count: 0, color: '#006B54' },
+          { label: 'Completed', count: 1, color: '#8BE0C3' },
+          { label: 'Closed', count: 1, color: '#D8D0C3' }
+        ],
+        delStatus: [
+          { label: 'Pending Review', count: 0 },
+          { label: 'Accepted', count: 0 },
+          { label: 'Preparing', count: 1 },
+          { label: 'Dispatched / In Transit', count: 0 },
+          { label: 'Delivered', count: 1 },
+          { label: 'Closed', count: 0 }
+        ]
+      }
+    };
+
+    let currentBranch = 'all';
+
+    function switchDashTab(tab) {
+      ['overview', 'setup', 'activity', 'management'].forEach((t) => {
+        const btn = document.getElementById('dash-tab-' + t);
+        const panel = document.getElementById('dash-panel-' + t);
+        const active = t === tab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        panel.classList.toggle('hidden', !active);
+        btn.className = active
+          ? 'pb-3 text-sm font-bold text-plum border-b-2 border-plum whitespace-nowrap transition-colors cursor-pointer'
+          : 'pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer';
+      });
+    }
+
+    function onBranchChange(key) {
+      currentBranch = key;
+      renderAll();
+    }
+
+    function renderOverviewCharts() {
+      const d = BRANCH_DATA[currentBranch];
+      const rangeKey = document.getElementById('ov-range-select').value;
+      const series = rangeKey === '7d' ? d.series7d : rangeKey === '14d' ? d.series14d : d.series30d;
+
+      document.getElementById('kpi-res-total').textContent = d.resTotal;
+      document.getElementById('kpi-del-total').textContent = d.delTotal;
+      document.getElementById('ov-scope-badge').textContent = d.label;
+
+      // Render SVG Line Chart
+      const w = 640, h = 210, padL = 34, padR = 16, padT = 16, padB = 28;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxVal = Math.max(...series.res, ...series.del, 4);
+      const yMax = Math.ceil(maxVal / 2) * 2;
+      const n = series.labels.length;
+
+      const xFor = (i) => padL + (i / Math.max(n - 1, 1)) * plotW;
+      const yFor = (v) => padT + plotH - (v / yMax) * plotH;
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+        const val = Math.round(yMax * t);
+        const y = yFor(val);
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E6DFD4" stroke-dasharray="3 3" />
+                <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="#5F5762" font-weight="600">${val}</text>`;
+      }).join('');
+
+      const resPts = series.res.map((v, i) => `${xFor(i)},${yFor(v)}`).join(' ');
+      const delPts = series.del.map((v, i) => `${xFor(i)},${yFor(v)}`).join(' ');
+
+      const xLabels = series.labels.map((lbl, i) => `<text x="${xFor(i)}" y="${h - 6}" text-anchor="middle" font-size="10" fill="#5F5762" font-weight="600">${lbl}</text>`).join('');
+
+      const dots = series.labels.map((lbl, i) => {
+        const cx = xFor(i);
+        const ry = yFor(series.res[i]);
+        const dy = yFor(series.del[i]);
+        return `
+          <circle cx="${cx}" cy="${ry}" r="4" fill="#422047" stroke="#FFFFFF" stroke-width="1.5" class="cursor-pointer"
+            onmouseenter="showLineTip(evt, '${lbl}', ${series.res[i]}, ${series.del[i]})" onmouseleave="hideLineTip()" />
+          <circle cx="${cx}" cy="${dy}" r="4" fill="#006B54" stroke="#FFFFFF" stroke-width="1.5" class="cursor-pointer"
+            onmouseenter="showLineTip(evt, '${lbl}', ${series.res[i]}, ${series.del[i]})" onmouseleave="hideLineTip()" />
+        `;
+      }).join('');
+
+      document.getElementById('ov-line-chart').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-52 overflow-visible" role="img" aria-label="Reservation and Delivery Requests Line Chart">
+          ${gridLines}
+          <polyline fill="none" stroke="#422047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${resPts}" />
+          <polyline fill="none" stroke="#006B54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${delPts}" />
+          ${dots}
+          ${xLabels}
+        </svg>
+      `;
+
+      // Render SVG Donut Chart
+      const totalRes = d.resStatus.reduce((s, x) => s + x.count, 0);
+      const r = 48, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const segs = d.resStatus.map((item) => {
+        const frac = totalRes > 0 ? item.count / totalRes : 0;
+        const dash = frac * circ;
+        const seg = `<circle cx="64" cy="64" r="${r}" fill="none" stroke="${item.color}" stroke-width="16" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 64 64)" />`;
+        offset += dash;
+        return seg;
+      }).join('');
+
+      document.getElementById('ov-donut-chart').innerHTML = `
+        <svg viewBox="0 0 128 128" class="w-40 h-40" role="img" aria-label="Reservation Status Donut Chart">
+          ${segs}
+          <text x="64" y="61" text-anchor="middle" font-size="20" font-weight="800" fill="#29212B">${totalRes}</text>
+          <text x="64" y="75" text-anchor="middle" font-size="9" font-weight="700" fill="#5F5762">RESERVATIONS</text>
+        </svg>
+      `;
+
+      document.getElementById('ov-donut-legend').innerHTML = d.resStatus.map((item) => {
+        const pct = totalRes > 0 ? Math.round((item.count / totalRes) * 100) : 0;
+        return `
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-semibold text-charcoal"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>${item.label}</span>
+            <span class="font-bold text-charcoal tabular-nums">${item.count} <span class="text-charcoal-muted font-medium">(${pct}%)</span></span>
+          </div>
+        `;
+      }).join('');
+
+      // Action Required
+      document.getElementById('ov-action-list').innerHTML = `
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-charcoal">${d.pendingRes} pending reservation decisions</p>
+            <p class="text-[11px] text-charcoal-muted">Confirm garment readiness in ${d.label}</p>
+          </div>
+          <a href="scr-21-merchant-reservations-queue.html" class="px-3 py-1.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shrink-0">Review</a>
+        </div>
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-charcoal">${d.pendingDel} delivery requests awaiting review (${d.availChecks} availability checks)</p>
+            <p class="text-[11px] text-charcoal-muted">Verify branch stock before accepting</p>
+          </div>
+          <a href="scr-22-merchant-delivery-orders-queue.html" class="px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum transition shrink-0">Inspect</a>
+        </div>
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-charcoal">${d.outOfStock} verified out-of-stock item in ${d.label}</p>
+            <p class="text-[11px] text-charcoal-muted">Low-stock threshold unconfigured</p>
+          </div>
+          <a href="scr-20-product-create-edit.html" class="px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum transition shrink-0">Update</a>
+        </div>
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-charcoal">Storefront publication is still Draft</p>
+            <p class="text-[11px] text-charcoal-muted">Store-wide storefront setup</p>
+          </div>
+          <a href="scr-17-merchant-storefront-builder.html" class="px-3 py-1.5 rounded-lg bg-cream-light border border-cream-border text-xs font-bold text-charcoal hover:text-plum transition shrink-0">Open Builder</a>
+        </div>
+      `;
+    }
+
+    function showLineTip(evt, label, resVal, delVal) {
+      const tip = document.getElementById('ov-line-tooltip');
+      tip.innerHTML = `<span class="font-bold">${label}</span> · Reservations: ${resVal} · Deliveries: ${delVal}`;
+      tip.classList.remove('hidden');
+      const rect = evt.target.ownerSVGElement.getBoundingClientRect();
+      tip.style.left = Math.min(evt.clientX - rect.left + 8, rect.width - 210) + 'px';
+      tip.style.top = Math.max(evt.clientY - rect.top - 32, 4) + 'px';
+    }
+
+    function hideLineTip() {
+      document.getElementById('ov-line-tooltip').classList.add('hidden');
+    }
+
+    function renderSetupTab() {
+      const d = BRANCH_DATA[currentBranch];
+      document.getElementById('setup-scope-badge').textContent = d.label;
+      const items = [
+        { label: 'Pending Reservations', count: d.pendingRes, max: 6, color: 'bg-plum', href: 'scr-21-merchant-reservations-queue.html' },
+        { label: 'Delivery Orders Awaiting Review', count: d.pendingDel, max: 6, color: 'bg-mint-dark', href: 'scr-22-merchant-delivery-orders-queue.html' },
+        { label: 'Availability Checks Required', count: d.availChecks, max: 6, color: 'bg-amber-600', href: 'scr-22-merchant-delivery-orders-queue.html' }
+      ];
+      document.getElementById('setup-attention-bars').innerHTML = items.map((it) => `
+        <a href="${it.href}" class="block group">
+          <div class="flex justify-between mb-1">
+            <span class="font-bold text-charcoal group-hover:text-plum">${it.label}</span>
+            <span class="font-extrabold text-charcoal tabular-nums">${it.count}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-cream overflow-hidden">
+            <div class="h-full ${it.color} rounded-full" style="width:${Math.round((it.count / it.max) * 100)}%"></div>
+          </div>
+        </a>
+      `).join('');
+
+      document.getElementById('setup-stock-alerts').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-charcoal">Verified Out-of-Stock Products</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${d.outOfStock > 0 ? 'bg-red-50 text-red-800 border border-red-200' : 'bg-mint-soft text-mint-dark'} tabular-nums">${d.outOfStock}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-charcoal-muted">Low-Stock Products</span>
+          <span class="text-[11px] font-bold text-charcoal-muted">Unavailable (threshold unset)</span>
+        </div>
+      `;
+    }
+
+    function renderActivityCharts() {
+      const d = BRANCH_DATA[currentBranch];
+      const rangeKey = document.getElementById('act-range-select').value;
+      const series = rangeKey === '7d' ? d.series7d : rangeKey === '90d' ? d.series30d : d.series14d;
+      const maxVal = Math.max(...series.res, ...series.del, 4);
+
+      // Grouped Bar Chart
+      document.getElementById('act-grouped-bar-chart').innerHTML = `
+        <div class="grid grid-cols-${series.labels.length} gap-3 items-end h-40 pt-4 pb-1 border-b border-cream-border">
+          ${series.labels.map((lbl, i) => {
+            const rh = Math.max(Math.round((series.res[i] / maxVal) * 100), 6);
+            const dh = Math.max(Math.round((series.del[i] / maxVal) * 100), 6);
+            return `
+              <div class="flex flex-col items-center justify-end h-full gap-1.5">
+                <div class="flex items-end gap-1.5 h-28 w-full justify-center">
+                  <div class="w-4 rounded-t bg-plum" style="height:${rh}%" title="Reservations: ${series.res[i]}"></div>
+                  <div class="w-4 rounded-t bg-mint-dark" style="height:${dh}%" title="Deliveries: ${series.del[i]}"></div>
+                </div>
+                <span class="text-[10px] font-bold text-charcoal-muted tabular-nums">${series.res[i]}/${series.del[i]}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="grid grid-cols-${series.labels.length} gap-3 pt-1.5 text-center">
+          ${series.labels.map((lbl) => `<span class="text-[10px] font-semibold text-charcoal-muted">${lbl}</span>`).join('')}
+        </div>
+      `;
+
+      // Reservation Pipeline Funnel
+      const maxResStage = Math.max(...d.resStatus.map((x) => x.count), 1);
+      document.getElementById('act-res-funnel').innerHTML = d.resStatus.map((st) => `
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="font-bold text-charcoal">${st.label}</span>
+            <span class="font-extrabold text-plum tabular-nums">${st.count}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-cream overflow-hidden">
+            <div class="h-full rounded-full" style="width:${Math.round((st.count / maxResStage) * 100)}%; background:${st.color}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Delivery Pipeline Funnel
+      const maxDelStage = Math.max(...d.delStatus.map((x) => x.count), 1);
+      document.getElementById('act-del-funnel').innerHTML = d.delStatus.map((st) => `
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="font-bold text-charcoal">${st.label}</span>
+            <span class="font-extrabold text-mint-dark tabular-nums">${st.count}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-cream overflow-hidden">
+            <div class="h-full rounded-full bg-mint-dark" style="width:${Math.round((st.count / maxDelStage) * 100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Inventory Health by Branch
+      const branches = [
+        { name: 'Zamalek Flagship', units: 64, oos: 0 },
+        { name: 'Maadi Atelier', units: 46, oos: 1 },
+        { name: 'New Cairo Studio', units: 32, oos: 0 }
+      ];
+      document.getElementById('act-branch-inv-chart').innerHTML = branches.map((b) => `
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="font-bold text-charcoal">${b.name}</span>
+            <span class="text-charcoal-muted tabular-nums"><strong class="text-charcoal">${b.units}</strong> available · <strong class="${b.oos > 0 ? 'text-red-700' : 'text-mint-dark'}">${b.oos}</strong> out-of-stock</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-cream overflow-hidden flex">
+            <div class="bg-mint-dark h-full" style="width:${Math.round((b.units / 70) * 100)}%"></div>
+            ${b.oos > 0 ? '<div class="bg-red-600 h-full" style="width:6%"></div>' : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderManagementTab() {
+      const branches = [
+        { name: 'Zamalek Flagship', res: 11, del: 10, stockScaled: 13 },
+        { name: 'Maadi Atelier', res: 5, del: 5, stockScaled: 9 },
+        { name: 'New Cairo Studio', res: 4, del: 2, stockScaled: 6 }
+      ];
+      const maxM = 14;
+      document.getElementById('mgmt-branch-compare').innerHTML = branches.map((b) => `
+        <div class="space-y-1.5">
+          <div class="flex justify-between font-bold text-charcoal">
+            <span>${b.name}</span>
+            <span class="text-[11px] text-charcoal-muted tabular-nums">Res: ${b.res} · Del: ${b.del} · Stock: ${b.stockScaled * 5}</span>
+          </div>
+          <div class="space-y-1">
+            <div class="w-full h-2 rounded-full bg-cream overflow-hidden"><div class="h-full bg-plum rounded-full" style="width:${Math.round((b.res / maxM) * 100)}%"></div></div>
+            <div class="w-full h-2 rounded-full bg-cream overflow-hidden"><div class="h-full bg-mint-dark rounded-full" style="width:${Math.round((b.del / maxM) * 100)}%"></div></div>
+            <div class="w-full h-2 rounded-full bg-cream overflow-hidden"><div class="h-full bg-charcoal-muted rounded-full" style="width:${Math.round((b.stockScaled / maxM) * 100)}%"></div></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderOverviewCharts();
+      renderSetupTab();
+      renderActivityCharts();
+      renderManagementTab();
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>

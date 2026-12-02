@@ -1,0 +1,637 @@
+<!DOCTYPE html><html lang="en" dir="ltr" id="scr30-root"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind — SCR-30 System Error, Offline &amp; Access Denied</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;family=Alexandria:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Alexandria', 'Manrope', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #E6DFD4; border-radius: 4px; }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP LIBRARY HEADER -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">FF</div>
+      <div class="flex flex-col">
+        <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+        <span class="text-[10px] font-bold text-charcoal-muted uppercase tracking-wider leading-none mt-0.5">SCR-30 • System Fallback Library</span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <!-- Platform Context Selector -->
+      <div class="flex items-center gap-2 bg-cream-light border border-cream-border rounded-lg px-2.5 py-1">
+        <span class="text-[11px] font-bold text-charcoal-muted" data-i18n="ctxLabel">Context:</span>
+        <select id="ctx-select" onchange="setContext(this.value)" class="pl-2 pr-7 py-0.5 text-xs font-bold text-plum bg-white border border-cream-border rounded focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+          <option value="marketplace">Global Marketplace</option>
+          <option value="storefront">Individual Storefront</option>
+          <option value="merchant">Merchant Workspace</option>
+          <option value="auth">Authentication Flow</option>
+        </select>
+      </div>
+
+      <!-- Language & RTL Toggle -->
+      <div class="inline-flex rounded-lg border border-cream-border bg-cream p-0.5">
+        <button type="button" id="lang-en-btn" onclick="setLanguage(&#39;en&#39;)" class="px-3 py-1 rounded-md text-xs font-bold bg-plum text-white transition cursor-pointer">English (LTR)</button>
+        <button type="button" id="lang-ar-btn" onclick="setLanguage(&#39;ar&#39;)" class="px-3 py-1 rounded-md text-xs font-bold text-charcoal-muted hover:text-charcoal transition cursor-pointer font-arabic">العربية (RTL)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LIBRARY WORKSPACE -->
+  <main class="flex-1 p-5 lg:p-8 max-w-[1360px] w-full mx-auto space-y-6">
+
+    <!-- Page Intro & Category Tabs -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-plum-tint text-plum border border-plum-border mb-1.5">Shared Platform Fallback System • SCR-30</span>
+        <h1 class="text-2xl font-extrabold text-plum font-display" data-i18n="pageTitle">System Error, Offline &amp; Access Denied</h1>
+        <p class="text-sm text-charcoal-muted mt-1 max-w-2xl" data-i18n="pageSubtitle">Reusable full-page templates, banners, modals, and inline action feedback shared across Marketplace, Storefronts, Merchant Workspace, and Authentication.</p>
+      </div>
+
+      <!-- Simulated Outcome Mode -->
+      <div class="flex items-center gap-2 bg-white border border-cream-border rounded-lg px-3 py-1.5 shadow-xs">
+        <span class="text-[11px] font-bold text-charcoal-muted">Retry Outcome:</span>
+        <select id="retry-outcome-select" class="pl-2 pr-7 py-0.5 text-xs font-bold text-charcoal bg-cream-light border border-cream-border rounded focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+          <option value="success">Successful Recovery</option>
+          <option value="fail">Retry Failure Feedback</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Template Navigation Tabs -->
+    <div class="border-b border-cream-border flex flex-wrap items-center gap-5" role="tablist" aria-label="Fallback Template Categories">
+      <button type="button" role="tab" id="tab-btn-404" aria-selected="true" onclick="switchSection(&#39;404&#39;)" class="pb-3 text-sm font-bold text-plum border-b-2 border-plum flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[17px]">search_off</span>
+        <span data-i18n="tab404">404 Not Found</span>
+      </button>
+      <button type="button" role="tab" id="tab-btn-500" aria-selected="false" onclick="switchSection(&#39;500&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[17px]">cloud_off</span>
+        <span data-i18n="tab500">500 Server Error</span>
+      </button>
+      <button type="button" role="tab" id="tab-btn-offline" aria-selected="false" onclick="switchSection(&#39;offline&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[17px]">wifi_off</span>
+        <span data-i18n="tabOffline">Offline &amp; Stale Connection</span>
+      </button>
+      <button type="button" role="tab" id="tab-btn-session" aria-selected="false" onclick="switchSection(&#39;session&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[17px]">lock_clock</span>
+        <span data-i18n="tabSession">Session Expired</span>
+      </button>
+      <button type="button" role="tab" id="tab-btn-403" aria-selected="false" onclick="switchSection(&#39;403&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[17px]">gpp_maybe</span>
+        <span data-i18n="tab403">403 Permission Denied</span>
+      </button>
+      <button type="button" role="tab" id="tab-btn-matrix" aria-selected="false" onclick="switchSection(&#39;matrix&#39;)" class="pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[17px]">widgets</span>
+        <span data-i18n="tabMatrix">Component Matrix &amp; Props</span>
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: 404 NOT FOUND                                  -->
+    <!-- ========================================================= -->
+    <section id="sec-404" class="space-y-5">
+      <div class="bg-white rounded-xl border border-cream-border p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div class="text-xs text-charcoal-muted">
+          <strong class="text-charcoal">Contextual Variation:</strong> Select a resource type to preview how the single reusable 404 template adapts copy &amp; destination.
+        </div>
+        <select id="var-404-select" onchange="render404()" class="pl-3 pr-8 py-1.5 text-xs font-bold text-plum bg-cream-light border border-cream-border rounded-lg focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+          <option value="marketplace">Marketplace Page Not Found</option>
+          <option value="product">Product No Longer Available</option>
+          <option value="storefront">Storefront Not Found</option>
+          <option value="merchant">Merchant Workspace Resource Not Found</option>
+        </select>
+      </div>
+
+      <!-- Full-Page 404 Template -->
+      <div class="bg-white rounded-2xl border border-cream-border shadow-xs p-10 md:p-16 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-cream border border-cream-border text-plum flex items-center justify-center mb-5">
+          <span class="material-symbols-outlined text-[32px]">search_off</span>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cream border border-cream-border text-xs font-extrabold tracking-widest text-charcoal-muted tabular-nums mb-3">404 • NOT FOUND</span>
+        <h2 id="t404-heading" class="text-2xl md:text-3xl font-extrabold text-plum font-display max-w-lg text-balance">We couldn&#39;t find what you&#39;re looking for.</h2>
+        <p id="t404-desc" class="text-sm text-charcoal-muted mt-2.5 max-w-md leading-relaxed text-balance">The page you requested may have moved, been renamed, or is no longer listed on FitFind.</p>
+        <p id="t404-context" class="text-xs font-semibold text-charcoal-muted mt-2 bg-cream-light px-3 py-1 rounded-full border border-cream-border">Route: /marketplace/seasonal-capsule-2025</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <button type="button" onclick="simulateNav(&#39;home&#39;)" class="px-5 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer" id="t404-primary">Go to Homepage</button>
+          <button type="button" onclick="simulateNav(&#39;back&#39;)" class="px-5 py-2.5 rounded-lg bg-white border border-cream-border text-charcoal text-xs font-bold hover:bg-cream transition cursor-pointer" id="t404-secondary">Go Back</button>
+        </div>
+        <p id="nav-feedback-404" class="hidden mt-4 text-xs font-bold text-mint-dark bg-mint-soft border border-mint/40 px-3 py-1.5 rounded-lg"></p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: 500 INTERNAL SERVER ERROR                      -->
+    <!-- ========================================================= -->
+    <section id="sec-500" class="hidden space-y-6">
+      <!-- Full-Page 500 Template -->
+      <div class="bg-white rounded-2xl border border-cream-border shadow-xs p-10 md:p-16 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-red-50 border border-red-200 text-red-700 flex items-center justify-center mb-5">
+          <span class="material-symbols-outlined text-[32px]">cloud_off</span>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-extrabold tracking-widest text-red-800 tabular-nums mb-3">500 • SERVER ERROR</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-charcoal font-display max-w-lg" data-i18n="h500">Something went wrong.</h2>
+        <p class="text-sm text-charcoal-muted mt-2.5 max-w-md leading-relaxed" data-i18n="d500">FitFind couldn&#39;t complete your request right now. Please try again in a moment—your saved data is safe.</p>
+        <p class="text-[11px] font-mono text-charcoal-muted mt-3 bg-cream-light px-3 py-1 rounded border border-cream-border">Support Reference: REF-FF-500-8492</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <button type="button" id="btn-500-retry" onclick="runRetrySimulation(&#39;btn-500-retry&#39;, &#39;fb-500&#39;)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">refresh</span>
+            <span data-i18n="tryAgain">Try Again</span>
+          </button>
+          <button type="button" onclick="simulateNav(&#39;home&#39;)" class="px-5 py-2.5 rounded-lg bg-white border border-cream-border text-charcoal text-xs font-bold hover:bg-cream transition cursor-pointer" data-i18n="goHome">Go to Homepage</button>
+        </div>
+        <div id="fb-500" class="hidden mt-4 text-xs font-bold px-3.5 py-2 rounded-lg border"></div>
+      </div>
+
+      <!-- Compact Inline Error Fallback Variant -->
+      <div class="bg-white rounded-xl border border-cream-border p-5 space-y-3 shadow-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Compact Inline Variant — Failed Action (Page Preserved)</span>
+          <span class="text-[11px] font-mono text-charcoal-muted">Variant: inline-error</span>
+        </div>
+        <div class="rounded-xl bg-red-50/70 border border-red-200 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-red-700 shrink-0 mt-0.5">error_outline</span>
+            <div>
+              <p class="text-xs font-extrabold text-red-950" data-i18n="inline500Title">Couldn&#39;t load updated branch stock.</p>
+              <p class="text-xs text-red-900 mt-0.5" data-i18n="inline500Desc">The rest of your catalog remains available. Reference: REF-FF-500-2104</p>
+            </div>
+          </div>
+          <button type="button" id="btn-500-inline-retry" onclick="runRetrySimulation(&#39;btn-500-inline-retry&#39;, &#39;fb-500-inline&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-red-300 text-xs font-bold text-red-900 hover:bg-red-100 transition cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">refresh</span>
+            <span data-i18n="tryAgain">Try Again</span>
+          </button>
+        </div>
+        <div id="fb-500-inline" class="hidden text-xs font-bold px-3.5 py-2 rounded-lg border"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: OFFLINE & STALE CONNECTION                     -->
+    <!-- ========================================================= -->
+    <section id="sec-offline" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- A. Full-Page Offline State -->
+        <div class="bg-white rounded-2xl border border-cream-border shadow-xs p-8 flex flex-col items-center text-center justify-between">
+          <div class="flex flex-col items-center">
+            <div class="w-14 h-14 rounded-2xl bg-cream border border-cream-border text-charcoal flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-[28px]">wifi_off</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-cream border border-cream-border text-[10px] font-extrabold uppercase tracking-wider text-charcoal-muted mb-2.5">Offline Fallback • Full Page</span>
+            <h2 class="text-xl font-extrabold text-plum font-display" data-i18n="hOffline">You&#39;re offline.</h2>
+            <p class="text-xs text-charcoal-muted mt-2 max-w-sm leading-relaxed" data-i18n="dOffline">Check your internet connection and try again. Any unsaved form input on this screen is preserved locally.</p>
+            <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900">
+              <span class="material-symbols-outlined text-[14px]">info</span>
+              <span>Displayed content may not be up to date</span>
+            </div>
+          </div>
+          <div class="mt-6 w-full flex flex-col items-center gap-2">
+            <button type="button" id="btn-offline-retry" onclick="runRetrySimulation(&#39;btn-offline-retry&#39;, &#39;fb-offline&#39;)" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">wifi_find</span>
+              <span data-i18n="retryConn">Retry Connection</span>
+            </button>
+            <div id="fb-offline" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border"></div>
+          </div>
+        </div>
+
+        <!-- B. Full-Page Stale Connection Fallback -->
+        <div class="bg-white rounded-2xl border border-cream-border shadow-xs p-8 flex flex-col items-center text-center justify-between">
+          <div class="flex flex-col items-center">
+            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-[28px]">sync_problem</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider text-amber-900 mb-2.5">Stale Connection • Full Page</span>
+            <h2 class="text-xl font-extrabold text-charcoal font-display" data-i18n="hStale">Information may be outdated.</h2>
+            <p class="text-xs text-charcoal-muted mt-2 max-w-sm leading-relaxed" data-i18n="dStale">You are connected, but live inventory synchronization failed. Refresh to fetch the latest stock and pricing.</p>
+            <p id="stale-timestamp-full" class="mt-3 text-[11px] font-bold text-amber-900 bg-amber-50 px-3 py-1 rounded-full border border-amber-200 tabular-nums">Last Updated: Today, 11:36 AM (14 mins ago)</p>
+          </div>
+          <div class="mt-6 w-full flex flex-col items-center gap-2">
+            <button type="button" id="btn-stale-refresh" onclick="runRetrySimulation(&#39;btn-stale-refresh&#39;, &#39;fb-stale&#39;)" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">sync</span>
+              <span data-i18n="refreshData">Refresh Data</span>
+            </button>
+            <div id="fb-stale" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Banners (Offline & Stale Connection) -->
+      <div class="bg-white rounded-xl border border-cream-border p-5 space-y-4 shadow-xs">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal-muted">Compact Banner Variants (Preserves Active Screen &amp; Unsaved Form Input)</h3>
+        <!-- Offline Compact Banner -->
+        <div class="rounded-xl bg-charcoal text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="material-symbols-outlined text-[18px] text-mint">wifi_off</span>
+            <span><strong data-i18n="hOffline">You&#39;re offline.</strong> <span class="text-white/80">Draft edits are preserved locally until your connection returns.</span></span>
+          </div>
+          <button type="button" onclick="runRetrySimulation(&#39;btn-offline-banner&#39;, &#39;fb-offline-banner&#39;)" id="btn-offline-banner" class="px-3 py-1 rounded-lg bg-white text-charcoal text-xs font-bold hover:bg-cream transition cursor-pointer" data-i18n="retryConn">Retry Connection</button>
+        </div>
+        <div id="fb-offline-banner" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border"></div>
+
+        <!-- Stale Connection Compact Banner -->
+        <div class="rounded-xl bg-amber-50 border border-amber-200 text-amber-950 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="material-symbols-outlined text-[18px] text-amber-700">schedule</span>
+            <span><strong>Showing cached data.</strong> Last updated 14 mins ago. Some stock levels may have changed.</span>
+          </div>
+          <button type="button" onclick="runRetrySimulation(&#39;btn-stale-banner&#39;, &#39;fb-stale-banner&#39;)" id="btn-stale-banner" class="px-3 py-1 rounded-lg bg-white border border-amber-300 text-amber-950 text-xs font-bold hover:bg-amber-100 transition cursor-pointer" data-i18n="refreshData">Refresh Data</button>
+        </div>
+        <div id="fb-stale-banner" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: SESSION EXPIRED                                -->
+    <!-- ========================================================= -->
+    <section id="sec-session" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Full-Page Session Expired -->
+        <div class="bg-white rounded-2xl border border-cream-border shadow-xs p-8 flex flex-col items-center text-center justify-between">
+          <div class="flex flex-col items-center">
+            <div class="w-14 h-14 rounded-2xl bg-plum-tint border border-plum-border text-plum flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-[28px]">lock_clock</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-plum-tint border border-plum-border text-[10px] font-extrabold uppercase tracking-wider text-plum mb-2.5">Session Expired • Full Page</span>
+            <h2 class="text-xl font-extrabold text-plum font-display" data-i18n="hSession">Your session has expired.</h2>
+            <p class="text-xs text-charcoal-muted mt-2 max-w-sm leading-relaxed" data-i18n="dSession">For your security, please sign in again. You will return directly to the page you were viewing.</p>
+            <p class="mt-3 text-[11px] font-semibold text-plum bg-plum-tint/70 px-3 py-1 rounded-full border border-plum-border">Destination preserved: /merchant/orders/DEL-4108</p>
+          </div>
+          <div class="mt-6">
+            <button type="button" onclick="simulateNav(&#39;signin&#39;)" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">login</span>
+              <span data-i18n="signInAgain">Sign In Again</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Modal Variant -->
+        <div class="bg-cream-light rounded-2xl border border-cream-border p-6 flex items-center justify-center">
+          <div class="bg-white rounded-2xl border border-cream-border shadow-lg w-full max-w-md p-6 space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-plum-tint text-plum flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">lock_clock</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted">Compact Modal Variant</span>
+                <h3 class="text-base font-extrabold text-charcoal" data-i18n="hSession">Your session has expired.</h3>
+                <p class="text-xs text-charcoal-muted mt-1 leading-relaxed">Sign in again to continue editing without losing your place on this page.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-cream-border">
+              <button type="button" onclick="simulateNav(&#39;signin&#39;)" class="px-4 py-2 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer" data-i18n="signInAgain">Sign In Again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: 403 PERMISSION DENIED                          -->
+    <!-- ========================================================= -->
+    <section id="sec-403" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-cream-border p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div class="text-xs text-charcoal-muted">
+          <strong class="text-charcoal">SCR-23 Access Context:</strong> Preview full-page restriction vs. view-only inline action feedback.
+        </div>
+        <select id="var-403-select" onchange="render403()" class="pl-3 pr-8 py-1.5 text-xs font-bold text-plum bg-cream-light border border-cream-border rounded-lg focus:border-plum focus-visible:ring-2 focus-visible:ring-plum outline-none cursor-pointer">
+          <option value="staff-page">Staff Lacks Permission to Open Page</option>
+          <option value="restricted-resource">User Attempts Restricted Resource</option>
+          <option value="plan-level">Unavailable Under Current Access Level</option>
+        </select>
+      </div>
+
+      <!-- Full-Page 403 Template -->
+      <div class="bg-white rounded-2xl border border-cream-border shadow-xs p-10 md:p-14 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-plum-tint border border-plum-border text-plum flex items-center justify-center mb-5">
+          <span class="material-symbols-outlined text-[32px]">gpp_maybe</span>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-plum-tint border border-plum-border text-xs font-extrabold tracking-widest text-plum tabular-nums mb-3">403 • ACCESS RESTRICTED</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-charcoal font-display max-w-lg" data-i18n="h403">You don&#39;t have permission to access this.</h2>
+        <p id="t403-desc" class="text-sm text-charcoal-muted mt-2.5 max-w-md leading-relaxed">Your current role does not include access to this section. Contact your store owner if you believe you need access.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <button type="button" onclick="simulateNav(&#39;back&#39;)" class="px-5 py-2.5 rounded-lg bg-plum text-white text-xs font-bold hover:bg-plum-light transition shadow-xs cursor-pointer" data-i18n="goBack">Go Back</button>
+          <button type="button" onclick="simulateNav(&#39;home&#39;)" class="px-5 py-2.5 rounded-lg bg-white border border-cream-border text-charcoal text-xs font-bold hover:bg-cream transition cursor-pointer" id="t403-secondary">Return to Workspace</button>
+        </div>
+      </div>
+
+      <!-- Compact Inline Action Feedback (View-Only Page) -->
+      <div class="bg-white rounded-xl border border-cream-border p-5 space-y-3 shadow-xs">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted block">Inline Action Feedback Variant — Staff Can View Page, Restricted Action Blocked</span>
+        <div class="rounded-xl bg-cream-light border border-cream-border p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-xs">
+            <span class="material-symbols-outlined text-[20px] text-plum">lock</span>
+            <div>
+              <p class="font-extrabold text-charcoal">Action unavailable for your role</p>
+              <p class="text-charcoal-muted">You can view this page, but modifying branch pricing requires Store Owner approval. Contact your store owner if you believe you need access.</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-cream-border text-[11px] font-bold text-charcoal-muted">View Only</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: REUSABLE COMPONENT MATRIX & PROPS              -->
+    <!-- ========================================================= -->
+    <section id="sec-matrix" class="hidden bg-white rounded-2xl border border-cream-border p-6 shadow-xs space-y-4">
+      <div>
+        <h2 class="text-base font-extrabold text-plum">Reusable Fallback Component Architecture</h2>
+        <p class="text-xs text-charcoal-muted mt-0.5">Configurable properties: <code class="font-mono text-plum">statusType</code>, <code class="font-mono text-plum">heading</code>, <code class="font-mono text-plum">description</code>, <code class="font-mono text-plum">icon</code>, <code class="font-mono text-plum">primaryAction</code>, <code class="font-mono text-plum">secondaryAction</code>, <code class="font-mono text-plum">errorRef</code>, <code class="font-mono text-plum">timestamp</code>, <code class="font-mono text-plum">contextMessage</code>.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-cream-light border-b border-cream-border text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+              <th class="py-3 px-4">Component</th>
+              <th class="py-3 px-4">Variants</th>
+              <th class="py-3 px-4">Semantic Tone</th>
+              <th class="py-3 px-4">Primary / Secondary Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cream-border">
+            <tr><td class="py-3 px-4 font-bold text-charcoal">Error Fallback (404 / 500)</td><td class="py-3 px-4">Full Page / Inline</td><td class="py-3 px-4">Neutral (404) / Error (500)</td><td class="py-3 px-4 text-charcoal-muted">Try Again or Go to Homepage / Go Back</td></tr>
+            <tr><td class="py-3 px-4 font-bold text-charcoal">Offline Fallback</td><td class="py-3 px-4">Full Page / Compact Banner</td><td class="py-3 px-4">Neutral Dark / Connection</td><td class="py-3 px-4 text-charcoal-muted">Retry Connection (preserves unsaved input)</td></tr>
+            <tr><td class="py-3 px-4 font-bold text-charcoal">Stale Connection</td><td class="py-3 px-4">Full Page / Compact Banner</td><td class="py-3 px-4">Warning (Amber) + Timestamp</td><td class="py-3 px-4 text-charcoal-muted">Refresh Data</td></tr>
+            <tr><td class="py-3 px-4 font-bold text-charcoal">Session Expired</td><td class="py-3 px-4">Full Page / Modal</td><td class="py-3 px-4">Informational (Deep Plum)</td><td class="py-3 px-4 text-charcoal-muted">Sign In Again (preserves destination)</td></tr>
+            <tr><td class="py-3 px-4 font-bold text-charcoal">Permission Denied (403)</td><td class="py-3 px-4">Full Page / Inline Action Feedback</td><td class="py-3 px-4">Informational / Restricted</td><td class="py-3 px-4 text-charcoal-muted">Go Back / Return to Workspace or Homepage</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let currentLang = 'en';
+    let currentCtx = 'marketplace';
+
+    const I18N = {
+      en: {
+        ctxLabel: 'Context:',
+        pageTitle: 'System Error, Offline & Access Denied',
+        pageSubtitle: 'Reusable full-page templates, banners, modals, and inline action feedback shared across Marketplace, Storefronts, Merchant Workspace, and Authentication.',
+        tab404: '404 Not Found',
+        tab500: '500 Server Error',
+        tabOffline: 'Offline & Stale Connection',
+        tabSession: 'Session Expired',
+        tab403: '403 Permission Denied',
+        tabMatrix: 'Component Matrix & Props',
+        h500: 'Something went wrong.',
+        d500: "FitFind couldn't complete your request right now. Please try again in a moment—your saved data is safe.",
+        tryAgain: 'Try Again',
+        goHome: 'Go to Homepage',
+        goBack: 'Go Back',
+        inline500Title: "Couldn't load updated branch stock.",
+        inline500Desc: 'The rest of your catalog remains available. Reference: REF-FF-500-2104',
+        hOffline: "You're offline.",
+        dOffline: 'Check your internet connection and try again. Any unsaved form input on this screen is preserved locally.',
+        retryConn: 'Retry Connection',
+        hStale: 'Information may be outdated.',
+        dStale: 'You are connected, but live inventory synchronization failed. Refresh to fetch the latest stock and pricing.',
+        refreshData: 'Refresh Data',
+        hSession: 'Your session has expired.',
+        dSession: 'For your security, please sign in again. You will return directly to the page you were viewing.',
+        signInAgain: 'Sign In Again',
+        h403: "You don't have permission to access this."
+      },
+      ar: {
+        ctxLabel: 'السياق:',
+        pageTitle: 'أخطاء النظام، انقطاع الاتصال، وصلاحيات الوصول',
+        pageSubtitle: 'قوالب ومكونات قابلة لإعادة الاستخدام عبر السوق، المتاجر، لوحة التاجر، وتدفقات تسجيل الدخول.',
+        tab404: '404 غير موجود',
+        tab500: '500 خطأ في الخادم',
+        tabOffline: 'انقطاع الاتصال وتحديث البيانات',
+        tabSession: 'انتهاء الجلسة',
+        tab403: '403 غير مصرح بالوصول',
+        tabMatrix: 'مصفوفة المكونات',
+        h500: 'حدث خطأ غير متوقع.',
+        d500: 'تعذر على FitFind إتمام طلبك الآن. يرجى المحاولة مرة أخرى بعد قليل.',
+        tryAgain: 'إعادة المحاولة',
+        goHome: 'الانتقال إلى الرئيسية',
+        goBack: 'العودة',
+        inline500Title: 'تعذر تحميل مخزون الفرع المحدث.',
+        inline500Desc: 'باقي الكتالوج متاح حالياً. المرجع: REF-FF-500-2104',
+        hOffline: 'أنت غير متصل بالإنترنت.',
+        dOffline: 'تحقق من اتصالك بالإنترنت وحاول مرة أخرى. يتم حفظ مدخلاتك غير المحفوظة محلياً.',
+        retryConn: 'إعادة المحاولة للاتصال',
+        hStale: 'قد تكون البيانات المعروضة غير محدثة.',
+        dStale: 'أنت متصل بالإنترنت، لكن تعذر مزامنة البيانات المباشرة. قم بالتحديث لجلب أحدث حالة.',
+        refreshData: 'تحديث البيانات',
+        hSession: 'انتهت صلاحية جلستك.',
+        dSession: 'لحمايتك، يرجى تسجيل الدخول مرة أخرى للعودة مباشرة إلى الصفحة المطلوبة.',
+        signInAgain: 'تسجيل الدخول مرة أخرى',
+        h403: 'ليس لديك صلاحية للوصول إلى هذا المحتوى.'
+      }
+    };
+
+    function switchSection(sec) {
+      ['404', '500', 'offline', 'session', '403', 'matrix'].forEach((s) => {
+        document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec);
+        const btn = document.getElementById('tab-btn-' + s);
+        btn.setAttribute('aria-selected', s === sec ? 'true' : 'false');
+        btn.className = s === sec
+          ? 'pb-3 text-sm font-bold text-plum border-b-2 border-plum flex items-center gap-1.5 cursor-pointer'
+          : 'pb-3 text-sm font-semibold text-charcoal-muted hover:text-charcoal border-b-2 border-transparent flex items-center gap-1.5 cursor-pointer';
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const root = document.getElementById('scr30-root');
+      root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      root.setAttribute('lang', lang);
+
+      document.getElementById('lang-en-btn').className = lang === 'en'
+        ? 'px-3 py-1 rounded-md text-xs font-bold bg-plum text-white transition cursor-pointer'
+        : 'px-3 py-1 rounded-md text-xs font-bold text-charcoal-muted hover:text-charcoal transition cursor-pointer';
+      document.getElementById('lang-ar-btn').className = lang === 'ar'
+        ? 'px-3 py-1 rounded-md text-xs font-bold bg-plum text-white transition cursor-pointer font-arabic'
+        : 'px-3 py-1 rounded-md text-xs font-bold text-charcoal-muted hover:text-charcoal transition cursor-pointer font-arabic';
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      render404();
+      render403();
+    }
+
+    function setContext(ctx) {
+      currentCtx = ctx;
+      const map = { marketplace: 'marketplace', storefront: 'storefront', merchant: 'merchant', auth: 'marketplace' };
+      document.getElementById('var-404-select').value = map[ctx];
+      document.getElementById('t403-secondary').textContent = ctx === 'merchant'
+        ? (currentLang === 'ar' ? 'العودة إلى لوحة التاجر' : 'Return to Workspace')
+        : (currentLang === 'ar' ? 'الانتقال إلى الرئيسية' : 'Go to Homepage');
+      render404();
+    }
+
+    function render404() {
+      const v = document.getElementById('var-404-select').value;
+      const isAr = currentLang === 'ar';
+      const copy = {
+        marketplace: {
+          h: isAr ? 'لم نتمكن من العثور على ما تبحث عنه.' : "We couldn't find what you're looking for.",
+          d: isAr ? 'قد تكون الصفحة قد نُقلت أو لم تعد متاحة في سوق FitFind.' : 'The marketplace page you requested may have moved or is no longer listed.',
+          c: 'Route: /marketplace/seasonal-capsule-2025',
+          p: isAr ? 'الانتقال إلى الرئيسية' : 'Go to Homepage'
+        },
+        product: {
+          h: isAr ? 'لم نتمكن من العثور على ما تبحث عنه.' : "We couldn't find what you're looking for.",
+          d: isAr ? 'هذا المنتج لم يعد متوفراً أو تم سحبه من الكتالوج.' : 'This product is no longer available or has been unpublished by the boutique.',
+          c: 'Product: AT-OUT-099 • Double-Breasted Cashmere Coat',
+          p: isAr ? 'تصفح السوق' : 'Browse Marketplace'
+        },
+        storefront: {
+          h: isAr ? 'لم نتمكن من العثور على ما تبحث عنه.' : "We couldn't find what you're looking for.",
+          d: isAr ? 'واجهة المتجر المطلوبة غير متاحة حالياً أو غير منشورة.' : 'This storefront could not be found or is currently unpublished.',
+          c: 'Storefront: /stores/atelier-archive-09',
+          p: isAr ? 'الانتقال إلى الرئيسية' : 'Go to Homepage'
+        },
+        merchant: {
+          h: isAr ? 'لم نتمكن من العثور على ما تبحث عنه.' : "We couldn't find what you're looking for.",
+          d: isAr ? 'لم يتم العثور على الطلب أو السجل المطلوب في مساحة عمل التاجر.' : 'The requested order, product, or record could not be found in your workspace.',
+          c: 'Workspace Resource: /merchant/orders/DEL-9999',
+          p: isAr ? 'العودة إلى لوحة التاجر' : 'Return to Workspace'
+        }
+      }[v];
+      document.getElementById('t404-heading').textContent = copy.h;
+      document.getElementById('t404-desc').textContent = copy.d;
+      document.getElementById('t404-context').textContent = copy.c;
+      document.getElementById('t404-primary').textContent = copy.p;
+      document.getElementById('t404-secondary').textContent = isAr ? 'العودة' : 'Go Back';
+    }
+
+    function render403() {
+      const v = document.getElementById('var-403-select').value;
+      const isAr = currentLang === 'ar';
+      const descMap = {
+        'staff-page': isAr
+          ? 'دورك الحالي لا يتضمن صلاحية فتح هذه الصفحة. تواصل مع مالك المتجر إذا كنت تعتقد أنك بحاجة إلى الوصول.'
+          : 'Your current staff role does not include permission to view this page. Contact your store owner if you believe you need access.',
+        'restricted-resource': isAr
+          ? 'هذا المورد مقيد ولا يمكن عرضه بمستوى الوصول الحالي. تواصل مع مالك المتجر للمساعدة.'
+          : 'This resource is restricted under your current account permissions. Contact your store owner if you believe you need access.',
+        'plan-level': isAr
+          ? 'هذه الميزة غير متاحة ضمن مستوى الوصول الحالي لمتجرك.'
+          : 'This feature is unavailable under your current access level.'
+      };
+      document.getElementById('t403-desc').textContent = descMap[v];
+    }
+
+    function runRetrySimulation(btnId, feedbackId) {
+      const btn = document.getElementById(btnId);
+      const fb = document.getElementById(feedbackId);
+      const outcome = document.getElementById('retry-outcome-select').value;
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[15px] animate-spin">progress_activity</span><span>Retrying...</span>';
+      fb.classList.add('hidden');
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        fb.classList.remove('hidden');
+        if (outcome === 'success') {
+          fb.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-lg border bg-mint-soft border-mint/40 text-mint-dark';
+          fb.textContent = currentLang === 'ar'
+            ? 'تمت استعادة الاتصال وتحديث البيانات بنجاح.'
+            : 'Recovery successful — connection restored and data synchronized.';
+          const ts = document.getElementById('stale-timestamp-full');
+          if (ts) ts.textContent = 'Last Updated: Just now (Synchronized)';
+        } else {
+          fb.className = 'mt-3 text-xs font-bold px-3.5 py-2 rounded-lg border bg-red-50 border-red-200 text-red-900';
+          fb.textContent = currentLang === 'ar'
+            ? 'تعذرت المحاولة مرة أخرى. يرجى المحاولة بعد لحظات.'
+            : 'Retry failed — service still unreachable. Please try again shortly.';
+        }
+      }, 650);
+    }
+
+    function simulateNav(target) {
+      const fb = document.getElementById('nav-feedback-404');
+      if (!fb) return;
+      fb.classList.remove('hidden');
+      const labels = {
+        home: 'Prototype Action: Navigating to FitFind Homepage / Workspace Home.',
+        back: 'Prototype Action: Returning to previous page in browser history.',
+        signin: 'Prototype Action: Opening Sign-In flow with preserved destination (/merchant/orders/DEL-4108).'
+      };
+      fb.textContent = labels[target] || 'Prototype Action triggered.';
+    }
+
+    render404();
+    render403();
+  </script>
+
+
+</body></html>

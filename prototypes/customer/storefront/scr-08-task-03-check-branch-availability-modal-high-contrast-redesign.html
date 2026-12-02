@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FitFind — SCR-08 Task 02: Message Atelier Modal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            plum: '#422047',
+            'plum-light': '#5a2d61',
+            'plum-dark': '#2e1432',
+            mint: '#8BE0C3',
+            'mint-dark': '#5eb89b',
+            cream: '#F7F2EA',
+            'cream-light': '#FEF9F1',
+            charcoal: '#29212B',
+            muted: '#716B76',
+            border: '#E8E1D7',
+            surface: '#FFFFFF',
+            surfaceAlt: '#FAF6F0'
+          }
+        },
+        fontFamily: {
+          sans: ['Manrope', 'sans-serif'],
+          ar: ['Alexandria', 'sans-serif']
+        },
+        boxShadow: {
+          'modal': '0 20px 48px -12px rgba(41, 33, 43, 0.22), 0 8px 18px -6px rgba(41, 33, 43, 0.12)',
+          'subtle': '0 2px 8px rgba(41, 33, 43, 0.05)'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    background-color: #ECE6DC;
+    color: #29212B;
+    font-family: 'Manrope', sans-serif;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #FAF6F0;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #D8D0C3;
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #B8B0A3;
+  }
+</style>
+<meta content="web_standard" name="shell-type"></head>
+<body class="min-h-[1024px] p-4 md:p-8 flex flex-col justify-start items-center" style="background-color: #F7F2EA; color: #29212B; font-family: &#39;Manrope&#39;, sans-serif;" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- TOP PROTOTYPE & STATE CONTROLLER -->
+<header class="w-full max-w-5xl mb-6 bg-white/95 backdrop-blur-md border border-[#E4DDD3] rounded-xl p-4 shadow-sm"><div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[#ECE5DA]"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-[#422047] text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">FF</div><div><div class="flex items-center gap-2"><h1 class="text-sm md:text-base font-bold text-[#29212B] tracking-tight">FitFind · SCR-08 Task 03: Check Branch Availability Modal</h1><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E6F7F1] border border-[#8BE0C3] text-[#0E5E44] uppercase tracking-wider">CMP-33 Modal Spec</span></div><p class="text-xs text-[#574D5C] mt-0.5">Store Target: <span class="font-semibold text-[#29212B]">Northline Studio</span> · Physical Atelier Real-Time Inventory &amp; Try-On Hold</p></div></div><div class="flex items-center gap-2 self-start md:self-auto bg-[#F7F2EA] px-3 py-1.5 rounded-lg border border-[#E8E2D8]"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#006B54] animate-pulse"></span><span class="text-xs font-bold text-[#29212B]" id="header-status-indicator">Status: Live Atelier Feed (Active)</span></div></div><div class="flex flex-wrap items-center justify-between gap-2 pt-3 text-xs text-[#574D5C]"><div class="flex items-center gap-2"><span>Primary Action:</span><span class="font-semibold text-[#422047]">2-Hour Try-On Hold</span><span class="text-[#D0C3CC]">·</span><span>Fulfillment:</span><span class="font-semibold text-[#29212B]">Store Inspection &amp; Pickup</span></div><div class="flex items-center gap-2 font-mono text-[11px] text-[#6F6575]"><span>Tokens: Deep Plum (#422047)</span><span class="text-[#D0C3CC]">·</span><span>Mint (#8BE0C3)</span><span class="text-[#D0C3CC]">·</span><span>Warm Cream (#F7F2EA)</span></div></div></header>
+<!-- MAIN VIEWPORT CONTAINER (Realistic Desktop Backdrop Simulation) -->
+<main class="w-full max-w-5xl flex flex-col items-center justify-center relative min-h-[680px] py-4"><div class="flex flex-col w-full items-center"><!-- 1. INTERACTIVE STATE SWITCHER BAR --><div class="w-full max-w-[620px] mb-6 bg-white border border-[#E4DDD3] rounded-xl p-4 shadow-sm"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#ECE5DA]"><div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded-lg bg-[#422047] text-white flex items-center justify-center font-bold text-xs tracking-tight">N</div><div><div class="text-xs font-bold text-[#29212B] tracking-tight uppercase">Interactive State Controller</div><span class="text-[11px] text-[#574D5C]">Evaluate component responses across live inventory states</span></div></div><div class="flex items-center gap-2 self-start sm:self-auto bg-[#F7F2EA] px-2.5 py-1 rounded-md border border-[#E8E2D8]"><span class="inline-block w-2 h-2 rounded-full bg-[#006B54] animate-pulse"></span><span class="text-[11px] font-bold text-[#29212B]" id="active-state-tag">State A: Mixed Availability</span></div></div><div class="flex flex-wrap items-center gap-1.5 pt-3"><span class="text-[10px] font-bold text-[#6F6575] uppercase tracking-wider mr-1">States:</span><button class="state-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#422047] text-white shadow-sm" id="btn-state-a" onclick="setBranchState(&#39;A&#39;)">A. Mixed Stock</button><button class="state-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#F7F2EA] text-[#29212B] border border-[#D9D2C7] hover:bg-[#ECE5DA]" id="btn-state-b" onclick="setBranchState(&#39;B&#39;)">B. All In Stock</button><button class="state-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#F7F2EA] text-[#29212B] border border-[#D9D2C7] hover:bg-[#ECE5DA]" id="btn-state-c" onclick="setBranchState(&#39;C&#39;)">C. Variant Required</button><button class="state-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#F7F2EA] text-[#29212B] border border-[#D9D2C7] hover:bg-[#ECE5DA]" id="btn-state-d" onclick="setBranchState(&#39;D&#39;)">D. Checking Stock</button><button class="state-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#F7F2EA] text-[#29212B] border border-[#D9D2C7] hover:bg-[#ECE5DA]" id="btn-state-e" onclick="setBranchState(&#39;E&#39;)">E. Out of Stock</button><button class="state-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#F7F2EA] text-[#29212B] border border-[#D9D2C7] hover:bg-[#ECE5DA]" id="btn-state-f" onclick="setBranchState(&#39;F&#39;)">F. Network Error</button><button class="state-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-[#F7F2EA] text-[#29212B] border border-[#D9D2C7] hover:bg-[#ECE5DA]" id="btn-state-g" onclick="setBranchState(&#39;G&#39;)">G. Sync Pending</button></div></div><!-- 2. MODAL CARD (CMP-33 SPECIFICATION, 620px max width) --><div class="w-full max-w-[620px] bg-white rounded-2xl border border-[#E4DDD3] overflow-hidden relative" style="box-shadow: 0 20px 48px -12px rgba(66, 32, 71, 0.16), 0 0 1px 1px rgba(66, 32, 71, 0.06);"><!-- MODAL HEADER --><div class="p-6 md:p-7 bg-white flex items-start justify-between gap-4 border-b border-[#F0EAE1]"><div class="flex flex-col"><div class="flex items-center gap-2 mb-1.5"><div class="w-6 h-6 rounded bg-[#422047] text-white text-[11px] font-bold flex items-center justify-center tracking-tight shadow-sm">N</div><span class="text-[11px] font-bold text-[#29212B] tracking-wider uppercase">NORTHLINE STUDIO</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F7F1] border border-[#8BE0C3] text-[10px] font-bold text-[#0E5E44]"><span class="material-symbols-outlined text-[12px]">verified</span>VERIFIED ATELIER</span></div><h2 class="text-[22px] md:text-[24px] font-bold text-[#29212B] tracking-tight leading-snug">Check Branch Availability</h2><p class="text-xs md:text-sm text-[#574D5C] mt-1">Real-time stock across Northline Studio&#39;s physical atelier locations.</p></div><button aria-label="Close Modal" class="p-2 -mr-2 -mt-1 text-[#574D5C] hover:text-[#29212B] hover:bg-[#F7F2EA] transition rounded-lg" onclick="closeModalTrigger()"><span class="material-symbols-outlined text-[22px]">close</span></button></div><!-- PRODUCT CONTEXT SUMMARY CARD --><div class="px-6 md:px-7 pt-5 pb-4 bg-white"><div class="bg-[#FAF6F0] border border-[#ECE5DA] rounded-xl p-4 flex items-center gap-4"><div class="w-[72px] h-[72px] rounded-lg overflow-hidden shrink-0 border border-[#E2DBD0] bg-white shadow-sm"><img alt="Classic Relaxed Linen Shirt in Ecru" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS"></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase tracking-wider text-[#6F6575]">REF. NL-104 · 100% NORMANDY FLAX</span><span class="text-xs font-bold text-[#422047]">EGP 950 <span class="text-[10px] font-normal text-[#6F6575]">(Tax Included)</span></span></div><h3 class="text-[16px] font-bold text-[#29212B] truncate mt-0.5">Classic Relaxed Linen Shirt</h3><div class="mt-2 flex items-center gap-2 flex-wrap" id="product-variant-container"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#D9D2C7] text-[#29212B] text-xs font-semibold shadow-xs"><span class="w-2 h-2 rounded-full bg-[#422047]"></span>Beige / Size L</span><button class="text-xs font-bold text-[#422047] hover:underline transition ml-1" onclick="alert(&#39;Opening variant picker for SCR-04...&#39;)">Change Variant</button></div><!-- Missing variant alert banner (State C) --><div class="hidden mt-2 p-2.5 rounded-lg bg-[#FEF3E2] border border-[#FCD34D] text-[#B45309] text-xs font-medium flex items-center gap-2" id="missing-variant-alert"><span class="material-symbols-outlined text-[#B45309] text-[18px]">warning</span><span>No variant selected — Select size and color to query live stock.</span></div></div></div></div><!-- BRANCH AVAILABILITY LIST SECTION --><div class="px-6 md:px-7 py-2 bg-white"><div class="flex items-center justify-between pb-3 pt-1 border-b border-[#F0EAE1]"><span class="text-[11px] font-bold text-[#6F6575] uppercase tracking-wider">PHYSICAL LOCATIONS (3 ATELIERS)</span><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E6F7F1] border border-[#8BE0C3] text-[11px] font-bold text-[#0E5E44]"><span class="w-1.5 h-1.5 rounded-full bg-[#006B54]"></span>GPS Proximity Enabled</span></div><!-- STATE CONTENT: LOADED BRANCHES (States A, B, C, G) --><div class="flex flex-col gap-3 pt-3" id="view-branches"><!-- BRANCH 1: TANTA FLAGSHIP (SELECTED) --><label class="branch-card block p-4 rounded-xl cursor-pointer bg-[#FAF5FC] border-[1.5px] border-[#422047] transition duration-150 shadow-xs" id="branch-row-tanta"><div class="flex items-start justify-between gap-3"><div class="flex items-start gap-3.5"><input checked class="mt-1 accent-[#422047] w-4 h-4 cursor-pointer" id="radio-tanta" name="selected_branch" onchange="selectBranch(&#39;tanta&#39;)" type="radio"><div><div class="flex items-center gap-2 flex-wrap"><span class="text-[15px] font-bold text-[#29212B]">Tanta Flagship Atelier</span><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E6F7F1] border border-[#8BE0C3] text-[#0E5E44] text-[11px] font-bold" id="badge-tanta"><span class="w-1.5 h-1.5 rounded-full bg-[#006B54]"></span>In Stock (Try-on Hold)</span></div><p class="text-xs text-[#574D5C] mt-1">Al Geish St., Second Section, Tanta · Mon–Sat 10:00–22:00</p><div class="flex items-center gap-2 mt-2 text-xs font-medium text-[#29212B]"><span class="flex items-center gap-1 text-[#574D5C]"><span class="material-symbols-outlined text-[16px] text-[#422047]">directions_walk</span>1.2 km away</span><span class="text-[#D0C3CC]">·</span><span class="font-bold text-[#422047]">EGP 950</span></div></div></div><div class="shrink-0 text-right"><span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#422047] text-white shadow-xs" id="tanta-action-label">Selected</span></div></div></label><!-- BRANCH 2: CAIRO NASR CITY --><label class="branch-card block p-4 rounded-xl cursor-pointer bg-white border border-[#E4DDD3] hover:border-[#422047]/40 hover:bg-[#FAF6F0] transition duration-150" id="branch-row-cairo"><div class="flex items-start justify-between gap-3"><div class="flex items-start gap-3.5"><input class="mt-1 accent-[#422047] w-4 h-4 cursor-pointer" id="radio-cairo" name="selected_branch" onchange="selectBranch(&#39;cairo&#39;)" type="radio"><div><div class="flex items-center gap-2 flex-wrap"><span class="text-[15px] font-bold text-[#29212B]">Cairo Nasr City Boutique</span><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FEF3E2] border border-[#FCD34D] text-[#B45309] text-[11px] font-bold" id="badge-cairo"><span class="w-1.5 h-1.5 rounded-full bg-[#B45309]"></span>Limited Stock (2 Left)</span></div><p class="text-xs text-[#574D5C] mt-1">14 Brazil St. &amp; Citystars, Nasr City, Cairo · Daily 10:00–22:00</p><div class="flex items-center gap-2 mt-2 text-xs font-medium text-[#29212B]"><span class="flex items-center gap-1 text-[#574D5C]"><span class="material-symbols-outlined text-[16px] text-[#574D5C]">directions_car</span>94 km away</span><span class="text-[#D0C3CC]">·</span><span class="font-bold text-[#29212B]">EGP 990</span><span class="text-[10px] font-medium bg-[#F7F2EA] border border-[#E8E2D8] text-[#6F6575] px-1.5 py-0.5 rounded">Includes regional transit</span></div></div></div><div class="shrink-0 text-right"><span class="inline-block px-3 py-1 rounded-md text-xs font-bold text-[#422047] hover:bg-[#F7F2EA] border border-[#D9D2C7] transition" id="cairo-action-label">Select Branch</span></div></div></label><!-- BRANCH 3: ALEXANDRIA SPORTING (OUT OF STOCK) --><label class="branch-card block p-4 rounded-xl bg-[#FBF9F6] border border-[#E8E3DB] opacity-85 transition duration-150 cursor-not-allowed" id="branch-row-alex"><div class="flex items-start justify-between gap-3"><div class="flex items-start gap-3.5"><input class="mt-1 accent-[#422047] w-4 h-4 cursor-not-allowed" disabled id="radio-alex" name="selected_branch" type="radio"><div><div class="flex items-center gap-2 flex-wrap"><span class="text-[15px] font-bold text-[#4A4050]">Alexandria Sporting Atelier</span><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FDF2F2] border border-[#FCA5A5] text-[#991B1B] text-[11px] font-bold" id="badge-alex"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>Out of Stock</span></div><p class="text-xs text-[#574D5C] mt-1">22 Fouad St., Al Attarin, Alexandria · Daily 11:00–21:00</p><p class="text-[11px] font-medium text-[#786E7E] mt-1.5" id="alex-note">Size L in Beige unavailable at this atelier</p></div></div><div class="shrink-0 text-right"><span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold text-[#786E7E] bg-[#ECE5DA]" id="alex-action-label">Unavailable</span></div></div></label></div><!-- STATE D: LOADING SKELETON CARDS --><div class="hidden flex-col gap-3 py-2" id="view-loading"><div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#ECE5DA] animate-pulse"><div class="flex justify-between items-center mb-2"><div class="h-4 w-40 bg-[#E2DBD0] rounded"></div><div class="h-4 w-20 bg-[#E2DBD0] rounded-full"></div></div><div class="h-3 w-64 bg-[#E2DBD0] rounded mb-3"></div><div class="h-3 w-32 bg-[#E2DBD0] rounded"></div></div><div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#ECE5DA] animate-pulse"><div class="flex justify-between items-center mb-2"><div class="h-4 w-48 bg-[#E2DBD0] rounded"></div><div class="h-4 w-24 bg-[#E2DBD0] rounded-full"></div></div><div class="h-3 w-56 bg-[#E2DBD0] rounded mb-3"></div><div class="h-3 w-28 bg-[#E2DBD0] rounded"></div></div><div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#ECE5DA] animate-pulse"><div class="flex justify-between items-center mb-2"><div class="h-4 w-44 bg-[#E2DBD0] rounded"></div><div class="h-4 w-20 bg-[#E2DBD0] rounded-full"></div></div><div class="h-3 w-60 bg-[#E2DBD0] rounded mb-3"></div><div class="h-3 w-36 bg-[#E2DBD0] rounded"></div></div></div><!-- STATE E: ALL BRANCHES OUT OF STOCK --><div class="hidden flex-col items-center justify-center p-8 text-center bg-[#FAF6F0] border border-[#ECE5DA] rounded-xl" id="view-empty"><div class="w-12 h-12 rounded-full bg-[#FDF2F2] border border-[#FCA5A5] text-[#991B1B] flex items-center justify-center mb-3"><span class="material-symbols-outlined text-[24px]">inventory_2</span></div><h4 class="text-[18px] font-bold text-[#29212B] mb-1">Variant Sold Out Locally</h4><p class="text-xs md:text-sm text-[#574D5C] max-w-sm mb-5">The selected variant (Beige / L) is currently unavailable across all Northline Studio physical branches. Standard online courier delivery remains available.</p><div class="flex items-center gap-3 flex-wrap justify-center"><button class="px-4 py-2 rounded-xl bg-white border border-[#D9D2C7] text-[#29212B] text-xs font-bold hover:bg-[#F7F2EA] transition shadow-xs" onclick="setBranchState(&#39;A&#39;)">View Alternate Sizes</button><button class="px-4 py-2 rounded-xl bg-[#422047] text-white text-xs font-bold hover:bg-[#321736] transition shadow-sm">Order Online for Delivery</button></div></div><!-- STATE F: NETWORK ERROR & RETRY --><div class="hidden flex-col items-center justify-center p-8 text-center bg-[#FAF6F0] border border-[#ECE5DA] rounded-xl" id="view-error"><div class="w-12 h-12 rounded-full bg-[#FEF3E2] border border-[#FCD34D] text-[#B45309] flex items-center justify-center mb-3"><span class="material-symbols-outlined text-[24px]">sync_problem</span></div><h4 class="text-[18px] font-bold text-[#29212B] mb-1">Inventory Sync Interrupted</h4><p class="text-xs md:text-sm text-[#574D5C] max-w-sm mb-5">Unable to establish connection with Northline Studio&#39;s live atelier ledger. Check your network or request an immediate sync.</p><button class="px-4 py-2.5 rounded-xl bg-[#422047] text-white text-xs font-bold flex items-center gap-2 hover:bg-[#321736] transition shadow-sm" id="btn-retry-sync" onclick="simulateRetry()"><span class="material-symbols-outlined text-[16px]">refresh</span><span>Retry Inventory Query</span></button></div></div><!-- 4. CLARIFICATION NOTICE (Section E Business Rules) --><div class="px-6 md:px-7 py-3 bg-white"><div class="p-3.5 bg-[#FAF5FC] border border-[#E9DEF0] rounded-xl flex items-start gap-3 text-[#3D3342]"><span class="material-symbols-outlined text-[20px] text-[#422047] shrink-0 mt-0.5">info</span><p class="text-xs leading-relaxed"><strong class="font-bold text-[#422047]">Direct Store Hold:</strong> Selecting a branch prepares a complimentary 2-hour try-on hold at that physical atelier. No upfront charge until in-person fitting and counter checkout.</p></div></div><!-- 5. MODAL FOOTER ACTIONS --><div class="p-6 md:p-7 bg-white border-t border-[#ECE5DA] flex flex-col sm:flex-row items-center justify-between gap-4"><button class="text-xs font-bold text-[#422047] hover:underline transition flex items-center gap-1.5 self-start sm:self-auto"><span class="material-symbols-outlined text-[16px]">open_in_new</span><span>View Full Product Details</span></button><div class="flex items-center gap-3 w-full sm:w-auto justify-end"><button class="px-4 py-2.5 rounded-xl text-xs font-bold text-[#574D5C] hover:text-[#29212B] hover:bg-[#F7F2EA] transition" onclick="closeModalTrigger()">Cancel</button><button class="px-6 py-3 rounded-xl bg-[#422047] text-white text-xs md:text-sm font-bold flex items-center gap-2 shadow-sm hover:bg-[#321736] transition duration-150" id="btn-confirm-branch" onclick="confirmBranchSelection()"><span id="confirm-label">Hold at Tanta Flagship</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button></div></div></div><!-- SPECIFICATION ANNOTATION FOOTER --><footer class="w-full max-w-[620px] mt-6 p-4 bg-white border border-[#E4DDD3] rounded-xl text-xs text-[#574D5C] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#422047]"></span><span class="text-[11px] font-medium">Tokens: Warm Cream (<code class="text-[#422047] font-mono font-bold">#F7F2EA</code>), Mint (<code class="text-[#0E5E44] font-mono font-bold">#8BE0C3</code>), Deep Plum (<code class="text-[#422047] font-mono font-bold">#422047</code>).</span></div><div class="flex items-center gap-2 text-[11px] font-bold text-[#29212B]"><span>Branch Inventory Specification</span><span class="text-[#D0C3CC]">·</span><span>CMP-33 Modal Specification</span></div></footer></div></main>
+<!-- SPECIFICATION ANNOTATION FOOTER -->
+<footer class="w-full max-w-5xl mt-6 p-4 bg-white/95 backdrop-blur-sm border border-[#E4DDD3] rounded-xl text-xs text-[#574D5C] flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#422047]"></span><span><strong class="text-[#29212B]">FitFind Design Token Integration:</strong> Deep Plum (<code class="text-[#422047] font-bold font-mono">#422047</code>), Mint (<code class="text-[#0E5E44] font-bold font-mono">#8BE0C3</code>), Warm Cream (<code class="text-[#422047] font-bold font-mono">#F7F2EA</code>), Manrope typography.</span></div><div class="flex items-center gap-4 text-[11px]"><span class="text-[#29212B] font-bold">Physical Atelier Availability Spec</span><span class="text-[#D0C3CC]">|</span><span class="font-medium text-[#574D5C]">Direct 2-Hour Try-On Hold Integration</span></div></footer>
+<!-- INTERACTIVE PROTOTYPE JAVASCRIPT LOGIC -->
+<script>
+    let currentState = 'default';
+    let hasProductContext = false;
+
+    function updatePills(activeId) {
+      document.querySelectorAll('.state-pill').forEach(btn => {
+        btn.classList.remove('bg-brand-plum', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-brand-surfaceAlt', 'text-brand-charcoal', 'border', 'border-brand-border');
+      });
+      const activeBtn = document.getElementById(activeId);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-brand-surfaceAlt', 'text-brand-charcoal', 'border', 'border-brand-border');
+        activeBtn.classList.add('bg-brand-plum', 'text-white', 'shadow-sm');
+      }
+    }
+
+    function hideAllCards() {
+      document.getElementById('modal-form-card').classList.add('hidden');
+      document.getElementById('modal-success-card').classList.add('hidden');
+      document.getElementById('modal-failure-card').classList.add('hidden');
+      document.getElementById('modal-discard-card').classList.add('hidden');
+    }
+
+    function clearErrors() {
+      document.getElementById('error-name').classList.add('hidden');
+      document.getElementById('error-email').classList.add('hidden');
+      document.getElementById('error-message').classList.add('hidden');
+      document.getElementById('sender-name').classList.remove('border-rose-400', 'bg-rose-50/20');
+      document.getElementById('sender-email').classList.remove('border-rose-400', 'bg-rose-50/20');
+      document.getElementById('sender-message').classList.remove('border-rose-400', 'bg-rose-50/20');
+    }
+
+    function toggleProductContext(show) {
+      hasProductContext = show;
+      const banner = document.getElementById('product-context-banner');
+      if (show) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function setState(state) {
+      currentState = state;
+      const indicator = document.getElementById('active-state-indicator');
+
+      if (state === 'default') {
+        updatePills('btn-default');
+        indicator.textContent = 'State A: Default Form';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        clearErrors();
+        toggleProductContext(false);
+        resetSubmitButton();
+      } 
+      else if (state === 'product_context') {
+        updatePills('btn-product_context');
+        indicator.textContent = 'State A2: Form with Product Context';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        clearErrors();
+        toggleProductContext(true);
+        resetSubmitButton();
+      }
+      else if (state === 'validation') {
+        updatePills('btn-validation');
+        indicator.textContent = 'State B: Form Validation (Errors)';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        
+        // Show validation errors
+        document.getElementById('error-name').classList.remove('hidden');
+        document.getElementById('error-email').classList.remove('hidden');
+        document.getElementById('error-message').classList.remove('hidden');
+        document.getElementById('sender-name').classList.add('border-rose-400', 'bg-rose-50/20');
+        document.getElementById('sender-email').classList.add('border-rose-400', 'bg-rose-50/20');
+        document.getElementById('sender-message').classList.add('border-rose-400', 'bg-rose-50/20');
+        resetSubmitButton();
+      } 
+      else if (state === 'sending') {
+        updatePills('btn-sending');
+        indicator.textContent = 'State C: Message Sending (Loading)';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        clearErrors();
+
+        // Put button into spinner state
+        const submitBtn = document.getElementById('submit-button');
+        const spinner = document.getElementById('button-spinner');
+        const arrow = document.getElementById('button-arrow');
+        const label = document.getElementById('button-label');
+
+        spinner.classList.remove('hidden');
+        arrow.classList.add('hidden');
+        label.textContent = 'Transmitting Message...';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+      } 
+      else if (state === 'success') {
+        updatePills('btn-success');
+        indicator.textContent = 'State D: Message Sent (Success)';
+        hideAllCards();
+        document.getElementById('modal-success-card').classList.remove('hidden');
+      } 
+      else if (state === 'failure') {
+        updatePills('btn-failure');
+        indicator.textContent = 'State E: Submission Failed (Retry)';
+        hideAllCards();
+        document.getElementById('modal-failure-card').classList.remove('hidden');
+      } 
+      else if (state === 'discard') {
+        updatePills('btn-discard');
+        indicator.textContent = 'State F: Discard Safeguard Dialog';
+        hideAllCards();
+        document.getElementById('modal-discard-card').classList.remove('hidden');
+      }
+    }
+
+    function resetSubmitButton() {
+      const submitBtn = document.getElementById('submit-button');
+      const spinner = document.getElementById('button-spinner');
+      const arrow = document.getElementById('button-arrow');
+      const label = document.getElementById('button-label');
+
+      spinner.classList.add('hidden');
+      arrow.classList.remove('hidden');
+      label.textContent = 'Send Message';
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+    }
+
+    function handleFormSubmit() {
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      if (!name || !email || !message) {
+        setState('validation');
+        return;
+      }
+
+      // Simulate sending transition to success
+      setState('sending');
+      setTimeout(() => {
+        setState('success');
+      }, 1200);
+    }
+
+    function retrySubmission() {
+      setState('sending');
+      setTimeout(() => {
+        setState('success');
+      }, 1200);
+    }
+
+    function handleCloseClick() {
+      const message = document.getElementById('sender-message').value.trim();
+      // If user has unsaved text, show discard confirmation
+      if (message.length > 0) {
+        setState('discard');
+      } else {
+        alert('Modal closed directly (empty form).');
+      }
+    }
+
+    function confirmDiscard() {
+      document.getElementById('sender-message').value = '';
+      setState('default');
+    }
+
+    function cancelDiscard() {
+      setState('default');
+    }
+
+    function resetAndComposeAnother() {
+      document.getElementById('sender-message').value = '';
+      setState('default');
+    }
+  </script>
+</body></html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitFind — SCR-08 Task 02: Message Atelier Modal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            plum: '#422047',
+            'plum-light': '#5a2d61',
+            'plum-dark': '#2e1432',
+            mint: '#8BE0C3',
+            'mint-dark': '#5eb89b',
+            cream: '#F7F2EA',
+            'cream-light': '#FEF9F1',
+            charcoal: '#29212B',
+            muted: '#716B76',
+            border: '#E8E1D7',
+            surface: '#FFFFFF',
+            surfaceAlt: '#FAF6F0'
+          }
+        },
+        fontFamily: {
+          sans: ['Manrope', 'sans-serif'],
+          ar: ['Alexandria', 'sans-serif']
+        },
+        boxShadow: {
+          'modal': '0 20px 48px -12px rgba(41, 33, 43, 0.22), 0 8px 18px -6px rgba(41, 33, 43, 0.12)',
+          'subtle': '0 2px 8px rgba(41, 33, 43, 0.05)'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    background-color: #ECE6DC;
+    color: #29212B;
+    font-family: 'Manrope', sans-serif;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #FAF6F0;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #D8D0C3;
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #B8B0A3;
+  }
+</style>
+</head>
+<body class="min-h-[1024px] p-4 md:p-8 flex flex-col justify-start items-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP PROTOTYPE & STATE CONTROLLER -->
+  <header class="w-full max-w-5xl mb-6 bg-white/90 backdrop-blur-md border border-brand-border rounded-xl p-3 md:p-4 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-brand-border/60">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-plum text-white font-bold text-xs">
+          FF
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-bold text-brand-charcoal tracking-tight">SCR-08 — Task 02: Message Atelier Modal</h1>
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-cream border border-brand-border text-brand-plum uppercase">
+              CMP-33 Modal Specification
+            </span>
+          </div>
+          <p class="text-xs text-brand-muted">Target Store: <span class="font-semibold text-brand-charcoal">Northline Studio</span> · Standalone Component &amp; Interaction States</p>
+        </div>
+      </div>
+
+      <!-- Live Context Indicator -->
+      <div class="flex items-center gap-2 self-start md:self-auto">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="active-state-indicator" class="text-xs font-semibold text-brand-charcoal">State A: Default Form</span>
+      </div>
+    </div>
+
+    <!-- State Switcher Pills -->
+    <div class="flex flex-wrap items-center gap-2 pt-3">
+      <span class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider mr-1">Switch State:</span>
+      <button onclick="setState(&#39;default&#39;)" id="btn-default" class="state-pill px-3 py-1.5 rounded-lg text-xs font-medium transition bg-brand-plum text-white shadow-sm">
+        A. Default Form
+      </button>
+      <button onclick="setState(&#39;product_context&#39;)" id="btn-product_context" class="state-pill px-3 py-1.5 rounded-lg text-xs font-medium transition bg-brand-surfaceAlt text-brand-charcoal hover:bg-brand-cream border border-brand-border">
+        + Product Context
+      </button>
+      <button onclick="setState(&#39;validation&#39;)" id="btn-validation" class="state-pill px-3 py-1.5 rounded-lg text-xs font-medium transition bg-brand-surfaceAlt text-brand-charcoal hover:bg-brand-cream border border-brand-border">
+        B. Form Validation (Errors)
+      </button>
+      <button onclick="setState(&#39;sending&#39;)" id="btn-sending" class="state-pill px-3 py-1.5 rounded-lg text-xs font-medium transition bg-brand-surfaceAlt text-brand-charcoal hover:bg-brand-cream border border-brand-border">
+        C. Sending (Loading)
+      </button>
+      <button onclick="setState(&#39;success&#39;)" id="btn-success" class="state-pill px-3 py-1.5 rounded-lg text-xs font-medium transition bg-brand-surfaceAlt text-brand-charcoal hover:bg-brand-cream border border-brand-border">
+        D. Message Sent (Success)
+      </button>
+      <button onclick="setState(&#39;failure&#39;)" id="btn-failure" class="state-pill px-3 py-1.5 rounded-lg text-xs font-medium transition bg-brand-surfaceAlt text-brand-charcoal hover:bg-brand-cream border border-brand-border">
+        E. Submission Failed (Retry)
+      </button>
+      <button onclick="setState(&#39;discard&#39;)" id="btn-discard" class="state-pill px-3 py-1.5 rounded-lg text-xs font-medium transition bg-brand-surfaceAlt text-brand-charcoal hover:bg-brand-cream border border-brand-border">
+        F. Discard Safeguard Dialog
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER (Realistic Desktop Backdrop Simulation) -->
+  <main class="w-full max-w-5xl flex flex-col items-center justify-center relative min-h-[680px] py-4">
+
+    <!-- SUBTLE BACKGROUND WORKSPACE WATERMARK / CONTEXT (No full storefront reproduction) -->
+    <div class="w-full text-center mb-3">
+      <p class="text-xs font-medium text-brand-muted/70 tracking-wide uppercase">
+        Standalone Component Spec • Standard Desktop Modal (560px Max Width)
+      </p>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 1. MODAL CONTAINER — STATE A: DEFAULT & PRODUCT CONTEXT FORM               -->
+    <!-- ========================================================================= -->
+    <div id="modal-form-card" class="w-full max-w-[560px] bg-white rounded-2xl shadow-modal border border-brand-border/80 overflow-hidden transition-all duration-200">
+      
+      <!-- MODAL HEADER -->
+      <div class="px-6 pt-6 pb-4 border-b border-brand-border/60 bg-gradient-to-b from-brand-surfaceAlt/60 to-white">
+        <div class="flex items-start justify-between gap-4">
+          
+          <!-- Atelier Store Identity & Title -->
+          <div class="flex items-center gap-3.5">
+            <!-- Branded Monogram Badge -->
+            <div class="w-11 h-11 rounded-xl bg-brand-plum text-white flex flex-col items-center justify-center shadow-sm shrink-0 border border-brand-plum-light">
+              <span class="font-bold text-base tracking-tighter leading-none">N</span>
+              <span class="text-[8px] tracking-wider text-brand-mint font-semibold mt-0.5">EST. 2018</span>
+            </div>
+            
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-brand-muted">Northline Studio</span>
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <svg class="w-2.5 h-2.5 mr-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                  Verified Atelier
+                </span>
+              </div>
+              <h2 class="text-lg font-bold text-brand-charcoal tracking-tight">Message Atelier</h2>
+              <p class="text-xs text-brand-muted mt-0.5">Send an inquiry directly to the store&#39;s workshop team.</p>
+            </div>
+          </div>
+
+          <!-- Close Action -->
+          <button onclick="handleCloseClick()" class="p-1.5 rounded-lg text-brand-muted hover:text-brand-charcoal hover:bg-brand-surfaceAlt transition" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <!-- OPTIONAL PRODUCT CONTEXT BANNER (Triggered when opened from PDP / Product Card) -->
+        <div id="product-context-banner" class="hidden mt-3.5 p-2.5 bg-brand-cream/80 border border-brand-border rounded-xl flex items-center justify-between">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-brand-border overflow-hidden shrink-0 flex items-center justify-center text-[9px] font-bold text-brand-charcoal">
+              IMG
+            </div>
+            <div class="truncate">
+              <span class="text-[10px] uppercase font-bold text-brand-plum tracking-wider block">Contextual Reference</span>
+              <p class="text-xs font-semibold text-brand-charcoal truncate">Classic Relaxed Linen Shirt <span class="text-brand-muted font-normal">· Beige / Size L (EGP 950)</span></p>
+            </div>
+          </div>
+          <button onclick="toggleProductContext(false)" class="text-[11px] text-brand-muted hover:text-brand-charcoal shrink-0 ml-2 px-1.5 py-0.5 rounded hover:bg-white/60">
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <!-- MODAL BODY: INQUIRY FORM -->
+      <form id="atelier-form" onsubmit="event.preventDefault(); handleFormSubmit();" class="p-6 space-y-4">
+
+        <!-- ROW 1: SENDER NAME & EMAIL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Full Name -->
+          <div>
+            <label for="sender-name" class="block text-xs font-bold text-brand-charcoal mb-1">
+              Your Name <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="sender-name" placeholder="e.g. Julian R." value="Julian Rashed" class="w-full px-3 py-2 text-xs rounded-lg border border-brand-border bg-white text-brand-charcoal placeholder-brand-muted/60 focus:outline-none focus:ring-1 focus:ring-brand-plum focus:border-brand-plum transition">
+            <p id="error-name" class="hidden text-[11px] text-rose-600 mt-1 flex items-center gap-1">
+              <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+              Please enter your full name.
+            </p>
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label for="sender-email" class="block text-xs font-bold text-brand-charcoal mb-1">
+              Email Address <span class="text-rose-500">*</span>
+            </label>
+            <input type="email" id="sender-email" placeholder="julian@example.com" value="julian.rashed@outlook.com" class="w-full px-3 py-2 text-xs rounded-lg border border-brand-border bg-white text-brand-charcoal placeholder-brand-muted/60 focus:outline-none focus:ring-1 focus:ring-brand-plum focus:border-brand-plum transition">
+            <p id="error-email" class="hidden text-[11px] text-rose-600 mt-1 flex items-center gap-1">
+              <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+              Please provide a valid email address.
+            </p>
+          </div>
+        </div>
+
+        <!-- ROW 2: PHONE (OPTIONAL) & SUBJECT -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Phone Number -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="sender-phone" class="text-xs font-bold text-brand-charcoal">Phone Number</label>
+              <span class="text-[10px] text-brand-muted">Optional</span>
+            </div>
+            <div class="relative">
+              <input type="tel" id="sender-phone" placeholder="+20 100 ••• ••••" value="+20 100 892 4589" class="w-full px-3 py-2 text-xs rounded-lg border border-brand-border bg-white text-brand-charcoal placeholder-brand-muted/60 focus:outline-none focus:ring-1 focus:ring-brand-plum focus:border-brand-plum transition">
+            </div>
+            <p class="text-[10px] text-brand-muted mt-1">For direct SMS or WhatsApp follow-up if preferred.</p>
+          </div>
+
+          <!-- Subject Selection -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="inquiry-subject" class="text-xs font-bold text-brand-charcoal">Inquiry Subject</label>
+              <span class="text-[10px] text-brand-muted">Optional</span>
+            </div>
+            <select id="inquiry-subject" class="w-full px-3 py-2 text-xs rounded-lg border border-brand-border bg-white text-brand-charcoal focus:outline-none focus:ring-1 focus:ring-brand-plum focus:border-brand-plum transition">
+              <option value="product" selected>Product Inquiry &amp; Sizing</option>
+              <option value="store">Store Information &amp; Boutique Visits</option>
+              <option value="reservation">In-Store Fitting Reservation Question</option>
+              <option value="bespoke">Bespoke Fitting &amp; Tailoring Adjustments</option>
+              <option value="other">Other Inquiry</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ROW 3: MESSAGE TEXTAREA -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="sender-message" class="text-xs font-bold text-brand-charcoal">
+              Your Message <span class="text-rose-500">*</span>
+            </label>
+            <span id="char-count" class="text-[10px] text-brand-muted">114 / 800 characters</span>
+          </div>
+          <textarea id="sender-message" rows="4" placeholder="Write your question or message here..." class="w-full px-3 py-2 text-xs rounded-lg border border-brand-border bg-white text-brand-charcoal placeholder-brand-muted/60 focus:outline-none focus:ring-1 focus:ring-brand-plum focus:border-brand-plum transition resize-none custom-scrollbar">Hello Northline Studio team, I&#39;d like to ask if the Classic Linen Shirt in Beige (Size L) is available for try-on at your Tanta flagship this Friday afternoon?</textarea>
+          
+          <p id="error-message" class="hidden text-[11px] text-rose-600 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+            Please write your question or inquiry before submitting.
+          </p>
+        </div>
+
+        <!-- PRIVACY & EXPECTATION NOTICE (No false live chat or encryption claims) -->
+        <div class="p-3 bg-brand-surfaceAlt/80 border border-brand-border/60 rounded-xl flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-brand-plum shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div class="text-[11px] text-brand-muted leading-relaxed">
+            <span class="font-semibold text-brand-charcoal">Direct Atelier Communication:</span> 
+            Your contact details and message will be shared directly with Northline Studio&#39;s store staff to respond to your inquiry via email or SMS. This is an asynchronous message form, not a live instant chat.
+          </div>
+        </div>
+
+        <!-- FORM ACTION FOOTER -->
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-brand-border/60">
+          <button type="button" onclick="handleCloseClick()" class="px-4 py-2 text-xs font-semibold text-brand-charcoal hover:bg-brand-surfaceAlt border border-transparent rounded-lg transition">
+            Cancel
+          </button>
+          
+          <button type="submit" id="submit-button" class="px-5 py-2 text-xs font-semibold text-white bg-brand-plum hover:bg-brand-plum-light rounded-lg shadow-sm transition flex items-center gap-2">
+            <span id="button-spinner" class="hidden">
+              <svg class="animate-spin -ml-1 mr-1 h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            </span>
+            <span id="button-label">Send Message</span>
+            <svg id="button-arrow" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 2. STATE D: MESSAGE SENT SUCCESSFULLY (Compact Confirmation View)         -->
+    <!-- ========================================================================= -->
+    <div id="modal-success-card" class="hidden w-full max-w-[500px] bg-white rounded-2xl shadow-modal border border-brand-border/80 p-8 text-center animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Mint Success Badge -->
+      <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto mb-4 shadow-subtle">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+
+      <div class="flex items-center justify-center gap-1.5 mb-1">
+        <span class="text-xs font-semibold text-brand-muted">Northline Studio</span>
+        <span class="text-xs text-brand-muted">· Inquiry Received</span>
+      </div>
+
+      <h3 class="text-xl font-bold text-brand-charcoal tracking-tight mb-2">Message Sent</h3>
+      <p class="text-xs text-brand-muted max-w-sm mx-auto leading-relaxed mb-6">
+        Your message has been submitted to <span class="font-semibold text-brand-charcoal">Northline Studio</span>. The atelier staff will review your inquiry and follow up using your provided contact details.
+      </p>
+
+      <!-- Submitted Inquiry Summary Box -->
+      <div class="bg-brand-surfaceAlt border border-brand-border rounded-xl p-4 text-left mb-6 text-xs space-y-2">
+        <div class="flex justify-between items-center text-[11px] text-brand-muted border-b border-brand-border/60 pb-1.5">
+          <span>Inquiry Reference: <span class="font-mono font-semibold text-brand-charcoal">MSG-8842</span></span>
+          <span class="text-emerald-700 font-medium">Delivered to Atelier</span>
+        </div>
+        <div>
+          <span class="text-brand-muted text-[11px] block">Sender</span>
+          <span class="font-semibold text-brand-charcoal" id="summary-sender">Julian Rashed (julian.rashed@outlook.com)</span>
+        </div>
+        <div>
+          <span class="text-brand-muted text-[11px] block">Subject</span>
+          <span class="font-semibold text-brand-charcoal" id="summary-subject">Product Inquiry &amp; Sizing</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="setState(&#39;default&#39;)" class="px-5 py-2.5 rounded-lg text-xs font-semibold bg-brand-plum text-white hover:bg-brand-plum-light transition shadow-sm">
+          Return to Storefront
+        </button>
+        <button onclick="resetAndComposeAnother()" class="px-4 py-2.5 rounded-lg text-xs font-semibold text-brand-charcoal hover:bg-brand-surfaceAlt border border-brand-border transition">
+          Send Another Note
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 3. STATE E: SUBMISSION FAILED (Resilient Error & Retry Card)              -->
+    <!-- ========================================================================= -->
+    <div id="modal-failure-card" class="hidden w-full max-w-[500px] bg-white rounded-2xl shadow-modal border border-rose-200 p-8 text-center animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Warning Alert Icon -->
+      <div class="w-14 h-14 rounded-full bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+      </div>
+
+      <h3 class="text-xl font-bold text-brand-charcoal tracking-tight mb-2">Message Delivery Failed</h3>
+      <p class="text-xs text-brand-muted max-w-sm mx-auto leading-relaxed mb-6">
+        We were unable to deliver your message to Northline Studio due to a temporary network timeout. Your message content has been preserved.
+      </p>
+
+      <div class="bg-rose-50/60 border border-rose-200/80 rounded-xl p-3 text-left text-xs text-rose-800 mb-6 flex items-start gap-2">
+        <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+        <span>Error Code: <span class="font-mono font-bold">ERR_ATELIER_GATEWAY_TIMEOUT</span>. Form fields have been preserved. Click below to re-attempt dispatch.</span>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="retrySubmission()" class="px-5 py-2.5 rounded-lg text-xs font-semibold bg-brand-plum text-white hover:bg-brand-plum-light transition shadow-sm flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          Retry Transmission
+        </button>
+        <button onclick="setState(&#39;default&#39;)" class="px-4 py-2.5 rounded-lg text-xs font-semibold text-brand-charcoal hover:bg-brand-surfaceAlt border border-brand-border transition">
+          Return to Edit Form
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 4. STATE F: DISCARD UNSAVED CONTENT CONFIRMATION DIALOG (CMP-31)          -->
+    <!-- ========================================================================= -->
+    <div id="modal-discard-card" class="hidden w-full max-w-[440px] bg-white rounded-2xl shadow-modal border border-brand-border/80 p-6 text-center animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Warning Emblem -->
+      <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center mx-auto mb-3.5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+      </div>
+
+      <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/60 border border-amber-200 inline-block px-2 py-0.5 rounded mb-2">
+        CMP-31 Confirmation Dialog
+      </div>
+
+      <h3 class="text-base font-bold text-brand-charcoal tracking-tight mb-1.5">Discard Unsent Message?</h3>
+      <p class="text-xs text-brand-muted max-w-xs mx-auto leading-relaxed mb-5">
+        You have entered text in this inquiry. If you close now, your draft message to <span class="font-semibold text-brand-charcoal">Northline Studio</span> will be lost.
+      </p>
+
+      <div class="flex items-center justify-center gap-2.5">
+        <button onclick="confirmDiscard()" class="px-4 py-2 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+          Discard Draft
+        </button>
+        <button onclick="cancelDiscard()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-plum text-white hover:bg-brand-plum-light transition shadow-sm">
+          Keep Writing
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SPECIFICATION ANNOTATION FOOTER -->
+  <footer class="w-full max-w-5xl mt-6 p-4 bg-white/70 backdrop-blur-sm border border-brand-border/60 rounded-xl text-xs text-brand-muted flex flex-col md:flex-row md:items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-brand-plum"></span>
+      <span><strong>FitFind Design Token Integration:</strong> Deep Plum (<code class="text-brand-plum">#422047</code>), Mint (<code class="text-emerald-700">#8BE0C3</code>), Warm Cream (<code class="text-amber-800">#F7F2EA</code>), Manrope font.</span>
+    </div>
+    <div class="flex items-center gap-4 text-[11px]">
+      <span class="text-brand-charcoal font-medium">Asynchronous Store Inquiry Spec</span>
+      <span class="text-brand-border">|</span>
+      <span>No automated bot or live-chat overhead</span>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE PROTOTYPE JAVASCRIPT LOGIC -->
+  <script>
+    let currentState = 'default';
+    let hasProductContext = false;
+
+    function updatePills(activeId) {
+      document.querySelectorAll('.state-pill').forEach(btn => {
+        btn.classList.remove('bg-brand-plum', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-brand-surfaceAlt', 'text-brand-charcoal', 'border', 'border-brand-border');
+      });
+      const activeBtn = document.getElementById(activeId);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-brand-surfaceAlt', 'text-brand-charcoal', 'border', 'border-brand-border');
+        activeBtn.classList.add('bg-brand-plum', 'text-white', 'shadow-sm');
+      }
+    }
+
+    function hideAllCards() {
+      document.getElementById('modal-form-card').classList.add('hidden');
+      document.getElementById('modal-success-card').classList.add('hidden');
+      document.getElementById('modal-failure-card').classList.add('hidden');
+      document.getElementById('modal-discard-card').classList.add('hidden');
+    }
+
+    function clearErrors() {
+      document.getElementById('error-name').classList.add('hidden');
+      document.getElementById('error-email').classList.add('hidden');
+      document.getElementById('error-message').classList.add('hidden');
+      document.getElementById('sender-name').classList.remove('border-rose-400', 'bg-rose-50/20');
+      document.getElementById('sender-email').classList.remove('border-rose-400', 'bg-rose-50/20');
+      document.getElementById('sender-message').classList.remove('border-rose-400', 'bg-rose-50/20');
+    }
+
+    function toggleProductContext(show) {
+      hasProductContext = show;
+      const banner = document.getElementById('product-context-banner');
+      if (show) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function setState(state) {
+      currentState = state;
+      const indicator = document.getElementById('active-state-indicator');
+
+      if (state === 'default') {
+        updatePills('btn-default');
+        indicator.textContent = 'State A: Default Form';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        clearErrors();
+        toggleProductContext(false);
+        resetSubmitButton();
+      } 
+      else if (state === 'product_context') {
+        updatePills('btn-product_context');
+        indicator.textContent = 'State A2: Form with Product Context';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        clearErrors();
+        toggleProductContext(true);
+        resetSubmitButton();
+      }
+      else if (state === 'validation') {
+        updatePills('btn-validation');
+        indicator.textContent = 'State B: Form Validation (Errors)';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        
+        // Show validation errors
+        document.getElementById('error-name').classList.remove('hidden');
+        document.getElementById('error-email').classList.remove('hidden');
+        document.getElementById('error-message').classList.remove('hidden');
+        document.getElementById('sender-name').classList.add('border-rose-400', 'bg-rose-50/20');
+        document.getElementById('sender-email').classList.add('border-rose-400', 'bg-rose-50/20');
+        document.getElementById('sender-message').classList.add('border-rose-400', 'bg-rose-50/20');
+        resetSubmitButton();
+      } 
+      else if (state === 'sending') {
+        updatePills('btn-sending');
+        indicator.textContent = 'State C: Message Sending (Loading)';
+        hideAllCards();
+        document.getElementById('modal-form-card').classList.remove('hidden');
+        clearErrors();
+
+        // Put button into spinner state
+        const submitBtn = document.getElementById('submit-button');
+        const spinner = document.getElementById('button-spinner');
+        const arrow = document.getElementById('button-arrow');
+        const label = document.getElementById('button-label');
+
+        spinner.classList.remove('hidden');
+        arrow.classList.add('hidden');
+        label.textContent = 'Transmitting Message...';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+      } 
+      else if (state === 'success') {
+        updatePills('btn-success');
+        indicator.textContent = 'State D: Message Sent (Success)';
+        hideAllCards();
+        document.getElementById('modal-success-card').classList.remove('hidden');
+      } 
+      else if (state === 'failure') {
+        updatePills('btn-failure');
+        indicator.textContent = 'State E: Submission Failed (Retry)';
+        hideAllCards();
+        document.getElementById('modal-failure-card').classList.remove('hidden');
+      } 
+      else if (state === 'discard') {
+        updatePills('btn-discard');
+        indicator.textContent = 'State F: Discard Safeguard Dialog';
+        hideAllCards();
+        document.getElementById('modal-discard-card').classList.remove('hidden');
+      }
+    }
+
+    function resetSubmitButton() {
+      const submitBtn = document.getElementById('submit-button');
+      const spinner = document.getElementById('button-spinner');
+      const arrow = document.getElementById('button-arrow');
+      const label = document.getElementById('button-label');
+
+      spinner.classList.add('hidden');
+      arrow.classList.remove('hidden');
+      label.textContent = 'Send Message';
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+    }
+
+    function handleFormSubmit() {
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      if (!name || !email || !message) {
+        setState('validation');
+        return;
+      }
+
+      // Simulate sending transition to success
+      setState('sending');
+      setTimeout(() => {
+        setState('success');
+      }, 1200);
+    }
+
+    function retrySubmission() {
+      setState('sending');
+      setTimeout(() => {
+        setState('success');
+      }, 1200);
+    }
+
+    function handleCloseClick() {
+      const message = document.getElementById('sender-message').value.trim();
+      // If user has unsaved text, show discard confirmation
+      if (message.length > 0) {
+        setState('discard');
+      } else {
+        alert('Modal closed directly (empty form).');
+      }
+    }
+
+    function confirmDiscard() {
+      document.getElementById('sender-message').value = '';
+      setState('default');
+    }
+
+    function cancelDiscard() {
+      setState('default');
+    }
+
+    function resetAndComposeAnother() {
+      document.getElementById('sender-message').value = '';
+      setState('default');
+    }
+  </script>
+
+
+</body></html>

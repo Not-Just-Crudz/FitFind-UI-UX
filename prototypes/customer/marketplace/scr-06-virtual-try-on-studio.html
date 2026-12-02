@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=1440, initial-scale=1.0" name="viewport">
+<title>FitFind — SCR-04 Product Actions &amp; Interaction States</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Alexandria:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        plum: {
+          900: '#2A142D',
+          800: '#422047',
+          700: '#5A2E60',
+          100: '#F5ECF7',
+          50: '#FAF5FB',
+        },
+        mint: {
+          DEFAULT: '#8BE0C3',
+          dark: '#1C7558',
+          light: '#E6FAF3',
+        },
+        cream: {
+          50: '#FEFDFB',
+          100: '#FEF9F1',
+          200: '#F7F2EA',
+          300: '#EFE7DA',
+          400: '#DED5C5',
+        },
+        charcoal: {
+          DEFAULT: '#29212B',
+          muted: '#635967',
+          light: '#A399A7',
+        }
+      },
+      fontFamily: {
+        sans: ['Manrope', 'sans-serif'],
+        arabic: ['Alexandria', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  body {
+    background-color: #F7F2EA;
+    color: #29212B;
+    font-family: 'Manrope', sans-serif;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #EFE7DA;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #DED5C5;
+    border-radius: 4px;
+  }
+</style>
+<meta content="web_standard" name="shell-type"></head>
+<body class="min-h-[1024px] p-8 antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- TOP HEADER / BOARD TITLE -->
+<header class="max-w-[1400px] mx-auto mb-10 pb-6 border-b border-cream-300">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wider bg-plum-800 text-white">SCR-04 Spec</span>
+<span class="text-xs font-medium text-charcoal-muted tracking-wide">Component &amp; Interaction States Board</span>
+</div>
+<h1 class="text-3xl font-extrabold text-charcoal tracking-tight">SCR-04 — Product Actions &amp; Interaction States</h1>
+<p class="text-sm text-charcoal-muted mt-1 max-w-2xl">
+          Standalone component design showcase featuring actual visual states, independent modal overlays, validation, and feedback banners. No simulated Product Detail Page container.
+        </p>
+</div>
+<!-- Quick Design Tokens Reference -->
+<div class="flex items-center gap-3 bg-cream-100 border border-cream-300 rounded-xl px-4 py-2.5">
+<div class="text-right">
+<div class="text-xs font-semibold text-charcoal">FitFind Design Tokens</div>
+<div class="text-[11px] text-charcoal-muted">Desktop Refined Commerce</div>
+</div>
+<div class="flex items-center gap-1.5 pl-3 border-l border-cream-300">
+<div class="w-6 h-6 rounded-md bg-[#422047] border border-black/10" title="Deep Plum: #422047"></div>
+<div class="w-6 h-6 rounded-md bg-[#8BE0C3] border border-black/10" title="Mint: #8BE0C3"></div>
+<div class="w-6 h-6 rounded-md bg-[#FEF9F1] border border-stone-300" title="Warm Cream: #FEF9F1"></div>
+<div class="w-6 h-6 rounded-md bg-[#29212B] border border-black/10" title="Dark Charcoal: #29212B"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1400px] mx-auto space-y-16"><div class="flex flex-col w-full">
+<!-- Top Prototype Control Banner & Breadcrumb Layer -->
+<div class="w-full flex flex-col gap-6 mb-8">
+<!-- Breadcrumb & Studio Badge -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<nav class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Home</span>
+<span class="text-outline-variant font-label-sm">/</span>
+<span>Men</span>
+<span class="text-outline-variant font-label-sm">/</span>
+<span>Shirts</span>
+<span class="text-outline-variant font-label-sm">/</span>
+<span class="text-on-surface font-label-md">Classic Linen Shirt</span>
+<span class="text-outline-variant font-label-sm">/</span>
+<span class="text-primary-container font-label-md">Virtual Try-On Studio</span>
+</nav>
+<div class="flex items-center gap-2.5 bg-surface-container-high px-3.5 py-1.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-secondary-fixed-variant tracking-wider uppercase">FitFind Studio AI • Virtual Fitting Lab</span>
+</div>
+</div>
+<!-- Editorial Intro Line -->
+<div class="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Virtual Try-On Studio</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-3xl">
+          Simulate garment drape, shoulder slope, and natural linen silhouette on your personal photo before reserving an atelier fitting slot or requesting boutique dispatch.
+        </p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-primary hover:text-primary-container font-label-md text-label-md transition-colors group" href="#back">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+        Return to Garment Specs
+      </a>
+</div>
+<!-- Interactive Prototype State Controller Bar -->
+<div class="bg-surface-container-low p-2.5 rounded-xl shadow-sm flex flex-col lg:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-2 pl-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">tune</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Prototype States:</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 w-full lg:w-auto" id="prototype-nav">
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn bg-primary-container text-on-primary" id="btn-state-1" onclick="setStudioState(1)">
+          1. Upload Canvas
+        </button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn text-on-surface-variant hover:bg-surface-container-highest" id="btn-state-2" onclick="setStudioState(2)">
+          2. Photo Selected
+        </button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn text-on-surface-variant hover:bg-surface-container-highest" id="btn-state-3" onclick="setStudioState(3)">
+          3. Processing Drape
+        </button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn text-on-surface-variant hover:bg-surface-container-highest" id="btn-state-4" onclick="setStudioState(4)">
+          4. Try-On Result
+        </button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn text-on-surface-variant hover:bg-surface-container-highest" id="btn-state-5" onclick="setStudioState(5)">
+          5. Engine Timeout
+        </button>
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn text-on-surface-variant hover:bg-surface-container-highest" id="btn-state-6" onclick="setStudioState(6)">
+          6. Validation Alert
+        </button>
+</div>
+</div>
+</div>
+<!-- Main Studio Workspace (2-Column Desktop Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Main Try-On Studio Workspace (approx 68% / 8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- ============================================== -->
+<!-- STATE 1: INITIAL STATE (NO PHOTO / DROPZONE)   -->
+<!-- ============================================== -->
+<div class="studio-state-panel w-full bg-surface-container-lowest rounded-xl shadow-md p-8 md:p-12 flex flex-col items-center text-center relative overflow-hidden" id="state-panel-1">
+<div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-secondary-fixed/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-primary-fixed/25 blur-3xl pointer-events-none"></div>
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary-container mb-6 shadow-sm">
+<span class="material-symbols-outlined text-[38px]">accessibility_new</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">Start Your Virtual Try-On</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mt-2 mb-8">
+          Upload a clear, standing front-facing portrait in natural lighting to simulate the fit, roll-cuff drape, and linen weight of the Classic Linen Shirt.
+        </p>
+<!-- Dropzone Box -->
+<div class="w-full max-w-xl bg-surface-container-low rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container transition-all group shadow-inner" onclick="setStudioState(2)">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary mb-3 shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+</div>
+<span class="font-title-md text-title-md text-primary">Click or drop image here</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            JPG, PNG, or WEBP up to 10MB • Full upper body visible • Neutral posture
+          </span>
+<button class="mt-6 px-6 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:shadow-md hover:bg-primary transition-all" type="button">
+            Upload Your Photo
+          </button>
+</div>
+<!-- Privacy Assurance Strip -->
+<div class="flex items-center gap-3 mt-8 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-high/60 px-4 py-2.5 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span>FitFind Privacy: Your portrait is processed only on demand for fitting simulation and is never publicly indexed.</span>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- STATE 2: PHOTO SELECTED & READY                -->
+<!-- ============================================== -->
+<div class="studio-state-panel hidden w-full bg-surface-container-lowest rounded-xl shadow-md p-6 md:p-8 flex flex-col gap-6" id="state-panel-2">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Candidate Portrait</span>
+<h3 class="font-title-md text-title-md text-primary">Photo Loaded &amp; Alignment Verified</h3>
+</div>
+<div class="flex items-center gap-2 bg-secondary-fixed px-3 py-1 rounded-full text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">Clarity 98% • High Confidence</span>
+</div>
+</div>
+<!-- Photo Canvas Frame -->
+<div class="relative w-full aspect-[4/3] md:aspect-[16/10] bg-surface-container rounded-xl overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Sophisticated adult male in neutral cream studio light, facing forward with relaxed natural standing posture wearing grey tailored trousers, sharp shoulders, soft daylight casting subtle shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6d4YKsUUqOatoTvPvnyaNucI2cJuoPMWF0fbkSWDLlnSdSYZkeMCkx3G1i4JcCSYfL4kHxAQ5MLagZxhhB_CwDHI1Ff_s_PmsC8WJIdBO5J-rXJ5KRIV1Km48tj1oPdvvtAlwivlutYgX3J4xgAGIS3EMm1f0lHlQdHPfn--5qXAdpxO59z_GeLNH7ySNXH6bKQ5Azj0FvI6rjZRExDn93Y1Phas82d0YQ2SAp-o">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-on-primary">
+<span class="font-label-sm text-label-sm uppercase tracking-widest opacity-80">Reference Pose</span>
+<div class="font-title-md text-title-md font-bold">Standing Stance • Front Neutral</div>
+</div>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">aspect_ratio</span>
+<span>1920 × 2400 px</span>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all flex items-center gap-1.5" onclick="setStudioState(1)">
+<span class="material-symbols-outlined text-[18px]">cached</span>
+              Replace Photo
+            </button>
+<button class="px-4 py-2 rounded-lg text-error hover:bg-error-container/40 font-label-md text-label-md transition-all flex items-center gap-1.5" onclick="setStudioState(1)">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+              Remove
+            </button>
+</div>
+<button class="px-8 py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary hover:shadow-lg transition-all flex items-center gap-2" onclick="setStudioState(3)">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+            Start Virtual Try-On (Simulate Drape)
+          </button>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- STATE 3: PROCESSING STATE (TEXTURE SIMULATION) -->
+<!-- ============================================== -->
+<div class="studio-state-panel hidden w-full bg-primary-container text-on-primary rounded-xl shadow-xl p-10 md:p-14 flex flex-col items-center justify-center text-center relative overflow-hidden min-h-[520px]" id="state-panel-3">
+<!-- Ambient Background Waves -->
+<div class="absolute inset-0 opacity-15 pointer-events-none flex items-center justify-center">
+<svg class="w-full h-full" fill="none" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+<circle class="animate-spin" cx="300" cy="300" r="180" stroke="currentColor" stroke-dasharray="6 6" stroke-width="1.5" style="animation-duration: 25s;"></circle>
+<circle class="animate-spin" cx="300" cy="300" r="240" stroke="currentColor" stroke-dasharray="4 8" stroke-width="1" style="animation-duration: 40s; animation-direction: reverse;"></circle>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col items-center max-w-md">
+<!-- Circular AI Simulation Indicator -->
+<div class="relative w-24 h-24 mb-6 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full bg-secondary-fixed-dim/20 animate-ping"></div>
+<div class="w-20 h-20 rounded-full border-4 border-on-primary/20 border-t-secondary-fixed flex items-center justify-center animate-spin"></div>
+<span class="material-symbols-outlined text-secondary-fixed text-[32px] absolute">style</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed mb-2 font-semibold">Mesh Analysis &amp; Volumetric Fitting</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary font-bold">Creating Your Virtual Try-On...</h3>
+<p class="font-body-md text-body-md text-on-primary-container mt-3">
+            Analyzing garment drape, shoulder slope, and Normandy flax linen texture for Beige / Size L.
+          </p>
+<!-- Micro Pulse Meter -->
+<div class="w-full bg-on-primary/10 h-1.5 rounded-full mt-8 overflow-hidden">
+<div class="bg-secondary-fixed h-full rounded-full w-2/3 animate-pulse"></div>
+</div>
+<div class="flex items-center justify-between w-full mt-3 text-on-primary-container font-body-sm text-body-sm">
+<span>Calibrating Slub Fabric Fall</span>
+<span>~4s remaining</span>
+</div>
+<button class="mt-8 px-4 py-1.5 rounded-full bg-on-primary/10 hover:bg-on-primary/20 text-on-primary font-label-sm text-label-sm transition-all" onclick="setStudioState(4)">
+            Simulate Instant Completion ➔
+          </button>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- STATE 4: RESULT COMPARISON STATE (HERO)       -->
+<!-- ============================================== -->
+<div class="studio-state-panel hidden w-full bg-surface-container-lowest rounded-xl shadow-md p-6 md:p-8 flex flex-col gap-6" id="state-panel-4">
+<!-- Header & View Mode Switcher -->
+<div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4 border-surface-container-highest">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Simulated Fit Preview</h3>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase">Verified Fit L</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Classic Linen Shirt in Normandy Beige draped over submitted portrait.</p>
+</div>
+<!-- View Toggle Pills -->
+<div class="flex items-center bg-surface-container p-1 rounded-lg">
+<button class="px-3 py-1 rounded-md bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm">Side-by-Side</button>
+<button class="px-3 py-1 rounded-md text-on-surface-variant hover:text-primary font-label-md text-label-md">Result Only</button>
+<button class="px-3 py-1 rounded-md text-on-surface-variant hover:text-primary font-label-md text-label-md">Original</button>
+</div>
+</div>
+<!-- Split Comparison Canvas -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative">
+<!-- Left: Original User Photo -->
+<div class="relative aspect-[3/4] bg-surface-container-high rounded-xl overflow-hidden shadow-inner group">
+<img class="w-full h-full object-cover" data-alt="Refined man in smart casual attire standing against courtyard stone wall, neutral body stance, natural golden daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM3Zq9iHvfvojkv2W74MP7ILp1UvKDLzNcWeUUZhgc_qOHDn_WFz1jchI2coLo_iYnkYGZj_A1HJ_4VU6yxlyfBC7BRQtrE-JQ22JAfqUYKTF6dOm7h-YAn8fAATpXk_B_GGToMVUrwepa0jp8XtSpY_FmrHWKHnq3ewnFvtTf1Tjk9p3PEsOSisG8AHHW5FeELjuBLvUVdf_XZjjMPEcUb5fn7iqesOrjtR9F04s">
+<div class="absolute top-3 left-3 bg-surface-dim/80 backdrop-blur-md px-3 py-1 rounded-full text-on-surface font-label-sm text-label-sm uppercase tracking-wide">
+              Original Photo
+            </div>
+</div>
+<!-- Right: Simulated Garment Fit -->
+<div class="relative aspect-[3/4] bg-surface-container-high rounded-xl overflow-hidden shadow-inner group">
+<img class="w-full h-full object-cover" data-alt="Same refined man now seamlessly wearing a tailored Normandy Flax beige linen shirt, relaxed spread collar, mother of pearl buttons, gentle slub folds and natural sleeve roll, architectural courtyard backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABIPlsHKm1S3wYlVLft43sxCfVrHN2W_YFIwuzTzX9uVckcEpjp-9JeC4W23-oHksLwPRgN_f9D7Y2N6LoRweAehpEMLzNXAjCHkZU_SbypgRbEvleP8BX_7k7P6bzHZbjaXM9QeR7_HzLXqwenCLirpqMBgxE_v1xdiO3WEwIqekXi9ibvfUrjO4nKbniBp50asMIVPoYNiYKOIfV05ov5g_dt2M0u5FBtUPeP-Y">
+<div class="absolute top-3 left-3 bg-primary-container/90 text-on-primary backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wide flex items-center gap-1.5 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+              Simulated Drape
+            </div>
+<!-- Beta Watermark Badge -->
+<div class="absolute bottom-3 right-3 bg-on-surface/75 text-surface backdrop-blur-sm px-2.5 py-1 rounded font-label-sm text-label-sm opacity-90">
+              Illustrative Prototype Simulation • Beta
+            </div>
+<!-- Fabric Inspection Hotspot Indicator -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface-container-lowest/90 px-3 py-1.5 rounded-full shadow-lg flex items-center gap-2 pointer-events-none">
+<span class="material-symbols-outlined text-secondary text-[16px]">pinch</span>
+<span class="font-label-sm text-label-sm text-on-surface">Natural Slub Drape Verified</span>
+</div>
+</div>
+</div>
+<!-- Action Strip Below Result -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all flex items-center gap-2" onclick="setStudioState(1)">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+            Try Another Photo
+          </button>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-primary hover:bg-surface-container-high font-label-md text-label-md transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+              Save Simulation
+            </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">event_seat</span>
+              Proceed to Reserve Fitting Slot
+            </button>
+</div>
+</div>
+<!-- Prominent Mandatory Fit Disclaimer -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-outline text-[22px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="font-label-md text-on-surface">Fit Disclaimer:</strong> Virtual try-on is an AI-assisted visual preview. It is intended for visual drape reference and may not accurately represent the garment&#39;s precise millimeter measurements, fabric elasticity, stretch behavior, or individual bespoke fit. We recommend our in-store atelier fitting service for exact sizing.
+          </p>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- STATE 5: PROCESSING ERROR STATE                -->
+<!-- ============================================== -->
+<div class="studio-state-panel hidden w-full bg-surface-container-lowest rounded-xl shadow-md p-8 md:p-12 flex flex-col items-center text-center" id="state-panel-5">
+<div class="w-16 h-16 rounded-full bg-error-container text-error flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-[32px]">sync_problem</span>
+</div>
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider font-semibold">Engine Timeout Error</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mt-1">Fitting Simulation Interrupted</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2">
+          We encountered a connection timeout while computing the fabric drape tensor model. Your uploaded reference photo has been preserved in memory.
+        </p>
+<div class="flex items-center gap-3 mt-8">
+<button class="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary transition-all flex items-center gap-2" onclick="setStudioState(3)">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+            Retry Simulation
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all" onclick="setStudioState(1)">
+            Cancel &amp; Restart
+          </button>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- STATE 6: UPLOAD VALIDATION ERROR STATE         -->
+<!-- ============================================== -->
+<div class="studio-state-panel hidden w-full bg-surface-container-lowest rounded-xl shadow-md p-8 md:p-12 flex flex-col items-center text-center" id="state-panel-6">
+<div class="w-16 h-16 rounded-full bg-error-container text-error flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-[32px]">no_photography</span>
+</div>
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider font-semibold">Input Validation Notice</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mt-1">Unsupported Image or Obstruction Detected</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mt-2">
+          The selected file exceeds 10MB or the subject&#39;s torso was partially cropped. For precise virtual garment matching, please upload a standing front portrait with clear shoulders.
+        </p>
+<div class="bg-surface-container-low rounded-xl p-4 my-6 text-left max-w-md w-full">
+<div class="font-label-sm text-label-sm text-on-surface uppercase tracking-wide mb-2">Requirements Checklist:</div>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1.5">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-error">close</span>
+              File size under 10MB (JPG, WEBP, PNG)
+            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-error">close</span>
+              Full upper body (head to waistline) visible
+            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+              High-contrast lighting without heavy backlit glare
+            </li>
+</ul>
+</div>
+<button class="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary transition-all flex items-center gap-2" onclick="setStudioState(1)">
+<span class="material-symbols-outlined text-[18px]">photo_library</span>
+          Select Another Photo
+        </button>
+</div>
+</div>
+<!-- RIGHT COLUMN: Selected Product Context & Fulfillment Panel (approx 32% / 4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Selected Garment Specification Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Selected Garment</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase">In Stock</span>
+</div>
+<!-- Garment Thumbnail & Atelier Attribution -->
+<div class="flex items-start gap-4">
+<div class="w-24 h-32 rounded-lg overflow-hidden bg-surface-container shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Classic relaxed linen button down shirt hanging in atelier travertine alcove, beige ecru natural texture, horn buttons" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKuhhtEFbfqTSIEsqyRcPbawCf6riEKiAZJp-HlSUUuFGUMaz4SehhfU9dhdnO895B786abrkUYKHAmx4ywjh1cYg3ehGqXlUqtT6ZcjIoLzjwsYjdOXr8YmPE75pxlX6GGZE8IRKyIYjdlgG4lZlgePBFBKS1ic-6n_h1YFwRchN9OKvtfnQH6n7vV7Hw0ze22P8uAW6kVIPXMhGPesQqWN_YharlLLr5hlfqp0k">
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-md text-title-md text-primary font-bold">Classic Linen Shirt</h4>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Northline Studio • Zamalek, Cairo</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-primary font-extrabold">EGP 950</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tax Included</span>
+</div>
+<div class="mt-2 flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Tanta Branch Inventory Verified</span>
+</div>
+</div>
+</div>
+<div class="h-px bg-surface-container-highest my-1"></div>
+<!-- Configured Specs Matrix -->
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Chosen Color</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-3.5 h-3.5 rounded-full bg-[#E5DACB] shadow-sm"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Normandy Beige</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Selected Size</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold">L (Relaxed Fit)</span>
+<span class="text-secondary font-label-sm text-label-sm">• Verified Fit</span>
+</div>
+</div>
+</div>
+<!-- Garment Craftsmanship Details -->
+<div class="space-y-2.5 pt-1">
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">check_small</span>
+<span>100% Normandy Flax Linen (Natural Slub Woven)</span>
+</div>
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">check_small</span>
+<span>Relaxed Spread Collar with Mother-of-Pearl Buttons</span>
+</div>
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">check_small</span>
+<span>Cold delicate wash or dry clean recommended</span>
+</div>
+</div>
+<!-- Fulfillment Actions CTA -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+            Hold for In-Store Try-On
+          </button>
+<button class="w-full py-2.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            Request Courier Delivery (24–48h)
+          </button>
+</div>
+</div>
+<!-- Atelier Tailor Concierge Card -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary font-bold">Boutique Tailor Concierge</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Northline Atelier Cairo</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Unsure about chest drape or sleeve drop? Speak directly with our master cutter before placing your order or holding stock.
+        </p>
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#concierge">
+<span>Message Guild Master Tailor</span>
+<span class="material-symbols-outlined text-[16px]">chat</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Prototype Script -->
+<script>
+    function setStudioState(stateIndex) {
+      // Hide all panels
+      for (let i = 1; i <= 6; i++) {
+        const panel = document.getElementById('state-panel-' + i);
+        if (panel) {
+          panel.classList.add('hidden');
+        }
+      }
+
+      // Show selected panel
+      const targetPanel = document.getElementById('state-panel-' + stateIndex);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // Reset button styles
+      for (let i = 1; i <= 6; i++) {
+        const btn = document.getElementById('btn-state-' + i);
+        if (btn) {
+          btn.className = 'px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn text-on-surface-variant hover:bg-surface-container-highest';
+        }
+      }
+
+      // Highlight active button
+      const activeBtn = document.getElementById('btn-state-' + stateIndex);
+      if (activeBtn) {
+        activeBtn.className = 'px-3 py-1.5 rounded-lg font-label-md text-label-md transition-all state-btn bg-primary-container text-on-primary';
+      }
+    }
+  </script>
+</div></main>
+<footer class="max-w-[1400px] mx-auto mt-16 pt-8 pb-12 border-t border-cream-300 flex items-center justify-between text-xs text-charcoal-muted">
+<div>FitFind SCR-04 Design Specifications • Product Actions Showcase</div>
+<div class="flex items-center gap-4">
+<span>Deep Plum (#422047)</span>
+<span>Mint (#8BE0C3)</span>
+<span>Warm Cream (#FEF9F1)</span>
+<span>Manrope &amp; Alexandria</span>
+</div>
+</footer>
+</body></html>

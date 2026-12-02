@@ -1,0 +1,1137 @@
+<!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>FitFind Design System - Per-Item Seller &amp; Branch Summary</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed-dim":"#82d7ba","surface-bright":"#fef9f1","surface":"#fef9f1","on-secondary-container":"#0a7058","secondary-container":"#9bf0d3","on-error":"#ffffff","primary-fixed-dim":"#e6b7e8","primary-container":"#422047","inverse-on-surface":"#f5f0e8","tertiary":"#141b00","on-tertiary-fixed":"#171e00","outline-variant":"#d0c3cc","primary":"#2b0a31","surface-dim":"#ded9d2","outline":"#7e747d","inverse-primary":"#e6b7e8","error-container":"#ffdad6","inverse-surface":"#32302b","tertiary-container":"#263100","surface-variant":"#e7e2da","tertiary-fixed":"#daeaa4","tertiary-fixed-dim":"#becd8b","on-secondary-fixed":"#002118","surface-container-highest":"#e7e2da","surface-container-low":"#f8f3eb","surface-container":"#f2ede5","on-secondary":"#ffffff","on-tertiary":"#ffffff","error":"#ba1a1a","on-surface-variant":"#4d444c","on-surface":"#1d1c17","on-tertiary-fixed-variant":"#3f4c17","on-tertiary-container":"#8c9b5d","on-background":"#1d1c17","background":"#fef9f1","surface-tint":"#78517b","on-primary-container":"#b286b4","on-secondary-fixed-variant":"#00513f","surface-container-lowest":"#ffffff","on-error-container":"#93000a","secondary-fixed":"#9ef3d5","on-primary-fixed":"#2e0d34","surface-container-high":"#ece8e0","on-primary-fixed-variant":"#5e3962","on-primary":"#ffffff","primary-fixed":"#ffd5ff","secondary":"#006b54"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","margin":"1.5rem","space-lg":"1.5rem","space-md":"1rem","space-xl":"2rem"},fontFamily:{"display-lg-mobile":["Manrope"],"body-sm":["Manrope"],"label-lg":["Manrope"],"headline-md":["Manrope"],"label-sm":["Manrope"],"display-lg":["Manrope"],"body-md":["Manrope"],"headline-sm":["Manrope"],"title-md":["Manrope"],"headline-lg-mobile":["Manrope"],"label-md":["Manrope"],"body-lg":["Manrope"],"headline-lg":["Manrope"]},fontSize:{"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.005em",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.025em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"title-md":["18px",{lineHeight:"26px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="spec-overview" href="#"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">FitFind</span><span class="px-space-sm py-0.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">DS / SCR-06</span></a><span class="hidden md:inline-block w-px h-5 bg-outline-variant/30"></span><span class="hidden md:inline-block font-label-md text-label-md text-on-surface-variant font-medium">Task 07: Per-Item Seller &amp; Branch Summary</span></div><nav class="hidden lg:flex items-center gap-space-xs p-1 bg-surface-container-low rounded-xl" data-active-classes="bg-primary text-on-primary font-label-md text-label-md rounded-lg"><a aria-current="page" class="px-space-md py-1.5 transition-colors bg-primary text-on-primary font-label-md text-label-md rounded-lg" data-path="spec-overview" href="#">Overview</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface transition-colors" data-path="component-matrix" href="#">Component Matrix</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface transition-colors" data-path="interaction-states" href="#">Interaction States</a><a class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface transition-colors" data-path="token-guidelines" href="#">Token Specs</a></nav><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-secondary-container/60"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-secondary-container font-medium">Spec Stable</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(1024px-10rem)]" data-stitch-vh="min-h-[calc(1024px-10rem)]===min-h-[calc(100vh-10rem)]"><div class="flex flex-col w-full">
+<!-- Spec Master Surface -->
+<div class="w-full max-w-[1440px] mx-auto px-margin py-space-xl flex flex-col gap-space-xl text-on-surface">
+<!-- 01. Board Header & Meta Context -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pb-space-lg">
+<div class="flex flex-col gap-space-sm max-w-4xl">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-space-sm py-1 rounded-full bg-primary-container text-primary-fixed font-label-sm text-label-sm tracking-wider uppercase font-semibold">
+            SCR-06 TASK 07
+          </span>
+<span class="text-outline text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">
+            Standalone Component &amp; Interaction Showcase
+          </span>
+<span class="text-outline text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">
+            1440px Desktop Reference
+          </span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight font-bold">
+          Per-Item Seller &amp; Branch Summary
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+          Modular micro-architecture for displaying autonomous boutique provenance, localized rack stock, branch-specific pricing variances, and isolated per-slot branch routing within a curated multi-retailer menswear look.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row lg:flex-col gap-space-xs items-start lg:items-end">
+<div class="px-space-md py-2 rounded-xl bg-surface-container flex items-center gap-space-sm shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary ring-4 ring-secondary-container"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Decentralized Inventory Engine v2.4</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">No aggregated checkout implied</span>
+</div>
+</header>
+<!-- Global Spec Architecture Anchors -->
+<nav class="flex items-center gap-space-xs p-1.5 rounded-2xl bg-surface-container-low overflow-x-auto shadow-sm">
+<a class="px-space-md py-2 rounded-xl bg-surface text-primary font-label-md text-label-md font-semibold whitespace-nowrap shadow-sm hover:bg-surface-bright transition-colors" href="#section-a">
+        01. Slot Cards
+      </a>
+<a class="px-space-md py-2 rounded-xl text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:text-on-surface hover:bg-surface transition-colors" href="#section-b">
+        02. Multi-Store Ensemble Ledger
+      </a>
+<a class="px-space-md py-2 rounded-xl text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:text-on-surface hover:bg-surface transition-colors" href="#section-c">
+        03. Branch Selector Anatomy
+      </a>
+<a class="px-space-md py-2 rounded-xl text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:text-on-surface hover:bg-surface transition-colors" href="#section-d">
+        04. Branch Price Variances
+      </a>
+<a class="px-space-md py-2 rounded-xl text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:text-on-surface hover:bg-surface transition-colors" href="#section-e">
+        05. Availability Matrix (5 States)
+      </a>
+<a class="px-space-md py-2 rounded-xl text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:text-on-surface hover:bg-surface transition-colors" href="#section-f">
+        06. Mixed Provenance Graph
+      </a>
+<a class="px-space-md py-2 rounded-xl text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:text-on-surface hover:bg-surface transition-colors" href="#section-g">
+        07. Micro-Feedback Toasts
+      </a>
+<a class="px-space-md py-2 rounded-xl bg-primary-container text-primary-fixed font-label-md text-label-md font-semibold whitespace-nowrap shadow-sm ml-auto" href="#section-h">
+        Live Simulator
+      </a>
+</nav>
+<!-- SECTION A: Standard Per-Item Seller Slot Cards -->
+<section class="flex flex-col gap-space-lg" id="section-a">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Section A</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">Standard Item Seller Summary Cards</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">The 4 modular slot cards configured in a curated menswear outfit. Each encapsulates boutique origin, rack location, and item-specific branch switcher.</p>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-1 rounded-lg bg-surface-container-high text-on-surface-variant font-mono">
+          4 Outfit Slots • Standalone Ingestion
+        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-lg">
+<!-- Slot 1: Top Layer -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-md shadow-md hover:shadow-xl transition-shadow relative">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover object-center" data-alt="An ecru textured linen button-up long sleeve men&#39;s shirt hanging on a walnut wood and brass clothes hanger against a smooth warm travertine stone wall in soft diffused morning daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXZAA1pTpBAhlMUb8KwhOXMTWlrc3uWPQ5AQLLA6hqCmAdfLWg3Pt2iCS-ETVzaIuz79hmOa-Dcvpj4YsPzytwUTCTFCEUfZlf0yTzXRr19mSUp9xL0cRhIeZ4f04tWNOeT0f6ZL7m2I88Nv-E2k39YGeJlx_wSMD8OJIF6yFvxKzasfmbChscU3NK1akRQLtZNyHtinmu5UydIUYZgGyd_O_Dg2x0rxNOMgPt_Oc">
+<div class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-primary">TOP LAYER</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Tanta Downtown</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Ready</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase font-semibold">
+                  Northline Studio
+                </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">verified</span> Verified Atelier
+                </span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Classic Linen Shirt</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Unstructured spread collar, 100% natural Normandy flax.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">storefront</span>
+                    Selected Branch
+                  </span>
+<span class="text-on-surface font-semibold">Tanta Downtown</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 850</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+                    In Stock Today
+                  </span>
+</div>
+</div>
+<button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs transition-colors" onclick="triggerBranchModal(&#39;Classic Linen Shirt&#39;, &#39;Northline Studio&#39;, &#39;Tanta Downtown&#39;)">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Change Branch</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Slot 2: Bottom Layer -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-md shadow-md hover:shadow-xl transition-shadow relative">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover object-center" data-alt="Folded camel tailored men&#39;s dress chinos with clean forward single pleats sitting on a rustic dark oak table with tailored stitch details and horn buttons." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjbxvh2gtxArwU4SchvTNWQL-hAi4Oh9tjF1CNJl-XNTxzLmIAGHYZDECOh211zR1y2ttu9smMIssn3mp4U1mrZpzentWa-oM4Jphbyqi1FMWGKfbCBGLqEqhgsZms1RCsEDbSY09DbsnlW4YQz6KaxG0mXUkGnSsIqAkId5mX-j4Z675leHSWBT-fmq-BZF3hZeUIrDgqjzVFcmLpRpLmPsGJXd5mvmBe07jj0g4">
+<div class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-primary">BOTTOM LAYER</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Alexandria Sporting</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">2 Left</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase font-semibold">
+                  Urban Thread
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Boutique Merchant</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Tailored Chino Trousers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Single-pleat British twill with side adjusters.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">storefront</span>
+                    Selected Branch
+                  </span>
+<span class="text-on-surface font-semibold">Alexandria Sporting</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 1,200</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/80 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+                    2 Units on Rack
+                  </span>
+</div>
+</div>
+<button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs transition-colors" onclick="triggerBranchModal(&#39;Tailored Chino Trousers&#39;, &#39;Urban Thread&#39;, &#39;Alexandria Sporting&#39;)">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Change Branch</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Slot 3: Footwear Layer -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-md shadow-md hover:shadow-xl transition-shadow relative">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover object-center" data-alt="Minimalist low-top men&#39;s calfskin white sneakers resting on an architectural warm stone block in an editorial high-end boutique showroom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5soTk_pb6J3-vupH9reWn_9aJox_cNVXjzHG-RJh-ymH6FQ03wIJT-67YSvVKfo0-f1yQL6IAk4QTm-E-8IYZHaLq11PAXH8O8Dk4EVvbuW29hVadDdS_yS1j4_C8eOGpYQ9vUnUug7qLbfjwNnTm6uYnS0lNrRq5g94q1KbPUBUbX_muTri8-CSe1NbDQByhQVyhte-b6Ob5V9HUCNACTzNnAy7O4UH5Vn9koKs">
+<div class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-primary">FOOTWEAR</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Tanta Downtown</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">In Stock</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase font-semibold">
+                  Northline Studio
+                </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">verified</span> Verified Atelier
+                </span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Minimal Leather Sneakers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Full-grain Nappa leather with Margom rubber cupsole.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">storefront</span>
+                    Selected Branch
+                  </span>
+<span class="text-on-surface font-semibold">Tanta Downtown</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 1,650</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+                    In Stock
+                  </span>
+</div>
+</div>
+<button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs transition-colors" onclick="triggerBranchModal(&#39;Minimal Leather Sneakers&#39;, &#39;Northline Studio&#39;, &#39;Tanta Downtown&#39;)">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Change Branch</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Slot 4: Accessories Layer -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-md shadow-md hover:shadow-xl transition-shadow relative">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-container-low mb-space-md">
+<img class="w-full h-full object-cover object-center" data-alt="Coiled rich cognac brown vegetable-tanned men&#39;s leather belt with brushed solid brass rectangular buckle on clean cream linen fabric backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtaJGDWkk-RUhZTGvq-CEsitIUS26nWcvFALWWgL80dEDepXnSuoEwNquQFA2k_0sh-tfJSUpUretmtOioU4-5JBvLqBBmXaKOaBq-V55GX4heaIvow_ysU4Go1e43LFhSewL85QVYwZtG23GE1s88zRoG0yvyOayp7dnZS76SH8eN2MWRV0bKdTRw68dBICaB6MbkyMH9W1saHCC4BM8tQcTPlhJ1EAnKYj7XByo">
+<div class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm font-semibold text-primary">ACCESSORIES</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Cairo Nasr City</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Ready</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase font-semibold">
+                  Gentleman&#39;s Edit
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Accessories Hub</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Italian Leather Belt</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">32mm vegetable-tanned bridle leather with beveled edges.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">storefront</span>
+                    Selected Branch
+                  </span>
+<span class="text-on-surface font-semibold">Cairo Nasr City</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 450</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+                    In Stock
+                  </span>
+</div>
+</div>
+<button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs transition-colors" onclick="triggerBranchModal(&#39;Italian Leather Belt&#39;, &#39;The Gentleman\&#39;s Edit&#39;, &#39;Cairo Nasr City&#39;)">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Change Branch</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- SECTION B: Multi-Store Outfit Ensemble Summary -->
+<section class="flex flex-col gap-space-lg" id="section-b">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Section B</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">
+          Multi-Store Outfit Summary (4 Items Across 3 Autonomous Boutiques)
+        </h2>
+</div>
+<!-- Core Callout Ledger Banner -->
+<div class="p-space-lg rounded-2xl bg-primary text-on-primary flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg shadow-xl relative overflow-hidden">
+<div class="flex items-start gap-space-md max-w-3xl z-10">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[28px]">hub</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider font-bold">
+              Multi-Store Autonomous Ledger Protocol
+            </span>
+<p class="font-body-md text-body-md text-inverse-on-surface leading-relaxed">
+              Each garment preserves its native boutique attribution, branch location, and pricing. In this ensemble: <strong>2 items</strong> share <span class="text-secondary-fixed">Northline Studio</span> (Tanta Downtown), <strong>1 item</strong> fulfills via <span class="text-secondary-fixed">Urban Thread</span> (Alexandria Sporting), and <strong>1 item</strong> via <span class="text-secondary-fixed">The Gentleman&#39;s Edit</span> (Cairo Nasr City). Each store fulfills independently.
+            </p>
+</div>
+</div>
+<div class="z-10 shrink-0 px-space-md py-2.5 rounded-xl bg-primary-container text-on-primary flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase font-semibold">Curated Look Total</span>
+<span class="font-headline-md text-headline-md font-bold text-surface-bright">EGP 4,150</span>
+<span class="font-label-sm text-label-sm text-on-primary-container">3 Boutiques • Decentralized</span>
+</div>
+</div>
+<!-- Unified Aggregation Table / Card Stack -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="grid grid-cols-12 gap-space-md pb-space-sm text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider font-semibold border-b border-surface-container">
+<span class="col-span-12 md:col-span-5">Garment &amp; Atelier Attribution</span>
+<span class="hidden md:block col-span-3">Fulfillment Branch</span>
+<span class="hidden md:block col-span-2">Rack Stock Status</span>
+<span class="hidden md:block col-span-2 text-right">Branch Price</span>
+</div>
+<!-- Row 1: Linen Shirt -->
+<div class="grid grid-cols-12 gap-space-md items-center py-space-sm bg-surface-container-low/50 hover:bg-surface-container-low p-space-sm rounded-xl transition-colors">
+<div class="col-span-12 md:col-span-5 flex items-center gap-space-md">
+<div class="w-14 h-18 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up crop of cream linen shirt collar on natural timber." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF75UjUVZCBdKV_83lG6fRgoNNmml_8UGfxx5zdxrKb-5KgY65q-n2wosXy2j6l1xHhqH56yFw8uTrZywL4KO4Krq9WEzDWtzgNUoBut-VkSUNT6QduBUTSW9MAbYiavT4_CmBtV5Zu4qiLLROgFLO_OKsI02N6LfJbypmEg5c-pzAi0awdyvu1bqjPd3ROkDWniQo2Ub4cVRFwC6YPiEYEVtgzxSt7XOvzRQhCDs">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Top Slot</span>
+<span class="font-title-md text-title-md text-primary font-bold truncate">Classic Linen Shirt</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Northline Studio</span>
+</div>
+</div>
+</div>
+<div class="col-span-6 md:col-span-3 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+              Tanta Downtown
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Regional Retail Depot</span>
+</div>
+<div class="col-span-6 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> In Stock Today
+            </span>
+</div>
+<div class="col-span-12 md:col-span-2 flex md:flex-col items-center md:items-end justify-between md:justify-center">
+<span class="font-title-md text-title-md text-primary font-bold">EGP 850</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Boutique Direct</span>
+</div>
+</div>
+<!-- Row 2: Chino Trousers -->
+<div class="grid grid-cols-12 gap-space-md items-center py-space-sm bg-surface-container-low/50 hover:bg-surface-container-low p-space-sm rounded-xl transition-colors">
+<div class="col-span-12 md:col-span-5 flex items-center gap-space-md">
+<div class="w-14 h-18 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up crop of pleated camel chino trousers fabric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoOejTq0EW96I7CVHdwSZbBruG9VRxd5iGAPRini9Cl8ydtJQwaKAzSRT7gyykVQ1e4v0jMyT4iqZ5fIgTbitsb1noTOszMtMJ1UVn71JitUuLnZT8j7lkot1mOnjvGRDC1BDou203Qp1qj3X_b61XjRkIdlT97QN_oJAU-tHUFdjgXdaRsvFUdybQ59knruaI6VRRhs8IV-S4s8uh0ZAN5j6mFGvHW5Pf5OrJPeg">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Bottom Slot</span>
+<span class="font-title-md text-title-md text-primary font-bold truncate">Tailored Chino Trousers</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-on-secondary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Urban Thread</span>
+</div>
+</div>
+</div>
+<div class="col-span-6 md:col-span-3 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+              Alexandria Sporting
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Seaside Flagship</span>
+</div>
+<div class="col-span-6 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/80 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 2 Units on Rack
+            </span>
+</div>
+<div class="col-span-12 md:col-span-2 flex md:flex-col items-center md:items-end justify-between md:justify-center">
+<span class="font-title-md text-title-md text-primary font-bold">EGP 1,200</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Alexandria Branch</span>
+</div>
+</div>
+<!-- Row 3: Leather Sneakers -->
+<div class="grid grid-cols-12 gap-space-md items-center py-space-sm bg-surface-container-low/50 hover:bg-surface-container-low p-space-sm rounded-xl transition-colors">
+<div class="col-span-12 md:col-span-5 flex items-center gap-space-md">
+<div class="w-14 h-18 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up crop of white luxury calfskin sneaker heel and sole." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn43NGoU1l-JeNC1F963clL2YEzz5UXJLQVnsp_C60VbEfTc5Et48Okrq_82bkf7EXdwch484oJcCtw6xpNviHjXWgrDc8wJIZKmXQxDCyWe4cYDvGdDWD4-9z9B1r2Azv5IhUWObIhKB_WxUhBzxO2KvFjSOzZFITaLDaENv5azVli7KVIToJy8TVf125iQfKiXrFp328lmxkx4rXBoBz0hq2rJ8kTNCHjbj9ld8">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Footwear Slot</span>
+<span class="font-title-md text-title-md text-primary font-bold truncate">Minimal Leather Sneakers</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Northline Studio (Shared Origin)</span>
+</div>
+</div>
+</div>
+<div class="col-span-6 md:col-span-3 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+              Tanta Downtown
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Regional Retail Depot</span>
+</div>
+<div class="col-span-6 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> In Stock
+            </span>
+</div>
+<div class="col-span-12 md:col-span-2 flex md:flex-col items-center md:items-end justify-between md:justify-center">
+<span class="font-title-md text-title-md text-primary font-bold">EGP 1,650</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Footwear Hub</span>
+</div>
+</div>
+<!-- Row 4: Belt -->
+<div class="grid grid-cols-12 gap-space-md items-center py-space-sm bg-surface-container-low/50 hover:bg-surface-container-low p-space-sm rounded-xl transition-colors">
+<div class="col-span-12 md:col-span-5 flex items-center gap-space-md">
+<div class="w-14 h-18 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up crop of brass buckle and cognac bridle leather." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC91USlxfP4wRgZhVNGRvKq_Yu98gOVga0N-iBbPa8uFzYwxYMOK7Nkv3lX5_L-pVK4Rf8LKMkusjPwD2e-5T8vKssBjYK2-3p8Wr1OjNhI2S2iWhI0cp3PHItAQweQ50MWMQRSmiJRXiI3oHGQEsEgCqw2dBFSmY8dnRwtQLwCXpuAq1tQgSmJTozw0L5u3RF_PRmFyybzHASowP6ykrL0DPePm3YDnwZFm5sdhDE">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Accessory Slot</span>
+<span class="font-title-md text-title-md text-primary font-bold truncate">Italian Leather Belt</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">The Gentleman&#39;s Edit</span>
+</div>
+</div>
+</div>
+<div class="col-span-6 md:col-span-3 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+              Cairo Nasr City
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Central Atelier</span>
+</div>
+<div class="col-span-6 md:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> In Stock
+            </span>
+</div>
+<div class="col-span-12 md:col-span-2 flex md:flex-col items-center md:items-end justify-between md:justify-center">
+<span class="font-title-md text-title-md text-primary font-bold">EGP 450</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Standard Rate</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION C: Change Branch Entry Point & Inline Popover Anatomy -->
+<section class="flex flex-col gap-space-lg" id="section-c">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Section C</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">Branch Selector Component Anatomy</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Comparing the restful inactive trigger state against the active inline expansion drawer with candidate branches, real-time price updates, and scope containment.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl">
+<!-- State C1: Inactive Baseline Trigger -->
+<div class="flex flex-col gap-space-md p-space-lg rounded-2xl bg-surface-container-lowest shadow-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
+<span class="font-label-md text-label-md text-primary uppercase font-bold tracking-wider">C1 • Idle Trigger State</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Restful</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Northline Studio</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Classic Linen Shirt</h4>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 850</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Tanta Downtown</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">Available for pickup today</span>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high text-primary hover:bg-primary hover:text-on-primary transition-all font-label-md text-label-md font-semibold flex items-center gap-1">
+<span>Change Branch</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">info</span>
+<span class="font-body-sm text-body-sm">Slot retains branch affinity across page re-renders.</span>
+</div>
+</div>
+<!-- State C2: Inline Expanded Branch Popover/Drawer -->
+<div class="flex flex-col gap-space-md p-space-lg rounded-2xl bg-surface-container-lowest shadow-xl ring-2 ring-primary/10">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary uppercase font-bold tracking-wider">C2 • Expanded Candidate Selector</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Active Selection</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Active Inline Popover Container -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pb-1">
+<span>Select Fulfillment Branch for Northline Studio:</span>
+<span class="font-semibold text-primary">3 Boutiques Found</span>
+</div>
+<!-- Branch Option 1 (Selected) -->
+<div class="p-space-md rounded-xl bg-primary text-on-primary flex items-center justify-between shadow-sm cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">radio_button_checked</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold text-surface-bright">Tanta Downtown</span>
+<span class="px-1.5 py-0.2 bg-secondary/20 text-secondary font-label-sm text-label-sm rounded font-semibold">CURRENT</span>
+</div>
+<span class="font-body-sm text-body-sm text-inverse-on-surface/80">Regional Retail Warehouse • In Stock</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md font-bold text-surface-bright">EGP 850</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Standard Retail</span>
+</div>
+</div>
+<!-- Branch Option 2 (Flagship with Premium) -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[22px] group-hover:text-primary">radio_button_unchecked</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Cairo Zamalek Flagship</span>
+<span class="px-1.5 py-0.2 bg-surface-container-high text-primary font-label-sm text-label-sm rounded font-medium">Tailor on-site</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Includes custom garment pressing • In Stock</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md font-bold text-primary">EGP 920</span>
+<span class="font-label-sm text-label-sm text-primary/70 font-medium">+EGP 70 Flagship Fee</span>
+</div>
+</div>
+<!-- Branch Option 3 (Low Stock) -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-[22px] group-hover:text-primary">radio_button_unchecked</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Alexandria Kafr Abdo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Villa Concept Boutique</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md font-bold text-primary">EGP 850</span>
+<span class="font-label-sm text-label-sm text-error font-semibold">Low Stock — 1 Left</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">lock</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong>Isolated Scope Rule:</strong> Changing the branch for <em>Classic Linen Shirt</em> mutates only Top Slot fulfillment. Chinos, Sneakers, and Belt retain their verified branches.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION D: Branch-Specific Price States & Variances -->
+<section class="flex flex-col gap-space-lg" id="section-d">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Section D</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">Branch-Specific Price Variance Models</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Independent merchants maintain distinct branch overhead and services. How the system elegantly reflects price discrepancies without jarring the shopper.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- D1: Different Branch Prices Side-by-Side -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Scenario D1</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Location-Driven Tiered Pricing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Same garment SKU, different branch price models.</p>
+</div>
+<div class="flex flex-col gap-space-sm py-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Branch A (Tanta Downtown)</span>
+<p class="font-label-md text-label-md font-bold text-on-surface">Regional Retail Price</p>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 850</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Branch B (Cairo Zamalek)</span>
+<p class="font-label-md text-label-md font-bold text-on-surface">Flagship Atelier Premium</p>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 920</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Transparently itemized prior to confirmation.</span>
+</div>
+<!-- D2: Real-time Price Update Banner -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md ring-2 ring-secondary/40">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">Scenario D2</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Live Mutation</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Post-Switch Notification</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Visual state triggered immediately after user picks Zamalek.</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-2">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px]">price_change</span>
+<span>Branch Switched to Cairo Zamalek</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md line-through text-on-surface-variant">EGP 850</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">arrow_forward</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">EGP 920</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+EGP 70 flagship concierge &amp; garment care applied.</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Outfit total auto-recalculated without refresh.</span>
+</div>
+<!-- D3: Network Price Sync Indicator (No misleading EGP 0) -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Scenario D3</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Decentralized Async Fetch</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero misleading <em>EGP 0</em> or broken price states.</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md font-semibold">
+<svg class="animate-spin h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8v8H4z" fill="currentColor"></path>
+</svg>
+<span>Checking with boutique inventory...</span>
+</div>
+<span class="font-title-md text-title-md text-primary font-bold">Price Pending Verification</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Connecting directly to boutique POS gateway</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">UI holds prior valid estimate until confirmed.</span>
+</div>
+</div>
+</section>
+<!-- SECTION E: Product Availability State Matrix (5 Full States) -->
+<section class="flex flex-col gap-space-lg" id="section-e">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Section E</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">Garment Stock &amp; Availability State Matrix</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">5 system states handling local availability, rack depletion, network latency, and graceful fallback actions.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-space-md">
+<!-- State E1: In Stock -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">State E1</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">In Stock</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Garment present and confirmed on local boutique rack.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-secondary-container/70 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-secondary-container font-bold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Available Today
+            </span>
+<span class="font-body-sm text-body-sm text-on-secondary-container">Hold ready within 1 hour</span>
+</div>
+<button class="w-full py-2 rounded-lg bg-surface-container font-label-sm text-label-sm text-primary font-semibold">
+            Change Branch
+          </button>
+</div>
+<!-- State E2: Out of Stock at Selected Branch -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md ring-2 ring-error/20">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-error uppercase font-bold">State E2</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Branch Depleted</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Out of stock at chosen branch, but available elsewhere.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-error-container/60 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-error-container font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">error</span> Out of Stock
+            </span>
+<span class="font-body-sm text-body-sm text-on-error-container">Available at 2 other branches</span>
+</div>
+<button class="w-full py-2 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold">
+            Select Alternate Branch
+          </button>
+</div>
+<!-- State E3: Availability Not Yet Checked -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">State E3</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Checking Stock</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Inventory lookup querying boutique distributed DB.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline animate-ping"></span> Syncing Rack...
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Direct handshake</span>
+</div>
+<button class="w-full py-2 rounded-lg bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant/50 font-semibold cursor-not-allowed" disabled>
+            Verifying...
+          </button>
+</div>
+<!-- State E4: Branch Info Offline -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">State E4</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Branch Offline</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Autonomous POS terminal failed response timeout.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-variant flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">cloud_off</span> Network Unreachable
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Retry in 30 seconds</span>
+</div>
+<button class="w-full py-2 rounded-lg bg-surface-container font-label-sm text-label-sm text-primary font-semibold">
+            Retry Connection
+          </button>
+</div>
+<!-- State E5: Globally Depleted Across All Branches -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">State E5</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Fully Depleted</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero stock nationwide. Item is kept visible in look.</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-high flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">No Branch Availability</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Preserved in outfit slot</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<button class="w-full py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold">
+              Find Alternate
+            </button>
+<button class="w-full py-1 rounded-lg text-error font-label-sm text-label-sm hover:underline">
+              Remove from Look
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION F: Mixed-Store Outfit Architecture Showcase -->
+<section class="flex flex-col gap-space-lg" id="section-f">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Section F</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">Decentralized Multi-Store Topology</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Structural diagram illustrating the N:M relationship between aesthetic outfit slots and sovereign merchant fulfillment centers.
+        </p>
+</div>
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-space-lg">
+<!-- Architectural Topology Diagram (Inline SVG & Nodes) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md relative">
+<!-- Node 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col items-center text-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold">01</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Outfit Slot</span>
+<h5 class="font-title-md text-title-md font-bold text-primary">Top Layer</h5>
+<div class="w-full my-2 h-0.5 bg-surface-container"></div>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Northline Studio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tanta Downtown Branch</span>
+</div>
+<!-- Node 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col items-center text-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold">02</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Outfit Slot</span>
+<h5 class="font-title-md text-title-md font-bold text-primary">Bottom Layer</h5>
+<div class="w-full my-2 h-0.5 bg-surface-container"></div>
+<span class="font-label-sm text-label-sm font-semibold text-on-secondary-container">Urban Thread</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Alexandria Sporting Branch</span>
+</div>
+<!-- Node 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col items-center text-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold">03</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Outfit Slot</span>
+<h5 class="font-title-md text-title-md font-bold text-primary">Footwear</h5>
+<div class="w-full my-2 h-0.5 bg-surface-container"></div>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Northline Studio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tanta Downtown Branch</span>
+</div>
+<!-- Node 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col items-center text-center gap-space-xs">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold">04</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Outfit Slot</span>
+<h5 class="font-title-md text-title-md font-bold text-primary">Accessories</h5>
+<div class="w-full my-2 h-0.5 bg-surface-container"></div>
+<span class="font-label-sm text-label-sm font-semibold text-primary">The Gentleman&#39;s Edit</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cairo Nasr City Branch</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span>
+<span class="font-body-md text-body-md text-on-surface">
+              FitFind coordinates stylistic cohesion and sizing alignment; checkout and physical fulfillment remain completely decentralized with each boutique.
+            </span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono whitespace-nowrap">STATUS: SECURE_SYNC</span>
+</div>
+</div>
+</section>
+<!-- SECTION G: Item-Level Information Feedback Toasts -->
+<section class="flex flex-col gap-space-lg" id="section-g">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Section G</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">Micro-Feedback Feedback Notification Models</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Subtle, context-aware floating feedback cards generated per garment without disrupting the curated menswear lookbook layout.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Toast 1 -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-lg border-l-4 border-secondary flex flex-col gap-1">
+<div class="flex items-center justify-between text-secondary">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="font-label-sm text-label-sm uppercase font-bold">Branch Updated</span>
+</div>
+<p class="font-label-md text-label-md text-primary font-bold">Classic Linen Shirt</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fulfillment routed to Cairo Zamalek Flagship</span>
+</div>
+<!-- Toast 2 -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-lg border-l-4 border-primary flex flex-col gap-1">
+<div class="flex items-center justify-between text-primary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-label-sm text-label-sm uppercase font-bold">Price Adjusted</span>
+</div>
+<p class="font-label-md text-label-md text-primary font-bold">Price updated for this branch</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Now EGP 920 (+EGP 70 flagship concierge fee)</span>
+</div>
+<!-- Toast 3 -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-lg border-l-4 border-error flex flex-col gap-1">
+<div class="flex items-center justify-between text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-sm text-label-sm uppercase font-bold">Stock Unavailable</span>
+</div>
+<p class="font-label-md text-label-md text-primary font-bold">Tailored Chino Trousers</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Unavailable at Alexandria Sporting branch</span>
+</div>
+<!-- Toast 4 -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-lg border-l-4 border-outline flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+<span class="font-label-sm text-label-sm uppercase font-bold">Reconnecting</span>
+</div>
+<p class="font-label-md text-label-md text-primary font-bold">POS Sync Delay</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Branch info couldn&#39;t be loaded. Retrying...</span>
+</div>
+</div>
+</section>
+<!-- SECTION H: Interactive Sandbox Simulator -->
+<section class="flex flex-col gap-space-lg mb-space-xl" id="section-h">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Interactive Sandbox</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold">Branch Switching &amp; Stock Mutation Simulator</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Test real-time component state transitions and isolated price calculations using the prototype controls below.</p>
+</div>
+<button class="px-space-md py-2 rounded-xl bg-surface-container text-primary font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors self-start md:self-auto" onclick="resetSimulator()">
+          Reset Baseline
+        </button>
+</div>
+<!-- Simulator Console & Live Card Stage -->
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-xl flex flex-col lg:flex-row gap-space-xl">
+<!-- Controls Column -->
+<div class="w-full lg:w-1/3 flex flex-col gap-space-md">
+<span class="font-label-md text-label-md text-primary uppercase font-bold tracking-wider">Simulation Scenarios</span>
+<button class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-left flex flex-col gap-1 transition-all" onclick="simulateZamalekSwitch()">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-bold">1. Switch to Flagship (Cairo Zamalek)</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">swap_horiz</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Triggers price delta: EGP 850 ➔ EGP 920.</span>
+</button>
+<button class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-left flex flex-col gap-1 transition-all" onclick="simulateStockOut()">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-bold">2. Trigger Stock Depletion</span>
+<span class="material-symbols-outlined text-error text-[20px]">inventory_2</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Converts status to Out of Stock with alternate branch CTA.</span>
+</button>
+<button class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-left flex flex-col gap-1 transition-all" onclick="simulatePOSOffline()">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-bold">3. Network POS Latency</span>
+<span class="material-symbols-outlined text-outline text-[20px]">wifi_off</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Simulates branch connection timeout and fallback sync.</span>
+</button>
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm font-semibold uppercase">Engine Debug Status</span>
+<div class="font-mono text-body-sm text-primary font-medium" id="sim-status">Idle • Baseline Loaded</div>
+</div>
+</div>
+<!-- Live Component Stage Column -->
+<div class="w-full lg:w-2/3 flex flex-col gap-space-md justify-center bg-surface-container-low/60 p-space-lg rounded-2xl">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Live Sandbox Component</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold" id="sim-badge">
+              In Stock &amp; Ready
+            </span>
+</div>
+<!-- Dynamic Target Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-md flex flex-col md:flex-row gap-space-lg items-center">
+<div class="w-36 h-48 rounded-xl overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Editorial lookbook photograph of a men&#39;s ecru linen shirt hanging against travertine stone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUKuZEFCs_qymYZBfzAupt21Gw7Phz6PYqL0HjvBuIRgmpyk9qGlILbLQ9hjeTezE7KBGgU7OKaWmqHE4XI9V2QHuEvFuYPweQE5FXto3hXwZVC8v3hz6XBUcG6ZZbgrsFoALRUOHlfnUGoY4I3QCwJtQgpIFLtJPzKrBcdUIPDLK-aSt5pfpVxPOwB7th_nTcAry0CgspRd9WUts5w0Cdut4x0KArhkWB-0vI9_4">
+</div>
+<div class="flex flex-col flex-1 justify-between gap-space-md w-full">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant font-bold">NORTHLINE STUDIO</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Verified Atelier</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Classic Linen Shirt</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Item slot: 01 (Top Layer) • Sovereign Merchant Fulfillment</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Selected Branch</span>
+<div class="flex items-center gap-1.5 font-title-md text-title-md text-primary font-bold">
+<span class="material-symbols-outlined text-secondary text-[20px]">location_on</span>
+<span id="sim-branch-name">Tanta Downtown</span>
+</div>
+</div>
+<div class="flex flex-col sm:items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Branch Price</span>
+<span class="font-headline-md text-headline-md text-primary font-bold" id="sim-price-value">EGP 850</span>
+</div>
+</div>
+<!-- Interactive Modal Action Container -->
+<div class="flex items-center gap-space-sm" id="sim-action-container">
+<button class="flex-1 py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2 hover:bg-primary-container transition-colors" onclick="triggerBranchModal(&#39;Classic Linen Shirt&#39;, &#39;Northline Studio&#39;, document.getElementById(&#39;sim-branch-name&#39;).innerText)">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Change Branch</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Dynamic Toast Streamer -->
+<div class="hidden p-space-md rounded-xl bg-primary text-on-primary shadow-lg flex items-center justify-between" id="sim-toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" id="sim-toast-icon">check_circle</span>
+<span class="font-body-md text-body-md font-medium" id="sim-toast-msg">Branch updated</span>
+</div>
+<button class="text-on-primary hover:text-secondary" onclick="document.getElementById(&#39;sim-toast&#39;).classList.add(&#39;hidden&#39;)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Reusable Client-Side Modal/Drawer for Branch Switching -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4" id="branch-modal">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-3xl p-space-lg shadow-2xl flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-150">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">Branch Locator</span>
+<h3 class="font-title-md text-title-md text-primary font-bold" id="modal-product-title">Change Branch</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary" onclick="closeBranchModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Select a verified physical boutique branch for this garment. Pricing and local rack holds are calibrated per location.
+      </p>
+<div class="flex flex-col gap-space-sm" id="modal-branch-options">
+<!-- Option 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between cursor-pointer transition-all" onclick="selectBranchFromModal(&#39;Tanta Downtown&#39;, 850)">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Tanta Downtown</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">In Stock • Immediate Pickup</span>
+</div>
+<span class="font-title-md text-title-md font-bold text-primary">EGP 850</span>
+</div>
+<!-- Option 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between cursor-pointer transition-all" onclick="selectBranchFromModal(&#39;Cairo Zamalek Flagship&#39;, 920)">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Cairo Zamalek Flagship</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Master Tailor &amp; Concierge on site</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md font-bold text-primary">EGP 920</span>
+<span class="font-label-sm text-label-sm text-primary/70">+EGP 70 Concierge Fee</span>
+</div>
+</div>
+<!-- Option 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between cursor-pointer transition-all" onclick="selectBranchFromModal(&#39;Alexandria Kafr Abdo&#39;, 850)">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Alexandria Kafr Abdo</span>
+<span class="font-body-sm text-body-sm text-error font-semibold">Low Stock — 1 Remaining</span>
+</div>
+<span class="font-title-md text-title-md font-bold text-primary">EGP 850</span>
+</div>
+</div>
+<div class="pt-space-xs flex justify-end">
+<button class="px-space-md py-2 rounded-xl bg-surface-container text-primary font-label-md text-label-md font-semibold" onclick="closeBranchModal()">
+          Cancel
+        </button>
+</div>
+</div>
+</div>
+<!-- Inline Simulation & Modal Script -->
+<script>
+    function triggerBranchModal(product, store, currentBranch) {
+      const modal = document.getElementById('branch-modal');
+      const title = document.getElementById('modal-product-title');
+      if (modal && title) {
+        title.innerText = product + ' (' + store + ')';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeBranchModal() {
+      const modal = document.getElementById('branch-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function selectBranchFromModal(branch, price) {
+      closeBranchModal();
+      const bName = document.getElementById('sim-branch-name');
+      const pVal = document.getElementById('sim-price-value');
+      const toast = document.getElementById('sim-toast');
+      const toastMsg = document.getElementById('sim-toast-msg');
+      const toastIcon = document.getElementById('sim-toast-icon');
+      const status = document.getElementById('sim-status');
+
+      if (bName && pVal) {
+        bName.innerText = branch;
+        pVal.innerText = 'EGP ' + price;
+      }
+
+      if (status) {
+        status.innerText = 'Branch switched to ' + branch + ' • Price: EGP ' + price;
+      }
+
+      if (toast && toastMsg) {
+        toastMsg.innerText = 'Branch updated to ' + branch + ' • New Price: EGP ' + price;
+        toastIcon.innerText = 'check_circle';
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 4000);
+      }
+    }
+
+    function simulateZamalekSwitch() {
+      selectBranchFromModal('Cairo Zamalek Flagship', 920);
+      const badge = document.getElementById('sim-badge');
+      if (badge) {
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold';
+        badge.innerText = 'In Stock • Concierge Tailoring Ready';
+      }
+    }
+
+    function simulateStockOut() {
+      const badge = document.getElementById('sim-badge');
+      const toast = document.getElementById('sim-toast');
+      const toastMsg = document.getElementById('sim-toast-msg');
+      const toastIcon = document.getElementById('sim-toast-icon');
+      const status = document.getElementById('sim-status');
+
+      if (badge) {
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold';
+        badge.innerText = 'Out of Stock at Selected Branch';
+      }
+
+      if (status) {
+        status.innerText = 'Stock depletion event simulated for current branch.';
+      }
+
+      if (toast && toastMsg) {
+        toastMsg.innerText = 'Classic Linen Shirt is depleted at selected branch. Select alternate location.';
+        toastIcon.innerText = 'warning';
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 5000);
+      }
+    }
+
+    function simulatePOSOffline() {
+      const pVal = document.getElementById('sim-price-value');
+      const badge = document.getElementById('sim-badge');
+      const status = document.getElementById('sim-status');
+      const toast = document.getElementById('sim-toast');
+      const toastMsg = document.getElementById('sim-toast-msg');
+      const toastIcon = document.getElementById('sim-toast-icon');
+
+      if (pVal) {
+        pVal.innerText = 'Checking...';
+      }
+
+      if (badge) {
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold';
+        badge.innerText = 'Network Latency • Syncing POS...';
+      }
+
+      if (status) {
+        status.innerText = 'POS network timeout handshake triggered.';
+      }
+
+      if (toast && toastMsg) {
+        toastMsg.innerText = 'Branch POS gateway is slow to respond. Re-querying ledger...';
+        toastIcon.innerText = 'sync';
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          if (pVal) pVal.innerText = 'EGP 850';
+          if (badge) {
+            badge.className = 'px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold';
+            badge.innerText = 'In Stock Today';
+          }
+          toast.classList.add('hidden');
+          if (status) status.innerText = 'Recovered from POS timeout gracefully.';
+        }, 3500);
+      }
+    }
+
+    function resetSimulator() {
+      const bName = document.getElementById('sim-branch-name');
+      const pVal = document.getElementById('sim-price-value');
+      const badge = document.getElementById('sim-badge');
+      const status = document.getElementById('sim-status');
+      const toast = document.getElementById('sim-toast');
+
+      if (bName) bName.innerText = 'Tanta Downtown';
+      if (pVal) pVal.innerText = 'EGP 850';
+      if (badge) {
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold';
+        badge.innerText = 'In Stock & Ready';
+      }
+      if (status) status.innerText = 'Idle • Baseline Loaded';
+      if (toast) toast.classList.add('hidden');
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-xl shadow-[0_-1px_6px_rgba(41,33,43,0.03)]"><div class="max-w-[1440px] mx-auto px-margin"><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md pb-space-lg"><div class="flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><span class="font-label-lg text-label-lg text-on-surface font-semibold">FitFind Architecture &amp; Design System</span><span class="font-label-sm text-label-sm text-on-surface-variant">• v2.4</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Component specifications for per-item seller verification, local store pickup, inventory availability pills, and branch summary modules across multi-retailer inventory.</p></div><div class="flex flex-wrap items-center gap-space-lg text-on-surface-variant font-label-sm text-label-sm"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>Token Compliant</span><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">code</span>Light Mode Primary</span><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-outline">grid_view</span>12-Col Responsive</span></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant/80"><p>© 2025 FitFind Menswear Marketplace. Engineering Specification Board SCR-06.</p><div class="flex items-center gap-space-md"><span>Namespace: <code class="text-primary font-mono">ds-seller-summary</code></span><span>Status: <span class="text-secondary font-semibold">Approved</span></span></div></div></div></footer></body></html>

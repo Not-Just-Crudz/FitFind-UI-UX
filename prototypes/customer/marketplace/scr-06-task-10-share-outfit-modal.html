@@ -1,0 +1,960 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed-dim":"#82d7ba","on-secondary-fixed":"#002118","on-error":"#ffffff","tertiary-fixed":"#daeaa4","primary":"#2b0a31","on-tertiary-fixed":"#171e00","primary-fixed-dim":"#e6b7e8","on-secondary-fixed-variant":"#00513f","tertiary-fixed-dim":"#becd8b","secondary-container":"#9bf0d3","on-background":"#1d1c17","surface-container-highest":"#e7e2da","primary-container":"#422047","surface-container":"#f2ede5","error-container":"#ffdad6","surface-dim":"#ded9d2","on-secondary":"#ffffff","inverse-on-surface":"#f5f0e8","surface-tint":"#78517b","outline-variant":"#d0c3cc","on-tertiary-container":"#8c9b5d","on-surface-variant":"#4d444c","error":"#ba1a1a","secondary-fixed":"#9ef3d5","surface-container-lowest":"#ffffff","on-surface":"#1d1c17","on-secondary-container":"#0a7058","inverse-primary":"#e6b7e8","background":"#fef9f1","secondary":"#006b54","on-tertiary-fixed-variant":"#3f4c17","primary-fixed":"#ffd5ff","inverse-surface":"#32302b","outline":"#7e747d","tertiary":"#141b00","surface-bright":"#fef9f1","on-error-container":"#93000a","on-primary-container":"#b286b4","on-primary-fixed":"#2e0d34","on-primary-fixed-variant":"#5e3962","tertiary-container":"#263100","surface-container-high":"#ece8e0","surface-variant":"#e7e2da","on-primary":"#ffffff","on-tertiary":"#ffffff","surface-container-low":"#f8f3eb","surface":"#fef9f1"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1rem","margin":"1.5rem","space-lg":"1.5rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem"},fontFamily:{"headline-lg":["Manrope"],"headline-lg-mobile":["Manrope"],"body-md":["Manrope"],"label-lg":["Manrope"],"label-sm":["Manrope"],"display-lg":["Manrope"],"body-lg":["Manrope"],"title-md":["Manrope"],"headline-sm":["Manrope"],"body-sm":["Manrope"],"headline-md":["Manrope"],"display-lg-mobile":["Manrope"],"label-md":["Manrope"]},fontSize:{"headline-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.025em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.005em",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,33,43,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm focus:outline-none" data-path="overview" href="#"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">FitFind</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Engineering</span></a><span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Task 10: Modal Suite</span></div><nav class="hidden md:flex items-center gap-space-xs bg-surface-container-low p-space-xs rounded-xl" data-active-classes="bg-primary-container text-on-primary font-label-md text-label-md rounded-lg"><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-primary-container text-on-primary font-label-md text-label-md rounded-lg" data-path="overview" href="#">Overview</a><a class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="modals-and-sheets" href="#">Modals &amp; Sheets</a><a class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="interaction-states" href="#">Interaction States</a><a class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="specifications" href="#">Specifications</a></nav><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-sm py-1 rounded"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Spec Active</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(1024px-4rem)]" data-stitch-vh="min-h-[calc(1024px-4rem)]===min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1440px] mx-auto px-margin py-space-xl flex flex-col gap-space-xl">
+<!-- 1. HEADER & META BANNER -->
+<header class="flex flex-col gap-space-md pb-space-lg border-b border-outline-variant/30">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs text-label-sm font-label-sm">
+<span class="px-space-sm py-1 rounded bg-primary-container text-on-primary font-semibold tracking-wider">SCR-06 TASK 10</span>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant font-semibold">MENSWEAR SPEC V2.4</span>
+<span class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-semibold">READ-ONLY MANIFEST</span>
+<span class="px-space-sm py-1 rounded bg-surface-container text-outline font-semibold">NON-TRANSACTIONAL</span>
+</div>
+<div class="flex items-center gap-space-xs text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>Verified Fits Protocol 2.4</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Share Outfit Modal &amp; Telemetry Architecture</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs leading-relaxed">
+            Standalone modal framework facilitating decentralized ensemble dissemination across sovereign boutique inventories. Generates read-only public manifest links without transactional commitment or price-lock guarantees.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-md text-label-md px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface">
+            Status: <strong class="text-secondary font-semibold">Production Ready</strong>
+</span>
+</div>
+</div>
+<!-- METRIC PILLS -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Target Scope</span>
+<span class="font-title-md text-title-md text-primary font-bold">Public Manifest</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Access Mode</span>
+<span class="font-title-md text-title-md text-primary font-bold">Link-Based Read-Only</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Max Payload</span>
+<span class="font-title-md text-title-md text-primary font-bold">4 Boutique SKUs</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Expiration Policy</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Dynamic Real-Time Pricing</span>
+</div>
+</div>
+</header>
+<!-- 2. LIVE INTERACTIVE STATE SANDBOX -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Test Harness</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Live Interactive State Sandbox</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-space-sm py-1 rounded">Interactive Modal Simulator</span>
+</div>
+<!-- SWITCHER TOOLBAR -->
+<div class="p-space-xs rounded-xl bg-surface-container-low flex flex-wrap gap-1 shadow-sm" id="stateToolbar">
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all bg-primary-container text-on-primary font-semibold shadow-sm" data-state="default" onclick="setSandboxState(&#39;default&#39;)">Default (A)</button>
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium" data-state="generating" onclick="setSandboxState(&#39;generating&#39;)">Link Generating (B5)</button>
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium" data-state="ready" onclick="setSandboxState(&#39;ready&#39;)">Link Ready (B1)</button>
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium" data-state="copied" onclick="setSandboxState(&#39;copied&#39;)">Link Copied (B3)</button>
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium" data-state="failed" onclick="setSandboxState(&#39;failed&#39;)">Copy Failed (B4)</button>
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium" data-state="device" onclick="setSandboxState(&#39;device&#39;)">Device Share (C2)</button>
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium" data-state="empty" onclick="setSandboxState(&#39;empty&#39;)">Empty Ensemble (F3)</button>
+<button class="state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium" data-state="offline" onclick="setSandboxState(&#39;offline&#39;)">Network Error (F2)</button>
+</div>
+<!-- SANDBOX STAGE -->
+<div class="relative w-full rounded-2xl bg-surface-container-high/40 p-space-md sm:p-space-xl flex items-center justify-center min-h-[640px] overflow-hidden">
+<!-- Faux Backdrop Grid Decorator -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(var(--tw-gradient-stops, #2b0a31) 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- THE STANDALONE MODAL (W=520px) -->
+<div class="relative w-full max-w-[520px] bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col overflow-hidden transition-all duration-300" id="sandboxModal">
+<!-- MODAL HEADER -->
+<div class="px-space-lg pt-space-lg pb-space-sm flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Public Lookbook</span>
+<h3 class="font-headline-sm text-headline-sm text-primary tracking-tight" id="modalHeaderTitle">Share Your Outfit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Share this look with friends and let them explore the pieces.</p>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Close Modal">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- MODAL BODY -->
+<div class="px-space-lg pb-space-lg flex flex-col gap-space-md" id="modalContentSlot">
+<!-- OUTFIT PREVIEW CARD -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm" id="outfitPreviewCard">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="High-end studio photography of a refined menswear look: cream relaxed linen overshirt, tailored khaki flat-front chinos, minimal Italian white leather sneakers. Clean editorial lighting against a neutral limestone background, muted luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsWWBRUVi5ewMBZs1OYOrotER3doO3lGuY-ld6H-qn8cCkFHVI1CapzONwtQb7DNwumXrrOBLPv3S4Q9ShMBUOIH858MGM_GP_IUjkKjB4j7_mWSTCZvG-Xvl6NsMkjOaneLhxEMSKsq7RuKDPH0dAlFQXpIpi7G8qCEM7pm4oimNVbfhhNX9xZq-d4mI5oqxMZ0lrSIVtyCAgp4vt-8NeSZAmK7dKsqDlEjV3pbk">
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-secondary-container text-on-secondary-container">Multi-Store</span>
+<span class="font-label-sm text-label-sm text-outline">4 SKUs</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold truncate">Everyday Smart Casual</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">Curated from 3 independent ateliers</p>
+</div>
+</div>
+<!-- Item Avatars Row -->
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20">
+<div class="flex items-center -space-x-2 overflow-hidden">
+<div class="w-8 h-8 rounded-full ring-2 ring-surface-container-lowest overflow-hidden bg-surface-container" title="Linen Shirt — Northline">
+<img class="w-full h-full object-cover" data-alt="Mens natural unbleached organic linen button-down overshirt close-up detail, horn buttons, premium stitching, warm minimal menswear aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj_hVeguqIcfBK1OHhZz96C90mguY5Q4vWCqFAiEUf-mvlxZlZZ1OMogYtZ9Zd5Qt_9WVpUbZ9RAiRa5bv20UO8LASS-gwbDRFhSRJa0K0RYijanXb8JMBeitjNfZGVfv6GUGMqxvxVAR8Vi7YonGRI5eY19TnZZuUpmUQIcget7jnSG0pno0A_K1KynGvhATV1pynolww9T2rl1s_Jajtav9syPhod8R-iyfAN_M">
+</div>
+<div class="w-8 h-8 rounded-full ring-2 ring-surface-container-lowest overflow-hidden bg-surface-container" title="Chino Pants — Urban Thread">
+<img class="w-full h-full object-cover" data-alt="Mens tapered relaxed pleated chino trousers in washed desert sand cotton twill, clean menswear craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGWVyfbOMGD5aOScPwqYMfkuQEML19fQhIKuiFswpgGFUV5LXpD55aZeh3GuyY68nvOS2ctmOQuGoRo7jLFQNLv--M6FrhiESKPFM2GYjZrLyr2KtuDy0lpYRjKRsSEs8jHinnPXkT40BnK8iQCEvB1eluX2kmaI71CgCy8wFrZp3Viw1kCUuE9etG8kGOTpufMx2kqbBTv9IMN7GlK7113jgkpntzOQjcysd6kZk">
+</div>
+<div class="w-8 h-8 rounded-full ring-2 ring-surface-container-lowest overflow-hidden bg-surface-container" title="White Sneakers — Form &amp; Fabric">
+<img class="w-full h-full object-cover" data-alt="Low-top minimalist mens calfskin sneakers in crisp off-white, artisan cupsole construction, modern luxury menswear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsxoIWxw_b3IGlnf_1weMTOOPBKS95oKqmaSSsQs_T459CEBTgb9Of-RjmFUODMgmJH3maesw8VLDug7F0s9UMnWujrwKhler-qbz_M-TDH_FFtBzpOxIfWFPm7wB59xDeBgieK9BwMmkG3SyV6zci9S0myytOHgYJNsXLM3w8YGSpmGlSj4OyUB1knEAYBo59nDs5bTZIJHXbrtXHzvOYrjcbEqpTpw1cDLC7UFY">
+</div>
+<div class="w-8 h-8 rounded-full ring-2 ring-surface-container-lowest overflow-hidden bg-surface-container" title="Cognac Belt — Gentleman&#39;s Edit">
+<img class="w-full h-full object-cover" data-alt="Mens vegetable-tanned full-grain bridle leather belt in rich cognac brown with matte brass harness buckle, heritage bespoke detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_sKZ-Hn7hzNcJvh19MHqZ6bUQL5T7Q0_KPwyQEUToougA7Sh23eTn6C0AEHBUsGjwrIxTOsjkDiaBiBwj9GNDzEVOMvw31zFdHIbFwa0yOGVu2_lYea3Y4qUqXcc0ea0hjuoggHSq4QTa5iF6BhV87ExH5DFhnXvmi-6elRIusLfwTN52a1WxvOYdLrtvSs4dV4mk98oiuzV_f22QGH1xAMKCDD1VPaFWN3LYUVM">
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Real-time stock active</span>
+</div>
+</div>
+<!-- LINK INPUT & COPY FIELD -->
+<div class="flex flex-col gap-1.5" id="linkContainer">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Shareable Lookbook Link</label>
+<span class="font-label-sm text-[11px] text-outline font-mono" id="linkPillBadge">SHA-256</span>
+</div>
+<div class="flex items-center gap-space-xs p-1.5 pl-3 rounded-lg bg-surface-container-lowest shadow-sm border border-outline-variant/40 focus-within:border-primary transition-all" id="urlFieldWrapper">
+<span class="material-symbols-outlined text-outline text-[18px]" id="urlLockIcon">lock</span>
+<input class="w-full bg-transparent font-label-md text-label-md text-on-surface font-mono outline-none select-all truncate" id="shareUrlInput" readonly type="text" value="fitfind.com/look/everyday-smart-casual-9f2a">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 shrink-0 hover:opacity-90 active:scale-95 transition-all" id="inlineCopyBtn" onclick="triggerCopyAction()">
+<span class="material-symbols-outlined text-[16px]" id="inlineCopyIcon">content_copy</span>
+<span id="inlineCopyText">Copy</span>
+</button>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant hidden" id="urlStatusNote"></p>
+</div>
+<!-- ACTIONS (Primary & Secondary) -->
+<div class="flex flex-col sm:flex-row items-center gap-space-sm pt-space-xs" id="modalActionRow">
+<button class="w-full sm:flex-1 py-3 px-space-md rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs hover:opacity-95 active:scale-[0.99] transition-all shadow-sm" id="modalPrimaryBtn" onclick="triggerCopyAction()">
+<span class="material-symbols-outlined text-[20px]" id="primaryActionIcon">content_copy</span>
+<span id="primaryActionText">Copy Share Link</span>
+</button>
+<button class="w-full sm:w-auto py-3 px-space-md rounded-lg bg-surface-container-low text-on-surface font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-xs hover:bg-surface-container transition-all" id="modalDeviceBtn" onclick="triggerDeviceShare()">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+<span>Share via Device</span>
+</button>
+</div>
+<!-- PRIVACY & REAL-TIME NOTICE -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-sm" id="modalNoticeCallout">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                Anyone with this link can view this curated outfit. Sharing does not hold inventory, reserve fitting rooms, or guarantee pricing.
+              </p>
+</div>
+</div>
+<!-- TOAST CONTAINER FOR FEEDBACK -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 px-space-md py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center gap-1.5 shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200" id="modalToast">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span id="toastText">Link copied to clipboard!</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. SECTION A — CANONICAL MODAL ANATOMY & SPECIFICATIONS -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Section A</span>
+<h2 class="font-headline-md text-headline-md text-primary">Canonical Modal Anatomy &amp; Component Specifications</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+          Standardized architectural layout defined by strict boundary constraints, multi-store SKU normalization, and non-transactional metadata delivery.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-label-md">01</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Modal Container</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">520px fixed maximum width on desktop, collapsing to 100% viewport width with 16px lateral padding on mobile. Enforces 16px corner radius and diffused dark charcoal shadow.</p>
+<div class="mt-auto pt-space-sm font-label-sm text-[11px] text-outline font-mono">max-w-[520px] rounded-2xl</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-label-md">02</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Ensemble Header</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Features lookbook metadata title with subtitle. Highlights multi-store sourcing across sovereign ateliers without revealing proprietary buyer identifiers or private user tokens.</p>
+<div class="mt-auto pt-space-sm font-label-sm text-[11px] text-outline font-mono">font-headline-sm text-primary</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-label-md">03</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Dynamic Disclaimer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Non-transactional warning notice affirming that generated manifest links do not lock inventory stock levels or reserve dressing room time slots at Cairo retail branches.</p>
+<div class="mt-auto pt-space-sm font-label-sm text-[11px] text-outline font-mono">bg-surface-container-low</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-label-md">04</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Clipboard Injection</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dual-action interface providing both an inline micro-copy icon button inside the URL bar and a prominent primary action trigger with debounced click protection.</p>
+<div class="mt-auto pt-space-sm font-label-sm text-[11px] text-outline font-mono">navigator.clipboard.writeText</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-label-md">05</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Device Interop</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Native W3C Web Share hook allowing mobile operating systems (iOS and Android) to surface native system share dialogs without bundling third-party social JavaScript.</p>
+<div class="mt-auto pt-space-sm font-label-sm text-[11px] text-outline font-mono">navigator.share()</div>
+</div>
+</div>
+</section>
+<!-- 4. SECTION B — LINK INTERACTION & CLIPBOARD STATE MATRIX -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Section B</span>
+<h2 class="font-headline-md text-headline-md text-primary">Link Interaction &amp; Clipboard State Matrix (B1–B5)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+          Deterministic lifecycle states governing link generation, user click attempts, operating system permission blocks, and transient success toasts.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- B1: Link Ready -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded text-[11px] font-bold bg-secondary-container text-on-secondary-container">STATE B1</span>
+<span class="font-label-sm text-label-sm text-outline">Link Ready</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Standard Active Output</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Unique deterministic slug resolved. Copy button ready for user dispatch.</p>
+<!-- Mockup Field -->
+<div class="p-1.5 pl-3 rounded-lg bg-surface-container-lowest border border-outline-variant/40 flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[16px]">lock</span>
+<span class="font-mono text-label-sm text-on-surface truncate">fitfind.com/look/everyday-smart-casual-9f2a</span>
+<span class="px-space-sm py-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold shrink-0">Copy</span>
+</div>
+<div class="pt-space-xs text-[11px] text-outline font-mono">Idle state • Awaiting user interaction</div>
+</div>
+<!-- B2: Copying in Progress -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-on-surface">STATE B2</span>
+<span class="font-label-sm text-label-sm text-outline">Processing</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Copying In Progress</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Debounce lock applied. Asynchronous write operation in flight.</p>
+<!-- Mockup Field -->
+<div class="p-1.5 pl-3 rounded-lg bg-surface-container-lowest border border-outline-variant/40 flex items-center gap-space-xs opacity-75">
+<span class="material-symbols-outlined text-outline text-[16px]">hourglass_top</span>
+<span class="font-mono text-label-sm text-on-surface truncate">fitfind.com/look/everyday-smart-casual-9f2a</span>
+<span class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold shrink-0 flex items-center gap-1">
+<span class="w-3 h-3 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
+<span>Copying...</span>
+</span>
+</div>
+<div class="pt-space-xs text-[11px] text-outline font-mono">Input disabled • 150ms timeout window</div>
+</div>
+<!-- B3: Link Copied Success -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded text-[11px] font-bold bg-secondary-container text-on-secondary-container">STATE B3</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Success</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Copied To Clipboard</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">System clipboard updated. Mint confirmation pill triggers for 3 seconds.</p>
+<!-- Mockup Field -->
+<div class="p-1.5 pl-3 rounded-lg bg-secondary-container/30 border border-secondary/40 flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span class="font-mono text-label-sm text-secondary font-semibold truncate">fitfind.com/look/everyday-smart-casual-9f2a</span>
+<span class="px-space-sm py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm font-bold shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done</span>
+<span>Copied!</span>
+</span>
+</div>
+<div class="pt-space-xs text-[11px] text-secondary font-mono">Toast feedback rendered • Auto-reverts in 3s</div>
+</div>
+<!-- B4: Copy Failed / Permission Denied -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded text-[11px] font-bold bg-error-container text-on-error-container">STATE B4</span>
+<span class="font-label-sm text-label-sm text-error font-semibold">Permission Error</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Clipboard Blocked</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Browser sandbox rejected clipboard write. URL auto-selects for manual copy.</p>
+<!-- Mockup Field -->
+<div class="p-1.5 pl-3 rounded-lg bg-surface-container-lowest border border-error flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-[16px]">error</span>
+<span class="font-mono text-label-sm text-on-surface bg-error-container/40 px-1 rounded truncate">fitfind.com/look/everyday-smart-casual-9f2a</span>
+<span class="px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold shrink-0">Ctrl+C</span>
+</div>
+<div class="pt-space-xs text-[11px] text-error font-mono">Prompt: &#34;Clipboard access blocked. Please copy manually.&#34;</div>
+</div>
+<!-- B5: Link Generating / Shimmer -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded text-[11px] font-bold bg-surface-container text-outline">STATE B5</span>
+<span class="font-label-sm text-label-sm text-outline">Async Generation</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-semibold">Async Manifest Hashing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hashing 4 SKUs into idempotent public payload. Action triggers disabled.</p>
+<!-- Mockup Field -->
+<div class="p-2.5 rounded-lg bg-surface-container-high/60 flex items-center gap-space-xs">
+<div class="w-4 h-4 rounded-full bg-outline-variant/50 animate-pulse"></div>
+<div class="h-3 w-48 rounded bg-outline-variant/40 animate-pulse"></div>
+<div class="ml-auto h-5 w-12 rounded bg-outline-variant/30 animate-pulse"></div>
+</div>
+<div class="pt-space-xs text-[11px] text-outline font-mono">Generating unique outfit link...</div>
+</div>
+<!-- B-Summary Spec Card -->
+<div class="p-space-md rounded-xl bg-primary-container text-on-primary flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">Telemetry &amp; SLA</span>
+<h4 class="font-title-md text-title-md font-bold mt-1">Clipboard Interop Protocol</h4>
+<p class="font-body-sm text-body-sm text-surface-container-high mt-1">
+              Supports W3C Clipboard API with legacy <code class="font-mono text-primary-fixed text-[11px]">document.execCommand(&#39;copy&#39;)</code> fallback. Link tokens survive 90 days without database mutation.
+            </p>
+</div>
+<div class="flex items-center gap-space-xs pt-space-sm text-label-sm text-primary-fixed font-mono">
+<span>&gt; 99.8% Success Reliability</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. SECTION C — SHARING ENTRY POINTS & PLATFORM PROTOCOLS -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Section C</span>
+<h2 class="font-headline-md text-headline-md text-primary">Sharing Entry Points &amp; Platform Protocols</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+          FitFind eliminates bloated third-party social trackers (no Meta or WhatsApp SDKs), leveraging clean open-standard protocols.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- C1: Direct Clipboard -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">link</span>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-primary font-bold">C1: Direct Link Copy</h3>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">Desktop / Universal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Direct write to system clipboard. Bypasses OS permission dialogs on desktop browsers when triggered via direct user click. Instantly provides raw URL formatted for message boards, SMS, or email.
+          </p>
+<div class="mt-auto p-space-xs rounded bg-surface-container font-mono text-[11px] text-on-surface-variant">
+            navigator.clipboard.writeText(url)
+          </div>
+</div>
+<!-- C2: Native Device Share -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">share</span>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-primary font-bold">C2: Native Device Sheet</h3>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">Mobile / macOS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Invokes iOS UIActivityViewController or Android Intent Share Sheet. Passes structured parameters: <code class="font-mono text-[11px]">title</code>, <code class="font-mono text-[11px]">text</code>, and <code class="font-mono text-[11px]">url</code>. Integrates natively with AirDrop, iMessage, and WhatsApp without external trackers.
+          </p>
+<div class="mt-auto p-space-xs rounded bg-surface-container font-mono text-[11px] text-on-surface-variant">
+            navigator.share({ title, text, url })
+          </div>
+</div>
+<!-- C3: QR Code Quick-Scan -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-primary font-bold">C3: QR Code Handoff</h3>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">In-Store / Cross-Device</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Compact expandable SVG QR preview designed for instant in-store handover to a friend or mobile phone scan without typing or emailing. Renders client-side without external image API dependencies.
+          </p>
+<div class="mt-auto p-space-xs rounded bg-surface-container font-mono text-[11px] text-on-surface-variant">
+            Inline SVG Matrix • Level M Error Correction
+          </div>
+</div>
+</div>
+<!-- Protocol Architecture Note -->
+<div class="p-space-md rounded-xl bg-surface-container-high/60 flex items-center gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0">shield_lock</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Zero Third-Party SDK Ingestion Policy</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            FitFind rejects proprietary third-party sharing libraries (Facebook SDK, AddThis, ShareThis) to safeguard customer browsing telemetry, prevent cross-site cookies, and ensure strict compliance with Egyptian Data Protection Law No. 151/2020.
+          </p>
+</div>
+</div>
+</section>
+<!-- 6. SECTION D — OUTFIT PREVIEW COMPACT ARCHITECTURE -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Section D</span>
+<h2 class="font-headline-md text-headline-md text-primary">Outfit Preview Compact Architecture (Inside Modal)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+          Detailed decomposition of the multi-boutique manifest summary embedded directly in the modal viewport.
+        </p>
+</div>
+<div class="p-space-lg rounded-2xl bg-surface-container-low flex flex-col lg:flex-row items-stretch gap-space-lg">
+<!-- Graphic Preview Breakdown -->
+<div class="w-full lg:w-1/2 flex flex-col gap-space-md justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Garment Aggregator Matrix</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">Multi-Store Attribution Row</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Every shared outfit maintains sovereign store attribution. The recipient experiences a synchronized aesthetic ensemble while each garment links back to its verified atelier branch in Cairo.
+            </p>
+</div>
+<!-- 4 SKU Itemized List -->
+<div class="flex flex-col gap-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Mens natural unbleached organic linen button-down overshirt close-up detail, horn buttons, premium stitching, warm minimal menswear aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB4JpzJkuTs6WCw4picOGxrFH263HN1xKtfypUYuhqV1-MdLFSvB36lHFQ78XMIcEx7aFz7oaA7I0Zlmrwg62LdhhxfsIdqCSQ-oj3kCby5YB2k_rBb3ylXL7ZmWq26S2UYBn3RuLxqDA0ZzLo4HrXw5kOUODu-WTngRV0A-w3USUxJxji5w1VIGUaA_MoS8IhtQYz1eVY_-MRbTIAfV4h-YCjcvS3gPcqlA7Obrw">
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Linen Overshirt</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Northline Studio • Zamalek</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-md text-label-md text-primary font-bold">EGP 1,850</span>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">In Stock (M, L)</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Mens tapered relaxed pleated chino trousers in washed desert sand cotton twill, clean menswear craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnfE0fydO53MqnAjdUGYS8b_InKVP4hEToE1esez-IrEIP4rO9IOyU31bW2XhO6oay0YV_hJ5s81GzMR7QjiyqHKAryHPnQIniMxXqH5mRQvkHTwXvv3CTHH4mrb2zL2f4tEk6PrBqoodvVW27RZIM1IOpdP5UncMwOMHmxtCNX-sJhy4AO3T5S7ckpQtlgZZ64pjCteuxa34pfFTRYtYpeqKu-dC7q7D7S-iKeWI">
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Tailored Chino Pants</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Urban Thread • Sporting</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-md text-label-md text-primary font-bold">EGP 1,400</span>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">In Stock (32, 34)</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Low-top minimalist mens calfskin sneakers in crisp off-white, artisan cupsole construction, modern luxury menswear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI-aBTeW7-9f0LoPEeADqds4v-DT8gIGekdf3iuU4XWLIjBJHrUK5dYypLItZVa8PQSB0YZkZFbAFhTkNSzwQd5eIn_ILnDi5Rel1DZfzaRhzFbf_6adGo1_vALcjld4nvETeRossU7rqCFdSz598SmknZ4dmiKu9wQ1SH3za-5ox_GRrFt4nJVhzDaYaQDJIqgduLC6ZY59bFCkPRlFHV8rS0kW9jrLlpMlWXOnA">
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Minimal Leather Sneaker</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Form &amp; Fabric • New Cairo</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-md text-label-md text-primary font-bold">EGP 2,650</span>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">Low Stock (43)</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Mens vegetable-tanned full-grain bridle leather belt in rich cognac brown with matte brass harness buckle, heritage bespoke detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyf593bJVSUeHNIpoVA-es5W4J4Mucb8ejOGcPbQVTOvLW8eo5bQSaLWwIlmEAg8IpIW8DsKG68ScjXK-1PtK-pNT2SUbyadju2hzYatIaz8EF76zaxRV2UglqBgZrJU9APRKkG28Gy8zMinRNfnJYFRhe1Ozb1q0CVSZzSbtK2eegKaWNe0RcfaA5GVyVvldY6LEXasJrqldFmQay5sFZqUCd-J76W6aaxWE2rMQ">
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Bridle Leather Belt</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Gentleman&#39;s Edit • Maadi</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-md text-label-md text-primary font-bold">EGP 950</span>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">In Stock (One Size)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Architectural Boundaries -->
+<div class="w-full lg:w-1/2 p-space-md rounded-xl bg-surface-container-lowest flex flex-col justify-between">
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Read-Only Isolation Rules</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Shared Manifest Boundaries</h3>
+<div class="space-y-space-sm pt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<p><strong class="text-on-surface">No Creator Wardrobe Mutation:</strong> The recipient views a static snapshot at generation time. Any garments removed or swapped by the recipient create an isolated local session without altering the creator&#39;s saved outfit.</p>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<p><strong class="text-on-surface">No Proxy Reservations:</strong> Recipients cannot use the creator&#39;s credentials to hold fitting room garments or place multi-store pre-orders without authenticating their own FitFind profile.</p>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<p><strong class="text-on-surface">Real-Time Branch Availability Re-sync:</strong> Although the ensemble styling remains immutable, retail stock levels and prices re-fetch dynamically when the public link loads.</p>
+</div>
+</div>
+</div>
+<!-- Total Ensemble Calculation Bar -->
+<div class="p-space-sm rounded-lg bg-surface-container-high/50 flex items-center justify-between mt-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-outline uppercase tracking-wider">Estimated Total</span>
+<span class="font-title-md text-title-md text-primary font-bold">EGP 6,850</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-semibold">4 Items • 3 Boutiques</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. SECTION E & F — PRIVACY GUARANTEES & EDGE FAILURE RECOVERY -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Sections E &amp; F</span>
+<h2 class="font-headline-md text-headline-md text-primary">Privacy Guarantees &amp; Edge Failure Recovery</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+          Privacy rules preventing PII leakage and defensive UX states handling edge network drops, empty states, and browser permissions.
+        </p>
+</div>
+<!-- PRIVACY RULES (Section E) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[20px]">person_off</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">Zero PII Leakage</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            URLs use an opaque cryptographic hash. The creator&#39;s phone number, email, real name, or physical Cairo residence are strictly excluded from the URL structure and manifest payload.
+          </p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[20px]">tag</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">Semantic Clean Slugs</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Slugs follow human-readable aesthetics combined with a 4-byte hash (<code class="font-mono text-[11px]">everyday-smart-casual-9f2a</code>) enabling quick verification without exposure of internal database row IDs.
+          </p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[20px]">public</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">Unauthenticated Access</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Recipients are never trapped behind mandatory login walls to inspect an outfit lookbook. Authentication is only prompted if the user initiates a physical store reservation.
+          </p>
+</div>
+</div>
+<!-- VISUAL FAILURE STATES (Section F1-F4) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-xs">
+<!-- F1: Link Generation Timeout -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-sm border-t-2 border-outline-variant">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] font-bold text-outline">FAILURE F1</span>
+<span class="material-symbols-outlined text-outline text-[18px]">timer_off</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Generation Timeout</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              The remote manifest hashing service failed to acknowledge within 5000ms.
+            </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high/60 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">Gateway Timeout</span>
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold">Retry</button>
+</div>
+</div>
+<!-- F2: Network Offline Intercept -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-sm border-t-2 border-outline-variant">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] font-bold text-outline">FAILURE F2</span>
+<span class="material-symbols-outlined text-outline text-[18px]">wifi_off</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Network Offline</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Device connection lost. Modal notifies user without resetting assembled outfit.
+            </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high/60 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">Offline Cached</span>
+<span class="font-label-sm text-label-sm text-outline font-mono">Standby</span>
+</div>
+</div>
+<!-- F3: Zero-Item Empty Guard -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-sm border-t-2 border-outline-variant">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] font-bold text-outline">FAILURE F3</span>
+<span class="material-symbols-outlined text-outline text-[18px]">checkroom</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Empty Ensemble</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              User triggered share on an empty canvas. Action blocked with builder redirect.
+            </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high/60 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">0 Garments</span>
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold">Add SKUs</button>
+</div>
+</div>
+<!-- F4: Manual Fallback Mode -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-sm border-t-2 border-outline-variant">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] font-bold text-outline">FAILURE F4</span>
+<span class="material-symbols-outlined text-outline text-[18px]">content_paste_off</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Clipboard Sandbox</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              In-app webview blocks clipboard permissions. Presents highlighted selectable text.
+            </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high/60 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">Manual Focus</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">Select-All</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. SECTION G — MULTI-MODAL BOUNDARY & REPOSITORY TOKEN REFERENCE -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Section G</span>
+<h2 class="font-headline-md text-headline-md text-primary">Multi-Modal Boundary &amp; Repository Token Reference</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+          Definitive boundary separation between SCR-06 Task 09 (Save), SCR-06 Task 10 (Share), and SCR-04 Task 05 (Reserve), accompanied by core design system tokens.
+        </p>
+</div>
+<!-- SYSTEM COMPARISON TABLE -->
+<div class="overflow-x-auto rounded-xl bg-surface-container-low">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 text-label-sm font-label-sm text-outline uppercase tracking-wider">
+<th class="p-space-md">Architectural Dimension</th>
+<th class="p-space-md text-on-surface">SCR-06 Task 09 (Save Outfit)</th>
+<th class="p-space-md text-primary bg-secondary-container/20">SCR-06 Task 10 (Share Outfit)</th>
+<th class="p-space-md text-on-surface">SCR-04 Task 05 (Reserve Modal)</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/20">
+<tr>
+<td class="p-space-md font-label-md text-label-md text-primary font-bold">Target Audience</td>
+<td class="p-space-md text-on-surface-variant">Authenticated User Only</td>
+<td class="p-space-md font-semibold text-primary bg-secondary-container/10">Public / Unauthenticated Recipient</td>
+<td class="p-space-md text-on-surface-variant">Store Merchant &amp; User</td>
+</tr>
+<tr>
+<td class="p-space-md font-label-md text-label-md text-primary font-bold">DB Persistence</td>
+<td class="p-space-md text-on-surface-variant">User Closet Record (<code class="font-mono text-[11px]">user_outfits</code>)</td>
+<td class="p-space-md font-semibold text-primary bg-secondary-container/10">Public Manifest Cache (<code class="font-mono text-[11px]">outfit_shares</code>)</td>
+<td class="p-space-md text-on-surface-variant">Order / Hold Table (<code class="font-mono text-[11px]">reservations</code>)</td>
+</tr>
+<tr>
+<td class="p-space-md font-label-md text-label-md text-primary font-bold">Transactional Scope</td>
+<td class="p-space-md text-on-surface-variant">Curation / Wardrobe Management</td>
+<td class="p-space-md font-semibold text-primary bg-secondary-container/10">Read-Only Dissemination</td>
+<td class="p-space-md text-on-surface-variant">Binding Fitting Room Hold</td>
+</tr>
+<tr>
+<td class="p-space-md font-label-md text-label-md text-primary font-bold">Inventory Locks</td>
+<td class="p-space-md text-on-surface-variant">No stock deduction</td>
+<td class="p-space-md font-semibold text-primary bg-secondary-container/10">No stock deduction (Dynamic re-check)</td>
+<td class="p-space-md text-on-surface-variant">Active 2-Hour In-Store Stock Hold</td>
+</tr>
+<tr>
+<td class="p-space-md font-label-md text-label-md text-primary font-bold">Price Binding</td>
+<td class="p-space-md text-on-surface-variant">Historical snapshot saved</td>
+<td class="p-space-md font-semibold text-primary bg-secondary-container/10">Real-time current retail price</td>
+<td class="p-space-md text-on-surface-variant">Guaranteed price for hold duration</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- BRAND TOKEN SWATCHES -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-md pt-space-sm">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-full h-12 rounded-lg bg-primary"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Deep Plum</span>
+<span class="font-mono text-label-sm text-[11px] text-outline">#2B0A31 (Primary)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">Headers, primary CTA buttons</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-full h-12 rounded-lg bg-secondary"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Mint Accent</span>
+<span class="font-mono text-label-sm text-[11px] text-outline">#006B54 (Secondary)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">Verified fits, stock indicators</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-full h-12 rounded-lg bg-secondary-container"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Mint Container</span>
+<span class="font-mono text-label-sm text-[11px] text-outline">#9BF0D3 (Light Mint)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">Success pills, feedback toast</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-full h-12 rounded-lg bg-background border border-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Warm Cream</span>
+<span class="font-mono text-label-sm text-[11px] text-outline">#FEF9F1 (Surface)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">Base canvas, tactile paper feel</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="w-full h-12 rounded-lg bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Dark Charcoal</span>
+<span class="font-mono text-label-sm text-[11px] text-outline">#1D1C17 (On Surface)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">Body text, Manrope typography</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  // Interactive Sandbox Controller
+  const stateConfig = {
+    default: {
+      title: "Share Your Outfit",
+      url: "fitfind.com/look/everyday-smart-casual-9f2a",
+      urlClass: "border-outline-variant/40",
+      lockIcon: "lock",
+      inlineText: "Copy",
+      inlineIcon: "content_copy",
+      primaryText: "Copy Share Link",
+      primaryIcon: "content_copy",
+      showPreview: true,
+      showActions: true,
+      emptyNotice: false,
+      offlineNotice: false,
+      note: ""
+    },
+    generating: {
+      title: "Generating Manifest...",
+      url: "Hashing 4 items across 3 ateliers...",
+      urlClass: "border-outline-variant/60 animate-pulse bg-surface-container-low",
+      lockIcon: "hourglass_top",
+      inlineText: "Wait",
+      inlineIcon: "sync",
+      primaryText: "Generating...",
+      primaryIcon: "hourglass_top",
+      showPreview: true,
+      showActions: true,
+      emptyNotice: false,
+      offlineNotice: false,
+      note: "Communicating with Cairo atelier inventory endpoints..."
+    },
+    ready: {
+      title: "Share Your Outfit",
+      url: "fitfind.com/look/everyday-smart-casual-9f2a",
+      urlClass: "border-primary/60 shadow-sm",
+      lockIcon: "verified_user",
+      inlineText: "Copy",
+      inlineIcon: "content_copy",
+      primaryText: "Copy Share Link",
+      primaryIcon: "content_copy",
+      showPreview: true,
+      showActions: true,
+      emptyNotice: false,
+      offlineNotice: false,
+      note: "Public link verified and active for 90 days."
+    },
+    copied: {
+      title: "Link Copied!",
+      url: "fitfind.com/look/everyday-smart-casual-9f2a",
+      urlClass: "border-secondary bg-secondary-container/20",
+      lockIcon: "check_circle",
+      inlineText: "Copied!",
+      inlineIcon: "done",
+      primaryText: "Copied to Clipboard",
+      primaryIcon: "done_all",
+      showPreview: true,
+      showActions: true,
+      emptyNotice: false,
+      offlineNotice: false,
+      showToast: true,
+      toastMessage: "Link copied to clipboard!",
+      note: "Link ready to paste anywhere."
+    },
+    failed: {
+      title: "Manual Copy Required",
+      url: "fitfind.com/look/everyday-smart-casual-9f2a",
+      urlClass: "border-error bg-error-container/20",
+      lockIcon: "error",
+      inlineText: "Select",
+      inlineIcon: "select_all",
+      primaryText: "Press Ctrl+C / Cmd+C",
+      primaryIcon: "keyboard",
+      showPreview: true,
+      showActions: true,
+      emptyNotice: false,
+      offlineNotice: false,
+      note: "Clipboard permission blocked by your browser. URL has been auto-selected below."
+    },
+    device: {
+      title: "System Share Sheet",
+      url: "fitfind.com/look/everyday-smart-casual-9f2a",
+      urlClass: "border-outline-variant/40",
+      lockIcon: "ios_share",
+      inlineText: "Share",
+      inlineIcon: "share",
+      primaryText: "Triggering OS Share Sheet...",
+      primaryIcon: "ios_share",
+      showPreview: true,
+      showActions: true,
+      emptyNotice: false,
+      offlineNotice: false,
+      note: "Transmitting payload to native UIActivityViewController / Android Intent."
+    },
+    empty: {
+      title: "Ensemble is Empty",
+      url: "Cannot generate link without items",
+      urlClass: "border-outline-variant/40 bg-surface-container-low opacity-60",
+      lockIcon: "warning",
+      inlineText: "N/A",
+      inlineIcon: "block",
+      primaryText: "Return to Wardrobe Builder",
+      primaryIcon: "add_circle",
+      showPreview: false,
+      showActions: true,
+      emptyNotice: true,
+      offlineNotice: false,
+      note: "Add at least one curated menswear item before creating a public lookbook."
+    },
+    offline: {
+      title: "Connection Lost",
+      url: "fitfind.com/look/cached-manifest-offline",
+      urlClass: "border-outline-variant/40 bg-surface-container-low",
+      lockIcon: "wifi_off",
+      inlineText: "Offline",
+      inlineIcon: "cloud_off",
+      primaryText: "Retry Connection",
+      primaryIcon: "refresh",
+      showPreview: true,
+      showActions: true,
+      emptyNotice: false,
+      offlineNotice: true,
+      note: "You are currently offline. Check your network connection to sync inventory."
+    }
+  };
+
+  function setSandboxState(stateKey) {
+    const s = stateConfig[stateKey] || stateConfig.default;
+    
+    // Update toolbar active styles
+    document.querySelectorAll('.state-btn').forEach(btn => {
+      if (btn.getAttribute('data-state') === stateKey) {
+        btn.className = "state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all bg-primary-container text-on-primary font-semibold shadow-sm";
+      } else {
+        btn.className = "state-btn px-space-sm py-1.5 rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container font-medium";
+      }
+    });
+
+    // Update Header
+    document.getElementById('modalHeaderTitle').textContent = s.title;
+
+    // Update URL Input
+    const input = document.getElementById('shareUrlInput');
+    input.value = s.url;
+    
+    // Update Field Wrapper Styles
+    const wrapper = document.getElementById('urlFieldWrapper');
+    wrapper.className = "flex items-center gap-space-xs p-1.5 pl-3 rounded-lg bg-surface-container-lowest transition-all " + s.urlClass;
+
+    // Lock icon
+    document.getElementById('urlLockIcon').textContent = s.lockIcon;
+
+    // Inline Button
+    document.getElementById('inlineCopyText').textContent = s.inlineText;
+    document.getElementById('inlineCopyIcon').textContent = s.inlineIcon;
+
+    // Primary Action Button
+    document.getElementById('primaryActionText').textContent = s.primaryText;
+    document.getElementById('primaryActionIcon').textContent = s.primaryIcon;
+
+    // Status Note
+    const noteEl = document.getElementById('urlStatusNote');
+    if (s.note) {
+      noteEl.textContent = s.note;
+      noteEl.classList.remove('hidden');
+    } else {
+      noteEl.classList.add('hidden');
+    }
+
+    // Toggle Preview Card (Empty state guard)
+    const previewCard = document.getElementById('outfitPreviewCard');
+    if (s.showPreview) {
+      previewCard.classList.remove('hidden');
+    } else {
+      previewCard.classList.add('hidden');
+    }
+
+    // Handle Toast
+    if (s.showToast) {
+      showToast(s.toastMessage || "Done!");
+    }
+
+    // If failed state, select input
+    if (stateKey === 'failed') {
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 50);
+    }
+  }
+
+  function triggerCopyAction() {
+    const input = document.getElementById('shareUrlInput');
+    const url = input.value;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        setSandboxState('copied');
+        setTimeout(() => {
+          setSandboxState('ready');
+        }, 3000);
+      }).catch(() => {
+        setSandboxState('failed');
+      });
+    } else {
+      // Fallback
+      input.select();
+      setSandboxState('copied');
+      setTimeout(() => {
+        setSandboxState('ready');
+      }, 3000);
+    }
+  }
+
+  function triggerDeviceShare() {
+    if (navigator.share) {
+      navigator.share({
+        title: "Everyday Smart Casual — FitFind Lookbook",
+        text: "Check out this curated menswear ensemble from independent Cairo boutiques.",
+        url: "https://fitfind.com/look/everyday-smart-casual-9f2a"
+      }).then(() => {
+        showToast("Shared successfully!");
+      }).catch((e) => {
+        if (e.name !== 'AbortError') {
+          setSandboxState('failed');
+        }
+      });
+    } else {
+      setSandboxState('device');
+      showToast("Web Share API simulated!");
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('modalToast');
+    const toastText = document.getElementById('toastText');
+    toastText.textContent = msg;
+    toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2800);
+  }
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(41,33,43,0.02)]"><div class="max-w-[1440px] mx-auto px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant"><span class="font-label-md text-label-md font-semibold text-primary">FitFind Multi-Store Menswear</span><span>•</span><span>Task 10 Modal Engineering Workspace</span></div><div class="flex items-center gap-space-lg font-label-sm text-label-sm text-on-surface-variant"><span class="hover:text-on-surface transition-colors">Design System v2.4</span><span class="hover:text-on-surface transition-colors">1440px Responsive Canvas</span><span class="hover:text-on-surface transition-colors">Verified Fits Engine</span></div></div></footer></body></html>

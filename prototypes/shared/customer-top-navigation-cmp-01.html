@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind — Customer Top Navigation (CMP-01)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2E142F',
+              light: '#5A2F60',
+              soft: '#F4EEF5',
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#4AAB87',
+              soft: '#E8F8F3',
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF8F3',
+              dark: '#EDE5D6',
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#706873',
+              light: '#9E95A1',
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            arabic: ['Alexandria', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .badge-subtle {
+      background-color: #8BE0C3;
+      color: #29212B;
+    }
+    .spec-pill {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="p-8 md:p-14 max-w-[1560px] mx-auto space-y-16">
+
+  <!-- COMPONENT HEADER & SPECS META -->
+  <header class="border-b border-[#29212B]/10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <div class="flex items-center gap-3 text-xs font-semibold tracking-wider text-plum uppercase mb-2">
+        <span class="px-2 py-0.5 rounded bg-plum/5 border border-plum/15">CMP-01 Specification</span>
+        <span>•</span>
+        <span class="text-charcoal/60">Version 1.0 Production Spec</span>
+        <span>•</span>
+        <span class="text-charcoal/60">Global Customer Chrome</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-charcoal">Customer Top Navigation</h1>
+      <p class="text-sm md:text-base text-charcoal/70 mt-2 max-w-3xl">
+        The shared master navigation header across the customer shopping journey (Global Marketplace, Categories, Boutique Storefronts, and How It Works). Engineered for cross-device responsiveness, interactive popovers, search discovery, and bilingual Arabic (RTL) localization.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-charcoal/80 bg-white/70 border border-[#29212B]/10 p-3 rounded-lg backdrop-blur-sm">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-plum"></span>
+        <span>Deep Plum (#422047)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-mint"></span>
+        <span>Mint (#8BE0C3)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-cream border border-charcoal/20"></span>
+        <span>Warm Cream (#F7F2EA)</span>
+      </div>
+      <div class="flex items-center gap-2 border-l border-charcoal/15 pl-3">
+        <span class="font-bold">Heights:</span>
+        <span>Desktop 72px / Mobile 60px</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 01 / DESKTOP REFERENCE STATES (1440px Viewport Simulation) -->
+  <section class="space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="spec-pill text-plum">01 / Desktop Standard (1440px Viewport)</span>
+        <h2 class="text-xl font-bold text-charcoal mt-1">Default &amp; Interactive Link States</h2>
+      </div>
+      <span class="text-xs text-charcoal/60">Width: 100% (max 1440px content bound) • Base Height: 72px</span>
+    </div>
+
+    <!-- State A: Default Inactive / Initial Page Load -->
+    <div class="bg-white rounded-xl border border-charcoal/10 shadow-sm overflow-hidden">
+      <div class="bg-[#FAF7F2] px-4 py-2 border-b border-charcoal/10 flex items-center justify-between text-xs text-charcoal/70">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="ml-2 font-medium text-charcoal">State A: Default Inactive (Customer visiting store profile or subpage)</span>
+        </div>
+        <span class="font-mono text-[11px] text-charcoal/50">desktop-header-default.html</span>
+      </div>
+      
+      <!-- Nav Component Desktop -->
+      <nav class="w-full bg-cream/95 backdrop-blur border-b border-charcoal/10 px-8 h-[72px] flex items-center justify-between">
+        <!-- Left: Wordmark & Primary Destination Links -->
+        <div class="flex items-center gap-10">
+          <a href="#" class="text-2xl font-bold tracking-tight text-plum flex items-center gap-1 group">
+            <span>FitFind</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-mint mb-0.5 group-hover:scale-125 transition-transform"></span>
+          </a>
+
+          <div class="flex items-center gap-8 text-sm font-medium text-charcoal">
+            <a href="#" class="hover:text-plum transition-colors">Discover</a>
+            <a href="#" class="hover:text-plum transition-colors">Categories</a>
+            <a href="#" class="hover:text-plum transition-colors">Stores</a>
+            <a href="#" class="hover:text-plum transition-colors">How It Works</a>
+          </div>
+        </div>
+
+        <!-- Right: Search trigger, For Stores pill, Utility actions -->
+        <div class="flex items-center gap-5">
+          <!-- Compact Search Bar Trigger -->
+          <button class="flex items-center gap-3 bg-white/90 hover:bg-white text-charcoal/60 hover:text-charcoal px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs transition-all w-64 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <svg class="w-4 h-4 text-charcoal/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+            </svg>
+            <span class="text-charcoal/50">Search products, stores, styles...</span>
+            <kbd class="ml-auto font-sans text-[10px] bg-charcoal/5 text-charcoal/50 px-1.5 py-0.5 rounded border border-charcoal/10">⌘K</kbd>
+          </button>
+
+          <!-- Merchant Entry -->
+          <a href="#" class="text-xs font-semibold text-charcoal/70 hover:text-plum transition-colors px-2 py-1">
+            For Stores
+          </a>
+
+          <div class="h-4 w-[1px] bg-charcoal/15"></div>
+
+          <!-- Action Icons -->
+          <div class="flex items-center gap-3">
+            <!-- Account -->
+            <button aria-label="Account" class="p-2 text-charcoal/80 hover:text-plum hover:bg-plum/5 rounded-lg transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </button>
+
+            <!-- Wishlist -->
+            <button aria-label="Wishlist" class="p-2 text-charcoal/80 hover:text-plum hover:bg-plum/5 rounded-lg transition-colors relative">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum ring-2 ring-cream"></span>
+            </button>
+
+            <!-- Shopping Bag with Counter Badge -->
+            <button aria-label="Shopping Bag" class="p-2 text-charcoal/80 hover:text-plum hover:bg-plum/5 rounded-lg transition-colors relative">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+              </svg>
+              <span class="absolute -top-1 -right-1 bg-mint text-charcoal font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center border border-white">2</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- State B: Active Link Indication & Hover Paradigm -->
+    <div class="bg-white rounded-xl border border-charcoal/10 shadow-sm overflow-hidden">
+      <div class="bg-[#FAF7F2] px-4 py-2 border-b border-charcoal/10 flex items-center justify-between text-xs text-charcoal/70">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="ml-2 font-medium text-charcoal">State B: Active Indicator (Discover Active) &amp; Hover Treatment (Categories Hovered)</span>
+        </div>
+        <span class="font-mono text-[11px] text-charcoal/50">2px Deep Plum Underline • High-contrast charcoal hover</span>
+      </div>
+      
+      <!-- Nav Component Desktop Active -->
+      <nav class="w-full bg-cream border-b border-charcoal/10 px-8 h-[72px] flex items-center justify-between">
+        <div class="flex items-center gap-10">
+          <a href="#" class="text-2xl font-bold tracking-tight text-plum flex items-center gap-1">
+            <span>FitFind</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-mint mb-0.5"></span>
+          </a>
+
+          <div class="flex items-center gap-8 text-sm font-medium">
+            <!-- Active item with plum baseline bar -->
+            <div class="relative py-6 font-semibold text-plum">
+              <span>Discover</span>
+              <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-plum rounded-t-sm"></span>
+            </div>
+            <!-- Hovered link demo -->
+            <div class="relative py-6 text-charcoal bg-plum/5 px-2.5 rounded transition-colors cursor-pointer flex items-center gap-1">
+              <span class="font-semibold text-plum">Categories</span>
+              <span class="w-1 h-1 rounded-full bg-mint"></span>
+            </div>
+            <a href="#" class="text-charcoal/80 hover:text-plum transition-colors">Stores</a>
+            <a href="#" class="text-charcoal/80 hover:text-plum transition-colors">How It Works</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <div class="text-xs text-charcoal/60 bg-white px-3 py-1.5 rounded-md border border-charcoal/10">
+            Interaction Spec: <span class="font-mono text-plum font-semibold">duration-150 ease-out active-border</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 text-xs rounded-full bg-mint/30 text-charcoal font-semibold border border-mint/60">Live Customer Session</span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 02 / OVERLAY SYSTEMS (Expanded Global Search & Account Popover) -->
+  <section class="space-y-6">
+    <div>
+      <span class="spec-pill text-plum">02 / Dynamic Overlays &amp; Popovers</span>
+      <h2 class="text-xl font-bold text-charcoal mt-1">Multi-Vendor Search Discovery &amp; Account Context</h2>
+      <p class="text-sm text-charcoal/70">Designed to prevent disruptive full-page transitions while preserving user context across stores and garment types.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- EXPANDED SEARCH OVERLAY (Col 7) -->
+      <div class="lg:col-span-7 bg-white rounded-xl border border-charcoal/10 shadow-lg overflow-hidden">
+        <div class="bg-cream/70 px-4 py-2 border-b border-charcoal/10 flex items-center justify-between text-xs text-charcoal/70">
+          <span class="font-medium text-charcoal">Overlay 01: Expanded Multi-Store Search Dialog</span>
+          <span class="font-mono text-[11px] text-charcoal/50">Scoped by Products, Boutiques, Categories</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- Active Search Input -->
+          <div class="relative flex items-center">
+            <svg class="w-5 h-5 text-plum absolute left-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+            </svg>
+            <input type="text" value="wool tailored" class="w-full pl-12 pr-24 py-3.5 bg-cream/30 border-2 border-plum rounded-xl text-charcoal text-base font-medium focus:outline-none placeholder:text-charcoal/40">
+            <button class="absolute right-3 text-xs bg-plum text-white px-3 py-1.5 rounded-md font-medium hover:bg-plum-light transition-colors">
+              Search
+            </button>
+          </div>
+
+          <!-- Suggested Categories Pills -->
+          <div class="flex items-center gap-2 flex-wrap text-xs">
+            <span class="text-charcoal/50 font-medium">Quick filters:</span>
+            <button class="px-2.5 py-1 rounded-full bg-cream hover:bg-cream-dark text-charcoal border border-charcoal/10 font-medium">In-Store Available Today</button>
+            <button class="px-2.5 py-1 rounded-full bg-cream hover:bg-cream-dark text-charcoal border border-charcoal/10 font-medium">Overcoats &amp; Blazers</button>
+            <button class="px-2.5 py-1 rounded-full bg-cream hover:bg-cream-dark text-charcoal border border-charcoal/10 font-medium">Downtown Ateliers</button>
+          </div>
+
+          <!-- Results Split: Products & Independent Boutiques -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-charcoal/10">
+            <!-- Col A: Matching Products from Diverse Stores -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-charcoal uppercase tracking-wider">Matching Garments</span>
+                <span class="text-[11px] text-plum font-semibold hover:underline cursor-pointer">View All (18)</span>
+              </div>
+              <div class="space-y-3">
+                <!-- Item 1 -->
+                <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-cream/60 transition-colors group">
+                  <div class="w-12 h-12 rounded bg-cream border border-charcoal/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <span class="text-[10px] font-mono text-charcoal/40">Garment</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-semibold text-charcoal group-hover:text-plum truncate">Tailored Heavy Wool Overcoat</p>
+                    <p class="text-xs text-charcoal/60 truncate">Atelier No. 08 • Marais Branch</p>
+                  </div>
+                  <span class="text-xs font-bold text-charcoal">$385</span>
+                </a>
+                <!-- Item 2 -->
+                <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-cream/60 transition-colors group">
+                  <div class="w-12 h-12 rounded bg-cream border border-charcoal/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <span class="text-[10px] font-mono text-charcoal/40">Garment</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-semibold text-charcoal group-hover:text-plum truncate">Pleated Wool Blend Trousers</p>
+                    <p class="text-xs text-charcoal/60 truncate">Marais Collective • Ready to Try</p>
+                  </div>
+                  <span class="text-xs font-bold text-charcoal">$185</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Col B: Matching Independent Stores -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-charcoal uppercase tracking-wider">Participating Stores</span>
+                <span class="text-[11px] text-plum font-semibold hover:underline cursor-pointer">Explore Stores</span>
+              </div>
+              <div class="space-y-3">
+                <a href="#" class="flex items-center justify-between p-2.5 rounded-lg border border-charcoal/10 hover:border-plum bg-cream/20 transition-all">
+                  <div>
+                    <h4 class="text-sm font-bold text-charcoal">Atelier No. 08</h4>
+                    <p class="text-xs text-charcoal/60">2 Physical Branches • Downtown &amp; Arts</p>
+                  </div>
+                  <span class="text-xs text-plum font-semibold bg-plum/5 px-2 py-1 rounded">Storefront →</span>
+                </a>
+                <a href="#" class="flex items-center justify-between p-2.5 rounded-lg border border-charcoal/10 hover:border-plum bg-cream/20 transition-all">
+                  <div>
+                    <h4 class="text-sm font-bold text-charcoal">Mercer Street Tailors</h4>
+                    <p class="text-xs text-charcoal/60">Bespoke &amp; RTW Menswear • 1 Branch</p>
+                  </div>
+                  <span class="text-xs text-plum font-semibold bg-plum/5 px-2 py-1 rounded">Storefront →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cream/40 px-6 py-3 border-t border-charcoal/10 flex items-center justify-between text-xs text-charcoal/60">
+          <span>Press <kbd class="px-1.5 py-0.5 bg-white border rounded text-charcoal font-mono">ESC</kbd> to dismiss overlay</span>
+          <span class="text-plum font-medium">Multi-vendor unified search results</span>
+        </div>
+      </div>
+
+      <!-- ACCOUNT CONTEXT DROPDOWN (Col 5) -->
+      <div class="lg:col-span-5 bg-white rounded-xl border border-charcoal/10 shadow-lg overflow-hidden">
+        <div class="bg-cream/70 px-4 py-2 border-b border-charcoal/10 flex items-center justify-between text-xs text-charcoal/70">
+          <span class="font-medium text-charcoal">Overlay 02: Account &amp; Activity Menu</span>
+          <span class="font-mono text-[11px] text-charcoal/50">Dropdown from User Avatar/Icon</span>
+        </div>
+
+        <!-- Popover Body -->
+        <div class="p-6">
+          <!-- User header info -->
+          <div class="flex items-center gap-3 pb-5 border-b border-charcoal/10">
+            <div class="w-10 h-10 rounded-full bg-plum text-white font-bold text-sm flex items-center justify-center">
+              JD
+            </div>
+            <div>
+              <p class="text-sm font-bold text-charcoal">Julian Drake</p>
+              <p class="text-xs text-charcoal/60">julian.drake@atelier-customer.com</p>
+            </div>
+            <span class="ml-auto px-2 py-0.5 rounded text-[11px] font-semibold bg-mint/30 text-charcoal">Shopper</span>
+          </div>
+
+          <!-- Menu Group 1: Commerce & Reservations -->
+          <div class="py-3 border-b border-charcoal/10 space-y-1">
+            <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-cream/70 hover:text-plum transition-colors">
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-charcoal/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <span>My Reservations</span>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-plum text-white">1 Active</span>
+            </a>
+
+            <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-cream/70 hover:text-plum transition-colors">
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-charcoal/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                <span>Order History (Direct Delivery)</span>
+              </div>
+            </a>
+
+            <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-cream/70 hover:text-plum transition-colors">
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-charcoal/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                <span>Saved Pieces (Wishlist)</span>
+              </div>
+              <span class="text-xs text-charcoal/50">4 items</span>
+            </a>
+          </div>
+
+          <!-- Menu Group 2: Account Settings & Sign Out -->
+          <div class="pt-3 space-y-1">
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-cream/70 transition-colors">
+              <svg class="w-4 h-4 text-charcoal/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <span>Account &amp; Sizing Profile</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-[#C23535] hover:bg-[#C23535]/10 transition-colors">
+              <svg class="w-4 h-4 text-[#C23535]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+              <span>Sign Out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / RESPONSIVE VIEWPORTS: TABLET (768px) & MOBILE (390px) -->
+  <section class="space-y-6">
+    <div>
+      <span class="spec-pill text-plum">03 / Responsive Adaptations</span>
+      <h2 class="text-xl font-bold text-charcoal mt-1">Tablet (768px) &amp; Mobile (390px) Form Factors</h2>
+      <p class="text-sm text-charcoal/70">How layout densities adapt to maintain finger touch targets (min 44px) and prevent accidental overlaps.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- TABLET 768px PREVIEW (Col 7) -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between text-xs text-charcoal/70">
+          <span class="font-bold text-charcoal">Tablet Viewport (768px Wide Simulation)</span>
+          <span>Compact search icon button • Preserved core destinations</span>
+        </div>
+
+        <div class="w-full bg-cream border border-charcoal/15 rounded-xl shadow-sm overflow-hidden">
+          <nav class="h-16 px-6 flex items-center justify-between border-b border-charcoal/10">
+            <!-- Wordmark -->
+            <a href="#" class="text-xl font-bold tracking-tight text-plum flex items-center gap-1">
+              <span>FitFind</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+            </a>
+
+            <!-- Compact Navigation Links (4 items) -->
+            <div class="flex items-center gap-5 text-xs font-semibold text-charcoal">
+              <a href="#" class="text-plum border-b border-plum pb-0.5">Discover</a>
+              <a href="#" class="hover:text-plum text-charcoal/80">Categories</a>
+              <a href="#" class="hover:text-plum text-charcoal/80">Stores</a>
+              <a href="#" class="hover:text-plum text-charcoal/80">How It Works</a>
+            </div>
+
+            <!-- Tablet Utilities -->
+            <div class="flex items-center gap-3">
+              <button class="p-2 text-charcoal/80 hover:text-plum">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path></svg>
+              </button>
+              <button class="p-2 text-charcoal/80 hover:text-plum">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              </button>
+              <button class="p-2 text-charcoal/80 hover:text-plum relative">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                <span class="absolute 0 right-0 bg-mint text-charcoal font-bold text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center border border-white">2</span>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Annotations banner -->
+          <div class="bg-white/80 p-4 text-xs text-charcoal/70 flex items-center justify-between border-t border-charcoal/10">
+            <span>Tablet Spacing Rule: Margins 32px, Gutter 16px. &#34;For Stores&#34; shifts to drawer or footer.</span>
+            <span class="font-mono text-plum font-semibold">@media (max-width: 1024px)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE 390px VIEWPORT & DRAWER (Col 5) -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="flex items-center justify-between text-xs text-charcoal/70">
+          <span class="font-bold text-charcoal">Mobile Viewport (390px Wide iPhone Frame)</span>
+          <span>Compact Header + Active Slide-out Drawer</span>
+        </div>
+
+        <div class="max-w-[390px] mx-auto bg-white border-2 border-charcoal/15 rounded-2xl shadow-xl overflow-hidden">
+          
+          <!-- Mobile Header Bar (60px) -->
+          <div class="bg-cream h-[60px] px-4 flex items-center justify-between border-b border-charcoal/10">
+            <!-- Left: Hamburger Trigger -->
+            <button class="p-2 text-charcoal hover:text-plum -ml-1">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+
+            <!-- Wordmark Centered -->
+            <a href="#" class="text-xl font-bold tracking-tight text-plum flex items-center gap-1">
+              <span>FitFind</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+            </a>
+
+            <!-- Right: Search + Bag -->
+            <div class="flex items-center gap-1.5">
+              <button class="p-2 text-charcoal/80 hover:text-plum">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path></svg>
+              </button>
+              <button class="p-2 text-charcoal/80 hover:text-plum relative">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                <span class="absolute top-1 right-1 bg-mint text-charcoal font-bold text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center border border-white">2</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Drawer Open State Simulation -->
+          <div class="bg-white p-5 space-y-6">
+            <div class="flex items-center justify-between pb-3 border-b border-charcoal/10">
+              <span class="text-xs font-bold uppercase tracking-wider text-charcoal/60">Navigation Menu</span>
+              <span class="text-xs text-plum font-semibold">Active Drawer</span>
+            </div>
+
+            <!-- Primary Links -->
+            <div class="space-y-3">
+              <a href="#" class="flex items-center justify-between text-base font-bold text-plum bg-cream/70 p-3 rounded-lg border-l-4 border-plum">
+                <span>Discover Marketplace</span>
+                <span class="text-xs font-normal text-charcoal/50">Multi-Store</span>
+              </a>
+              <a href="#" class="flex items-center justify-between text-base font-semibold text-charcoal p-3 hover:bg-cream/40 rounded-lg">
+                <span>Clothing Categories</span>
+                <span class="text-xs text-charcoal/40">→</span>
+              </a>
+              <a href="#" class="flex items-center justify-between text-base font-semibold text-charcoal p-3 hover:bg-cream/40 rounded-lg">
+                <span>Independent Stores</span>
+                <span class="text-xs text-charcoal/40">→</span>
+              </a>
+              <a href="#" class="flex items-center justify-between text-base font-semibold text-charcoal p-3 hover:bg-cream/40 rounded-lg">
+                <span>How FitFind Works</span>
+                <span class="text-xs text-charcoal/40">→</span>
+              </a>
+            </div>
+
+            <!-- In-Store Reservation Quick Status -->
+            <div class="bg-cream/50 p-4 rounded-xl border border-charcoal/10 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-charcoal">Fitting Reservation</span>
+                <span class="text-[10px] bg-mint font-bold px-1.5 py-0.5 rounded text-charcoal">Pending Visit</span>
+              </div>
+              <p class="text-xs text-charcoal/70">Wool Blazer hold at Atelier No. 08 until 8:00 PM today.</p>
+              <button class="w-full text-center text-xs text-plum font-bold hover:underline pt-1">
+                View Reservation Pass →
+              </button>
+            </div>
+
+            <!-- Secondary Links & Merchant Portal -->
+            <div class="pt-3 border-t border-charcoal/10 space-y-2">
+              <a href="#" class="flex items-center justify-between text-xs font-semibold text-charcoal/80 py-2">
+                <span>My Account &amp; Orders</span>
+                <svg class="w-4 h-4 text-charcoal/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"></path></svg>
+              </a>
+              <a href="#" class="flex items-center justify-between text-xs font-semibold text-plum py-2">
+                <span>Merchant Portal (For Stores)</span>
+                <span class="text-[10px] bg-plum/10 text-plum px-1.5 py-0.5 rounded">Store Owners</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / BILINGUAL ARABIC RTL ALIGNMENT (ALEXANDRIA SPECIFICATION) -->
+  <section class="space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="spec-pill text-plum">04 / Bilingual &amp; RTL Architectural Direction</span>
+        <h2 class="text-xl font-bold text-charcoal mt-1">Arabic Top Navigation (Alexandria Typeface)</h2>
+      </div>
+      <span class="text-xs text-charcoal/60">Strict RTL Alignment • Natural Typography Flow</span>
+    </div>
+
+    <!-- Arabic RTL Desktop Bar (Simulated RTL Environment) -->
+    <div class="bg-white rounded-xl border border-charcoal/10 shadow-sm overflow-hidden" dir="rtl">
+      <div class="bg-[#FAF7F2] px-4 py-2 border-b border-charcoal/10 flex items-center justify-between text-xs text-charcoal/70 font-arabic">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal/20"></span>
+          <span class="mr-2 font-medium text-charcoal">نموذج القائمة العلوية باللغة العربية (الاتجاه من اليمين إلى اليسار - RTL)</span>
+        </div>
+        <span class="font-mono text-[11px] text-charcoal/50">font: Alexandria (300/400/600)</span>
+      </div>
+
+      <!-- RTL Header -->
+      <nav class="w-full bg-cream px-8 h-[72px] flex items-center justify-between font-arabic">
+        <!-- Right in RTL: Logo & Main Navigation -->
+        <div class="flex items-center gap-10">
+          <a href="#" class="text-2xl font-bold tracking-tight text-plum flex items-center gap-1.5">
+            <span>فيت فايند</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-mint mb-0.5"></span>
+          </a>
+
+          <div class="flex items-center gap-8 text-sm font-medium text-charcoal">
+            <!-- Active item -->
+            <div class="relative py-6 font-semibold text-plum">
+              <span>اكتشف</span>
+              <span class="absolute bottom-0 right-0 left-0 h-[2.5px] bg-plum rounded-t-sm"></span>
+            </div>
+            <a href="#" class="hover:text-plum text-charcoal/80 transition-colors">الأقسام</a>
+            <a href="#" class="hover:text-plum text-charcoal/80 transition-colors">المتاجر</a>
+            <a href="#" class="hover:text-plum text-charcoal/80 transition-colors">كيف يعمل</a>
+          </div>
+        </div>
+
+        <!-- Left in RTL: Search & Utilities -->
+        <div class="flex items-center gap-5">
+          <!-- RTL Search -->
+          <div class="flex items-center gap-2.5 bg-white/90 text-charcoal/60 px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs w-64 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <svg class="w-4 h-4 text-charcoal/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+            </svg>
+            <span class="text-charcoal/50">ابحث عن منتجات، متاجر، أزياء...</span>
+          </div>
+
+          <!-- Merchant Link RTL -->
+          <a href="#" class="text-xs font-semibold text-charcoal/70 hover:text-plum transition-colors px-2 py-1">
+            لأصحاب المتاجر
+          </a>
+
+          <div class="h-4 w-[1px] bg-charcoal/15"></div>
+
+          <!-- RTL Utility Icons -->
+          <div class="flex items-center gap-3">
+            <button aria-label="الحساب" class="p-2 text-charcoal/80 hover:text-plum hover:bg-plum/5 rounded-lg transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </button>
+
+            <button aria-label="حقيبة التسوق" class="p-2 text-charcoal/80 hover:text-plum hover:bg-plum/5 rounded-lg transition-colors relative">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+              </svg>
+              <span class="absolute -top-1 -left-1 bg-mint text-charcoal font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center border border-white">٢</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 05 / ENGINEERING & INTERACTION SPECIFICATION MATRIX -->
+  <footer class="pt-8 border-t border-charcoal/10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-charcoal/70">
+    <div class="bg-white/60 p-4 rounded-lg border border-charcoal/10">
+      <h3 class="font-bold text-charcoal mb-2 uppercase tracking-wider text-[11px]">Design Tokens Used</h3>
+      <ul class="space-y-1">
+        <li>• <strong class="text-charcoal">Surface:</strong> Warm Cream (#F7F2EA) / Glass 95%</li>
+        <li>• <strong class="text-charcoal">Brand Accent:</strong> Deep Plum (#422047) active indicator</li>
+        <li>• <strong class="text-charcoal">Counter Badge:</strong> Mint (#8BE0C3) with 10px bold text</li>
+        <li>• <strong class="text-charcoal">Typography:</strong> Manrope (EN) &amp; Alexandria (AR)</li>
+      </ul>
+    </div>
+    <div class="bg-white/60 p-4 rounded-lg border border-charcoal/10">
+      <h3 class="font-bold text-charcoal mb-2 uppercase tracking-wider text-[11px]">Touch &amp; Accessibility Target</h3>
+      <ul class="space-y-1">
+        <li>• Minimum interactive hit area: <strong class="text-charcoal">44x44px</strong></li>
+        <li>• Standard focus ring: <strong class="text-charcoal">2px Deep Plum outline-offset-2</strong></li>
+        <li>• Contrast ratio: <strong class="text-charcoal">10.8:1</strong> (Dark Charcoal on Warm Cream)</li>
+        <li>• ARIA Landmark: <code class="bg-charcoal/5 px-1 rounded">&lt;nav aria-label=&#34;Customer Main&#34;&gt;</code></li>
+      </ul>
+    </div>
+    <div class="bg-white/60 p-4 rounded-lg border border-charcoal/10">
+      <h3 class="font-bold text-charcoal mb-2 uppercase tracking-wider text-[11px]">Ecosystem Scoping</h3>
+      <ul class="space-y-1">
+        <li>• Applies exclusively to customer shopping experiences.</li>
+        <li>• Does NOT replace or integrate CMP-35 Merchant Left Rail.</li>
+        <li>• Provides secondary <span class="font-semibold text-plum">&#34;For Stores&#34;</span> route to merchant portal.</li>
+      </ul>
+    </div>
+  </footer>
+
+
+
+</body></html>

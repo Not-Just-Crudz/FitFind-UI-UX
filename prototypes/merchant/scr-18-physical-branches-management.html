@@ -1,0 +1,1162 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-18 — Physical Branches Management</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            <span id="header-branch-summary">3 Active Branches</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button type="button" class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition cursor-pointer" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT (CMP-35) -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: PHYSICAL BRANCHES MANAGEMENT -->
+    <main class="flex-1 bg-cream p-5 lg:p-7 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-[1440px] mx-auto space-y-5">
+
+        <!-- PAGE HEADER -->
+        <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-cream-border">
+          <div class="space-y-1.5">
+            <nav class="flex items-center gap-2 text-xs font-medium text-charcoal-muted" aria-label="Breadcrumb">
+              <span class="hover:text-charcoal transition-colors cursor-pointer">Workspace</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="hover:text-charcoal transition-colors cursor-pointer">Store Operations</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="text-plum font-bold">Physical Branches</span>
+            </nav>
+            <h1 class="text-2xl font-extrabold text-charcoal tracking-tight">Physical Branches</h1>
+            <p class="text-xs text-charcoal-muted">Manage your boutique locations, branch details, and operational status.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" onclick="openDrawer(&#39;add&#39;)" class="px-4 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Add New Branch</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- SUMMARY METRICS & PARENT STORE CONTEXT -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-cream-border p-4 flex items-center justify-between shadow-xs">
+            <div class="space-y-0.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Total Branches</span>
+              <p id="stat-total" class="text-2xl font-extrabold text-charcoal tabular-nums">4</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-plum-tint text-plum flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">storefront</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-cream-border p-4 flex items-center justify-between shadow-xs">
+            <div class="space-y-0.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Active Branches</span>
+              <p id="stat-active" class="text-2xl font-extrabold text-mint-dark tabular-nums">3</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-mint-soft text-mint-dark flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-cream-border p-4 flex items-center justify-between shadow-xs">
+            <div class="space-y-0.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Inactive Branches</span>
+              <p id="stat-inactive" class="text-2xl font-extrabold text-charcoal-muted tabular-nums">1</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-cream text-charcoal-muted flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">pause_circle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUCCESS FEEDBACK BANNER (Shown after saving or status change) -->
+        <div id="global-feedback-banner" class="hidden rounded-xl bg-mint-soft border border-mint-container px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs font-bold text-mint-dark">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            <span id="global-feedback-text">Branch saved successfully.</span>
+          </div>
+          <button type="button" onclick="hideGlobalFeedback()" class="text-mint-dark hover:text-charcoal cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+
+        <!-- INTERACTION STATE DEMO BAR (Table / Empty State / Drawer / Deactivation) -->
+        <div class="bg-white rounded-xl border border-cream-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-charcoal-muted mr-1">View State:</span>
+            <button type="button" onclick="setScreenMode(&#39;table&#39;)" id="mode-btn-table" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer">Branches Table</button>
+            <button type="button" onclick="setScreenMode(&#39;empty&#39;)" id="mode-btn-empty" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Empty State</button>
+            <button type="button" onclick="openDrawer(&#39;add&#39;)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Add Branch Drawer</button>
+            <button type="button" onclick="openDrawer(&#39;edit&#39;, &#39;b1&#39;)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Edit Branch Drawer</button>
+            <button type="button" onclick="openDeactivateModal(&#39;b1&#39;)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer">Deactivation Confirm</button>
+          </div>
+          <span class="text-[11px] text-charcoal-muted">Parent Store: <strong class="text-charcoal">Atelier No. 08</strong> (Unified Catalog)</span>
+        </div>
+
+        <!-- ============ BRANCHES TABLE VIEW ============ -->
+        <section id="branches-table-section" class="bg-white rounded-2xl border border-cream-border shadow-sm overflow-hidden">
+
+          <!-- Search & Status Filter Bar -->
+          <div class="p-4 border-b border-cream-border flex flex-col md:flex-row md:items-center justify-between gap-3 bg-cream-light/50">
+            <div class="relative flex-1 max-w-md">
+              <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+              <input id="branch-search-input" type="text" oninput="renderBranchesTable()" placeholder="Search by branch name, address, or city..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-white border border-cream-border focus:border-plum focus:ring-1 focus:ring-plum text-charcoal placeholder:text-charcoal-muted outline-none">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center p-1 rounded-xl bg-cream border border-cream-border" role="group" aria-label="Branch Status Filter">
+                <button type="button" onclick="setStatusFilter(&#39;all&#39;)" id="filter-btn-all" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-plum shadow-xs cursor-pointer">All Branches</button>
+                <button type="button" onclick="setStatusFilter(&#39;Active&#39;)" id="filter-btn-Active" class="px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Active</button>
+                <button type="button" onclick="setStatusFilter(&#39;Inactive&#39;)" id="filter-btn-Inactive" class="px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer">Inactive</button>
+              </div>
+              <button type="button" onclick="resetFilters()" id="btn-reset-filters" class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-cream text-plum border border-plum-border text-xs font-bold cursor-pointer">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Data Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-cream-border bg-cream-light/40 text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                  <th class="py-3 px-4">Branch Name</th>
+                  <th class="py-3 px-4">Branch Address</th>
+                  <th class="py-3 px-4">Contact Number</th>
+                  <th class="py-3 px-4">Operating Hours</th>
+                  <th class="py-3 px-4">Inventory Summary</th>
+                  <th class="py-3 px-4">Branch Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="branches-table-body" class="divide-y divide-cream-border text-xs">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- No Search Match Fallback -->
+          <div id="table-no-matches" class="hidden p-10 text-center space-y-2.5">
+            <div class="w-11 h-11 rounded-xl bg-cream text-charcoal-muted mx-auto flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">search_off</span>
+            </div>
+            <p class="text-sm font-extrabold text-charcoal">No matching branches found</p>
+            <p class="text-xs text-charcoal-muted">Try adjusting your search query or status filter.</p>
+            <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-plum text-white text-xs font-bold cursor-pointer">Reset Filters</button>
+          </div>
+
+          <!-- Table Footer Note -->
+          <div class="px-4 py-3 border-t border-cream-border bg-cream-light/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-charcoal-muted">
+            <span>Sample branch entries shown for demonstration. Branch activation is independent of parent storefront publication.</span>
+            <span id="table-showing-count" class="font-semibold text-charcoal tabular-nums">Showing 4 of 4 branches</span>
+          </div>
+        </section>
+
+        <!-- ============ EMPTY STATE (Alternative State) ============ -->
+        <section id="branches-empty-section" class="hidden bg-white rounded-2xl border border-cream-border shadow-sm p-12 text-center">
+          <div class="max-w-md mx-auto space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-plum-tint border border-plum-border text-plum mx-auto flex items-center justify-center">
+              <span class="material-symbols-outlined text-[32px]">add_location_alt</span>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-lg font-extrabold text-charcoal">Add your first physical branch</h2>
+              <p class="text-xs text-charcoal-muted leading-relaxed">
+                Create your first boutique location to manage branch-specific availability, operating hours, and customer reservations.
+              </p>
+            </div>
+            <div class="pt-1">
+              <button type="button" onclick="openDrawer(&#39;add&#39;)" class="px-5 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-sm transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+                <span>Add Your First Branch</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ OVR-07: ADD / EDIT BRANCH DRAWER OVERLAY ============ -->
+  <div id="branch-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex justify-end">
+    <div class="w-full max-w-xl bg-white h-full shadow-2xl border-l border-cream-border flex flex-col overflow-hidden">
+
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 border-b border-cream-border flex items-start justify-between gap-4 bg-cream-light/50 shrink-0">
+        <div>
+          <h2 id="drawer-title" class="text-base font-extrabold text-charcoal">Add New Branch</h2>
+          <p class="text-xs text-charcoal-muted mt-0.5">Add a physical location to your existing boutique.</p>
+        </div>
+        <button type="button" onclick="attemptCloseDrawer()" aria-label="Close drawer" class="p-1.5 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Unsaved Changes Confirmation Banner (Inside Drawer) -->
+      <div id="drawer-unsaved-banner" class="hidden px-6 py-3 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-3 shrink-0">
+        <span class="text-xs font-bold text-amber-900">You have unsaved changes. Discard them?</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="hideUnsavedBanner()" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-charcoal cursor-pointer">Keep Editing</button>
+          <button type="button" onclick="forceCloseDrawer()" class="px-2.5 py-1 rounded-lg bg-red-700 text-white text-[11px] font-bold cursor-pointer">Discard</button>
+        </div>
+      </div>
+
+      <!-- Drawer Scrollable Form Body -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-6 space-y-6">
+
+        <!-- Validation Error Summary -->
+        <div id="drawer-error-banner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3.5 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-red-700 text-[18px] shrink-0 mt-0.5">error_outline</span>
+          <div class="text-xs text-red-800 space-y-0.5">
+            <p class="font-bold" id="drawer-error-title">Please fix the highlighted fields</p>
+            <p id="drawer-error-desc" class="text-[11px]">Branch Name, Branch Address, and City / Area are required.</p>
+          </div>
+        </div>
+
+        <!-- Section A — Branch Information -->
+        <div class="space-y-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-plum">Section A — Branch Information</h3>
+
+          <div>
+            <label for="field-branch-name" class="block text-xs font-bold text-charcoal mb-1">
+              Branch Name <span class="text-red-700">*</span>
+            </label>
+            <input id="field-branch-name" type="text" oninput="markDrawerDirty()" placeholder="e.g. Cairo Maadi" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-xs font-semibold text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+            <p id="err-branch-name" class="hidden text-[11px] font-semibold text-red-700 mt-1">Branch name is required.</p>
+          </div>
+
+          <div>
+            <label for="field-branch-address" class="block text-xs font-bold text-charcoal mb-1">
+              Branch Address <span class="text-red-700">*</span>
+            </label>
+            <input id="field-branch-address" type="text" oninput="markDrawerDirty()" placeholder="e.g. 24 Road 9, Maadi" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-xs text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+            <p id="err-branch-address" class="hidden text-[11px] font-semibold text-red-700 mt-1">Branch address is required.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="field-branch-city" class="block text-xs font-bold text-charcoal mb-1">
+                City / Area <span class="text-red-700">*</span>
+              </label>
+              <input id="field-branch-city" type="text" oninput="markDrawerDirty()" placeholder="e.g. Cairo" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-xs text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+              <p id="err-branch-city" class="hidden text-[11px] font-semibold text-red-700 mt-1">City or area is required.</p>
+            </div>
+            <div>
+              <label for="field-branch-phone" class="block text-xs font-bold text-charcoal mb-1">
+                Branch Contact Number <span class="text-charcoal-muted font-normal">(Optional)</span>
+              </label>
+              <input id="field-branch-phone" type="text" oninput="markDrawerDirty()" placeholder="+20 100 000 0000" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-xs text-charcoal tabular-nums focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+              <p id="err-branch-phone" class="hidden text-[11px] font-semibold text-red-700 mt-1">Enter a valid phone number.</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="field-branch-email" class="block text-xs font-bold text-charcoal mb-1">
+              Branch Email <span class="text-charcoal-muted font-normal">(Optional)</span>
+            </label>
+            <input id="field-branch-email" type="email" oninput="markDrawerDirty()" placeholder="branch@atelier08.example" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2 text-xs text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+            <p id="err-branch-email" class="hidden text-[11px] font-semibold text-red-700 mt-1">Enter a valid email address.</p>
+          </div>
+        </div>
+
+        <!-- Section B — Operating Hours -->
+        <div class="pt-5 border-t border-cream-border space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-plum">Section B — Operating Hours</h3>
+              <p class="text-[11px] text-charcoal-muted mt-0.5">Configure weekly opening and closing times for this location.</p>
+            </div>
+            <button type="button" onclick="copyHoursToOpenDays()" class="px-2.5 py-1.5 rounded-lg bg-plum-tint hover:bg-plum-border/50 text-plum text-[11px] font-bold shrink-0 cursor-pointer">
+              Copy to all open days
+            </button>
+          </div>
+
+          <div id="drawer-hours-list" class="space-y-2">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Section C — Branch Status -->
+        <div class="pt-5 border-t border-cream-border space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-plum">Section C — Branch Status</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="p-3 rounded-xl border border-cream-border bg-cream-light/40 cursor-pointer flex items-start gap-2.5">
+              <input type="radio" name="drawer-status" value="Active" checked onchange="markDrawerDirty()" class="mt-0.5 text-plum focus:ring-plum">
+              <div>
+                <span class="text-xs font-bold text-charcoal block">Active</span>
+                <span class="text-[11px] text-charcoal-muted">Available for reservations and branch-level inventory.</span>
+              </div>
+            </label>
+            <label class="p-3 rounded-xl border border-cream-border bg-cream-light/40 cursor-pointer flex items-start gap-2.5">
+              <input type="radio" name="drawer-status" value="Inactive" onchange="markDrawerDirty()" class="mt-0.5 text-plum focus:ring-plum">
+              <div>
+                <span class="text-xs font-bold text-charcoal block">Inactive</span>
+                <span class="text-[11px] text-charcoal-muted">Hidden from new selections; historical records preserved.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Drawer Footer Actions -->
+      <div class="px-6 py-4 border-t border-cream-border bg-cream-light/50 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="attemptCloseDrawer()" class="px-4 py-2 rounded-xl bg-white hover:bg-cream text-charcoal border border-cream-border text-xs font-bold cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="btn-save-branch" onclick="saveBranch()" class="px-5 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold shadow-sm cursor-pointer flex items-center gap-1.5">
+          <span id="btn-save-branch-text">Save Branch</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ DEACTIVATION CONFIRMATION MODAL ============ -->
+  <div id="deactivate-modal-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-cream-border shadow-xl p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">pause_circle</span>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-sm font-extrabold text-charcoal">Deactivate <span id="deact-branch-name">Branch</span>?</h3>
+          <p class="text-xs text-charcoal-muted leading-relaxed">
+            This branch will no longer be available for new customer reservations or operational selections.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-cream/60 border border-cream-border space-y-1.5 text-[11px] text-charcoal-muted">
+        <p class="flex items-center gap-1.5 text-charcoal font-semibold">
+          <span class="material-symbols-outlined text-[15px] text-mint-dark">verified</span>
+          <span>Historical reservations and order records are preserved.</span>
+        </p>
+        <p class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px] text-charcoal-muted">inventory_2</span>
+          <span>Branch inventory configuration is retained and not deleted.</span>
+        </p>
+        <p class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px] text-charcoal-muted">store</span>
+          <span>Your parent storefront publication status remains unchanged.</span>
+        </p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="closeDeactivateModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-cream text-charcoal border border-cream-border text-xs font-bold cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmDeactivate()" class="px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-extrabold cursor-pointer">
+          Confirm Deactivation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW BRANCH DETAILS MODAL ============ -->
+  <div id="details-modal-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-cream-border shadow-xl p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="detail-name" class="text-base font-extrabold text-charcoal">Branch Name</h3>
+          <p id="detail-city" class="text-xs text-charcoal-muted">City</p>
+        </div>
+        <button type="button" onclick="closeDetailsModal()" class="p-1 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-cream/50 border border-cream-border space-y-1.5">
+          <p class="flex items-center gap-2 text-charcoal"><span class="material-symbols-outlined text-[16px] text-charcoal-muted">location_on</span><span id="detail-address"></span></p>
+          <p class="flex items-center gap-2 text-charcoal"><span class="material-symbols-outlined text-[16px] text-charcoal-muted">call</span><span id="detail-phone" class="tabular-nums"></span></p>
+          <p class="flex items-center gap-2 text-charcoal"><span class="material-symbols-outlined text-[16px] text-charcoal-muted">mail</span><span id="detail-email"></span></p>
+          <p class="flex items-center gap-2 text-charcoal"><span class="material-symbols-outlined text-[16px] text-charcoal-muted">schedule</span><span id="detail-hours"></span></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeDetailsModal()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-xs font-bold text-charcoal cursor-pointer">Close</button>
+        <button type="button" id="detail-edit-btn" class="px-4 py-2 rounded-xl bg-plum text-white text-xs font-bold cursor-pointer">Edit Branch</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultDays = [
+      { day: 'Saturday', open: true, start: '10:00', end: '22:00' },
+      { day: 'Sunday', open: true, start: '10:00', end: '22:00' },
+      { day: 'Monday', open: true, start: '10:00', end: '22:00' },
+      { day: 'Tuesday', open: true, start: '10:00', end: '22:00' },
+      { day: 'Wednesday', open: true, start: '10:00', end: '22:00' },
+      { day: 'Thursday', open: true, start: '10:00', end: '23:00' },
+      { day: 'Friday', open: true, start: '13:00', end: '23:00' }
+    ];
+
+    let branches = [
+      {
+        id: 'b1',
+        name: 'Tanta Downtown',
+        address: '42 El-Geish St, Downtown',
+        city: 'Tanta',
+        phone: '+20 102 555 0244',
+        email: 'tanta@atelier08.example',
+        hoursSummary: '10:00 AM – 10:00 PM',
+        inventoryNote: 'Branch inventory configured',
+        status: 'Active',
+        schedule: JSON.parse(JSON.stringify(defaultDays))
+      },
+      {
+        id: 'b2',
+        name: 'Cairo Nasr City',
+        address: '18 Abbas El-Akkad St, Nasr City',
+        city: 'Cairo',
+        phone: '+20 102 555 0312',
+        email: 'nasrcity@atelier08.example',
+        hoursSummary: '11:00 AM – 11:00 PM',
+        inventoryNote: 'Branch inventory configured',
+        status: 'Active',
+        schedule: JSON.parse(JSON.stringify(defaultDays))
+      },
+      {
+        id: 'b3',
+        name: 'Alexandria Sporting',
+        address: '210 El-Horreya Rd, Sporting',
+        city: 'Alexandria',
+        phone: '+20 102 555 0419',
+        email: 'alex@atelier08.example',
+        hoursSummary: '10:30 AM – 10:30 PM',
+        inventoryNote: 'Branch inventory configured',
+        status: 'Active',
+        schedule: JSON.parse(JSON.stringify(defaultDays))
+      },
+      {
+        id: 'b4',
+        name: 'Cairo Zamalek Studio',
+        address: '14 Hassan Sabry St, Zamalek',
+        city: 'Cairo',
+        phone: '+20 102 555 0198',
+        email: 'zamalek@atelier08.example',
+        hoursSummary: '12:00 PM – 9:00 PM',
+        inventoryNote: 'Records preserved',
+        status: 'Inactive',
+        schedule: JSON.parse(JSON.stringify(defaultDays))
+      }
+    ];
+
+    let statusFilter = 'all';
+    let screenMode = 'table';
+    let openMenuId = null;
+    let drawerMode = 'add';
+    let editingBranchId = null;
+    let drawerDirty = false;
+    let drawerSchedule = [];
+    let pendingDeactivateId = null;
+
+    function updateSummaryStats() {
+      const total = branches.length;
+      const active = branches.filter(b => b.status === 'Active').length;
+      const inactive = total - active;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-active').textContent = active;
+      document.getElementById('stat-inactive').textContent = inactive;
+      document.getElementById('sidebar-branch-count').textContent = total;
+      document.getElementById('header-branch-summary').textContent = `${active} Active ${active === 1 ? 'Branch' : 'Branches'}`;
+    }
+
+    function setScreenMode(mode) {
+      screenMode = mode;
+      const tbl = document.getElementById('branches-table-section');
+      const emp = document.getElementById('branches-empty-section');
+      const btnT = document.getElementById('mode-btn-table');
+      const btnE = document.getElementById('mode-btn-empty');
+
+      if (mode === 'empty' || branches.length === 0) {
+        tbl.classList.add('hidden');
+        emp.classList.remove('hidden');
+        btnE.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        btnT.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      } else {
+        tbl.classList.remove('hidden');
+        emp.classList.add('hidden');
+        btnT.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-plum text-white cursor-pointer';
+        btnE.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer';
+      }
+    }
+
+    function setStatusFilter(val) {
+      statusFilter = val;
+      ['all', 'Active', 'Inactive'].forEach(f => {
+        const btn = document.getElementById('filter-btn-' + f);
+        btn.className = f === val
+          ? 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-plum shadow-xs cursor-pointer'
+          : 'px-3 py-1 rounded-lg text-xs font-semibold text-charcoal-muted hover:text-charcoal cursor-pointer';
+      });
+      renderBranchesTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('branch-search-input').value = '';
+      setStatusFilter('all');
+    }
+
+    function toggleRowMenu(id) {
+      openMenuId = (openMenuId === id) ? null : id;
+      renderBranchesTable();
+    }
+
+    function renderBranchesTable() {
+      updateSummaryStats();
+      const q = (document.getElementById('branch-search-input').value || '').trim().toLowerCase();
+      const resetBtn = document.getElementById('btn-reset-filters');
+      if (q || statusFilter !== 'all') {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      const filtered = branches.filter(b => {
+        const matchStatus = statusFilter === 'all' || b.status === statusFilter;
+        const matchQ = !q || b.name.toLowerCase().includes(q) || b.address.toLowerCase().includes(q) || b.city.toLowerCase().includes(q);
+        return matchStatus && matchQ;
+      });
+
+      const tbody = document.getElementById('branches-table-body');
+      const noMatches = document.getElementById('table-no-matches');
+      document.getElementById('table-showing-count').textContent = `Showing ${filtered.length} of ${branches.length} branches`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        noMatches.classList.remove('hidden');
+        return;
+      }
+      noMatches.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(b => {
+        const isActive = b.status === 'Active';
+        const statusBadge = isActive
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>Active</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream text-charcoal-muted border border-cream-border text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-charcoal-light"></span>Inactive</span>`;
+
+        const menuOpen = openMenuId === b.id;
+        return `
+          <tr class="hover:bg-cream-light/50 transition-colors">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg ${isActive ? 'bg-plum-tint text-plum' : 'bg-cream text-charcoal-muted'} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[17px]">location_on</span>
+                </div>
+                <span class="font-bold text-charcoal">${b.name}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <p class="text-charcoal font-medium">${b.address}</p>
+              <p class="text-[11px] text-charcoal-muted">${b.city}</p>
+            </td>
+            <td class="py-3.5 px-4 tabular-nums text-charcoal">${b.phone || '—'}</td>
+            <td class="py-3.5 px-4 text-charcoal whitespace-nowrap">${b.hoursSummary}</td>
+            <td class="py-3.5 px-4">
+              <span class="text-[11px] font-semibold ${isActive ? 'text-charcoal' : 'text-charcoal-muted'}">${b.inventoryNote}</span>
+            </td>
+            <td class="py-3.5 px-4">${statusBadge}</td>
+            <td class="py-3.5 px-4 text-right relative">
+              <button type="button" onclick="toggleRowMenu('${b.id}')" class="px-2.5 py-1.5 rounded-lg border border-cream-border bg-white hover:bg-cream text-xs font-bold text-charcoal inline-flex items-center gap-1 cursor-pointer">
+                <span>Actions</span>
+                <span class="material-symbols-outlined text-[15px]">more_vert</span>
+              </button>
+              ${menuOpen ? `
+                <div class="absolute right-4 top-12 z-30 w-44 rounded-xl bg-white border border-cream-border shadow-lg py-1.5 text-left">
+                  <button type="button" onclick="openDetailsModal('${b.id}')" class="w-full px-3.5 py-2 text-xs font-semibold text-charcoal hover:bg-cream flex items-center gap-2 cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px] text-charcoal-muted">visibility</span>
+                    <span>View Details</span>
+                  </button>
+                  <button type="button" onclick="openDrawer('edit', '${b.id}')" class="w-full px-3.5 py-2 text-xs font-semibold text-charcoal hover:bg-cream flex items-center gap-2 cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px] text-plum">edit</span>
+                    <span>Edit Branch</span>
+                  </button>
+                  <div class="my-1 border-t border-cream-border"></div>
+                  ${isActive ? `
+                    <button type="button" onclick="openDeactivateModal('${b.id}')" class="w-full px-3.5 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-50 flex items-center gap-2 cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]">pause_circle</span>
+                      <span>Deactivate</span>
+                    </button>
+                  ` : `
+                    <button type="button" onclick="activateBranch('${b.id}')" class="w-full px-3.5 py-2 text-xs font-semibold text-mint-dark hover:bg-mint-soft flex items-center gap-2 cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]">play_circle</span>
+                      <span>Activate</span>
+                    </button>
+                  `}
+                </div>
+              ` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function showGlobalFeedback(msg) {
+      const b = document.getElementById('global-feedback-banner');
+      document.getElementById('global-feedback-text').textContent = msg;
+      b.classList.remove('hidden');
+    }
+
+    function hideGlobalFeedback() {
+      document.getElementById('global-feedback-banner').classList.add('hidden');
+    }
+
+    function openDrawer(mode, branchId = null) {
+      openMenuId = null;
+      renderBranchesTable();
+      drawerMode = mode;
+      editingBranchId = branchId;
+      drawerDirty = false;
+      hideUnsavedBanner();
+      clearDrawerErrors();
+
+      document.getElementById('drawer-title').textContent = mode === 'edit' ? 'Edit Branch' : 'Add New Branch';
+      if (mode === 'edit' && branchId) {
+        const b = branches.find(x => x.id === branchId) || branches[0];
+        document.getElementById('field-branch-name').value = b.name;
+        document.getElementById('field-branch-address').value = b.address;
+        document.getElementById('field-branch-city').value = b.city;
+        document.getElementById('field-branch-phone').value = b.phone || '';
+        document.getElementById('field-branch-email').value = b.email || '';
+        document.querySelector(`input[name="drawer-status"][value="${b.status}"]`).checked = true;
+        drawerSchedule = JSON.parse(JSON.stringify(b.schedule));
+      } else {
+        document.getElementById('field-branch-name').value = '';
+        document.getElementById('field-branch-address').value = '';
+        document.getElementById('field-branch-city').value = '';
+        document.getElementById('field-branch-phone').value = '';
+        document.getElementById('field-branch-email').value = '';
+        document.querySelector('input[name="drawer-status"][value="Active"]').checked = true;
+        drawerSchedule = JSON.parse(JSON.stringify(defaultDays));
+      }
+
+      renderDrawerHours();
+      document.getElementById('branch-drawer-backdrop').classList.remove('hidden');
+    }
+
+    function renderDrawerHours() {
+      const container = document.getElementById('drawer-hours-list');
+      container.innerHTML = drawerSchedule.map((item, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-cream-border bg-cream-light/30">
+          <div class="flex items-center gap-2.5 min-w-[120px]">
+            <input type="checkbox" ${item.open ? 'checked' : ''} onchange="drawerSchedule[${idx}].open = this.checked; markDrawerDirty(); renderDrawerHours();" class="rounded text-plum focus:ring-plum" />
+            <span class="text-xs font-bold text-charcoal">${item.day}</span>
+          </div>
+          ${item.open ? `
+            <div class="flex items-center gap-1.5 text-xs">
+              <input type="time" value="${item.start}" onchange="drawerSchedule[${idx}].start = this.value; markDrawerDirty();" class="rounded-lg border border-cream-border bg-white px-2 py-1 text-xs text-charcoal tabular-nums" />
+              <span class="text-charcoal-muted">to</span>
+              <input type="time" value="${item.end}" onchange="drawerSchedule[${idx}].end = this.value; markDrawerDirty();" class="rounded-lg border border-cream-border bg-white px-2 py-1 text-xs text-charcoal tabular-nums" />
+            </div>
+          ` : `
+            <span class="text-[11px] font-semibold text-charcoal-muted px-2 py-1">Closed</span>
+          `}
+        </div>
+      `).join('');
+    }
+
+    function copyHoursToOpenDays() {
+      const firstOpen = drawerSchedule.find(d => d.open);
+      if (!firstOpen) return;
+      drawerSchedule.forEach(d => {
+        if (d.open) {
+          d.start = firstOpen.start;
+          d.end = firstOpen.end;
+        }
+      });
+      markDrawerDirty();
+      renderDrawerHours();
+    }
+
+    function markDrawerDirty() {
+      drawerDirty = true;
+    }
+
+    function attemptCloseDrawer() {
+      if (drawerDirty) {
+        document.getElementById('drawer-unsaved-banner').classList.remove('hidden');
+      } else {
+        forceCloseDrawer();
+      }
+    }
+
+    function hideUnsavedBanner() {
+      document.getElementById('drawer-unsaved-banner').classList.add('hidden');
+    }
+
+    function forceCloseDrawer() {
+      document.getElementById('branch-drawer-backdrop').classList.add('hidden');
+      drawerDirty = false;
+    }
+
+    function clearDrawerErrors() {
+      document.getElementById('drawer-error-banner').classList.add('hidden');
+      ['name', 'address', 'city', 'phone', 'email'].forEach(f => {
+        document.getElementById('err-branch-' + f).classList.add('hidden');
+      });
+    }
+
+    function saveBranch() {
+      clearDrawerErrors();
+      const name = document.getElementById('field-branch-name').value.trim();
+      const address = document.getElementById('field-branch-address').value.trim();
+      const city = document.getElementById('field-branch-city').value.trim();
+      const phone = document.getElementById('field-branch-phone').value.trim();
+      const email = document.getElementById('field-branch-email').value.trim();
+      const status = document.querySelector('input[name="drawer-status"]:checked').value;
+
+      let hasErr = false;
+      if (!name) { document.getElementById('err-branch-name').classList.remove('hidden'); hasErr = true; }
+      if (!address) { document.getElementById('err-branch-address').classList.remove('hidden'); hasErr = true; }
+      if (!city) { document.getElementById('err-branch-city').classList.remove('hidden'); hasErr = true; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-branch-email').classList.remove('hidden');
+        hasErr = true;
+      }
+
+      if (hasErr) {
+        document.getElementById('drawer-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      const btnTxt = document.getElementById('btn-save-branch-text');
+      btnTxt.textContent = 'Saving...';
+
+      setTimeout(() => {
+        btnTxt.textContent = 'Save Branch';
+        if (drawerMode === 'edit' && editingBranchId) {
+          const idx = branches.findIndex(b => b.id === editingBranchId);
+          if (idx !== -1) {
+            branches[idx] = {
+              ...branches[idx],
+              name,
+              address,
+              city,
+              phone,
+              email,
+              status,
+              schedule: JSON.parse(JSON.stringify(drawerSchedule))
+            };
+          }
+          showGlobalFeedback(`"${name}" updated successfully.`);
+        } else {
+          branches.unshift({
+            id: 'b' + (branches.length + 1),
+            name,
+            address,
+            city,
+            phone,
+            email,
+            hoursSummary: '10:00 AM – 10:00 PM',
+            inventoryNote: 'Branch inventory configured',
+            status,
+            schedule: JSON.parse(JSON.stringify(drawerSchedule))
+          });
+          showGlobalFeedback(`"${name}" added to Atelier No. 08.`);
+        }
+        setScreenMode('table');
+        renderBranchesTable();
+        forceCloseDrawer();
+      }, 450);
+    }
+
+    function openDeactivateModal(id) {
+      openMenuId = null;
+      renderBranchesTable();
+      pendingDeactivateId = id;
+      const b = branches.find(x => x.id === id);
+      if (b) document.getElementById('deact-branch-name').textContent = b.name;
+      document.getElementById('deactivate-modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeDeactivateModal() {
+      document.getElementById('deactivate-modal-backdrop').classList.add('hidden');
+      pendingDeactivateId = null;
+    }
+
+    function confirmDeactivate() {
+      const b = branches.find(x => x.id === pendingDeactivateId);
+      if (b) {
+        b.status = 'Inactive';
+        b.inventoryNote = 'Records preserved';
+        showGlobalFeedback(`"${b.name}" has been deactivated. Historical records remain preserved.`);
+      }
+      closeDeactivateModal();
+      renderBranchesTable();
+    }
+
+    function activateBranch(id) {
+      openMenuId = null;
+      const b = branches.find(x => x.id === id);
+      if (b) {
+        b.status = 'Active';
+        b.inventoryNote = 'Branch inventory configured';
+        showGlobalFeedback(`"${b.name}" is now Active for store operations.`);
+      }
+      renderBranchesTable();
+    }
+
+    function openDetailsModal(id) {
+      openMenuId = null;
+      renderBranchesTable();
+      const b = branches.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('detail-name').textContent = b.name;
+      document.getElementById('detail-city').textContent = `${b.city} • ${b.status}`;
+      document.getElementById('detail-address').textContent = b.address;
+      document.getElementById('detail-phone').textContent = b.phone || 'Not provided';
+      document.getElementById('detail-email').textContent = b.email || 'Not provided';
+      document.getElementById('detail-hours').textContent = b.hoursSummary;
+      document.getElementById('detail-edit-btn').onclick = () => {
+        closeDetailsModal();
+        openDrawer('edit', b.id);
+      };
+      document.getElementById('details-modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeDetailsModal() {
+      document.getElementById('details-modal-backdrop').classList.add('hidden');
+    }
+
+    renderBranchesTable();
+  </script>
+
+
+</body></html>

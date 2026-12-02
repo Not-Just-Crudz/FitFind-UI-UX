@@ -1,0 +1,967 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=1440, initial-scale=1.0" name="viewport">
+<title>FitFind — SCR-04 Product Actions &amp; Interaction States</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Alexandria:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        plum: {
+          900: '#2A142D',
+          800: '#422047',
+          700: '#5A2E60',
+          100: '#F5ECF7',
+          50: '#FAF5FB',
+        },
+        mint: {
+          DEFAULT: '#8BE0C3',
+          dark: '#1C7558',
+          light: '#E6FAF3',
+        },
+        cream: {
+          50: '#FEFDFB',
+          100: '#FEF9F1',
+          200: '#F7F2EA',
+          300: '#EFE7DA',
+          400: '#DED5C5',
+        },
+        charcoal: {
+          DEFAULT: '#29212B',
+          muted: '#635967',
+          light: '#A399A7',
+        }
+      },
+      fontFamily: {
+        sans: ['Manrope', 'sans-serif'],
+        arabic: ['Alexandria', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  body {
+    background-color: #F7F2EA;
+    color: #29212B;
+    font-family: 'Manrope', sans-serif;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #EFE7DA;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #DED5C5;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body class="min-h-[1024px] p-8 antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- TOP HEADER / BOARD TITLE -->
+<header class="max-w-[1400px] mx-auto mb-10 pb-6 border-b border-cream-300">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wider bg-plum-800 text-white">SCR-04 Spec</span>
+<span class="text-xs font-medium text-charcoal-muted tracking-wide">Component &amp; Interaction States Board</span>
+</div>
+<h1 class="text-3xl font-extrabold text-charcoal tracking-tight">SCR-04 — Product Actions &amp; Interaction States</h1>
+<p class="text-sm text-charcoal-muted mt-1 max-w-2xl">
+          Standalone component design showcase featuring actual visual states, independent modal overlays, validation, and feedback banners. No simulated Product Detail Page container.
+        </p>
+</div>
+<!-- Quick Design Tokens Reference -->
+<div class="flex items-center gap-3 bg-cream-100 border border-cream-300 rounded-xl px-4 py-2.5">
+<div class="text-right">
+<div class="text-xs font-semibold text-charcoal">FitFind Design Tokens</div>
+<div class="text-[11px] text-charcoal-muted">Desktop Refined Commerce</div>
+</div>
+<div class="flex items-center gap-1.5 pl-3 border-l border-cream-300">
+<div class="w-6 h-6 rounded-md bg-[#422047] border border-black/10" title="Deep Plum: #422047"></div>
+<div class="w-6 h-6 rounded-md bg-[#8BE0C3] border border-black/10" title="Mint: #8BE0C3"></div>
+<div class="w-6 h-6 rounded-md bg-[#FEF9F1] border border-stone-300" title="Warm Cream: #FEF9F1"></div>
+<div class="w-6 h-6 rounded-md bg-[#29212B] border border-black/10" title="Dark Charcoal: #29212B"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1400px] mx-auto space-y-16">
+<!-- ========================================== -->
+<!-- SECTION A: SAVE PRODUCT                    -->
+<!-- ========================================== -->
+<section class="bg-cream-100 rounded-2xl border border-cream-300 p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-cream-300">
+<div>
+<span class="text-xs font-bold text-plum-800 tracking-wider uppercase">Section A</span>
+<h2 class="text-2xl font-bold text-charcoal">Save Product Component</h2>
+<p class="text-xs text-charcoal-muted mt-0.5">Standalone action states and notification toasts</p>
+</div>
+<div class="text-xs text-charcoal-muted bg-cream-200 px-3 py-1.5 rounded-lg border border-cream-300">
+          Component: <code class="font-mono text-plum-800">CMP-ACT-SAVE</code>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- A1: Not Saved -->
+<div class="bg-white rounded-xl p-5 border border-cream-300 flex flex-col justify-between h-48">
+<div>
+<div class="flex items-center justify-between text-xs text-charcoal-muted mb-3">
+<span class="font-semibold text-charcoal">State A1</span>
+<span>Default (Inactive)</span>
+</div>
+<p class="text-xs text-charcoal-muted mb-4">Unsaved state with neutral border and icon.</p>
+</div>
+<div class="pt-2">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-cream-300 bg-white hover:bg-cream-100 text-charcoal text-sm font-semibold transition-all">
+<svg class="w-4 h-4 text-charcoal-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Save Piece</span>
+</button>
+</div>
+</div>
+<!-- A2: Saved -->
+<div class="bg-white rounded-xl p-5 border border-cream-300 flex flex-col justify-between h-48">
+<div>
+<div class="flex items-center justify-between text-xs text-charcoal-muted mb-3">
+<span class="font-semibold text-charcoal">State A2</span>
+<span class="text-plum-800 font-medium">Saved (Active)</span>
+</div>
+<p class="text-xs text-charcoal-muted mb-4">Active saved state highlighted in FitFind Deep Plum.</p>
+</div>
+<div class="pt-2">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-plum-800 bg-plum-50 text-plum-800 text-sm font-semibold transition-all shadow-sm">
+<svg class="w-4 h-4 text-plum-800 fill-current" viewBox="0 0 24 24">
+<path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+</svg>
+<span>Saved to Collection</span>
+</button>
+</div>
+</div>
+<!-- A3: Save Feedback Toast -->
+<div class="bg-white rounded-xl p-5 border border-cream-300 flex flex-col justify-between h-48">
+<div>
+<div class="flex items-center justify-between text-xs text-charcoal-muted mb-3">
+<span class="font-semibold text-charcoal">State A3</span>
+<span class="text-mint-dark font-medium">Save Feedback</span>
+</div>
+<p class="text-xs text-charcoal-muted mb-3">Compact floating toast feedback upon saving.</p>
+</div>
+<div class="pt-2">
+<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-charcoal text-white text-xs shadow-md border border-charcoal">
+<span class="w-4 h-4 rounded-full bg-mint text-charcoal flex items-center justify-center shrink-0">
+<svg class="w-2.5 h-2.5 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span>
+<span class="font-medium">Product saved to your collection.</span>
+</div>
+</div>
+</div>
+<!-- A4: Removed Feedback Toast -->
+<div class="bg-white rounded-xl p-5 border border-cream-300 flex flex-col justify-between h-48">
+<div>
+<div class="flex items-center justify-between text-xs text-charcoal-muted mb-3">
+<span class="font-semibold text-charcoal">State A4</span>
+<span>Removed Feedback</span>
+</div>
+<p class="text-xs text-charcoal-muted mb-3">Compact feedback when unsaving an item.</p>
+</div>
+<div class="pt-2">
+<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-cream-200 text-charcoal text-xs border border-cream-300 shadow-sm">
+<svg class="w-4 h-4 text-charcoal-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-medium text-charcoal">Removed from saved items.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- SECTION B: WATCH PRODUCT                   -->
+<!-- ========================================== -->
+<section class="bg-cream-100 rounded-2xl border border-cream-300 p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-cream-300">
+<div>
+<span class="text-xs font-bold text-plum-800 tracking-wider uppercase">Section B</span>
+<h2 class="text-2xl font-bold text-charcoal">Watch Product Action &amp; Preferences Modal</h2>
+<p class="text-xs text-charcoal-muted mt-0.5">Action states side-by-side with the dedicated standalone Watch Modal and its preference toggle states</p>
+</div>
+<div class="text-xs text-charcoal-muted bg-cream-200 px-3 py-1.5 rounded-lg border border-cream-300">
+          Component: <code class="font-mono text-plum-800">CMP-ACT-WATCH</code> / Modal: <code class="font-mono text-plum-800">MDL-WATCH</code>
+</div>
+</div>
+<!-- Part 1: Watch Action States Side-by-Side -->
+<div class="mb-10">
+<h3 class="text-sm font-bold text-charcoal uppercase tracking-wider mb-4 flex items-center gap-2">
+<span>B1 — Action Trigger States</span>
+<span class="h-px bg-cream-300 flex-1"></span>
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white rounded-xl p-5 border border-cream-300">
+<div class="text-xs text-charcoal-muted mb-2 font-medium">State B1.1 — Not Watching (Default)</div>
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-cream-300 bg-white hover:bg-cream-100 text-charcoal text-sm font-semibold transition-all">
+<svg class="w-4 h-4 text-charcoal-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Watch Alerts</span>
+</button>
+</div>
+<div class="bg-white rounded-xl p-5 border border-cream-300">
+<div class="text-xs text-plum-800 mb-2 font-semibold">State B1.2 — Watching Active</div>
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-plum-800 bg-plum-50 text-plum-800 text-sm font-semibold transition-all">
+<svg class="w-4 h-4 text-plum-800 fill-current" viewBox="0 0 24 24">
+<path d="M12 22a2.98 2.98 0 002.818-2H9.182A2.98 2.98 0 0012 22zm7-7.414V10c0-3.07-1.64-5.64-4.5-6.32V3a2.5 2.5 0 00-5 0v.68C6.63 4.36 5 6.92 5 10v4.586l-1.707 1.707A1 1 0 004 18h16a1 1 0 00.707-1.707L19 14.586z"></path>
+</svg>
+<span>Watching Product</span>
+</button>
+</div>
+<div class="bg-white rounded-xl p-5 border border-cream-300">
+<div class="text-xs text-charcoal-muted mb-2 font-medium">State B1.3 — Stop Watching Action</div>
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 text-sm font-semibold transition-all">
+<svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Stop Watching</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Part 2: Watch Preferences Modal Visual States -->
+<div>
+<h3 class="text-sm font-bold text-charcoal uppercase tracking-wider mb-4 flex items-center gap-2">
+<span>B2 — Standalone Watch Preferences Modal States</span>
+<span class="h-px bg-cream-300 flex-1"></span>
+</h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Modal State 1: Default / Preferences Selection -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<div class="text-xs font-semibold text-charcoal">Modal State 1: Both Toggles Active</div>
+<div class="text-xs text-charcoal-muted">Default Preset</div>
+</div>
+<!-- Modal Chrome -->
+<div class="flex items-start justify-between mb-4">
+<div>
+<h4 class="text-lg font-bold text-charcoal">Watch This Product</h4>
+<p class="text-xs text-charcoal-muted mt-0.5">Select updates you wish to follow for this piece.</p>
+</div>
+<button class="text-charcoal-muted hover:text-charcoal p-1">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Product Context Pill -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-cream-100 border border-cream-300 mb-5">
+<div class="w-10 h-10 rounded-md bg-cream-300 flex items-center justify-center overflow-hidden shrink-0">
+<img alt="Linen Shirt" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<div class="truncate">
+<div class="text-xs font-bold text-charcoal truncate">Classic Linen Shirt</div>
+<div class="text-[11px] text-charcoal-muted">Northline Studio • Beige / L</div>
+</div>
+</div>
+<!-- Preference Toggles -->
+<div class="space-y-3 mb-6">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg border border-cream-300 bg-cream-50">
+<div>
+<div class="text-xs font-bold text-charcoal">Price Changes</div>
+<div class="text-[11px] text-charcoal-muted">Receive alerts on markdowns or boutique promo</div>
+</div>
+<div class="w-10 h-5 bg-plum-800 rounded-full relative cursor-pointer p-0.5 transition-colors">
+<div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div>
+</div>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg border border-cream-300 bg-cream-50">
+<div>
+<div class="text-xs font-bold text-charcoal">Availability Updates</div>
+<div class="text-[11px] text-charcoal-muted">Alert when size L restocks at nearby branches</div>
+</div>
+<div class="w-10 h-5 bg-plum-800 rounded-full relative cursor-pointer p-0.5 transition-colors">
+<div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Actions -->
+<div class="flex items-center gap-2 pt-4 border-t border-cream-200">
+<button class="flex-1 py-2 rounded-lg bg-plum-800 hover:bg-plum-700 text-white text-xs font-semibold shadow-sm transition-all text-center">
+                Save Preferences
+              </button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 text-charcoal hover:bg-cream-100 text-xs font-medium transition-all">
+                Cancel
+              </button>
+</div>
+</div>
+<!-- Modal State 2: Preferences Saved Confirmation -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<div class="text-xs font-semibold text-charcoal">Modal State 2: Saved Feedback</div>
+<div class="text-xs text-mint-dark font-medium">Confirmation</div>
+</div>
+<!-- Content -->
+<div class="text-center py-6">
+<div class="w-12 h-12 rounded-full bg-mint-light border border-mint mx-auto flex items-center justify-center text-mint-dark mb-4">
+<svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h4 class="text-lg font-bold text-charcoal">Watch Preferences Saved</h4>
+<p class="text-xs text-charcoal-muted mt-1.5 max-w-xs mx-auto leading-relaxed">
+                  You are now following <strong>Classic Linen Shirt</strong> for price drops and rack availability updates.
+                </p>
+<div class="mt-5 p-3 rounded-lg bg-cream-100 border border-cream-300 text-left text-xs space-y-1">
+<div class="flex items-center justify-between text-charcoal">
+<span>Price Drop Notifications:</span>
+<span class="font-bold text-mint-dark">Active</span>
+</div>
+<div class="flex items-center justify-between text-charcoal">
+<span>Restock &amp; Rack Alerts:</span>
+<span class="font-bold text-mint-dark">Active</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-cream-200">
+<button class="w-full py-2 rounded-lg bg-charcoal text-white hover:bg-charcoal/90 text-xs font-semibold transition-all">
+                Done
+              </button>
+</div>
+</div>
+<!-- Modal State 3: Stop Watching Confirmation -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<div class="text-xs font-semibold text-charcoal">Modal State 3: Stop Watching</div>
+<div class="text-xs text-charcoal-muted">Unwatch Confirm</div>
+</div>
+<div class="text-center py-6">
+<div class="w-12 h-12 rounded-full bg-cream-200 border border-cream-300 mx-auto flex items-center justify-center text-charcoal-muted mb-4">
+<svg class="w-6 h-6 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h4 class="text-lg font-bold text-charcoal">Stop Watching Product?</h4>
+<p class="text-xs text-charcoal-muted mt-1.5 max-w-xs mx-auto leading-relaxed">
+                  You will no longer receive price alerts or availability notifications for Northline Studio&#39;s Classic Linen Shirt.
+                </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-cream-200">
+<button class="flex-1 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-sm transition-all">
+                Stop Watching
+              </button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 text-charcoal hover:bg-cream-100 text-xs font-medium transition-all">
+                Keep Watching
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- SECTION C: ADD TO COMPARE                  -->
+<!-- ========================================== -->
+<section class="bg-cream-100 rounded-2xl border border-cream-300 p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-cream-300">
+<div>
+<span class="text-xs font-bold text-plum-800 tracking-wider uppercase">Section C</span>
+<h2 class="text-2xl font-bold text-charcoal">Add to Compare Component</h2>
+<p class="text-xs text-charcoal-muted mt-0.5">Component trigger, active comparison badge, and confirmation feedback states</p>
+</div>
+<div class="text-xs text-charcoal-muted bg-cream-200 px-3 py-1.5 rounded-lg border border-cream-300">
+          Component: <code class="font-mono text-plum-800">CMP-ACT-COMPARE</code>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+<!-- C1: Not Added -->
+<div class="bg-white rounded-xl p-4 border border-cream-300 flex flex-col justify-between h-44">
+<div>
+<div class="text-xs font-semibold text-charcoal mb-1">State C1</div>
+<div class="text-[11px] text-charcoal-muted mb-3">Default (Not Added)</div>
+</div>
+<div>
+<button class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-cream-300 bg-white hover:bg-cream-100 text-charcoal text-xs font-semibold transition-all">
+<svg class="w-3.5 h-3.5 text-charcoal-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Add to Compare</span>
+</button>
+</div>
+</div>
+<!-- C2: Added -->
+<div class="bg-white rounded-xl p-4 border border-cream-300 flex flex-col justify-between h-44">
+<div>
+<div class="text-xs font-semibold text-plum-800 mb-1">State C2</div>
+<div class="text-[11px] text-plum-800 font-medium mb-3">Added to Compare</div>
+</div>
+<div>
+<button class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-plum-800 bg-plum-50 text-plum-800 text-xs font-semibold transition-all">
+<svg class="w-3.5 h-3.5 text-plum-800 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Added to Compare</span>
+</button>
+</div>
+</div>
+<!-- C3: Confirmation Feedback -->
+<div class="bg-white rounded-xl p-4 border border-cream-300 flex flex-col justify-between h-44">
+<div>
+<div class="text-xs font-semibold text-mint-dark mb-1">State C3</div>
+<div class="text-[11px] text-charcoal-muted mb-3">Toast Confirmation</div>
+</div>
+<div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-charcoal text-white text-[11px]">
+<span class="w-3.5 h-3.5 rounded-full bg-mint text-charcoal flex items-center justify-center shrink-0">
+<svg class="w-2 h-2 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span>
+<span class="truncate">Added to comparison.</span>
+</div>
+</div>
+</div>
+<!-- C4: Already Added (Tray View) -->
+<div class="bg-white rounded-xl p-4 border border-cream-300 flex flex-col justify-between h-44">
+<div>
+<div class="text-xs font-semibold text-charcoal mb-1">State C4</div>
+<div class="text-[11px] text-charcoal-muted mb-3">Already in Comparison List</div>
+</div>
+<div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-cream-100 border border-plum-700/30 text-[11px]">
+<span class="font-semibold text-plum-800 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-plum-800"></span> In Comparison (1/4)
+              </span>
+<span class="text-charcoal-muted text-[10px] underline cursor-pointer">View</span>
+</div>
+</div>
+</div>
+<!-- C5: Removed Feedback -->
+<div class="bg-white rounded-xl p-4 border border-cream-300 flex flex-col justify-between h-44">
+<div>
+<div class="text-xs font-semibold text-charcoal mb-1">State C5</div>
+<div class="text-[11px] text-charcoal-muted mb-3">Removed Confirmation</div>
+</div>
+<div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-cream-200 text-charcoal text-[11px] border border-cream-300">
+<svg class="w-3.5 h-3.5 text-charcoal-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="truncate">Removed from comparison.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- SECTION D: ASK A QUESTION (OVR-03)         -->
+<!-- ========================================== -->
+<section class="bg-cream-100 rounded-2xl border border-cream-300 p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-cream-300">
+<div>
+<span class="text-xs font-bold text-plum-800 tracking-wider uppercase">Section D</span>
+<h2 class="text-2xl font-bold text-charcoal">Ask a Question Modal (OVR-03)</h2>
+<p class="text-xs text-charcoal-muted mt-0.5">Standalone store inquiry modal across all required states: Default, Validation Error, Submitting, Submitted, and Error with Retry.</p>
+</div>
+<div class="text-xs text-charcoal-muted bg-cream-200 px-3 py-1.5 rounded-lg border border-cream-300">
+          Overlay ID: <code class="font-mono text-plum-800">OVR-03</code>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- D1: Default Modal -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-charcoal">State D1 — Default Modal</span>
+<span class="text-[11px] text-charcoal-muted">Ready for Input</span>
+</div>
+<!-- Modal Header -->
+<div class="flex items-start justify-between mb-3">
+<div>
+<h3 class="text-lg font-bold text-charcoal">Ask Northline Studio</h3>
+<p class="text-xs text-charcoal-muted mt-0.5">Have a question about this product? Send it directly to the store.</p>
+</div>
+<button class="text-charcoal-muted hover:text-charcoal">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Context Card -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-cream-100 border border-cream-300 mb-4">
+<div class="w-10 h-10 rounded-md bg-cream-300 flex items-center justify-center overflow-hidden shrink-0">
+<img alt="Linen Shirt" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<div class="truncate">
+<div class="text-xs font-bold text-charcoal truncate">Classic Linen Shirt</div>
+<div class="text-[11px] text-charcoal-muted">Store: Northline Studio • Selected: Beige / L</div>
+</div>
+</div>
+<!-- Textarea -->
+<div class="mb-4">
+<label class="block text-xs font-semibold text-charcoal mb-1">Your Question</label>
+<textarea class="w-full p-3 rounded-lg border border-cream-300 bg-cream-50 text-xs text-charcoal focus:border-plum-800 focus:outline-none" placeholder="Ask about fit, material, sizing, care instructions, or product details..." rows="4"></textarea>
+<div class="flex items-center justify-between text-[11px] text-charcoal-muted mt-1">
+<span>Direct inquiry to atelier</span>
+<span>0 / 500 characters</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-cream-200">
+<button class="flex-1 py-2 rounded-lg bg-plum-800 hover:bg-plum-700 text-white text-xs font-semibold shadow-sm transition-all text-center">
+              Submit Question
+            </button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 text-charcoal hover:bg-cream-100 text-xs font-medium transition-all">
+              Cancel
+            </button>
+</div>
+</div>
+<!-- D2: Validation Error -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-red-700">State D2 — Validation Error</span>
+<span class="text-[11px] text-red-600 font-medium">Empty Field</span>
+</div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<h3 class="text-lg font-bold text-charcoal">Ask Northline Studio</h3>
+<p class="text-xs text-charcoal-muted mt-0.5">Have a question about this product? Send it directly to the store.</p>
+</div>
+<button class="text-charcoal-muted">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Context Card -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-cream-100 border border-cream-300 mb-4">
+<div class="w-10 h-10 rounded-md bg-cream-300 flex items-center justify-center overflow-hidden shrink-0">
+<img alt="Linen Shirt" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<div class="truncate">
+<div class="text-xs font-bold text-charcoal truncate">Classic Linen Shirt</div>
+<div class="text-[11px] text-charcoal-muted">Store: Northline Studio • Selected: Beige / L</div>
+</div>
+</div>
+<!-- Textarea with error -->
+<div class="mb-4">
+<label class="block text-xs font-semibold text-charcoal mb-1">Your Question</label>
+<textarea class="w-full p-3 rounded-lg border-2 border-red-500 bg-red-50/20 text-xs text-charcoal focus:outline-none" placeholder="Ask about fit, material, sizing, care instructions, or product details..." rows="4"></textarea>
+<div class="flex items-center justify-between text-[11px] text-red-600 mt-1 font-medium">
+<span class="flex items-center gap-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                  Please enter your question before submitting.
+                </span>
+<span>0 / 500</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-cream-200">
+<button class="flex-1 py-2 rounded-lg bg-plum-800 hover:bg-plum-700 text-white text-xs font-semibold shadow-sm transition-all text-center">
+              Submit Question
+            </button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 text-charcoal text-xs font-medium">
+              Cancel
+            </button>
+</div>
+</div>
+<!-- D3: Submitting State -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-plum-800">State D3 — Submitting</span>
+<span class="text-[11px] text-charcoal-muted">Processing</span>
+</div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<h3 class="text-lg font-bold text-charcoal">Ask Northline Studio</h3>
+<p class="text-xs text-charcoal-muted mt-0.5">Sending your inquiry to the boutique concierge...</p>
+</div>
+</div>
+<!-- Context Card -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-cream-100 border border-cream-300 mb-4 opacity-60">
+<div class="w-10 h-10 rounded-md bg-cream-300 overflow-hidden shrink-0">
+<img alt="Linen Shirt" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<div class="truncate">
+<div class="text-xs font-bold text-charcoal">Classic Linen Shirt</div>
+<div class="text-[11px] text-charcoal-muted">Store: Northline Studio</div>
+</div>
+</div>
+<div class="mb-4">
+<label class="block text-xs font-semibold text-charcoal mb-1">Your Question</label>
+<textarea class="w-full p-3 rounded-lg border border-cream-300 bg-cream-100 text-xs text-charcoal opacity-60 cursor-not-allowed" disabled rows="4">Is the relaxed linen pre-shrunk, or should I account for shrinkage after dry cleaning?</textarea>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-cream-200">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-plum-800/80 text-white text-xs font-semibold cursor-wait shadow-sm" disabled>
+<svg class="animate-spin w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8v8H4z" fill="currentColor"></path>
+</svg>
+<span>Sending Question...</span>
+</button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 text-charcoal-muted text-xs font-medium cursor-not-allowed" disabled>
+              Cancel
+            </button>
+</div>
+</div>
+<!-- D4: Successfully Submitted -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-mint-dark">State D4 — Successfully Submitted</span>
+<span class="text-[11px] text-mint-dark font-medium">Confirmation</span>
+</div>
+<div class="text-center py-6">
+<div class="w-12 h-12 rounded-full bg-mint-light border border-mint mx-auto flex items-center justify-center text-mint-dark mb-4">
+<svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-lg font-bold text-charcoal">Question Sent</h3>
+<p class="text-xs text-charcoal-muted mt-1.5 max-w-xs mx-auto leading-relaxed">
+                Your question has been sent to <strong>Northline Studio</strong>. The boutique will respond when available during operating hours.
+              </p>
+<div class="mt-4 p-3 rounded-lg bg-cream-100 border border-cream-300 text-left text-xs text-charcoal space-y-1">
+<div class="font-semibold text-charcoal">Inquiry Summary:</div>
+<div class="text-[11px] text-charcoal-muted italic">&#34;Is the relaxed linen pre-shrunk, or should I account for shrinkage...&#34;</div>
+<div class="text-[10px] text-charcoal-muted pt-1">Response will appear in your FitFind account messages.</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-cream-200">
+<button class="w-full py-2 rounded-lg bg-charcoal text-white hover:bg-charcoal/90 text-xs font-semibold transition-all">
+              Done
+            </button>
+</div>
+</div>
+<!-- D5: Submission Error with Retry -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-red-700">State D5 — Submission Error</span>
+<span class="text-[11px] text-red-600 font-medium">Network Failure</span>
+</div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<h3 class="text-lg font-bold text-charcoal">Ask Northline Studio</h3>
+<p class="text-xs text-charcoal-muted mt-0.5">Failed to deliver message to boutique system.</p>
+</div>
+</div>
+<!-- Error banner -->
+<div class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 mb-4 flex items-start gap-2">
+<svg class="w-4 h-4 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-bold">Transmission timeout.</span> Your question was preserved. Please check your connection and retry.
+              </div>
+</div>
+<!-- Preserved Question -->
+<div class="mb-4">
+<label class="block text-xs font-semibold text-charcoal mb-1">Your Preserved Question</label>
+<textarea class="w-full p-2.5 rounded-lg border border-cream-300 bg-white text-xs text-charcoal focus:outline-none" rows="3">Is the relaxed linen pre-shrunk, or should I account for shrinkage after dry cleaning?</textarea>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-cream-200">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-plum-800 hover:bg-plum-700 text-white text-xs font-semibold shadow-sm transition-all">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Retry Sending</span>
+</button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 text-charcoal text-xs font-medium">
+              Cancel
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- SECTION E: VIRTUAL TRY-ON (OVR-04)         -->
+<!-- ========================================== -->
+<section class="bg-cream-100 rounded-2xl border border-cream-300 p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-cream-300">
+<div>
+<span class="text-xs font-bold text-plum-800 tracking-wider uppercase">Section E</span>
+<h2 class="text-2xl font-bold text-charcoal">Virtual Try-On Experience (OVR-04)</h2>
+<p class="text-xs text-charcoal-muted mt-0.5">Standalone photo selection, validation, processing, illustrative side-by-side result, and processing failure states. Uses adult male reference only.</p>
+</div>
+<div class="text-xs text-charcoal-muted bg-cream-200 px-3 py-1.5 rounded-lg border border-cream-300">
+          Overlay ID: <code class="font-mono text-plum-800">OVR-04</code>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- E1: Initial Modal State (Empty Upload) -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-charcoal">State E1 — Initial Upload State</span>
+<span class="text-[11px] text-charcoal-muted">No Photo Selected</span>
+</div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<h3 class="text-lg font-bold text-charcoal">Try This Look</h3>
+<p class="text-xs text-charcoal-muted mt-0.5">See how this item could look on you before deciding.</p>
+</div>
+<button class="text-charcoal-muted hover:text-charcoal">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Product Preview Pill -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-cream-100 border border-cream-300 mb-4">
+<div class="w-10 h-10 rounded-md bg-cream-300 overflow-hidden shrink-0">
+<img alt="Linen Shirt" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<div class="truncate">
+<div class="text-xs font-bold text-charcoal">Classic Linen Shirt</div>
+<div class="text-[11px] text-charcoal-muted">Selected: Beige / Size L</div>
+</div>
+</div>
+<!-- Upload Box -->
+<div class="border-2 border-dashed border-cream-300 rounded-xl p-6 text-center bg-cream-50/50 mb-3 hover:border-plum-800 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-cream-200 mx-auto flex items-center justify-center text-charcoal-muted mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-plum-800 text-white text-xs font-semibold mb-1 shadow-sm">
+                Upload Photo
+              </button>
+<p class="text-[11px] text-charcoal-muted">or drag &amp; drop standing full-body photo</p>
+<p class="text-[10px] text-charcoal-light mt-1">JPEG, PNG up to 10MB (Adult male reference)</p>
+</div>
+<!-- Privacy Notice -->
+<div class="p-2.5 rounded-lg bg-cream-200/60 border border-cream-300 text-[11px] text-charcoal-muted leading-relaxed">
+<span class="font-semibold text-charcoal">Privacy notice:</span> Your photo is uploaded only when you choose to start the try-on experience.
+            </div>
+</div>
+<div class="pt-4 border-t border-cream-200 mt-4">
+<button class="w-full py-2 rounded-lg bg-cream-300 text-charcoal-muted text-xs font-semibold cursor-not-allowed text-center" disabled>
+              Start Virtual Try-On
+            </button>
+</div>
+</div>
+<!-- E2: Photo Selected -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-plum-800">State E2 — Photo Selected</span>
+<span class="text-[11px] text-mint-dark font-medium">Valid Photo</span>
+</div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<h3 class="text-lg font-bold text-charcoal">Try This Look</h3>
+<p class="text-xs text-charcoal-muted mt-0.5">Photo loaded and ready for fitting simulation.</p>
+</div>
+</div>
+<!-- Photo Preview with Controls -->
+<div class="relative rounded-xl overflow-hidden border border-cream-300 bg-cream-200 h-44 mb-3">
+<img alt="Male portrait" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+<div class="absolute bottom-2 inset-x-2 flex items-center justify-between bg-charcoal/80 backdrop-blur-sm px-3 py-1.5 rounded-lg text-white text-[11px]">
+<span class="truncate">customer_photo_standing.jpg</span>
+<span class="text-mint font-semibold">Ready</span>
+</div>
+</div>
+<!-- Actions: Replace / Remove -->
+<div class="flex items-center justify-between mb-4 px-1">
+<button class="text-xs font-semibold text-plum-800 hover:underline flex items-center gap-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                Replace Photo
+              </button>
+<button class="text-xs font-semibold text-red-600 hover:underline flex items-center gap-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                Remove Photo
+              </button>
+</div>
+</div>
+<div class="pt-4 border-t border-cream-200">
+<button class="w-full py-2.5 rounded-lg bg-plum-800 hover:bg-plum-700 text-white text-xs font-semibold shadow-sm transition-all text-center">
+              Start Virtual Try-On
+            </button>
+</div>
+</div>
+<!-- E3: Invalid Upload Error -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-red-700">State E3 — Invalid Upload</span>
+<span class="text-[11px] text-red-600 font-medium">Validation Error</span>
+</div>
+<div class="flex items-start justify-between mb-3">
+<div>
+<h3 class="text-lg font-bold text-charcoal">Try This Look</h3>
+<p class="text-xs text-charcoal-muted mt-0.5">Upload validation error.</p>
+</div>
+</div>
+<div class="border-2 border-dashed border-red-400 bg-red-50/30 rounded-xl p-5 text-center mb-4">
+<div class="w-10 h-10 rounded-full bg-red-100 mx-auto flex items-center justify-center text-red-600 mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-xs font-bold text-red-700 mb-1">Unsupported File Format or Size</div>
+<p class="text-[11px] text-charcoal-muted leading-relaxed">
+                The file you selected is 14.2MB (.TIFF). Please upload a standing photo in <strong>JPG or PNG format</strong> under 10MB.
+              </p>
+</div>
+</div>
+<div class="pt-4 border-t border-cream-200">
+<button class="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-plum-800 text-white text-xs font-semibold shadow-sm">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Retry Upload</span>
+</button>
+</div>
+</div>
+<!-- E4: Processing State -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-plum-800">State E4 — Processing</span>
+<span class="text-[11px] text-charcoal-muted">Fitting Simulation</span>
+</div>
+<div class="text-center py-8">
+<div class="relative w-16 h-16 mx-auto mb-4">
+<div class="w-16 h-16 rounded-full border-4 border-cream-300 border-t-plum-800 animate-spin"></div>
+<div class="absolute inset-0 flex items-center justify-center text-plum-800 font-bold text-xs">
+                  AI
+                </div>
+</div>
+<h3 class="text-base font-bold text-charcoal">Preparing your virtual try-on...</h3>
+<p class="text-xs text-charcoal-muted mt-1.5 max-w-xs mx-auto leading-relaxed">
+                Analyzing garment drape and shoulder measurements for Classic Linen Shirt (Beige / L).
+              </p>
+<div class="mt-4 inline-block px-3 py-1 rounded-full bg-cream-200 text-[10px] text-charcoal-muted">
+                Please keep this window open
+              </div>
+</div>
+</div>
+<div class="pt-4 border-t border-cream-200">
+<button class="w-full py-2 rounded-lg bg-plum-800/60 text-white text-xs font-semibold cursor-wait" disabled>
+              Simulating Fit...
+            </button>
+</div>
+</div>
+<!-- E5: Result Preview (Visual Comparison) -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between lg:col-span-1">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-mint-dark">State E5 — Result Preview</span>
+<span class="text-[10px] uppercase font-bold tracking-wider text-charcoal-muted bg-cream-200 px-2 py-0.5 rounded">Illustrative Prototype</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-base font-bold text-charcoal">Try-On Result</h3>
+<span class="text-[11px] text-charcoal-muted">Beige • Relaxed Fit L</span>
+</div>
+<!-- Comparison side by side -->
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div class="relative rounded-lg overflow-hidden border border-cream-300 h-36 bg-cream-200">
+<img alt="Original" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+<div class="absolute bottom-1 inset-x-1 bg-charcoal/80 text-[10px] text-white py-0.5 text-center rounded">
+                  Original Photo
+                </div>
+</div>
+<div class="relative rounded-lg overflow-hidden border border-plum-800 h-36 bg-cream-200">
+<img alt="Try on result" class="w-full h-full object-cover filter contrast-105" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+<div class="absolute inset-0 bg-plum-900/10 pointer-events-none"></div>
+<div class="absolute bottom-1 inset-x-1 bg-plum-800 text-[10px] text-white py-0.5 text-center rounded font-semibold">
+                  Simulated Drape
+                </div>
+</div>
+</div>
+<div class="p-2 rounded bg-cream-100 border border-cream-300 text-[10px] text-charcoal-muted leading-tight mb-2">
+<strong>Notice:</strong> Illustrative prototype rendering. Garment silhouette may vary slightly during physical fitting.
+            </div>
+</div>
+<div class="flex items-center gap-2 pt-3 border-t border-cream-200">
+<button class="flex-1 py-1.5 rounded-lg border border-cream-300 hover:bg-cream-100 text-charcoal text-xs font-medium">
+              Try Another Photo
+            </button>
+<button class="px-4 py-1.5 rounded-lg bg-charcoal text-white text-xs font-semibold">
+              Close
+            </button>
+</div>
+</div>
+<!-- E6: Processing Failure with Retry -->
+<div class="bg-white rounded-2xl border border-cream-300 p-6 shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+<span class="text-xs font-bold text-red-700">State E6 — Processing Failure</span>
+<span class="text-[11px] text-red-600 font-medium">Simulation Failed</span>
+</div>
+<div class="text-center py-6">
+<div class="w-12 h-12 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center mb-3">
+<svg class="w-6 h-6 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-base font-bold text-charcoal">Fitting Simulation Timed Out</h3>
+<p class="text-xs text-charcoal-muted mt-1 max-w-xs mx-auto leading-relaxed">
+                We could not complete the drape simulation for this photo. Your uploaded photo has been preserved.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t border-cream-200">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-plum-800 hover:bg-plum-700 text-white text-xs font-semibold shadow-sm transition-all">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Retry Simulation</span>
+</button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 text-charcoal text-xs font-medium">
+              Cancel
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- SECTION F: PROTECTED ACTION AUTH FEEDBACK  -->
+<!-- ========================================== -->
+<section class="bg-cream-100 rounded-2xl border border-cream-300 p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-cream-300">
+<div>
+<span class="text-xs font-bold text-plum-800 tracking-wider uppercase">Section F</span>
+<h2 class="text-2xl font-bold text-charcoal">Protected Action Authentication State</h2>
+<p class="text-xs text-charcoal-muted mt-0.5">Compact reusable sign-in required feedback component when guest customers initiate protected product actions</p>
+</div>
+<div class="text-xs text-charcoal-muted bg-cream-200 px-3 py-1.5 rounded-lg border border-cream-300">
+          Component: <code class="font-mono text-plum-800">CMP-AUTH-INTERCEPT</code>
+</div>
+</div>
+<div class="max-w-xl mx-auto bg-white rounded-2xl border border-cream-300 p-6 shadow-md">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-plum-100 text-plum-800 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex-1">
+<h3 class="text-base font-bold text-charcoal">Sign in to continue</h3>
+<p class="text-xs text-charcoal-muted mt-1 leading-relaxed">
+              Create an account or sign in to save products, follow updates, and contact stores. Your intended action will be preserved after signing in.
+            </p>
+<div class="flex items-center gap-2.5 mt-5">
+<button class="px-4 py-2 rounded-lg bg-plum-800 hover:bg-plum-700 text-white text-xs font-semibold shadow-sm transition-all">
+                Sign In
+              </button>
+<button class="px-4 py-2 rounded-lg border border-cream-300 hover:bg-cream-100 text-charcoal text-xs font-semibold transition-all">
+                Create Account
+              </button>
+<button class="px-3 py-2 text-charcoal-muted hover:text-charcoal text-xs font-medium ml-auto">
+                Continue Browsing
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="max-w-[1400px] mx-auto mt-16 pt-8 pb-12 border-t border-cream-300 flex items-center justify-between text-xs text-charcoal-muted">
+<div>FitFind SCR-04 Design Specifications • Product Actions Showcase</div>
+<div class="flex items-center gap-4">
+<span>Deep Plum (#422047)</span>
+<span>Mint (#8BE0C3)</span>
+<span>Warm Cream (#FEF9F1)</span>
+<span>Manrope &amp; Alexandria</span>
+</div>
+</footer>
+
+
+</body></html>

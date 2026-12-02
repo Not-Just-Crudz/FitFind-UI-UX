@@ -1,0 +1,890 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitFind — Reusable Modal System (CMP-33 &amp; CMP-31)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          plum: {
+            DEFAULT: '#422047',
+            hover: '#351939',
+            light: '#5a2e61',
+            tint: '#f5eff7',
+            subtle: '#2a142d',
+          },
+          mint: {
+            DEFAULT: '#8BE0C3',
+            dark: '#6cc8aa',
+            subtle: '#eaf9f4',
+          },
+          cream: {
+            DEFAULT: '#F7F2EA',
+            surface: '#FEF9F1',
+            dark: '#ded9d2',
+            border: '#e7e0d5',
+            muted: '#ede5d8',
+          },
+          charcoal: {
+            DEFAULT: '#29212B',
+            muted: '#635967',
+            subtle: '#8c8290',
+            border: '#dcd4df',
+          },
+          status: {
+            error: '#C23535',
+            'error-bg': '#fdf2f2',
+            'error-border': '#f8b4b4',
+            success: '#1B7A4E',
+            'success-bg': '#eefbf4',
+            warning: '#B87216',
+            info: '#1C69A8',
+          }
+        },
+        fontFamily: {
+          sans: ['Manrope', 'sans-serif'],
+          serif: ['"Cormorant Garamond"', 'serif'],
+          arabic: ['Alexandria', 'sans-serif'],
+        },
+        boxShadow: {
+          'modal': '0 20px 45px -10px rgba(41, 33, 43, 0.18), 0 8px 18px -6px rgba(41, 33, 43, 0.08)',
+          'modal-lg': '0 28px 60px -15px rgba(41, 33, 43, 0.22), 0 10px 24px -8px rgba(41, 33, 43, 0.10)',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    background-color: #F7F2EA;
+    color: #29212B;
+    font-family: 'Manrope', sans-serif;
+  }
+  .arabic-text {
+    font-family: 'Alexandria', sans-serif;
+  }
+  .spec-tag {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body class="p-6 md:p-12 max-w-[1560px] mx-auto space-y-16">
+
+  <!-- ==================== HEADER SPECIFICATION ==================== -->
+  <header class="border-b border-cream-border pb-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+      <div class="flex items-center space-x-3 text-xs tracking-wider font-semibold text-charcoal-muted uppercase">
+        <span class="px-2.5 py-1 bg-plum text-white rounded text-[10px]">CMP-33 / CMP-31</span>
+        <span>MODAL ARCHITECTURE</span>
+        <span>•</span>
+        <span>CUSTOMER &amp; MERCHANT SHARED FRAMEWORK</span>
+      </div>
+      <div class="flex items-center space-x-4 text-xs text-charcoal-muted">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-plum"></span> Deep Plum (#422047)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mint"></span> Mint (#8BE0C3)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cream-surface border border-cream-border"></span> Warm Cream (#F7F2EA)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-status-error"></span> Destructive (#C23535)</span>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-charcoal">Reusable Modal &amp; Dialog System</h1>
+        <p class="text-charcoal-muted text-sm md:text-base mt-2 max-w-3xl leading-relaxed">
+          The unified modal infrastructure for FitFind. Designed for intentional contextual interruptions across Customer discovery journeys and Merchant boutique operations. Includes CMP-33 Standard Container, CMP-31 Focused Confirmation, interaction states, responsive ergonomics, and Arabic RTL localization.
+        </p>
+      </div>
+      <div class="bg-white px-5 py-3 rounded-lg border border-cream-border shadow-sm flex items-center gap-6 shrink-0">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-charcoal-muted font-bold">Standard Width</div>
+          <div class="text-sm font-bold text-plum">520px — 640px</div>
+        </div>
+        <div class="h-8 w-px bg-cream-border"></div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-charcoal-muted font-bold">Confirmation Width</div>
+          <div class="text-sm font-bold text-plum">420px — 460px</div>
+        </div>
+        <div class="h-8 w-px bg-cream-border"></div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-charcoal-muted font-bold">Corner Radius</div>
+          <div class="text-sm font-bold text-plum">10px — 12px (Soft)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 01: CMP-33 ANATOMY & STRUCTURE ==================== -->
+  <section class="space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="text-xs font-bold text-plum tracking-widest uppercase">01 / Structural Foundation</span>
+        <h2 class="text-xl md:text-2xl font-bold text-charcoal mt-1">CMP-33 Standard Modal Anatomy &amp; Scaffolding</h2>
+      </div>
+      <span class="text-xs bg-white border border-cream-border px-3 py-1 rounded text-charcoal-muted">Centrally Pinned (Z-Index 50)</span>
+    </div>
+
+    <!-- Interactive Anatomy Breakdown -->
+    <div class="bg-white p-8 rounded-xl border border-cream-border shadow-sm relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left: Modal Anatomy Blueprint with Callouts -->
+        <div class="lg:col-span-7 bg-cream/60 p-6 md:p-8 rounded-xl border border-cream-border relative">
+          <!-- Backdrop Annotation -->
+          <div class="absolute -top-3 left-4 bg-charcoal text-white text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded shadow">
+            1. Scrim Backdrop: rgba(41, 33, 43, 0.45) with 2px backdrop-blur
+          </div>
+
+          <!-- Mock Modal Container -->
+          <div class="bg-white rounded-xl shadow-modal border border-cream-border max-w-[540px] mx-auto overflow-hidden">
+            <!-- Header Zone -->
+            <div class="p-6 border-b border-cream-border flex items-start justify-between relative bg-cream-surface/50">
+              <div class="space-y-1 pr-6">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] bg-plum/10 text-plum font-bold px-2 py-0.5 rounded uppercase">Standard Header</span>
+                  <span class="text-[10px] text-charcoal-muted font-semibold">2. Title Area</span>
+                </div>
+                <h3 class="text-lg font-bold text-charcoal">Modal Title Header</h3>
+                <p class="text-xs text-charcoal-muted leading-relaxed">3. Optional Supporting Description explaining the contextual action.</p>
+              </div>
+              <!-- Close Action -->
+              <button class="w-8 h-8 rounded-lg flex items-center justify-center text-charcoal-muted hover:text-charcoal hover:bg-cream/80 transition-colors border border-transparent hover:border-cream-border shrink-0" title="Close (ESC)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+              <div class="absolute right-2 -bottom-2.5 bg-mint text-charcoal text-[9px] font-bold px-1.5 py-0.5 rounded shadow">
+                4. Dismiss (ESC / Click Outside)
+              </div>
+            </div>
+
+            <!-- Body Zone -->
+            <div class="p-6 space-y-4 bg-white">
+              <div class="flex items-center justify-between text-xs text-charcoal-muted pb-1 border-b border-dashed border-cream-border">
+                <span class="font-semibold text-plum">5. Primary Content Zone (Scrollable if viewport constrained)</span>
+                <span>Padding: 24px (p-6)</span>
+              </div>
+              <div class="bg-cream/40 p-4 rounded-lg border border-cream-border text-xs text-charcoal-muted space-y-2">
+                <p class="font-medium text-charcoal">Supports versatile operational and customer patterns:</p>
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 bg-white rounded border border-cream-border">✓ Input form fields &amp; selectors</div>
+                  <div class="p-2 bg-white rounded border border-cream-border">✓ Summary data &amp; reservation tokens</div>
+                  <div class="p-2 bg-white rounded border border-cream-border">✓ Branch availability indicators</div>
+                  <div class="p-2 bg-white rounded border border-cream-border">✓ Policy &amp; informational notices</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Zone -->
+            <div class="p-4 px-6 bg-cream/30 border-t border-cream-border flex items-center justify-between">
+              <div class="text-[10px] text-charcoal-muted font-medium">
+                6. Sticky Action Footer
+              </div>
+              <div class="flex items-center gap-3">
+                <button class="px-4 py-2 text-xs font-semibold text-charcoal-muted hover:text-charcoal hover:bg-white rounded-lg border border-cream-border transition-colors">
+                  7. Secondary (Cancel)
+                </button>
+                <button class="px-4 py-2 text-xs font-semibold text-white bg-plum hover:bg-plum-hover rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+                  <span>8. Primary Action</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Architectural Specification Breakdown -->
+        <div class="lg:col-span-5 space-y-5">
+          <h3 class="text-base font-bold text-charcoal">Anatomy Specifications &amp; Tokens</h3>
+          
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-cream/40 rounded-lg border border-cream-border flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-plum text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">A</span>
+              <div>
+                <strong class="text-charcoal font-semibold">Overlay Backdrop Scrim:</strong>
+                <p class="text-charcoal-muted mt-0.5">Engineered with <code class="text-plum bg-white px-1 py-0.5 rounded text-[11px]">rgba(41, 33, 43, 0.45)</code> and subtle CSS blur <code class="text-plum bg-white px-1 py-0.5 rounded text-[11px]">backdrop-blur: 2px</code> to focus attention without disorienting the boutique page context.</p>
+              </div>
+            </div>
+
+            <div class="p-3 bg-cream/40 rounded-lg border border-cream-border flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-plum text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">B</span>
+              <div>
+                <strong class="text-charcoal font-semibold">Depth, Elevation &amp; Surface:</strong>
+                <p class="text-charcoal-muted mt-0.5">Main container uses crisp <code class="text-plum bg-white px-1 py-0.5 rounded text-[11px]">#FFFFFF</code> or <code class="text-plum bg-white px-1 py-0.5 rounded text-[11px]">#FEF9F1</code> (Warm Cream Surface), anchored by subtle border <code class="text-plum bg-white px-1 py-0.5 rounded text-[11px]">#e7e0d5</code> and soft 24px drop shadow.</p>
+              </div>
+            </div>
+
+            <div class="p-3 bg-cream/40 rounded-lg border border-cream-border flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-plum text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">C</span>
+              <div>
+                <strong class="text-charcoal font-semibold">Focus Management &amp; Dismissals:</strong>
+                <p class="text-charcoal-muted mt-0.5">Keyboard trap enforced; <kbd class="px-1.5 py-0.5 bg-white border border-cream-border rounded text-[10px] font-mono text-charcoal">ESC</kbd> key or clicking the backdrop dismisses non-destructive modals. Initial keyboard focus automatically lands on the first focusable input or primary button.</p>
+              </div>
+            </div>
+
+            <div class="p-3 bg-cream/40 rounded-lg border border-cream-border flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-plum text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">D</span>
+              <div>
+                <strong class="text-charcoal font-semibold">Visual Rhythm:</strong>
+                <p class="text-charcoal-muted mt-0.5">Strict adherence to the 4px spacing tokens: 24px (p-6) header and body gutters, 16px (p-4) footer padding, with 8px gaps between action triggers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 02: CMP-33 MODAL VARIANTS ==================== -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold text-plum tracking-widest uppercase">02 / Component Implementations</span>
+      <h2 class="text-xl md:text-2xl font-bold text-charcoal mt-1">CMP-33 Core Functional Variants</h2>
+      <p class="text-charcoal-muted text-xs md:text-sm mt-1">Three primary modal paradigms deployed across customer marketplace exploration and merchant operational administration.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- VARIANT 1: Basic Information Modal -->
+      <div class="bg-white rounded-xl border border-cream-border shadow-sm flex flex-col overflow-hidden">
+        <div class="p-4 bg-cream/40 border-b border-cream-border flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-plum">Variant 1 — Basic Information</span>
+          <span class="text-[10px] bg-white border border-cream-border px-2 py-0.5 rounded text-charcoal-muted">Max 480px</span>
+        </div>
+        
+        <!-- Live Modal Simulation -->
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-6 bg-cream/20">
+          <div class="bg-white rounded-xl shadow-modal border border-cream-border p-6 space-y-5">
+            <!-- Icon + Title -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-mint/20 border border-mint/40 flex items-center justify-center text-plum shrink-0">
+                <svg class="w-5 h-5 text-plum" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="text-base font-bold text-charcoal">Fitting Reservation Policy</h4>
+                <p class="text-xs text-charcoal-muted">How physical store appointments work on FitFind</p>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="space-y-3 text-xs text-charcoal leading-relaxed">
+              <p>In-store reservations place a temporary physical hold on designated boutique garments at your selected branch.</p>
+              <div class="bg-cream/50 p-3 rounded-lg border border-cream-border space-y-1.5 text-[11px]">
+                <div class="flex items-center gap-2 font-medium text-charcoal">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint"></span> Holds valid until store close (typically 8:00 PM)
+                </div>
+                <div class="flex items-center gap-2 font-medium text-charcoal">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint"></span> $5.00 reservation fee is credited directly toward your purchase
+                </div>
+                <div class="flex items-center gap-2 font-medium text-charcoal">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint"></span> Not proof of purchase; try on and pay at the shop
+                </div>
+              </div>
+            </div>
+
+            <!-- Single Dismiss Action -->
+            <div class="pt-2">
+              <button class="w-full py-2.5 bg-plum hover:bg-plum-hover text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                Understood, Continue
+              </button>
+            </div>
+          </div>
+          <div class="text-[11px] text-charcoal-muted italic px-2">
+            <strong>Usage:</strong> Policy explanations, appointment rules, sizing guidelines, or post-action guidance without complex inputs.
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT 2: Form Modal (Merchant: Add New Branch) -->
+      <div class="bg-white rounded-xl border border-cream-border shadow-sm flex flex-col overflow-hidden">
+        <div class="p-4 bg-cream/40 border-b border-cream-border flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-plum">Variant 2 — Form Modal (CMP-11 Integration)</span>
+          <span class="text-[10px] bg-white border border-cream-border px-2 py-0.5 rounded text-charcoal-muted">Max 560px</span>
+        </div>
+
+        <!-- Live Modal Simulation -->
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4 bg-cream/20">
+          <div class="bg-white rounded-xl shadow-modal border border-cream-border overflow-hidden">
+            <!-- Modal Header -->
+            <div class="p-5 border-b border-cream-border flex items-center justify-between bg-cream-surface/40">
+              <div>
+                <h4 class="text-sm font-bold text-charcoal">Add New Branch Location</h4>
+                <p class="text-[11px] text-charcoal-muted">Atelier No. 08 • Retail Physical Branch</p>
+              </div>
+              <button class="text-charcoal-muted hover:text-charcoal"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+
+            <!-- Form Body -->
+            <div class="p-5 space-y-3.5 text-xs">
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold text-charcoal">Branch Name <span class="text-plum">*</span></label>
+                <input type="text" value="Downtown Arts District" class="w-full px-3 py-2 bg-cream-surface border border-plum/40 rounded-lg text-xs text-charcoal focus:outline-none focus:ring-1 focus:ring-plum">
+              </div>
+
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold text-charcoal">Street Address <span class="text-plum">*</span></label>
+                <input type="text" placeholder="e.g. 42 Rue Saint-Honoré" class="w-full px-3 py-2 bg-white border border-cream-border rounded-lg text-xs text-charcoal focus:outline-none focus:ring-1 focus:ring-plum">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-semibold text-charcoal">Contact Phone</label>
+                  <input type="text" placeholder="+33 1 42 68 00 00" class="w-full px-3 py-2 bg-white border border-cream-border rounded-lg text-xs text-charcoal focus:outline-none focus:ring-1 focus:ring-plum">
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-semibold text-charcoal">Fitting Slots / Hour</label>
+                  <select class="w-full px-3 py-2 bg-white border border-cream-border rounded-lg text-xs text-charcoal focus:outline-none focus:ring-1 focus:ring-plum">
+                    <option>4 active slots</option>
+                    <option>6 active slots</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 px-5 bg-cream/40 border-t border-cream-border flex items-center justify-end gap-2.5">
+              <button class="px-3.5 py-1.5 text-xs font-semibold text-charcoal-muted hover:text-charcoal bg-white rounded-lg border border-cream-border">Cancel</button>
+              <button class="px-4 py-1.5 text-xs font-semibold text-white bg-plum hover:bg-plum-hover rounded-lg shadow-sm">Save Branch Location</button>
+            </div>
+          </div>
+          <div class="text-[11px] text-charcoal-muted italic px-2">
+            <strong>Usage:</strong> Operational boutique workflows: adding branches, updating inventory stock, editing product descriptors.
+          </div>
+        </div>
+      </div>
+
+      <!-- VARIANT 3: Content Review Modal (Customer: Review Reservation Details) -->
+      <div class="bg-white rounded-xl border border-cream-border shadow-sm flex flex-col overflow-hidden">
+        <div class="p-4 bg-cream/40 border-b border-cream-border flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-plum">Variant 3 — Content Review Modal</span>
+          <span class="text-[10px] bg-white border border-cream-border px-2 py-0.5 rounded text-charcoal-muted">Max 560px</span>
+        </div>
+
+        <!-- Live Modal Simulation -->
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4 bg-cream/20">
+          <div class="bg-white rounded-xl shadow-modal border border-cream-border overflow-hidden">
+            <!-- Modal Header -->
+            <div class="p-5 border-b border-cream-border flex items-center justify-between bg-cream-surface/40">
+              <div>
+                <span class="text-[10px] font-bold tracking-wider text-charcoal-muted uppercase">Reservation Review</span>
+                <h4 class="text-sm font-bold text-charcoal">Hold at Atelier No. 08</h4>
+              </div>
+              <span class="px-2 py-0.5 bg-mint/20 text-plum font-bold text-[10px] rounded border border-mint/40">Hold Pending Confirmation</span>
+            </div>
+
+            <!-- Review Summary Items -->
+            <div class="p-5 space-y-4 text-xs">
+              <div class="flex items-center gap-3 p-3 bg-cream/30 rounded-lg border border-cream-border">
+                <div class="w-12 h-12 bg-charcoal rounded flex items-center justify-center text-white text-[10px] font-bold shrink-0">
+                  OVERCOAT
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-bold text-charcoal truncate">Tailored Heavy Wool Overcoat</div>
+                  <div class="text-[11px] text-charcoal-muted">Size 48 (M) • Heather Charcoal • $385</div>
+                </div>
+              </div>
+
+              <!-- Metadata Grid -->
+              <div class="grid grid-cols-2 gap-2 text-[11px] border-y border-cream-border py-2.5">
+                <div>
+                  <span class="text-charcoal-muted block">Selected Boutique Branch:</span>
+                  <span class="font-semibold text-charcoal">Downtown Arts District</span>
+                </div>
+                <div>
+                  <span class="text-charcoal-muted block">Fitting Time Window:</span>
+                  <span class="font-semibold text-charcoal">Today until 8:00 PM</span>
+                </div>
+                <div class="mt-1">
+                  <span class="text-charcoal-muted block">Reservation Fee:</span>
+                  <span class="font-semibold text-plum">$5.00 (Credited at Store)</span>
+                </div>
+                <div class="mt-1">
+                  <span class="text-charcoal-muted block">Verification State:</span>
+                  <span class="font-semibold text-status-warning">Awaiting Shop Check</span>
+                </div>
+              </div>
+
+              <div class="text-[10px] text-charcoal-muted leading-tight">
+                * Note: A reservation hold is not proof of purchase. Final garment inspection and balance payment occurs at the retail checkout counter.
+              </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 px-5 bg-cream/40 border-t border-cream-border flex items-center justify-between">
+              <button class="text-xs font-semibold text-status-error hover:underline">Cancel Request</button>
+              <button class="px-4 py-1.5 text-xs font-semibold text-white bg-plum hover:bg-plum-hover rounded-lg shadow-sm">Done Reviewing</button>
+            </div>
+          </div>
+          <div class="text-[11px] text-charcoal-muted italic px-2">
+            <strong>Usage:</strong> Multi-point summaries: reservation vouchers, delivery orders summary, in-store receipt breakdown.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 03: CMP-31 CONFIRMATION DIALOG ==================== -->
+  <section class="space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="text-xs font-bold text-plum tracking-widest uppercase">03 / Deliberate Decision Points</span>
+        <h2 class="text-xl md:text-2xl font-bold text-charcoal mt-1">CMP-31 Confirmation Dialogs (Focused &amp; Compact)</h2>
+      </div>
+      <span class="text-xs bg-white border border-cream-border px-3 py-1 rounded text-charcoal-muted">Width: 420px — 460px</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- CMP-31 A: Standard / Neutral Confirmation -->
+      <div class="bg-white rounded-xl border border-cream-border shadow-sm p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-cream-border pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-plum"></span>
+            <span class="text-xs font-bold text-charcoal uppercase tracking-wider">Pattern 01: Standard Confirmation (Customer)</span>
+          </div>
+          <span class="text-[10px] bg-cream px-2 py-0.5 rounded text-charcoal-muted font-mono">CMP-31-STD</span>
+        </div>
+
+        <!-- Simulated Dialog -->
+        <div class="bg-white rounded-xl shadow-modal border border-cream-border p-6 max-w-[420px] mx-auto space-y-5">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-cream-border/60 flex items-center justify-center text-plum shrink-0">
+              <svg class="w-5 h-5 text-plum" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-base font-bold text-charcoal">Cancel this reservation?</h4>
+              <p class="text-xs text-charcoal-muted leading-relaxed">
+                Are you sure you want to cancel this reservation for the Tailored Heavy Wool Overcoat at Atelier No. 08?
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-cream/40 p-3 rounded-lg border border-cream-border text-[11px] text-charcoal-muted">
+            The held garment will immediately be released back to the boutique&#39;s physical sales floor and marketplace catalog.
+          </div>
+
+          <!-- Dialog Actions (Secondary First, Primary Right) -->
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button class="px-4 py-2 text-xs font-semibold text-charcoal-muted hover:text-charcoal bg-white border border-cream-border rounded-lg transition-colors">
+              Keep Reservation
+            </button>
+            <button class="px-4 py-2 text-xs font-semibold text-white bg-plum hover:bg-plum-hover rounded-lg shadow-sm transition-colors">
+              Cancel Reservation
+            </button>
+          </div>
+        </div>
+
+        <div class="text-xs text-charcoal-muted space-y-1 border-t border-cream-border pt-4">
+          <p><strong>Clarity Rule:</strong> Both actions explicitly state their consequence (*&#34;Keep Reservation&#34;* vs *&#34;Cancel Reservation&#34;*) rather than vague labels like *&#34;Yes&#34;* and *&#34;No&#34;*.</p>
+        </div>
+      </div>
+
+      <!-- CMP-31 B: Destructive Confirmation -->
+      <div class="bg-white rounded-xl border border-cream-border shadow-sm p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-cream-border pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-status-error"></span>
+            <span class="text-xs font-bold text-charcoal uppercase tracking-wider">Pattern 02: Destructive Confirmation (Merchant)</span>
+          </div>
+          <span class="text-[10px] bg-status-error-bg text-status-error px-2 py-0.5 rounded font-mono font-semibold">CMP-31-DEST</span>
+        </div>
+
+        <!-- Simulated Destructive Dialog -->
+        <div class="bg-white rounded-xl shadow-modal border border-status-error/30 p-6 max-w-[420px] mx-auto space-y-5">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-status-error-bg border border-status-error-border flex items-center justify-center text-status-error shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-base font-bold text-charcoal">Delete this product?</h4>
+              <p class="text-xs text-charcoal-muted leading-relaxed">
+                This product will be permanently removed from your store catalog and will no longer appear in the FitFind global marketplace.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-status-error-bg/60 p-3 rounded-lg border border-status-error-border/60 text-[11px] text-charcoal space-y-1">
+            <div class="font-bold text-status-error flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+              Irreversible Action
+            </div>
+            <p class="text-charcoal-muted">All active variant inventory linked to physical branches will be detached immediately.</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button class="px-4 py-2 text-xs font-semibold text-charcoal-muted hover:text-charcoal bg-white border border-cream-border rounded-lg transition-colors">
+              Keep Product
+            </button>
+            <button class="px-4 py-2 text-xs font-semibold text-white bg-status-error hover:bg-red-700 rounded-lg shadow-sm transition-colors">
+              Delete Product
+            </button>
+          </div>
+        </div>
+
+        <div class="text-xs text-charcoal-muted space-y-1 border-t border-cream-border pt-4">
+          <p><strong>Semantic Integrity:</strong> Employs the design system’s approved semantic Error token (<code class="text-status-error bg-status-error-bg px-1 rounded font-mono">#C23535</code>). Never introduces arbitrary reds or screaming neon alerts.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 04: INTERACTION STATES MATRIX ==================== -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold text-plum tracking-widest uppercase">04 / State Engineering</span>
+      <h2 class="text-xl md:text-2xl font-bold text-charcoal mt-1">Interactive States &amp; Validation Scenarios</h2>
+      <p class="text-charcoal-muted text-xs md:text-sm mt-1">Demonstrating feedback states across user actions, form validation, and asynchronous processing.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- State 01: Default & Focus -->
+      <div class="bg-white p-5 rounded-xl border border-cream-border shadow-sm space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-plum">STATE 01: FOCUS &amp; KEYBOARD TAB</span>
+          <span class="text-[10px] bg-cream px-1.5 py-0.5 rounded text-charcoal-muted">A11y</span>
+        </div>
+        <p class="text-xs text-charcoal-muted">High-contrast focus ring (<code class="text-plum bg-cream px-1 rounded">2px solid #422047</code> with 2px offset) for strict accessibility compliance.</p>
+        
+        <div class="p-4 bg-cream/30 rounded-lg border border-cream-border space-y-3">
+          <button class="w-full py-2 bg-white text-xs font-semibold text-charcoal border-2 border-plum rounded-lg outline-none ring-2 ring-plum/20">
+            Focused Interactive Element
+          </button>
+          <div class="text-[10px] text-charcoal-muted text-center">Tab ring visible on keyboard navigation only</div>
+        </div>
+      </div>
+
+      <!-- State 02: Processing / Loading -->
+      <div class="bg-white p-5 rounded-xl border border-cream-border shadow-sm space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-plum">STATE 02: ASYNC PROCESSING</span>
+          <span class="text-[10px] bg-mint/30 text-plum font-semibold px-1.5 py-0.5 rounded">Active</span>
+        </div>
+        <p class="text-xs text-charcoal-muted">Locks modal actions to prevent double-submitting reservations or duplicated branch creations.</p>
+        
+        <div class="p-4 bg-cream/30 rounded-lg border border-cream-border space-y-3">
+          <button disabled class="w-full py-2 bg-plum text-xs font-semibold text-white rounded-lg shadow-sm flex items-center justify-center gap-2 cursor-not-allowed opacity-90">
+            <svg class="animate-spin h-3.5 w-3.5 text-mint" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Submitting Hold...</span>
+          </button>
+          <div class="text-[10px] text-charcoal-muted text-center">Close (X) and backdrop clicks disabled</div>
+        </div>
+      </div>
+
+      <!-- State 03: Disabled Action -->
+      <div class="bg-white p-5 rounded-xl border border-cream-border shadow-sm space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-plum">STATE 03: DISABLED ACTION</span>
+          <span class="text-[10px] bg-cream px-1.5 py-0.5 rounded text-charcoal-muted">Idle</span>
+        </div>
+        <p class="text-xs text-charcoal-muted">Applied when required branch fields or terms checks are unfulfilled before submission.</p>
+        
+        <div class="p-4 bg-cream/30 rounded-lg border border-cream-border space-y-3">
+          <button disabled class="w-full py-2 bg-charcoal/20 text-xs font-semibold text-charcoal/50 rounded-lg cursor-not-allowed">
+            Complete Reservation
+          </button>
+          <div class="text-[10px] text-charcoal-muted text-center">Requires selecting a physical branch</div>
+        </div>
+      </div>
+
+      <!-- State 04: Form Validation Error -->
+      <div class="bg-white p-5 rounded-xl border border-cream-border shadow-sm space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-status-error">STATE 04: VALIDATION ERROR</span>
+          <span class="text-[10px] bg-status-error-bg text-status-error px-1.5 py-0.5 rounded font-semibold">CMP-11</span>
+        </div>
+        <p class="text-xs text-charcoal-muted">Inline contextual validation errors adhere strictly to the design kit’s CMP-11 specifications.</p>
+        
+        <div class="p-4 bg-cream/30 rounded-lg border border-cream-border space-y-2">
+          <input type="text" value="Rue" class="w-full px-2.5 py-1.5 bg-status-error-bg border border-status-error rounded text-xs text-charcoal focus:outline-none">
+          <div class="flex items-center gap-1 text-[10px] text-status-error font-medium">
+            <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+            <span>Please enter a full branch street address</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 05: RESPONSIVE ERGONOMICS ==================== -->
+  <section class="space-y-6">
+    <div>
+      <span class="text-xs font-bold text-plum tracking-widest uppercase">05 / Viewport Behavior</span>
+      <h2 class="text-xl md:text-2xl font-bold text-charcoal mt-1">Responsive Adaptations across Desktop, Tablet &amp; Mobile</h2>
+      <p class="text-charcoal-muted text-xs md:text-sm mt-1">Rather than merely scaling down, modals adapt structurally to thumb reach and vertical mobile ergonomics.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Pattern A: Desktop & Tablet Standard (1440px / 768px) -->
+      <div class="lg:col-span-6 bg-white p-6 rounded-xl border border-cream-border shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-cream-border pb-3">
+          <div>
+            <span class="text-xs font-bold text-plum uppercase">Pattern A: Centered Desktop &amp; Tablet Modal</span>
+            <div class="text-[11px] text-charcoal-muted">Viewports &gt;= 768px • Perfect optical vertical centering</div>
+          </div>
+          <span class="text-xs font-mono bg-cream px-2 py-0.5 rounded text-charcoal-muted">Desktop: 1440px / Tablet: 768px</span>
+        </div>
+
+        <div class="bg-cream/40 p-6 rounded-xl border border-cream-border h-[320px] flex items-center justify-center relative overflow-hidden">
+          <div class="w-full max-w-[360px] bg-white rounded-xl shadow-modal border border-cream-border p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-cream-border pb-2">
+              <span class="text-xs font-bold text-charcoal">Desktop Centered Container</span>
+              <span class="w-2 h-2 rounded-full bg-mint"></span>
+            </div>
+            <p class="text-[11px] text-charcoal-muted leading-relaxed">
+              Pinned with 24px minimum screen margins. Maximum height clamped at 85vh with internal scroll container on overflow.
+            </p>
+            <div class="flex justify-end gap-2 pt-2">
+              <span class="px-3 py-1 bg-cream text-[10px] font-semibold rounded text-charcoal-muted">Secondary</span>
+              <span class="px-3 py-1 bg-plum text-[10px] font-semibold rounded text-white">Primary Action</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="text-xs text-charcoal-muted space-y-1.5 list-disc list-inside">
+          <li><strong>Desktop Widths:</strong> 520px (Compact/Review) to 640px (Complex Forms).</li>
+          <li><strong>Tablet Behavior:</strong> Width fluidly scales between 85% to 90% bounded by max-width constraints.</li>
+        </ul>
+      </div>
+
+      <!-- Pattern B: Mobile Bottom-Sheet (390px Viewport) -->
+      <div class="lg:col-span-6 bg-white p-6 rounded-xl border border-cream-border shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-cream-border pb-3">
+          <div>
+            <span class="text-xs font-bold text-plum uppercase">Pattern B: Mobile Bottom-Sheet Adaptation</span>
+            <div class="text-[11px] text-charcoal-muted">Viewport: 390px (iOS / Android) • Ergonomic thumb zone placement</div>
+          </div>
+          <span class="text-xs font-mono bg-cream px-2 py-0.5 rounded text-charcoal-muted">Mobile: 390px</span>
+        </div>
+
+        <!-- Simulated Mobile Viewport Frame -->
+        <div class="bg-cream/40 p-6 rounded-xl border border-cream-border h-[320px] flex items-end justify-center relative overflow-hidden">
+          <!-- Mobile Drawer Sheet pinned to bottom -->
+          <div class="w-full max-w-[320px] bg-white rounded-t-2xl shadow-modal-lg border-t border-x border-cream-border p-5 space-y-3">
+            <!-- Pull Handle Bar -->
+            <div class="w-10 h-1 bg-charcoal/20 rounded-full mx-auto -mt-2 mb-3"></div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-charcoal">Mobile Bottom Sheet</span>
+              <button class="text-charcoal-muted"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <p class="text-[11px] text-charcoal-muted leading-tight">
+              Pivots from centered box to full-width sheet anchored to bottom. Avoids awkward thumb reach to upper corners.
+            </p>
+            <div class="pt-2 space-y-2">
+              <button class="w-full py-2 bg-plum text-white text-[11px] font-bold rounded-lg">Confirm Action</button>
+              <button class="w-full py-1.5 text-charcoal-muted text-[11px] font-semibold">Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <ul class="text-xs text-charcoal-muted space-y-1.5 list-disc list-inside">
+          <li><strong>Short Confirmations:</strong> Center-screen compact popovers (max-w-[340px]).</li>
+          <li><strong>Forms &amp; Reviews:</strong> Fluid bottom-sheet anchoring with drag-to-dismiss gesture handle bar.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 06: BILINGUAL ARABIC RTL SPECIFICATION ==================== -->
+  <section class="space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="text-xs font-bold text-plum tracking-widest uppercase">06 / Bilingual Architecture</span>
+        <h2 class="text-xl md:text-2xl font-bold text-charcoal mt-1">Arabic Localization &amp; RTL Specification (Alexandria Typeface)</h2>
+      </div>
+      <span class="text-xs bg-white border border-cream-border px-3 py-1 rounded text-charcoal-muted">dir=&#34;rtl&#34; Native</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Arabic Example 1: CMP-33 Form Modal (Add Branch) -->
+      <div class="bg-white rounded-xl border border-cream-border shadow-sm p-6 space-y-5" dir="rtl">
+        <div class="flex items-center justify-between border-b border-cream-border pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-plum"></span>
+            <h4 class="text-sm font-bold text-charcoal arabic-text">نموذج CMP-33 باللغة العربية (إضافة فرع جديد)</h4>
+          </div>
+          <span class="text-[10px] bg-cream px-2 py-0.5 rounded text-charcoal-muted font-mono">RTL FORM</span>
+        </div>
+
+        <!-- Simulated Arabic Modal -->
+        <div class="bg-cream-surface/60 rounded-xl shadow-modal border border-cream-border overflow-hidden">
+          <div class="p-5 border-b border-cream-border flex items-center justify-between bg-white">
+            <div>
+              <h4 class="text-sm font-bold text-charcoal arabic-text">إضافة فرع جديد للمتجر</h4>
+              <p class="text-[11px] text-charcoal-muted arabic-text">أتيلييه رقم ٠٨ • المتجر الفعلي</p>
+            </div>
+            <button class="w-7 h-7 rounded flex items-center justify-center text-charcoal-muted hover:bg-cream">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+
+          <div class="p-5 space-y-3.5 text-xs">
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-charcoal arabic-text">اسم الفرع <span class="text-plum">*</span></label>
+              <input type="text" value="حي الفنون وسط المدينة" class="w-full px-3 py-2 bg-white border border-cream-border rounded-lg text-xs text-charcoal arabic-text focus:outline-none focus:ring-1 focus:ring-plum text-right">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-charcoal arabic-text">عنوان الشارع والحي <span class="text-plum">*</span></label>
+              <input type="text" placeholder="مثال: ٤٢ شارع سانت أونوريه" class="w-full px-3 py-2 bg-white border border-cream-border rounded-lg text-xs text-charcoal arabic-text focus:outline-none focus:ring-1 focus:ring-plum text-right">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-charcoal arabic-text">طاقة مواعيد القياس اليومية</label>
+              <select class="w-full px-3 py-2 bg-white border border-cream-border rounded-lg text-xs text-charcoal arabic-text focus:outline-none focus:ring-1 focus:ring-plum text-right">
+                <option>٤ فترات قياس متاحة لكل ساعة</option>
+                <option>٦ فترات قياس متاحة لكل ساعة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-4 px-5 bg-cream/40 border-t border-cream-border flex items-center justify-end gap-3">
+            <button class="px-4 py-1.5 text-xs font-semibold text-charcoal-muted bg-white border border-cream-border rounded-lg arabic-text">إلغاء</button>
+            <button class="px-4 py-1.5 text-xs font-semibold text-white bg-plum hover:bg-plum-hover rounded-lg shadow-sm arabic-text">حفظ وتفعيل الفرع</button>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-charcoal-muted arabic-text leading-relaxed">
+          <strong>معايير التوجيه:</strong> محاذاة أزرار الإجراءات تبدأ بالزر الأساسي على اليمين عند الحفظ، مع وضع زر الإغلاق (X) في الجانب الأيسر المناسب لمعايير RTL.
+        </p>
+      </div>
+
+      <!-- Arabic Example 2: CMP-31 Confirmation Dialog -->
+      <div class="bg-white rounded-xl border border-cream-border shadow-sm p-6 space-y-5" dir="rtl">
+        <div class="flex items-center justify-between border-b border-cream-border pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-status-error"></span>
+            <h4 class="text-sm font-bold text-charcoal arabic-text">حوار التأكيد CMP-31 باللغة العربية</h4>
+          </div>
+          <span class="text-[10px] bg-status-error-bg text-status-error px-2 py-0.5 rounded font-mono font-semibold">RTL DIALOG</span>
+        </div>
+
+        <!-- Simulated Arabic Confirmation Dialog -->
+        <div class="bg-cream-surface/60 rounded-xl shadow-modal border border-cream-border p-6 space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-plum/10 text-plum flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-plum" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-base font-bold text-charcoal arabic-text">هل أنت متأكد من إلغاء الحجز؟</h4>
+              <p class="text-xs text-charcoal-muted leading-relaxed arabic-text">
+                سيؤدي إلغاء هذا الموعد إلى إتاحة القطعة المحجوزة للمتسوقين الآخرين في المتجر وتطبيق FitFind فوراً.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white p-3 rounded-lg border border-cream-border text-[11px] text-charcoal-muted arabic-text">
+            * تنبيه: رسوم تأكيد موعد القياس (٥ دولارات) لن يتم تطبيقها كرصيد شراء في حال تم الإلغاء.
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button class="px-4 py-2 text-xs font-semibold text-charcoal-muted hover:text-charcoal bg-white border border-cream-border rounded-lg arabic-text">
+              الاحتفاظ بالحجز
+            </button>
+            <button class="px-4 py-2 text-xs font-semibold text-white bg-plum hover:bg-plum-hover rounded-lg shadow-sm arabic-text">
+              تأكيد إلغاء الحجز
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-charcoal-muted arabic-text leading-relaxed">
+          <strong>تكامل الخطوط:</strong> اعتماد خط <strong>Alexandria</strong> بأوزان مدروسة تضمن التوازن البصري التام مع واجهة Manrope الإنجليزية المعتمدة.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 07: MODAL VS. DRAWER UX GUIDELINES ==================== -->
+  <section class="bg-white rounded-xl border border-cream-border shadow-sm p-8 space-y-6">
+    <div class="border-b border-cream-border pb-4">
+      <span class="text-xs font-bold text-plum tracking-widest uppercase">07 / Information Architecture</span>
+      <h3 class="text-xl font-bold text-charcoal mt-1">Modal vs. Slide-Out Drawer Usage Guidelines</h3>
+      <p class="text-xs text-charcoal-muted mt-1">Strict governance preventing UI overuse and ensuring high UX clarity throughout the FitFind product ecosystem.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs leading-relaxed">
+      <!-- When to Use a Modal -->
+      <div class="p-5 bg-cream/30 rounded-xl border border-cream-border space-y-4">
+        <div class="flex items-center gap-2 text-plum font-bold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span class="text-sm">When to Use a Modal (CMP-33 / CMP-31)</span>
+        </div>
+        <ul class="space-y-2.5 text-charcoal">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-plum mt-1.5 shrink-0"></span>
+            <span><strong>Deliberate Interruption:</strong> The user must focus exclusively on a short, critical, self-contained decision without navigating away.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-plum mt-1.5 shrink-0"></span>
+            <span><strong>Explicit Confirmation:</strong> Immediate destructive warnings or commitment checks (e.g. canceling reservation, deleting catalog listing).</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-plum mt-1.5 shrink-0"></span>
+            <span><strong>Compact Single-Entity Forms:</strong> Adding a branch address, quick variant inventory restock, or editing opening hours.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-plum mt-1.5 shrink-0"></span>
+            <span><strong>Content Reviews:</strong> Viewing a reservation voucher or order receipt where page context is temporarily held in place.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- When to Use a Drawer -->
+      <div class="p-5 bg-cream/30 rounded-xl border border-cream-border space-y-4">
+        <div class="flex items-center gap-2 text-charcoal-muted font-bold">
+          <svg class="w-4 h-4 text-plum" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          <span class="text-sm">When to Use a Slide-Out Drawer Instead</span>
+        </div>
+        <ul class="space-y-2.5 text-charcoal">
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint mt-1.5 shrink-0"></span>
+            <span><strong>Extended Content &amp; Multistep Forms:</strong> Multi-section product editors, deep filter sets with 10+ category parameters, or complete store appearance customizations.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint mt-1.5 shrink-0"></span>
+            <span><strong>Persistent Context Reference:</strong> When the user needs to inspect the underlying table, list, or catalog grid while adjusting properties.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint mt-1.5 shrink-0"></span>
+            <span><strong>Mobile Navigation Chrome:</strong> The master navigation drawer on mobile viewports (CMP-01 and CMP-35 mobile drawer).</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint mt-1.5 shrink-0"></span>
+            <span><strong>Frequent Quick Previews:</strong> Inspecting multiple sequential orders or customer profiles without re-centering a dialog.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER SPECIFICATION TOKEN BAR ==================== -->
+  <footer class="pt-6 border-t border-cream-border flex flex-wrap items-center justify-between gap-4 text-xs text-charcoal-muted">
+    <div>
+      <span class="font-bold text-plum">FitFind Design System</span> • Component CMP-33 (Standard Modal) &amp; CMP-31 (Confirmation Dialog)
+    </div>
+    <div class="flex items-center gap-4">
+      <span>Tokens: Deep Plum (#422047) • Mint (#8BE0C3) • Warm Cream (#F7F2EA) • Error (#C23535)</span>
+      <span>•</span>
+      <span>A11y: WCAG AAA Compliant</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

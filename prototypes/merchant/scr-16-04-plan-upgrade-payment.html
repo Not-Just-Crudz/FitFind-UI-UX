@@ -1,0 +1,1003 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitFind Merchant Portal — SCR-16 / 04 — Plan Upgrade &amp; Payment</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Alexandria:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              DEFAULT: '#422047',
+              dark: '#2B0A31',
+              light: '#5E3962',
+              tint: '#F4EDF5',
+              border: '#E8DCEB'
+            },
+            mint: {
+              DEFAULT: '#8BE0C3',
+              dark: '#006B54',
+              container: '#9BF0D3',
+              soft: '#EBFBF5'
+            },
+            cream: {
+              DEFAULT: '#F7F2EA',
+              light: '#FBF9F5',
+              surface: '#FFFFFF',
+              border: '#E6DFD4',
+              muted: '#D8D0C3'
+            },
+            charcoal: {
+              DEFAULT: '#29212B',
+              muted: '#5F5762',
+              light: '#9E97A1'
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            arabic: ['Alexandria', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #F7F2EA;
+      color: #29212B;
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E6DFD4;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D8D0C3;
+    }
+  </style>
+  <meta name="shell-type" content="web_dashboard">
+</head>
+<body class="bg-cream min-h-[1024px] text-charcoal flex flex-col font-sans selection:bg-plum selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP WORKSPACE / DESKTOP APPLICATION SHELL CHROME -->
+  <header class="h-16 bg-white border-b border-cream-border sticky top-0 z-40 px-5 flex items-center justify-between shadow-xs">
+    <!-- Left: Identity & Store Switcher -->
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-plum text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+          FF
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold text-plum tracking-tight leading-none">FitFind</span>
+          <span class="text-[9px] font-bold text-plum/70 uppercase tracking-widest leading-none mt-0.5">Merchant Portal</span>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <!-- Atelier Store Selector -->
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cream/70 hover:bg-cream border border-cream-border transition cursor-pointer group">
+        <div class="w-6 h-6 rounded bg-plum text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+          08
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors flex items-center gap-1.5">
+            Atelier No. 08
+            <span class="material-symbols-outlined text-[14px] text-charcoal-muted">expand_more</span>
+          </span>
+          <span class="text-[10px] text-charcoal-muted flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint-dark"></span>
+            Cairo &amp; Tanta Branches (2)
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Global Quick Search Bar -->
+    <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-2.5 text-charcoal-muted text-[18px]">search</span>
+        <input class="w-full pl-9 pr-12 py-1.5 text-xs rounded-lg bg-cream/50 border border-cream-border focus:bg-white focus:border-plum focus:ring-1 focus:ring-plum text-charcoal placeholder:text-charcoal-muted transition outline-none" placeholder="Search orders, fitting holds, garment SKUs, settings..." type="text">
+        <kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono text-charcoal-muted bg-white border border-cream-border">⌘K</kbd>
+      </div>
+    </div>
+
+    <!-- Right: Status Indicators & Profile -->
+    <div class="flex items-center gap-3.5">
+      <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-cream border border-cream-border text-xs text-charcoal-muted">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="font-medium text-[11px] text-charcoal">Draft Storefront • Unpublished</span>
+      </div>
+      <button class="relative p-2 rounded-lg text-charcoal-muted hover:text-charcoal hover:bg-cream transition" title="Notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum"></span>
+      </button>
+      <div class="h-6 w-px bg-cream-border hidden sm:block"></div>
+      <div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+        <div class="w-8 h-8 rounded-full bg-plum text-white font-bold text-xs flex items-center justify-center ring-2 ring-cream shadow-xs">
+          JD
+        </div>
+        <div class="hidden md:flex flex-col text-left">
+          <span class="text-xs font-bold text-charcoal group-hover:text-plum transition-colors leading-tight">Julian Drake</span>
+          <span class="text-[10px] text-charcoal-muted leading-tight">Store Owner</span>
+        </div>
+        <span class="material-symbols-outlined text-charcoal-muted text-[16px] hidden md:block">keyboard_arrow_down</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKSPACE BODY CONTAINER (SIDEBAR + MAIN CANVAS) -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- LEFT SIDEBAR COMPONENT (CMP-35 - Merchant Workspace Navigation) -->
+    <aside id="unified-merchant-sidebar" class="w-64 bg-white border-r border-cream-border flex flex-col justify-between shrink-0 select-none z-20 min-h-[calc(1024px-64px)] transition-all duration-200" data-stitch-vh="min-h-[calc(1024px-64px)]===min-h-[calc(100vh-64px)]">
+      <div class="p-3 flex flex-col flex-1 overflow-y-auto custom-scroll space-y-4">
+        <div class="p-2 rounded-lg bg-cream/60 border border-cream-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 ff-sb-label">
+            <span class="w-2 h-2 rounded-full bg-mint-dark shrink-0"></span>
+            <span class="text-xs font-bold text-charcoal truncate">Atelier Workspace</span>
+          </div>
+          <button type="button" onclick="ffToggleSidebar()" class="p-1 rounded hover:bg-cream text-charcoal-muted hover:text-charcoal cursor-pointer mx-auto" title="Collapse / Expand Sidebar">
+            <span id="ff-sb-collapse-icon" class="material-symbols-outlined text-[16px]">left_panel_close</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-workspace&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Workspace</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-workspace" class="space-y-0.5">
+            <a href="scr-15-merchant-owner-dashboard.html" title="Overview (SCR-15)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">dashboard</span>
+                <span class="ff-sb-label truncate">Overview</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-store&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Store Management</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-store" class="space-y-0.5">
+            <a href="scr-17-merchant-storefront-builder.html" title="Store Profile (SCR-17)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">store</span>
+                <span class="ff-sb-label truncate">Store Profile</span>
+              </div>
+            </a>
+            <a href="scr-18-physical-branches-management.html" title="Branches (SCR-18)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">storefront</span>
+                <span class="ff-sb-label truncate">Branches</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">3</span>
+            </a>
+            <a href="scr-19-merchant-catalog-list.html" title="Products (SCR-19 · SCR-20 · SCR-24)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">inventory_2</span>
+                <span class="ff-sb-label truncate">Products</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="merchant-inventory-management.html" title="Inventory (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">shelves</span>
+                <span class="ff-sb-label truncate">Inventory</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+            <a href="scr-25-merchandising-content.html" title="Collections &amp; Promotions (SCR-25)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">collections_bookmark</span>
+                <span class="ff-sb-label truncate">Collections &amp; Promotions</span>
+              </div>
+            </a>
+            <a href="merchant-merchandising-advertising-scr-25-proposed.html" title="Product Advertising (Proposed)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">ads_click</span>
+                <span class="ff-sb-label truncate">Product Advertising</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-mint-dark bg-mint-soft border border-mint/40 px-1.5 py-0.5 rounded">Proposed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-orders&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Orders &amp; Fulfillment</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-orders" class="space-y-0.5">
+            <a href="scr-21-merchant-reservations-queue.html" title="Reservations (SCR-21)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">styler</span>
+                <span class="ff-sb-label truncate">Reservations</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-bold text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">5</span>
+            </a>
+            <a href="scr-22-merchant-delivery-orders-queue.html" title="Delivery Orders (SCR-22)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">local_shipping</span>
+                <span class="ff-sb-label truncate">Delivery Orders</span>
+              </div>
+              <span class="ff-sb-label text-[10px] font-mono font-semibold text-charcoal-muted bg-cream px-1.5 py-0.5 rounded">8</span>
+            </a>
+            <a href="scr-28-merchant-return-case-view.html" title="Returns (SCR-28)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">assignment_return</span>
+                <span class="ff-sb-label truncate">Returns</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-bi&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Business Intelligence</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-bi" class="space-y-0.5">
+            <a href="scr-27-merchant-demand-intelligence.html" title="Demand Intelligence (SCR-27 · Pro)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">query_stats</span>
+                <span class="ff-sb-label truncate">Demand Intelligence</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-plum bg-plum-tint border border-plum-border px-1.5 py-0.5 rounded">Pro</span>
+            </a>
+            <div class="ff-sb-label ml-6 pl-2.5 border-l border-cream-border space-y-0.5">
+              <a href="scr-27-merchant-demand-intelligence.html#my-store" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">My Store Insights</a>
+              <a href="scr-27-merchant-demand-intelligence.html#global-market" class="block px-2.5 py-1 rounded text-[11px] font-medium text-charcoal-muted hover:text-plum hover:bg-cream transition-colors">Global Market Insights</a>
+            </div>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-team&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Team &amp; Access</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-team" class="space-y-0.5">
+            <a href="scr-23-staff-permissions-management-future.html" title="Staff &amp; Permissions (SCR-23 · Future)" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-charcoal hover:bg-cream text-xs font-medium transition-colors">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-charcoal-muted shrink-0">group</span>
+                <span class="ff-sb-label truncate">Staff &amp; Permissions</span>
+              </div>
+              <span class="ff-sb-label text-[9px] font-bold uppercase tracking-wider text-charcoal-muted bg-cream border border-cream-border px-1.5 py-0.5 rounded">Future</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <button type="button" onclick="ffToggleGroup(&#39;ff-grp-sub&#39;)" class="w-full px-2.5 mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-charcoal-muted hover:text-charcoal cursor-pointer ff-sb-label">
+            <span>Subscription</span>
+            <span class="material-symbols-outlined text-[14px] ff-grp-chevron">expand_less</span>
+          </button>
+          <nav id="ff-grp-sub" class="space-y-0.5">
+            <a href="../index.html" title="Plan &amp; Billing (SCR-16)" class="flex items-center justify-between px-3 py-2 rounded-lg text-white bg-plum text-xs font-bold shadow-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0">credit_card</span>
+                <span class="ff-sb-label truncate">Plan &amp; Billing</span>
+              </div>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-cream-border bg-cream-light/60">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-cream-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center shrink-0">JD</div>
+            <div class="min-w-0 ff-sb-label">
+              <p class="text-xs font-bold text-charcoal truncate">Julian Drake</p>
+              <p class="text-[10px] text-charcoal-muted truncate">Store Owner</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-charcoal-muted ff-sb-label">logout</span>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function applyCollapsed(collapsed){
+            var aside = document.getElementById("unified-merchant-sidebar");
+            var icon = document.getElementById("ff-sb-collapse-icon");
+            if(!aside) return;
+            aside.classList.toggle("w-64", !collapsed);
+            aside.classList.toggle("w-[72px]", collapsed);
+            if(icon) icon.textContent = collapsed ? "left_panel_open" : "left_panel_close";
+            aside.querySelectorAll(".ff-sb-label").forEach(function(el){ el.classList.toggle("hidden", collapsed); });
+          }
+          window.ffToggleSidebar = function(){
+            var next = localStorage.getItem("ff_sb_collapsed") !== "1";
+            localStorage.setItem("ff_sb_collapsed", next ? "1" : "0");
+            applyCollapsed(next);
+          };
+          window.ffToggleGroup = function(id){
+            var nav = document.getElementById(id);
+            if(!nav) return;
+            nav.classList.toggle("hidden");
+            var ch = nav.previousElementSibling && nav.previousElementSibling.querySelector(".ff-grp-chevron");
+            if(ch) ch.textContent = nav.classList.contains("hidden") ? "expand_more" : "expand_less";
+          };
+          if(localStorage.getItem("ff_sb_collapsed") === "1") applyCollapsed(true);
+        })();
+      </script>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT: PLAN UPGRADE & PAYMENT -->
+    <main class="flex-1 bg-cream p-6 lg:p-8 overflow-y-auto custom-scroll">
+      <div class="flex flex-col w-full max-w-6xl mx-auto space-y-6">
+
+        <!-- Breadcrumb, Back Link & Page Header -->
+        <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-cream-border">
+          <div class="space-y-2">
+            <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-charcoal-muted" aria-label="Breadcrumb">
+              <span class="hover:text-charcoal transition-colors cursor-pointer">Workspace</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="hover:text-charcoal transition-colors cursor-pointer">Settings</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="hover:text-charcoal transition-colors cursor-pointer">Plan &amp; Billing</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="text-plum font-bold">Upgrade to Pro</span>
+            </nav>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#" class="inline-flex items-center gap-1.5 text-xs font-bold text-plum hover:text-plum-dark transition-colors">
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                <span>Back to Explore Plans</span>
+              </a>
+            </div>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-charcoal tracking-tight">Upgrade to FitFind Pro</h1>
+            <p class="text-sm text-charcoal-muted max-w-2xl text-pretty">
+              Review your selected plan and submit your payment request to unlock advanced merchant capabilities.
+            </p>
+          </div>
+
+          <!-- Prototype View State Switcher + Merchant ID -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
+            <div class="inline-flex items-center p-1 rounded-xl bg-white border border-cream-border shadow-xs" role="group" aria-label="Prototype View State">
+              <button type="button" onclick="setPageView(&#39;checkout&#39;)" id="view-btn-checkout" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-plum text-white transition-colors cursor-pointer">Checkout Form</button>
+              <button type="button" onclick="setPageView(&#39;submitted&#39;)" id="view-btn-submitted" class="px-3 py-1.5 rounded-lg text-xs font-bold text-charcoal-muted hover:text-charcoal transition-colors cursor-pointer">Submitted State</button>
+              <button type="button" onclick="setPageView(&#39;error&#39;)" id="view-btn-error" class="px-3 py-1.5 rounded-lg text-xs font-bold text-charcoal-muted hover:text-charcoal transition-colors cursor-pointer">Error State</button>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-white border border-cream-border shadow-xs flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-mint-dark">verified_user</span>
+              <div class="flex flex-col">
+                <span class="text-[10px] uppercase tracking-wider text-charcoal-muted font-bold">Merchant ID</span>
+                <span class="text-xs font-mono text-charcoal font-bold">#AT-78210</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- SUBMISSION ERROR BANNER (Shown in Error State) -->
+        <div id="submission-error-banner" class="hidden rounded-2xl bg-red-50 border border-red-200 p-4 lg:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[22px] text-red-700 shrink-0 mt-0.5">error</span>
+            <div class="space-y-0.5">
+              <h2 class="text-sm font-extrabold text-red-900">Unable to Submit Payment Request</h2>
+              <p class="text-xs text-red-800 text-pretty">
+                We encountered a temporary issue while submitting your upgrade request. Your entered merchant and payment details have been preserved—please review and retry.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="setPageView(&#39;submitted&#39;)" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shrink-0 transition-colors cursor-pointer">
+            Retry Submission
+          </button>
+        </div>
+
+        <!-- SUBMISSION SUCCESS STATE (Alternative state of this same page) -->
+        <section id="submitted-state-panel" class="hidden rounded-2xl bg-white border border-cream-border shadow-sm p-8 lg:p-10 max-w-3xl mx-auto w-full space-y-6">
+          <div class="flex flex-col items-start space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-soft text-mint-dark border border-mint-container text-xs font-extrabold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-mint-dark"></span>
+              Request Submitted
+            </span>
+            <div class="space-y-1.5">
+              <h2 class="text-2xl font-extrabold text-charcoal tracking-tight">Payment Request Submitted</h2>
+              <p class="text-sm text-charcoal-muted text-pretty">
+                Your upgrade request has been received and is awaiting review by the FitFind team.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-xl bg-cream/60 border border-cream-border">
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Request Reference</span>
+              <p class="text-sm font-mono font-extrabold text-plum">REQ-2026-0482</p>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Selected Plan</span>
+              <p class="text-sm font-bold text-charcoal">FitFind Pro (EGP 499 / month — Illustrative)</p>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Status</span>
+              <p class="text-sm font-bold text-amber-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Pending Review
+              </p>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Submitted Date</span>
+              <p class="text-sm font-semibold text-charcoal tabular-nums">Dec 02, 2026 (Illustrative)</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-plum-tint border border-plum-border p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-plum shrink-0 mt-0.5">info</span>
+            <p class="text-xs text-charcoal leading-relaxed text-pretty">
+              Your current <span class="font-bold text-plum">FitFind Free</span> plan remains active while your payment request is reviewed. Pro capabilities will become available only after payment approval and plan activation.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-cream-border">
+            <button type="button" onclick="setPageView(&#39;checkout&#39;)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-cream text-charcoal border border-cream-border text-xs font-bold transition-colors cursor-pointer">
+              Back to Payment Form
+            </button>
+            <a href="#" class="px-5 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-xs transition-colors inline-flex items-center gap-2">
+              <span>Return to Plan &amp; Billing</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- TWO-COLUMN CHECKOUT LAYOUT (Default Checkout Form & Error State) -->
+        <div id="checkout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- MAIN COLUMN — PAYMENT DETAILS (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- 1. CHOOSE YOUR PAYMENT METHOD -->
+            <section class="bg-white rounded-2xl border border-cream-border shadow-sm p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">1. Choose Your Payment Method</h2>
+                  <p class="text-xs text-charcoal-muted mt-0.5">Select one illustrative payment option for your upgrade request.</p>
+                </div>
+                <span class="text-[11px] font-semibold text-charcoal-muted bg-cream px-2.5 py-1 rounded-lg border border-cream-border shrink-0">Illustrative Options</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Payment Method">
+                <!-- Option A: Bank Transfer -->
+                <button type="button" onclick="selectMethod(&#39;bank&#39;)" id="method-card-bank" class="text-left p-4 rounded-xl border-2 border-plum bg-plum-tint/40 transition-colors flex flex-col justify-between gap-3 cursor-pointer">
+                  <div class="flex items-center justify-between w-full">
+                    <span class="w-9 h-9 rounded-lg bg-plum text-white flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]">account_balance</span>
+                    </span>
+                    <span id="method-check-bank" class="w-5 h-5 rounded-full bg-plum text-white flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[14px]">check</span>
+                    </span>
+                  </div>
+                  <div class="space-y-1">
+                    <h3 class="text-xs font-extrabold text-charcoal">Bank Transfer</h3>
+                    <p class="text-[11px] text-charcoal-muted leading-snug text-pretty">Transfer the payment using the provided bank details.</p>
+                  </div>
+                </button>
+
+                <!-- Option B: Mobile Wallet -->
+                <button type="button" onclick="selectMethod(&#39;wallet&#39;)" id="method-card-wallet" class="text-left p-4 rounded-xl border border-cream-border bg-white hover:border-plum-border transition-colors flex flex-col justify-between gap-3 cursor-pointer">
+                  <div class="flex items-center justify-between w-full">
+                    <span class="w-9 h-9 rounded-lg bg-cream text-charcoal flex items-center justify-center border border-cream-border">
+                      <span class="material-symbols-outlined text-[20px]">smartphone</span>
+                    </span>
+                    <span id="method-check-wallet" class="w-5 h-5 rounded-full border border-cream-muted bg-white flex items-center justify-center"></span>
+                  </div>
+                  <div class="space-y-1">
+                    <h3 class="text-xs font-extrabold text-charcoal">Mobile Wallet</h3>
+                    <p class="text-[11px] text-charcoal-muted leading-snug text-pretty">Submit payment using a supported mobile wallet.</p>
+                  </div>
+                </button>
+
+                <!-- Option C: Corporate Payment / Invoice Request -->
+                <button type="button" onclick="selectMethod(&#39;invoice&#39;)" id="method-card-invoice" class="text-left p-4 rounded-xl border border-cream-border bg-white hover:border-plum-border transition-colors flex flex-col justify-between gap-3 cursor-pointer">
+                  <div class="flex items-center justify-between w-full">
+                    <span class="w-9 h-9 rounded-lg bg-cream text-charcoal flex items-center justify-center border border-cream-border">
+                      <span class="material-symbols-outlined text-[20px]">description</span>
+                    </span>
+                    <span id="method-check-invoice" class="w-5 h-5 rounded-full border border-cream-muted bg-white flex items-center justify-center"></span>
+                  </div>
+                  <div class="space-y-1">
+                    <h3 class="text-xs font-extrabold text-charcoal">Corporate Payment / Invoice Request</h3>
+                    <p class="text-[11px] text-charcoal-muted leading-snug text-pretty">Request an invoice or corporate payment arrangement for review.</p>
+                  </div>
+                </button>
+              </div>
+
+              <p class="text-[11px] text-charcoal-muted flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[14px]">info</span>
+                <span>These methods are illustrative prototype options. Their final availability is subject to business approval.</span>
+              </p>
+            </section>
+
+            <!-- 2. PAYMENT INSTRUCTIONS PANEL (Adapts to selected method) -->
+            <section class="bg-white rounded-2xl border border-cream-border shadow-sm p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-extrabold text-charcoal">2. Payment Instructions</h2>
+                <span id="instructions-badge" class="text-[11px] font-bold text-plum bg-plum-tint border border-plum-border px-2.5 py-0.5 rounded-full">Bank Transfer</span>
+              </div>
+
+              <!-- Bank Transfer Instructions -->
+              <div id="instructions-bank" class="rounded-xl bg-cream/60 border border-cream-border p-4 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Bank Name</span>
+                    <span class="font-bold text-charcoal">FitFind Partner Bank (Illustrative)</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Account Holder</span>
+                    <span class="font-bold text-charcoal">FitFind Merchant Operations (Placeholder)</span>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Account / IBAN Details</span>
+                    <span class="font-mono font-bold text-plum">EG00 0000 0000 0000 0000 0000 00 (Placeholder)</span>
+                  </div>
+                </div>
+                <div class="pt-2.5 border-t border-cream-border flex items-start gap-2 text-xs text-charcoal-muted">
+                  <span class="material-symbols-outlined text-[16px] text-plum shrink-0 mt-0.5">bookmark</span>
+                  <span>Include your Merchant ID <strong class="text-charcoal font-mono">#AT-78210</strong> in the transfer reference notes so our team can match your request.</span>
+                </div>
+              </div>
+
+              <!-- Mobile Wallet Instructions -->
+              <div id="instructions-wallet" class="hidden rounded-xl bg-cream/60 border border-cream-border p-4 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Wallet Provider</span>
+                    <span class="font-bold text-charcoal">Supported Mobile Wallet (Illustrative)</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block">Wallet Number</span>
+                    <span class="font-mono font-bold text-plum">+20 100 000 0000 (Placeholder)</span>
+                  </div>
+                </div>
+                <div class="pt-2.5 border-t border-cream-border flex items-start gap-2 text-xs text-charcoal-muted">
+                  <span class="material-symbols-outlined text-[16px] text-plum shrink-0 mt-0.5">bookmark</span>
+                  <span>Include your Merchant ID <strong class="text-charcoal font-mono">#AT-78210</strong> in the wallet transfer note and keep your confirmation SMS or screenshot.</span>
+                </div>
+              </div>
+
+              <!-- Corporate Payment / Invoice Request Instructions -->
+              <div id="instructions-invoice" class="hidden rounded-xl bg-cream/60 border border-cream-border p-4 space-y-2.5">
+                <div class="flex items-start gap-2.5 text-xs text-charcoal">
+                  <span class="material-symbols-outlined text-[18px] text-plum shrink-0 mt-0.5">request_quote</span>
+                  <div class="space-y-1">
+                    <p class="font-bold">Manual Invoice &amp; Corporate Review</p>
+                    <p class="text-charcoal-muted leading-relaxed text-pretty">
+                      Submit your boutique&#39;s billing details below to request an official invoice or corporate payment arrangement. No transfer has occurred yet, so a transfer receipt is not required.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. MERCHANT & PAYMENT DETAILS FORM -->
+            <section class="bg-white rounded-2xl border border-cream-border shadow-sm p-6 space-y-6">
+              <h2 class="text-base font-extrabold text-charcoal">3. Merchant &amp; Payment Details</h2>
+
+              <!-- A. Merchant Information -->
+              <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-cream-border pb-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-plum">A. Merchant Information</h3>
+                  <span class="text-[11px] text-charcoal-muted">Prefilled from workspace</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2">
+                    <label for="merchant-name" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Store / Merchant Name <span class="text-red-600">*</span>
+                    </label>
+                    <input id="merchant-name" type="text" value="Atelier No. 08" class="w-full rounded-xl border border-cream-border bg-cream-light/60 px-3.5 py-2.5 text-sm font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                  <div>
+                    <label for="contact-name" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Authorized Contact Name <span class="text-red-600">*</span>
+                    </label>
+                    <input id="contact-name" type="text" value="Julian Drake" class="w-full rounded-xl border border-cream-border bg-cream-light/60 px-3.5 py-2.5 text-sm font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                  <div>
+                    <label for="billing-email" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Billing Email Address <span class="text-red-600">*</span>
+                    </label>
+                    <input id="billing-email" type="email" value="julian.drake@atelier08.example" class="w-full rounded-xl border border-cream-border bg-cream-light/60 px-3.5 py-2.5 text-sm font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                </div>
+              </div>
+
+              <!-- B. Payment Information (Bank / Wallet) -->
+              <div id="form-payment-transfer" class="space-y-4">
+                <div class="flex items-center justify-between border-b border-cream-border pb-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-plum">B. Payment Information</h3>
+                  <span class="text-[11px] text-charcoal-muted">Required for transfer verification</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="payment-date" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Payment Date <span class="text-red-600">*</span>
+                    </label>
+                    <input id="payment-date" type="date" value="2026-12-02" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2.5 text-sm font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none tabular-nums">
+                  </div>
+                  <div>
+                    <label for="tx-ref" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Transaction Reference <span class="text-red-600">*</span>
+                    </label>
+                    <input id="tx-ref" type="text" value="TRX-884120-AT08" placeholder="e.g. TRX-000000" oninput="syncReviewSummary()" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2.5 text-sm font-mono font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                  <div>
+                    <label for="tx-amount" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Total Transferred (EGP) <span class="text-red-600">*</span>
+                    </label>
+                    <input id="tx-amount" type="text" value="EGP 499" oninput="syncReviewSummary()" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2.5 text-sm font-bold text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none tabular-nums">
+                  </div>
+                </div>
+                <p id="tx-inline-error" class="hidden text-xs font-semibold text-red-700 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[15px]">error</span>
+                  <span>Please enter a valid transaction reference number and transferred amount.</span>
+                </p>
+              </div>
+
+              <!-- B. Payment Information (Corporate / Invoice Request) -->
+              <div id="form-payment-invoice" class="hidden space-y-4">
+                <div class="flex items-center justify-between border-b border-cream-border pb-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-plum">B. Invoice Request Details</h3>
+                  <span class="text-[11px] text-charcoal-muted">No transfer details required yet</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="company-legal" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Legal Entity / Boutique Name <span class="text-red-600">*</span>
+                    </label>
+                    <input id="company-legal" type="text" value="Atelier No. 08 Menswear LLC" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2.5 text-sm font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                  <div>
+                    <label for="po-ref" class="block text-xs font-bold text-charcoal mb-1.5">
+                      PO / Internal Reference <span class="text-charcoal-muted font-normal">(Optional)</span>
+                    </label>
+                    <input id="po-ref" type="text" placeholder="Optional reference" class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2.5 text-sm font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none">
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="invoice-notes" class="block text-xs font-bold text-charcoal mb-1.5">
+                      Billing Notes <span class="text-charcoal-muted font-normal">(Optional)</span>
+                    </label>
+                    <textarea id="invoice-notes" rows="2" placeholder="Add any billing contact or scheduling notes for our review team..." class="w-full rounded-xl border border-cream-border bg-white px-3.5 py-2.5 text-sm font-medium text-charcoal focus:border-plum focus:ring-1 focus:ring-plum outline-none"></textarea>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. PAYMENT PROOF UPLOAD -->
+            <section class="bg-white rounded-2xl border border-cream-border shadow-sm p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-extrabold text-charcoal">4. Payment Proof</h2>
+                  <p class="text-xs text-charcoal-muted mt-0.5">Upload your transfer receipt or payment confirmation where applicable.</p>
+                </div>
+                <span id="proof-requirement-pill" class="text-[11px] font-bold text-charcoal-muted bg-cream px-2.5 py-1 rounded-lg border border-cream-border shrink-0">Recommended for Transfers</span>
+              </div>
+
+              <!-- Drag & Drop Upload Zone -->
+              <div id="upload-dropzone" class="rounded-xl border-2 border-dashed border-cream-muted bg-cream/40 p-5 text-center space-y-2.5">
+                <div class="w-10 h-10 rounded-full bg-white border border-cream-border mx-auto flex items-center justify-center text-plum">
+                  <span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-xs font-bold text-charcoal">Drag and drop your transfer receipt here</p>
+                  <p class="text-[11px] text-charcoal-muted">Accepted formats: PDF, PNG, or JPG (max 5 MB)</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 pt-1">
+                  <button type="button" onclick="attachSampleProof()" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-cream text-plum border border-plum-border text-xs font-bold transition-colors cursor-pointer">
+                    Browse Files
+                  </button>
+                  <button type="button" onclick="toggleUploadError()" class="px-3 py-1.5 rounded-lg text-charcoal-muted hover:text-charcoal text-[11px] font-semibold transition-colors cursor-pointer">
+                    Preview Upload Error
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selected File Preview -->
+              <div id="upload-file-preview" class="rounded-xl bg-mint-soft/60 border border-mint-container p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-lg bg-white border border-mint-container flex items-center justify-center text-mint-dark shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-charcoal truncate" id="uploaded-filename">atelier08-bank-receipt-dec02.pdf</p>
+                    <p class="text-[11px] text-charcoal-muted">412 KB • Attached</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="attachSampleProof()" class="px-2.5 py-1 rounded-lg bg-white border border-cream-border text-xs font-bold text-charcoal hover:text-plum transition-colors cursor-pointer">Replace</button>
+                  <button type="button" onclick="removeProof()" class="px-2.5 py-1 rounded-lg bg-white border border-cream-border text-xs font-bold text-red-700 hover:bg-red-50 transition-colors cursor-pointer">Remove</button>
+                </div>
+              </div>
+
+              <!-- Upload Validation Error State -->
+              <div id="upload-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 flex items-center gap-2 text-xs font-semibold text-red-800">
+                <span class="material-symbols-outlined text-[16px] text-red-700 shrink-0">error</span>
+                <span>Unsupported file format or size exceeds 5 MB. Please upload a PDF, PNG, or JPG file.</span>
+              </div>
+            </section>
+
+            <!-- 5. PAYMENT REVIEW & SUBMISSION -->
+            <section class="bg-white rounded-2xl border border-cream-border shadow-sm p-6 space-y-5">
+              <h2 class="text-base font-extrabold text-charcoal">5. Payment Review &amp; Submission</h2>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 p-4 rounded-xl bg-cream/50 border border-cream-border text-xs">
+                <div class="flex justify-between sm:block">
+                  <dt class="text-charcoal-muted font-medium">Merchant / Store</dt>
+                  <dd class="font-bold text-charcoal mt-0.5">Atelier No. 08 (#AT-78210)</dd>
+                </div>
+                <div class="flex justify-between sm:block">
+                  <dt class="text-charcoal-muted font-medium">Selected Plan</dt>
+                  <dd class="font-bold text-plum mt-0.5">FitFind Pro (EGP 499 / month)</dd>
+                </div>
+                <div class="flex justify-between sm:block">
+                  <dt class="text-charcoal-muted font-medium">Selected Payment Method</dt>
+                  <dd id="review-method" class="font-bold text-charcoal mt-0.5">Bank Transfer</dd>
+                </div>
+                <div class="flex justify-between sm:block" id="review-amount-row">
+                  <dt class="text-charcoal-muted font-medium">Payment Amount</dt>
+                  <dd id="review-amount" class="font-bold text-charcoal mt-0.5 tabular-nums">EGP 499</dd>
+                </div>
+                <div class="flex justify-between sm:block" id="review-ref-row">
+                  <dt class="text-charcoal-muted font-medium">Transaction Reference</dt>
+                  <dd id="review-ref" class="font-mono font-bold text-charcoal mt-0.5">TRX-884120-AT08</dd>
+                </div>
+                <div class="flex justify-between sm:block">
+                  <dt class="text-charcoal-muted font-medium">Payment Proof</dt>
+                  <dd id="review-proof" class="font-bold text-mint-dark mt-0.5 truncate">atelier08-bank-receipt-dec02.pdf</dd>
+                </div>
+              </dl>
+
+              <div class="rounded-xl bg-plum-tint border border-plum-border p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-plum shrink-0 mt-0.5">schedule</span>
+                <p class="text-xs text-charcoal leading-relaxed text-pretty">
+                  Submitting this request does not immediately activate FitFind Pro. Your current Free plan remains active while the request is being reviewed.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+                <a href="#" class="px-5 py-3 rounded-xl bg-white hover:bg-cream text-charcoal border border-cream-border text-sm font-bold text-center transition-colors">
+                  Back to Explore Plans
+                </a>
+                <button type="button" onclick="setPageView(&#39;submitted&#39;)" class="px-6 py-3 rounded-xl bg-plum hover:bg-plum-dark text-white text-sm font-extrabold shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Submit Payment Request</span>
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </button>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- SIDE COLUMN — ORDER SUMMARY (5 cols) -->
+          <aside class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+
+            <!-- Selected Plan Summary Card -->
+            <div class="bg-white rounded-2xl border border-cream-border shadow-sm overflow-hidden">
+              <div class="bg-plum text-white p-6 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-white/80">Order Summary</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-mint text-plum-dark text-[11px] font-extrabold uppercase tracking-wider">
+                    Selected Plan
+                  </span>
+                </div>
+                <div class="flex items-baseline justify-between gap-3 pt-1">
+                  <h2 class="text-xl font-extrabold text-white">FitFind Pro</h2>
+                  <div class="text-right">
+                    <span class="text-2xl font-extrabold text-white tabular-nums">EGP 499</span>
+                    <span class="text-xs text-white/80 block">Monthly — Illustrative</span>
+                  </div>
+                </div>
+                <p class="text-xs text-white/85 leading-relaxed text-pretty">
+                  Advanced insights and growth tools for your boutique.
+                </p>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-plum">Included Additional Capabilities</h3>
+                <ul class="space-y-2.5 text-xs font-semibold text-charcoal">
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-mint-soft border border-mint-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-mint-dark">check</span>
+                    </span>
+                    <span>Advanced Performance Analytics</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-mint-soft border border-mint-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-mint-dark">check</span>
+                    </span>
+                    <span>Sales Performance Insights</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-mint-soft border border-mint-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-mint-dark">check</span>
+                    </span>
+                    <span>Advanced Catalog Insights</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-mint-soft border border-mint-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-mint-dark">check</span>
+                    </span>
+                    <span>Promotional Campaign Tools</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-mint-soft border border-mint-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-mint-dark">check</span>
+                    </span>
+                    <span>Featured Store Placement</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-mint-soft border border-mint-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-mint-dark">check</span>
+                    </span>
+                    <span>Priority Merchant Support</span>
+                  </li>
+                </ul>
+
+                <div class="pt-3 border-t border-cream-border flex items-start gap-2 text-[11px] text-charcoal-muted">
+                  <span class="material-symbols-outlined text-[15px] shrink-0 mt-0.5">info</span>
+                  <span>Illustrative pricing and plan details — subject to change.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Request Status Explanation Card -->
+            <div class="bg-white rounded-2xl border border-cream-border shadow-sm p-5 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-mint-dark">verified_user</span>
+                <h3 class="text-xs font-extrabold text-charcoal uppercase tracking-wider">What Happens After Submission</h3>
+              </div>
+              <ul class="space-y-2.5 text-xs text-charcoal-muted leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-plum mt-1.5 shrink-0"></span>
+                  <span>Your request enters <strong class="text-charcoal">Pending Review</strong> status with the FitFind operations team.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint-dark mt-1.5 shrink-0"></span>
+                  <span>Your current <strong class="text-charcoal">FitFind Free</strong> tier stays active with zero interruption.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-charcoal-muted mt-1.5 shrink-0"></span>
+                  <span>Pro capabilities unlock only after payment verification and formal activation.</span>
+                </li>
+              </ul>
+            </div>
+
+          </aside>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const methodLabels = {
+      bank: 'Bank Transfer',
+      wallet: 'Mobile Wallet',
+      invoice: 'Corporate Payment / Invoice Request'
+    };
+
+    function selectMethod(method) {
+      ['bank', 'wallet', 'invoice'].forEach((m) => {
+        const card = document.getElementById('method-card-' + m);
+        const check = document.getElementById('method-check-' + m);
+        const inst = document.getElementById('instructions-' + m);
+
+        if (m === method) {
+          card.className = 'text-left p-4 rounded-xl border-2 border-plum bg-plum-tint/40 transition-colors flex flex-col justify-between gap-3 cursor-pointer';
+          check.className = 'w-5 h-5 rounded-full bg-plum text-white flex items-center justify-center';
+          check.innerHTML = '<span class="material-symbols-outlined text-[14px]">check</span>';
+          inst.classList.remove('hidden');
+        } else {
+          card.className = 'text-left p-4 rounded-xl border border-cream-border bg-white hover:border-plum-border transition-colors flex flex-col justify-between gap-3 cursor-pointer';
+          check.className = 'w-5 h-5 rounded-full border border-cream-muted bg-white flex items-center justify-center';
+          check.innerHTML = '';
+          inst.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('instructions-badge').textContent = methodLabels[method];
+      document.getElementById('review-method').textContent = methodLabels[method];
+
+      const transferForm = document.getElementById('form-payment-transfer');
+      const invoiceForm = document.getElementById('form-payment-invoice');
+      const proofPill = document.getElementById('proof-requirement-pill');
+      const amountRow = document.getElementById('review-amount-row');
+      const refRow = document.getElementById('review-ref-row');
+
+      if (method === 'invoice') {
+        transferForm.classList.add('hidden');
+        invoiceForm.classList.remove('hidden');
+        proofPill.textContent = 'Optional for Invoice Requests';
+        amountRow.classList.add('hidden');
+        refRow.classList.add('hidden');
+      } else {
+        transferForm.classList.remove('hidden');
+        invoiceForm.classList.add('hidden');
+        proofPill.textContent = 'Recommended for Transfers';
+        amountRow.classList.remove('hidden');
+        refRow.classList.remove('hidden');
+      }
+    }
+
+    function syncReviewSummary() {
+      const refInput = document.getElementById('tx-ref');
+      const amtInput = document.getElementById('tx-amount');
+      document.getElementById('review-ref').textContent = refInput.value.trim() || '—';
+      document.getElementById('review-amount').textContent = amtInput.value.trim() || '—';
+    }
+
+    function attachSampleProof() {
+      document.getElementById('upload-error-box').classList.add('hidden');
+      document.getElementById('upload-file-preview').classList.remove('hidden');
+      document.getElementById('review-proof').textContent = 'atelier08-bank-receipt-dec02.pdf';
+    }
+
+    function removeProof() {
+      document.getElementById('upload-file-preview').classList.add('hidden');
+      document.getElementById('review-proof').textContent = 'Not attached';
+    }
+
+    function toggleUploadError() {
+      document.getElementById('upload-error-box').classList.toggle('hidden');
+    }
+
+    function setPageView(view) {
+      const checkoutGrid = document.getElementById('checkout-grid');
+      const submittedPanel = document.getElementById('submitted-state-panel');
+      const errorBanner = document.getElementById('submission-error-banner');
+      const txError = document.getElementById('tx-inline-error');
+
+      ['checkout', 'submitted', 'error'].forEach((v) => {
+        const btn = document.getElementById('view-btn-' + v);
+        if (v === view) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-plum text-white transition-colors cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-charcoal-muted hover:text-charcoal transition-colors cursor-pointer';
+        }
+      });
+
+      if (view === 'submitted') {
+        checkoutGrid.classList.add('hidden');
+        errorBanner.classList.add('hidden');
+        submittedPanel.classList.remove('hidden');
+      } else if (view === 'error') {
+        submittedPanel.classList.add('hidden');
+        checkoutGrid.classList.remove('hidden');
+        errorBanner.classList.remove('hidden');
+        txError.classList.remove('hidden');
+      } else {
+        submittedPanel.classList.add('hidden');
+        errorBanner.classList.add('hidden');
+        txError.classList.add('hidden');
+        checkoutGrid.classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

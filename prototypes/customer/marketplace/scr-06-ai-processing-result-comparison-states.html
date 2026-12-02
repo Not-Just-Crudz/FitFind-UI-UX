@@ -1,0 +1,797 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitFind — SCR-06 AI Processing, Result &amp; Comparison States</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            plum: '#422047',
+            'plum-light': '#5c2d63',
+            'plum-dark': '#2e1532',
+            mint: '#8BE0C3',
+            'mint-dark': '#1e785b',
+            cream: '#FEF9F1',
+            'cream-surface': '#F7F2EA',
+            'cream-dim': '#EDE7DC',
+            charcoal: '#29212B',
+            muted: '#6C6270'
+          }
+        },
+        fontFamily: {
+          sans: ['Manrope', 'sans-serif'],
+          arabic: ['Alexandria', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    background-color: #F7F2EA;
+    color: #29212B;
+    font-family: 'Manrope', sans-serif;
+  }
+  .subtle-shadow {
+    box-shadow: 0 4px 20px -2px rgba(41, 33, 43, 0.05), 0 2px 6px -1px rgba(41, 33, 43, 0.03);
+  }
+  .card-border {
+    border: 1px solid rgba(66, 32, 71, 0.08);
+  }
+  .pulse-subtle {
+    animation: pulseGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
+  }
+  @keyframes shimmerBar {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+  .shimmer-active {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-active::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(139, 224, 195, 0.35), transparent);
+    animation: shimmerBar 1.8s infinite;
+  }
+</style>
+</head>
+<body class="p-8 md:p-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP HEADER / BOARD BANNER -->
+  <header class="max-w-7xl mx-auto mb-10 pb-6 border-b border-brand-plum/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="px-2.5 py-1 text-xs font-semibold tracking-wider uppercase bg-brand-plum text-white rounded">FitFind SCR-06</span>
+        <span class="text-xs font-medium text-brand-muted tracking-wide">Component &amp; Interaction Showcase • Desktop 1440px Reference</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-brand-charcoal tracking-tight">SCR-06 — AI Processing, Result &amp; Comparison</h1>
+      <p class="text-sm md:text-base text-brand-muted mt-1 max-w-3xl">
+        Independent component design board for the Virtual Try-On synthesis lifecycle: Start confirmation dialog, continuous simulation progressions, high-fidelity generated results, side-by-side &amp; switch comparison modes, failure recovery states, and regulatory fit disclaimers.
+      </p>
+    </div>
+
+    <!-- Design Tokens Badge -->
+    <div class="bg-white/80 backdrop-blur rounded-xl p-3 border border-brand-plum/10 subtle-shadow flex items-center gap-4 text-xs font-mono shrink-0">
+      <div class="flex items-center gap-1.5">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#422047] border border-black/10 inline-block"></span>
+        <span class="text-brand-charcoal font-medium">Plum</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#8BE0C3] border border-black/10 inline-block"></span>
+        <span class="text-brand-charcoal font-medium">Mint</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#F7F2EA] border border-black/20 inline-block"></span>
+        <span class="text-brand-charcoal font-medium">Warm Cream</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#29212B] inline-block"></span>
+        <span class="text-brand-charcoal font-medium">Charcoal</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto space-y-16">
+
+    <!-- SECTION A: START TRY-ON CONFIRMATION -->
+    <section>
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-plum/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Section A • Component ID: CMP-TRYON-CONFIRM</span>
+          <h2 class="text-xl font-bold text-brand-charcoal">Start Try-On Confirmation Dialog</h2>
+        </div>
+        <span class="text-xs text-brand-muted">Triggered upon clicking &#34;Start Virtual Try-On&#34; after photo selection</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        
+        <!-- State A1: Default Modal -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border">
+          <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+            <span>State A1 — Default Confirmation</span>
+            <span class="text-brand-plum font-mono">MDL-CONFIRM-READY</span>
+          </div>
+
+          <div class="border border-brand-plum/10 rounded-xl p-5 bg-brand-cream/40">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-brand-charcoal">Ready to Try This Look?</h3>
+                <p class="text-xs text-brand-muted mt-0.5">We&#39;ll simulate the garment drape using your chosen portrait.</p>
+              </div>
+              <button class="text-brand-muted hover:text-brand-charcoal p-1 text-sm">✕</button>
+            </div>
+
+            <!-- Product + Portrait Context Pairing -->
+            <div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-brand-plum/10 mb-5">
+              <div class="relative w-14 h-18 rounded-lg overflow-hidden bg-brand-cream-dim shrink-0 border border-brand-plum/10">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="Customer Portrait" class="w-full h-full object-cover">
+                <span class="absolute bottom-0 inset-x-0 bg-brand-charcoal/70 text-[9px] text-white text-center py-0.5">Photo</span>
+              </div>
+              <div class="text-brand-muted text-xs">→</div>
+              <div class="relative w-14 h-18 rounded-lg overflow-hidden bg-brand-cream-dim shrink-0 border border-brand-plum/10">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS" alt="Product" class="w-full h-full object-cover">
+                <span class="absolute bottom-0 inset-x-0 bg-brand-charcoal/70 text-[9px] text-white text-center py-0.5">Garment</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs text-brand-plum font-semibold">Northline Studio</div>
+                <div class="text-sm font-bold text-brand-charcoal truncate">Classic Linen Shirt</div>
+                <div class="text-xs text-brand-muted mt-0.5 flex items-center gap-2">
+                  <span>Color: <strong class="text-brand-charcoal">Beige</strong></span>
+                  <span>•</span>
+                  <span>Size: <strong class="text-brand-charcoal">L</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-brand-muted mb-5 leading-relaxed bg-brand-cream-surface p-2.5 rounded-lg border border-brand-plum/5">
+              Virtual try-on processes your selected standing portrait on demand. Garment drape is simulated based on collar roll and shoulder baseline.
+            </p>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button class="px-4 py-2 rounded-lg text-xs font-semibold text-brand-charcoal hover:bg-brand-cream-surface transition-colors">Go Back</button>
+              <button class="px-5 py-2.5 rounded-lg text-xs font-bold bg-brand-plum text-white hover:bg-brand-plum-light transition-all shadow-sm flex items-center gap-2">
+                <span>Start Virtual Try-On</span>
+                <span class="text-brand-mint">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- State A2: Triggered / Initiating State -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border">
+          <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+            <span>State A2 — Submitting / Transitioning</span>
+            <span class="text-brand-mint-dark font-mono">ACTION-LOCKED</span>
+          </div>
+
+          <div class="border border-brand-plum/10 rounded-xl p-5 bg-brand-cream/40 opacity-95">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-brand-charcoal">Ready to Try This Look?</h3>
+                <p class="text-xs text-brand-muted mt-0.5">Initializing fit simulation session...</p>
+              </div>
+              <span class="text-brand-muted p-1 text-sm opacity-40">✕</span>
+            </div>
+
+            <!-- Product + Portrait Context Pairing -->
+            <div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-brand-plum/10 mb-5 opacity-90">
+              <div class="relative w-14 h-18 rounded-lg overflow-hidden bg-brand-cream-dim shrink-0 border border-brand-plum/10">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="Customer Portrait" class="w-full h-full object-cover">
+              </div>
+              <div class="text-brand-plum text-xs">→</div>
+              <div class="relative w-14 h-18 rounded-lg overflow-hidden bg-brand-cream-dim shrink-0 border border-brand-plum/10">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS" alt="Product" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs text-brand-plum font-semibold">Northline Studio</div>
+                <div class="text-sm font-bold text-brand-charcoal truncate">Classic Linen Shirt</div>
+                <div class="text-xs text-brand-muted mt-0.5">Beige • Size L</div>
+              </div>
+            </div>
+
+            <p class="text-xs text-brand-muted mb-5 leading-relaxed bg-brand-cream-surface p-2.5 rounded-lg border border-brand-plum/5">
+              Securely connecting your portrait to the fitting engine...
+            </p>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button disabled class="px-4 py-2 rounded-lg text-xs font-semibold text-brand-muted opacity-50 cursor-not-allowed">Go Back</button>
+              <button disabled class="px-5 py-2.5 rounded-lg text-xs font-bold bg-brand-plum text-white opacity-90 cursor-wait flex items-center gap-2">
+                <svg class="animate-spin h-3.5 w-3.5 text-brand-mint" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                <span>Preparing Try-On...</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION B: AI PROCESSING PROGRESSION -->
+    <section>
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-plum/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Section B • Component ID: CMP-TRYON-PROCESSING</span>
+          <h2 class="text-xl font-bold text-brand-charcoal">AI Processing State Progression</h2>
+        </div>
+        <span class="text-xs text-brand-muted">Indeterminate progress indicators (No synthetic fake durations)</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- State B1: Processing Started -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+              <span>State B1 — Processing Started</span>
+              <span class="text-xs px-2 py-0.5 bg-brand-cream-surface text-brand-charcoal rounded">Phase 1/3</span>
+            </div>
+
+            <div class="bg-brand-cream/60 rounded-xl p-5 border border-brand-plum/10 text-center">
+              <div class="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-brand-plum/15"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-brand-plum border-t-transparent animate-spin"></div>
+                <svg class="w-6 h-6 text-brand-plum" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+              </div>
+
+              <h4 class="text-base font-bold text-brand-charcoal">Creating Your Virtual Try-On...</h4>
+              <p class="text-xs text-brand-muted mt-1 leading-relaxed">We&#39;re preparing a visual preview of your selected item.</p>
+
+              <!-- Indeterminate subtle line -->
+              <div class="w-full bg-brand-plum/10 h-1.5 rounded-full mt-5 overflow-hidden shimmer-active">
+                <div class="bg-brand-plum h-full rounded-full w-1/3"></div>
+              </div>
+              <div class="text-[11px] text-brand-muted mt-2">Analyzing posture and garment silhouette...</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-brand-plum/10 flex items-center justify-between text-xs">
+            <span class="text-brand-muted">Northline Linen Shirt (Beige / L)</span>
+            <button class="text-brand-muted hover:text-brand-charcoal text-xs font-medium underline">Cancel</button>
+          </div>
+        </div>
+
+        <!-- State B2: Processing in Progress -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+              <span>State B2 — In Progress</span>
+              <span class="text-xs px-2 py-0.5 bg-brand-mint/30 text-brand-mint-dark font-medium rounded">Phase 2/3</span>
+            </div>
+
+            <div class="bg-brand-cream/60 rounded-xl p-5 border border-brand-plum/10 text-center">
+              <div class="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-brand-mint/40"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-brand-plum border-t-brand-mint animate-spin"></div>
+                <svg class="w-6 h-6 text-brand-plum" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+
+              <h4 class="text-base font-bold text-brand-charcoal">Fitting Garment Drape...</h4>
+              <p class="text-xs text-brand-muted mt-1 leading-relaxed">Aligning shoulder line, roll-cuff sleeve, and natural linen fall.</p>
+
+              <!-- Progress visualization -->
+              <div class="w-full bg-brand-plum/10 h-1.5 rounded-full mt-5 overflow-hidden shimmer-active">
+                <div class="bg-brand-mint-dark h-full rounded-full w-2/3"></div>
+              </div>
+              <div class="text-[11px] text-brand-plum font-semibold mt-2">Preventing duplicate actions • Session Locked</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-brand-plum/10 flex items-center justify-between text-xs">
+            <span class="text-brand-muted">Preserving photo baseline</span>
+            <button class="text-brand-muted hover:text-brand-charcoal text-xs font-medium underline">Cancel</button>
+          </div>
+        </div>
+
+        <!-- State B3: Taking Longer Than Expected -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+              <span>State B3 — Taking Longer</span>
+              <span class="text-xs px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-medium">Latency Delay</span>
+            </div>
+
+            <div class="bg-amber-50/60 rounded-xl p-5 border border-amber-200/60 text-center">
+              <div class="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-amber-200"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-amber-600 border-t-transparent animate-spin"></div>
+                <svg class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+
+              <h4 class="text-base font-bold text-brand-charcoal">This is taking a little longer...</h4>
+              <p class="text-xs text-brand-muted mt-1 leading-relaxed">High studio demand. We are continuing to render your drape preview without interruption.</p>
+
+              <!-- Calm status bar -->
+              <div class="w-full bg-amber-200/50 h-1.5 rounded-full mt-5 overflow-hidden">
+                <div class="bg-amber-600 h-full rounded-full w-4/5 animate-pulse"></div>
+              </div>
+              <div class="text-[11px] text-amber-800 font-medium mt-2">Still simulating • Please keep window open</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-brand-plum/10 flex items-center justify-between text-xs">
+            <span class="text-brand-muted">Simulation intact</span>
+            <button class="text-brand-muted hover:text-brand-charcoal text-xs font-medium underline">Cancel</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION C & G: SUCCESSFUL TRY-ON RESULT & FIT DISCLAIMER -->
+    <section>
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-plum/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Section C &amp; G • Component ID: CMP-TRYON-RESULT</span>
+          <h2 class="text-xl font-bold text-brand-charcoal">Successful Try-On Result Presentation</h2>
+        </div>
+        <span class="text-xs text-brand-muted">High-fashion visual rendering with mandatory regulatory disclaimer</span>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 subtle-shadow card-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Large Generated Preview Container -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="relative rounded-2xl overflow-hidden bg-brand-cream-dim border border-brand-plum/15 aspect-[4/5] max-h-[600px] flex items-center justify-center shadow-inner group">
+              <!-- Result Image -->
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="AI Generated Try-On Result" class="w-full h-full object-cover">
+              
+              <!-- Badge: Prototype AI Result -->
+              <div class="absolute top-4 left-4 bg-brand-plum/90 backdrop-blur-md text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-brand-mint inline-block animate-pulse"></span>
+                <span>Virtual Try-On Preview</span>
+                <span class="text-[10px] text-brand-mint font-mono bg-white/10 px-1.5 py-0.5 rounded">Illustrative Result</span>
+              </div>
+
+              <!-- Quick Switch Float on bottom-left -->
+              <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl text-xs shadow-md border border-brand-plum/10 flex items-center gap-2">
+                <span class="text-brand-muted text-[11px]">Garment:</span>
+                <span class="font-bold text-brand-charcoal">Classic Linen Shirt</span>
+                <span class="px-1.5 py-0.5 bg-brand-cream text-brand-plum text-[10px] font-semibold rounded">Beige / L</span>
+              </div>
+            </div>
+
+            <!-- MANDATORY REGULATORY FIT DISCLAIMER (SECTION G) -->
+            <div class="bg-brand-cream-surface border border-brand-plum/10 rounded-xl p-4 flex items-start gap-3.5">
+              <div class="w-5 h-5 rounded-full bg-brand-plum/10 text-brand-plum flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div class="text-xs text-brand-charcoal leading-relaxed">
+                <strong class="font-bold text-brand-plum">Fit Disclaimer:</strong>
+                <span class="text-brand-muted">Virtual try-on is an AI-generated visual preview. It may not accurately represent the garment&#39;s actual fit, measurements, fabric behavior, or appearance.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Context, Controls & Actions (SECTION F) -->
+          <div class="lg:col-span-4 space-y-6">
+            
+            <!-- Product Identity Card -->
+            <div class="p-5 bg-brand-cream/50 rounded-2xl border border-brand-plum/10">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-plum">Simulated Garment</span>
+              <div class="flex items-center gap-3 mt-2 mb-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2zKlybqpQB-WK_SqVIJnWUnRHVCvuT0jYQ4a55TsrTUtqaWTikVYuhOyJU77Sx8lfLxOQrPncjk6d9C4CqC4LpKZBphU6lyHZk4f2gVR4CPTWLxhHg5rWHjOMoEm-FVN_8xzqRARoFo0voSb2_LEDULdPNpgMCmsHVPvMrXRBBgOuRSUNOf31FCyKry5MhjXC4Vlsdf8DeF2kdjTp9JkPoAt13qyVISBtRvT9GsBS" alt="Shirt thumbnail" class="w-12 h-14 rounded-lg object-cover border border-brand-plum/10 shrink-0">
+                <div>
+                  <h4 class="text-sm font-bold text-brand-charcoal">Classic Linen Shirt</h4>
+                  <div class="text-xs text-brand-muted">Northline Studio • Zamalek</div>
+                  <div class="text-xs font-semibold text-brand-plum mt-0.5">EGP 950</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs pt-3 border-t border-brand-plum/10">
+                <div class="bg-white p-2 rounded-lg border border-brand-plum/5">
+                  <span class="text-brand-muted block text-[10px]">Color Variant</span>
+                  <strong class="text-brand-charcoal">Normandy Beige</strong>
+                </div>
+                <div class="bg-white p-2 rounded-lg border border-brand-plum/5">
+                  <span class="text-brand-muted block text-[10px]">Selected Size</span>
+                  <strong class="text-brand-charcoal">L (Relaxed Fit)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Original Photo Reference Mini-Card -->
+            <div class="p-4 bg-white rounded-xl border border-brand-plum/10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="Original Photo" class="w-10 h-12 rounded-lg object-cover border border-brand-plum/10 shrink-0">
+                <div>
+                  <div class="text-xs font-bold text-brand-charcoal">Original Portrait</div>
+                  <div class="text-[11px] text-brand-muted">Adult male • Natural daylight</div>
+                </div>
+              </div>
+              <button class="text-xs font-semibold text-brand-plum hover:text-brand-plum-light px-2.5 py-1.5 rounded-lg hover:bg-brand-cream-surface transition-colors">
+                View
+              </button>
+            </div>
+
+            <!-- SECTION F: COMPACT RESULT ACTIONS -->
+            <div class="space-y-3 pt-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-muted block">Studio Actions</span>
+              
+              <button class="w-full py-3 px-4 rounded-xl text-xs font-bold bg-brand-plum text-white hover:bg-brand-plum-light transition-all shadow-sm flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+                <span>Compare Original vs Result</span>
+              </button>
+
+              <button class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-white border border-brand-plum/20 text-brand-charcoal hover:bg-brand-cream-surface transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span>Try Another Photo</span>
+              </button>
+
+              <button class="w-full py-2.5 px-4 rounded-xl text-xs font-medium text-brand-muted hover:text-brand-charcoal transition-colors flex items-center justify-center gap-1.5">
+                <span>← Return to Studio</span>
+              </button>
+            </div>
+
+            <!-- Tailor Note Box -->
+            <div class="p-3.5 bg-brand-cream/60 rounded-xl border border-brand-plum/5 text-[11px] text-brand-muted leading-relaxed">
+              <strong class="text-brand-charcoal font-semibold block mb-0.5">Need sizing certainty?</strong>
+              FitFind offers complimentary in-store fitting reservations with Northline Studio&#39;s master tailor in Zamalek.
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION D: ORIGINAL VS TRY-ON COMPARISON MODES -->
+    <section>
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-plum/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Section D • Component ID: CMP-TRYON-COMPARE</span>
+          <h2 class="text-xl font-bold text-brand-charcoal">Compare Your Look (Two Comparison Modes)</h2>
+        </div>
+        <span class="text-xs text-brand-muted">Objective visual comparison without misleading &#34;before-and-after&#34; claims</span>
+      </div>
+
+      <div class="space-y-8">
+        
+        <!-- Mode D1: Side-by-Side Comparison -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 subtle-shadow card-border">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Mode D1</span>
+                <span class="text-sm font-bold text-brand-charcoal">Side-by-Side Comparison</span>
+              </div>
+              <p class="text-xs text-brand-muted mt-0.5">Dual-column evaluation preserving consistent dimensions and optical alignment</p>
+            </div>
+
+            <!-- Mode Selector Pill -->
+            <div class="inline-flex p-1 bg-brand-cream rounded-xl border border-brand-plum/10 self-start md:self-auto">
+              <span class="px-3 py-1 text-xs font-bold bg-brand-plum text-white rounded-lg shadow-xs">Side-by-Side</span>
+              <span class="px-3 py-1 text-xs font-medium text-brand-muted hover:text-brand-charcoal">Switch View</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Left: Original Photo -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-brand-charcoal flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-charcoal/40"></span>
+                  Original Photo
+                </span>
+                <span class="text-[11px] text-brand-muted">Customer Portrait</span>
+              </div>
+              <div class="relative rounded-xl overflow-hidden bg-brand-cream-dim border border-brand-plum/10 aspect-[3/4] max-h-[460px]">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="Original Portrait" class="w-full h-full object-cover">
+                <div class="absolute bottom-3 left-3 bg-brand-charcoal/80 text-white text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm">
+                  Base Photo Reference
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Try-On Result -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-brand-plum flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-mint"></span>
+                  Virtual Try-On Result
+                </span>
+                <span class="text-[11px] text-brand-mint-dark font-medium">Beige / Size L</span>
+              </div>
+              <div class="relative rounded-xl overflow-hidden bg-brand-cream-dim border border-brand-plum/20 aspect-[3/4] max-h-[460px]">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="Simulated Drape" class="w-full h-full object-cover">
+                <div class="absolute bottom-3 left-3 bg-brand-plum/90 text-white text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm font-medium flex items-center gap-1.5">
+                  <span>Simulated Drape</span>
+                  <span class="text-brand-mint text-[9px] font-mono">• Prototype</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Persistent Disclaimer underneath comparison -->
+          <div class="mt-6 pt-4 border-t border-brand-plum/10 text-[11px] text-brand-muted flex items-center justify-between">
+            <span>Disclaimer: Virtual try-on is an AI-generated visual preview. It may not accurately represent actual fit.</span>
+            <div class="flex gap-3">
+              <button class="text-xs font-semibold text-brand-plum hover:underline">Try Another Photo</button>
+              <button class="text-xs font-medium text-brand-muted hover:text-brand-charcoal">Back to Studio</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode D2: Switch View Mode -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 subtle-shadow card-border">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Mode D2</span>
+                <span class="text-sm font-bold text-brand-charcoal">Switch View Mode</span>
+              </div>
+              <p class="text-xs text-brand-muted mt-0.5">Toggleable single canvas allowing instantaneous optical flip between original portrait and virtual drape</p>
+            </div>
+
+            <!-- Active Toggle Control with distinct selected indicator -->
+            <div class="inline-flex p-1 bg-brand-cream rounded-xl border border-brand-plum/15 self-start md:self-auto">
+              <button class="px-4 py-1.5 text-xs font-bold bg-brand-plum text-white rounded-lg shadow-sm flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-brand-mint"></span>
+                <span>Virtual Try-On Result</span>
+              </button>
+              <button class="px-4 py-1.5 text-xs font-medium text-brand-muted hover:text-brand-charcoal transition-colors">
+                Original Photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Single Centered Canvas Frame -->
+          <div class="max-w-md mx-auto">
+            <div class="relative rounded-2xl overflow-hidden bg-brand-cream-dim border border-brand-plum/15 aspect-[3/4] max-h-[500px] shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="Switch View Active" class="w-full h-full object-cover">
+              
+              <!-- Floating Active State Tag -->
+              <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-plum shadow-sm border border-brand-plum/10">
+                Viewing: Virtual Try-On Result (Beige / L)
+              </div>
+
+              <!-- Quick Flip Overlay Bar -->
+              <div class="absolute bottom-4 inset-x-4 bg-brand-charcoal/85 backdrop-blur-md text-white p-2.5 rounded-xl text-xs flex items-center justify-between">
+                <span class="text-[11px] text-white/80">Press &amp; hold or click toggle to inspect base drape</span>
+                <button class="px-2.5 py-1 bg-white/20 hover:bg-white/30 text-white rounded text-[11px] font-medium transition-colors">
+                  Flip to Original
+                </button>
+              </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <p class="text-center text-[11px] text-brand-muted mt-4">
+              Virtual try-on is an AI-generated visual preview. It may not accurately represent the garment&#39;s actual fit, measurements, fabric behavior, or appearance.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION E: PROCESSING FAILURE & RETRY STATES -->
+    <section>
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-plum/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Section E • Component ID: CMP-TRYON-FAILURE</span>
+          <h2 class="text-xl font-bold text-brand-charcoal">Processing Failure &amp; Graceful Recovery</h2>
+        </div>
+        <span class="text-xs text-brand-muted">Preserves customer uploaded photo baseline across all error boundaries</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- State E1: Processing Failed -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+              <span>State E1 — Try-On Failed</span>
+              <span class="text-xs px-2 py-0.5 bg-rose-50 text-rose-700 font-medium rounded">Error 504</span>
+            </div>
+
+            <div class="bg-rose-50/40 rounded-xl p-5 border border-rose-200/60 text-center">
+              <div class="w-14 h-14 mx-auto mb-3.5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+              </div>
+
+              <h4 class="text-base font-bold text-brand-charcoal">We Couldn&#39;t Complete Your Try-On</h4>
+              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">
+                Something went wrong while preparing your virtual preview. Your uploaded photo has been safely preserved.
+              </p>
+
+              <!-- Photo Preserved Indicator -->
+              <div class="mt-4 p-2.5 bg-white rounded-lg border border-brand-plum/10 flex items-center gap-2.5 text-left text-xs">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEvASlChgcmd8HPn26q_vyTlJ_RRbUpVbFz9mAOxWxwojlfxOeWiJhWXoX3iasZxrvOmqy3ji0lh3NJrWktwYLpeN-vfkcpfCF2zVNpNg8UpzUjJ8cwsReuvRs519KSv6zisg8sajrq02GBHcH0rgw2kq8XdLc47fuMWonWPSZNNbNmoDe3vuA9to_4VdHs3v0rivdMF82dS2SXcpRyZ-HP1xkt2697n5Cxq-IJ_0" alt="Preserved" class="w-8 h-10 rounded object-cover border border-brand-plum/10 shrink-0">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-brand-charcoal truncate">Portrait preserved</div>
+                  <div class="text-[10px] text-brand-muted">Ready for re-simulation</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-brand-plum/10 flex items-center justify-between gap-3">
+            <button class="px-3 py-2 text-xs font-medium text-brand-muted hover:text-brand-charcoal">Return to Studio</button>
+            <button class="px-4 py-2 bg-brand-plum hover:bg-brand-plum-light text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+              <span>Retry Try-On</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- State E2: Retrying -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+              <span>State E2 — Retrying</span>
+              <span class="text-xs px-2 py-0.5 bg-brand-plum/10 text-brand-plum font-medium rounded">Attempt 2</span>
+            </div>
+
+            <div class="bg-brand-cream/60 rounded-xl p-5 border border-brand-plum/10 text-center">
+              <div class="relative w-14 h-14 mx-auto mb-3.5 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-brand-plum/20"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-brand-plum border-t-transparent animate-spin"></div>
+                <svg class="w-6 h-6 text-brand-plum" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+              </div>
+
+              <h4 class="text-base font-bold text-brand-charcoal">Retrying Simulation...</h4>
+              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">
+                Re-establishing connection with the fitting pipeline. Duplicate submissions are locked.
+              </p>
+
+              <div class="w-full bg-brand-plum/10 h-1.5 rounded-full mt-5 overflow-hidden shimmer-active">
+                <div class="bg-brand-plum h-full rounded-full w-1/2"></div>
+              </div>
+              <div class="text-[11px] text-brand-muted mt-2">Re-submitting parameters...</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-brand-plum/10 flex items-center justify-between gap-3">
+            <button disabled class="px-3 py-2 text-xs font-medium text-brand-muted opacity-40">Return to Studio</button>
+            <button disabled class="px-4 py-2 bg-brand-plum text-white rounded-lg text-xs font-bold opacity-80 cursor-wait flex items-center gap-1.5">
+              <svg class="animate-spin h-3.5 w-3.5 text-brand-mint" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              <span>Trying Again...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- State E3: Retry Failed Again -->
+        <div class="bg-white rounded-2xl p-6 subtle-shadow card-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold text-brand-muted uppercase mb-4 tracking-wider">
+              <span>State E3 — Retry Failed Again</span>
+              <span class="text-xs px-2 py-0.5 bg-rose-100 text-rose-800 font-medium rounded">Persisted Fault</span>
+            </div>
+
+            <div class="bg-rose-50/50 rounded-xl p-5 border border-rose-300 text-center">
+              <div class="w-14 h-14 mx-auto mb-3.5 rounded-full bg-rose-200 text-rose-800 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
+                </svg>
+              </div>
+
+              <h4 class="text-base font-bold text-brand-charcoal">Fitting Engine Unavailable</h4>
+              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">
+                We&#39;re experiencing temporary difficulty rendering linen simulations. You can try once more or return to browse garment specs.
+              </p>
+
+              <div class="mt-4 p-2.5 bg-white/80 rounded-lg border border-rose-200 text-left text-[11px] text-brand-charcoal">
+                <span>Tip: You can reserve an in-person fitting slot at Northline Studio directly without virtual try-on.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-brand-plum/10 flex items-center justify-between gap-2">
+            <button class="px-3 py-2 text-xs font-medium text-brand-charcoal hover:bg-brand-cream-surface rounded-lg transition-colors">Return to Studio</button>
+            <button class="px-3.5 py-2 bg-brand-charcoal hover:bg-black text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1.5">
+              <span>Try Once More</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION H: INTERACTION LIFECYCLE MAP -->
+    <section class="bg-white rounded-2xl p-8 subtle-shadow card-border">
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-plum/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-plum">Section H • Architecture Map</span>
+          <h2 class="text-xl font-bold text-brand-charcoal">Virtual Try-On Lifecycle Flow</h2>
+        </div>
+        <span class="text-xs text-brand-muted">Connected state sequence for prototype implementation</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
+        
+        <!-- Step 1 -->
+        <div class="p-4 rounded-xl bg-brand-cream/60 border border-brand-plum/10">
+          <div class="text-[10px] font-bold text-brand-plum uppercase mb-1">Step 01</div>
+          <div class="text-sm font-bold text-brand-charcoal mb-1">Confirmation</div>
+          <p class="text-xs text-brand-muted leading-relaxed">Shopper verifies chosen portrait against garment specs before triggering engine.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="p-4 rounded-xl bg-brand-cream/60 border border-brand-plum/10">
+          <div class="text-[10px] font-bold text-brand-plum uppercase mb-1">Step 02</div>
+          <div class="text-sm font-bold text-brand-charcoal mb-1">Processing</div>
+          <p class="text-xs text-brand-muted leading-relaxed">Indeterminate progress ring with locked actions preventing duplicate requests.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="p-4 rounded-xl bg-brand-mint/15 border border-brand-mint/40">
+          <div class="text-[10px] font-bold text-brand-mint-dark uppercase mb-1">Step 03 (Branch A)</div>
+          <div class="text-sm font-bold text-brand-charcoal mb-1">Success Result</div>
+          <p class="text-xs text-brand-muted leading-relaxed">Full-bleed generated drape preview labeled clearly with regulatory fit disclaimer.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="p-4 rounded-xl bg-brand-cream/60 border border-brand-plum/10">
+          <div class="text-[10px] font-bold text-brand-plum uppercase mb-1">Step 04</div>
+          <div class="text-sm font-bold text-brand-charcoal mb-1">Comparison</div>
+          <p class="text-xs text-brand-muted leading-relaxed">Side-by-side or instantaneous switch toggle to evaluate original vs drape.</p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+          <div class="text-[10px] font-bold text-rose-700 uppercase mb-1">Branch B (Recovery)</div>
+          <div class="text-sm font-bold text-brand-charcoal mb-1">Failure &amp; Retry</div>
+          <p class="text-xs text-brand-muted leading-relaxed">Network timeout recovery preserving photo baseline with one-click re-try.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-7xl mx-auto mt-16 pt-8 border-t border-brand-plum/10 text-xs text-brand-muted flex flex-col md:flex-row items-center justify-between gap-4">
+    <div>FitFind Design Board • SCR-06 Task 03: AI Processing &amp; Result • Strict Scope: Processing &amp; Output Presentation</div>
+    <div class="flex items-center gap-4">
+      <span>Colors: Deep Plum (#422047), Mint (#8BE0C3), Warm Cream (#FEF9F1)</span>
+      <span>•</span>
+      <span>Typography: Manrope &amp; Alexandria</span>
+    </div>
+  </footer>
+
+
+
+</body></html>
